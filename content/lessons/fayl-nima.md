@@ -14,13 +14,43 @@ hasTerminal: false
 
 ## Senariy
 
-Sinfdoshlaringizning Telegram guruhiga notanish akkauntdan `matematika_javoblar.pdf.exe` nomli hujjat keldi. Ko‘pchilik uni oddiy PDF daftar deb o‘ylab ochmoqchi bo‘ldi. Siz to‘xtab, nom oxiridagi `.exe` qismiga e'tibor berdingiz va guruhdagilarni ogohlantirdingiz.
+Kechqurun sinfingizning Telegram guruhida shunday voqea bo‘ldi:
+
+::scene chat
+title: 9-B sinf
+subtitle: 28 a'zo
+time: "21:40"
+messages:
+  - from: Noma'lum akkaunt
+    text: Ertangi matematika imtihoni javoblari! Tezroq yuklab oling, ertalab o‘chiraman
+    file: matematika_javoblar.pdf.exe
+    size: 2,4 MB
+  - from: Jasur
+    text: Voy, rahmat! Hozir ochaman
+  - from: Madina
+    text: Menga ham kerak edi, yuklayapman...
+  - from: Siz
+    me: true
+    text: To‘xtanglar! Nomning oxiriga qarang — .exe. Bu PDF emas, dastur. Ochmang!
+    mark: .exe
+::end
+
+Notanish akkaunt `matematika_javoblar.pdf.exe` nomli faylni oddiy PDF daftar qilib ko‘rsatdi. Siz nom oxiridagi `.exe` qismiga e'tibor berdingiz va guruhni xavfdan saqlab qoldingiz. Bu darsda fayl, papka va kengaytma nima ekanini o‘rganib, bunday aldovni o‘zingiz ham payqaydigan bo‘lasiz.
 
 ## Vazifa 1: Fayl va papka qanday ishlaydi?
 
 Kompyuterda ko‘radigan har bir rasm, matn, qo‘shiq yoki dastur aslida bitta [[fayl]] hisoblanadi. Fayllar tartibsiz sochilib ketmasligi uchun ular [[papka|papkalar]] ichiga joylashtiriladi.
 
-Har bir faylning kompyuter ichida aniq [[yol|yo‘li]] bo‘ladi. Masalan, `/home/ali/dars.txt` yozuvi `ali` foydalanuvchisining uy papkasidagi `dars.txt` faylini ko‘rsatadi.
+Har bir faylning kompyuter ichida aniq [[yol|yo‘li]] bo‘ladi. Masalan, `/home/ali/dars.txt` yozuvi `ali` foydalanuvchisining uy papkasidagi `dars.txt` faylini ko‘rsatadi. Keling, shu yo‘lni papkama-papka bosib o‘tamiz:
+
+::scene path
+path: /home/ali/dars.txt
+notes:
+  /: Ildiz papka. Kompyuterdagi hamma narsa shu yerdan boshlanadi
+  home: Barcha foydalanuvchilarning uy papkalari shu yerda turadi
+  ali: Ali ismli foydalanuvchining shaxsiy uy papkasi
+  dars.txt: Biz qidirgan fayl. To‘liq yo‘l tayyor!
+::end
 
 ::diagram flow
 - Foydalanuvchi faylni tanlaydi
@@ -47,7 +77,14 @@ explanation: Parol hisobga kirish uchun ishlatiladi, ekran esa tasvirni ko‘rsa
 
 Fayl nomining oxirgi nuqtasidan keyingi qismi [[kengaytma]] deyiladi. Hujumchilar ko‘pincha dasturni oddiy hujjatdek ko‘rsatish uchun ikki marta nuqta qo‘yishadi: `vazifa.pdf.exe`.
 
-Operatsion tizim har doim **eng oxirgi** nuqtadan keyingi kengaytmaga qaraydi. Demak, `vazifa.pdf.exe` aslida PDF emas, balki ishga tushadigan dastur (`.exe`).
+Operatsion tizim har doim **eng oxirgi** nuqtadan keyingi kengaytmaga qaraydi. Demak, `vazifa.pdf.exe` aslida PDF emas, balki ishga tushadigan dastur (`.exe`). Tizim bunday nomni qanday "o‘qishini" ko‘ring:
+
+::scene file
+name: vazifa.pdf.exe
+looks: PDF hujjat
+really: Ishga tushadigan dastur
+note: Tizim nomni oxiridan o‘qiydi va faqat eng oxirgi nuqtadan keyingi qismga ishonadi.
+::end
 
 ::compare
 leftTitle: Haqiqiy hujjat

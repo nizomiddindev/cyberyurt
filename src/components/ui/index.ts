@@ -43,6 +43,8 @@ export {
 } from "./LessonLayout";
 export { Popover } from "./Popover";
 export { ProgressBar } from "./ProgressBar";
+export { LessonScene } from "./scenes/LessonScene";
+export type { SceneLabels } from "./scenes/shared";
 export { PathRoadmap } from "./PathRoadmap";
 export type {
   RoadmapLesson,

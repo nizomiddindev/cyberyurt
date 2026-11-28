@@ -15,7 +15,30 @@ hasTerminal: true
 
 ## Senariy
 
-Maktabingiz sayti joylashgan serverga ulanishingiz kerak, lekin u yerda sichqoncha, ish stoli yoki chiroyli tugmalar yo‘q — faqat qora matnli oyna bor. Xavfsizlik mutaxassislari deyarli har kuni serverlar va CTF masalalarida aynan shu oynadan foydalanishadi. Bugun siz ham uni boshqarishni o‘rganasiz.
+Maktabingiz sayti ishlaydigan serverni tekshirish kerak bo‘ldi. U yerda sichqoncha ham, ish stoli ham, chiroyli tugmalar ham yo‘q — faqat matnli oyna:
+
+::scene terminal
+prompt: ali@maktab-server:~$
+title: maktab-server
+lines:
+  - prompt: ali@uy-kompyuter:~$
+    cmd: ssh ali@maktab-server
+    out: Ulanish o‘rnatildi. maktab-server ga xush kelibsiz!
+    note: uzoqdagi serverga faqat matn orqali ulanamiz
+  - cmd: whoami
+    out: ali
+    note: '"men kimman?" — server bizni qaysi nom bilan tanidi'
+  - cmd: ls
+    out: index.html  rasmlar  sayt.conf
+    note: '"bu papkada nima bor?" — sayt fayllari ko‘rindi'
+  - cmd: cat sayt.conf
+    out: |-
+      sayt_nomi=21-maktab
+      holati=ishlayapti
+    note: faylni ochmasdan, ichini ekranga chiqaramiz
+::end
+
+Xavfsizlik mutaxassislari deyarli har kuni serverlar va CTF masalalarida aynan shu oynadan foydalanishadi. Bugun siz ham uni boshqarishni o‘rganasiz.
 
 ## Vazifa 1: Terminalda o‘zingizni va joyingizni aniqlang
 
@@ -34,6 +57,19 @@ Maktabingiz sayti joylashgan serverga ulanishingiz kerak, lekin u yerda sichqonc
 Terminal — kompyuter bilan yozishma oynasi. `whoami` yozsangiz "men kimman?" degan savolga javob beradi. `pwd` yozsangiz "hozir qayerdaman?" degan savolga javob beradi.
 :::
 
+Mana shu ikki buyruq qanday ishlashini ko‘ring:
+
+::scene terminal
+prompt: ali@yurt:~$
+lines:
+  - cmd: whoami
+    out: ali
+    note: '"men kimman?" — tizim foydalanuvchi nomini aytadi'
+  - cmd: pwd
+    out: /home/ali
+    note: '"hozir qayerdaman?" — joriy katalogning to‘liq yo‘li'
+::end
+
 O‘ng tomondagi terminalda `whoami` buyrug‘ini ishga tushiring.
 
 :::terminal-task
@@ -48,6 +84,21 @@ matchCommand: ^whoami$
 :::simpler
 `ls` — papka ichiga qarash. `touch salom.txt` — `salom.txt` degan yangi bo‘sh fayl ochish.
 :::
+
+Fayl yaratilishini kuzating — `touch` hech narsa yozmaydi, lekin `ls` yangi faylni ko‘rsatadi:
+
+::scene terminal
+prompt: ali@yurt:~$
+lines:
+  - cmd: ls
+    out: challenges
+    note: hozircha papkada bitta katalog bor
+  - cmd: touch salom.txt
+    note: yangi bo‘sh fayl yaratildi, terminal jim turadi
+  - cmd: ls
+    out: challenges  salom.txt
+    note: mana yangi faylimiz!
+::end
 
 Terminalda `touch salom.txt` buyrug‘ini bajarib yangi fayl yarating.
 

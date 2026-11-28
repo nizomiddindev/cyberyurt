@@ -1,3 +1,5 @@
+import type { SceneSpec } from "@/lib/lessons/scenes";
+
 export interface GlossaryEntry {
   slug: string;
   term: string;
@@ -26,6 +28,7 @@ export interface CompareRow {
 
 export type LessonContentBlock =
   | { type: "paragraph"; text: string }
+  | { type: "scene"; scene: SceneSpec }
   | { type: "diagram-tree"; root: TreeNode }
   | { type: "diagram-flow"; steps: string[] }
   | { type: "steps"; items: StepItem[] }
@@ -70,7 +73,10 @@ export interface Lesson {
   lessonOrder: number;
   prerequisites: string[];
   hasTerminal: boolean;
+  /** Scenario paragraphs as plain text (kept for simple uses and tests). */
   scenario: string;
+  /** Scenario as blocks: paragraphs and animated scenes, in Markdown order. */
+  scenarioBlocks: LessonContentBlock[];
   tasks: LessonTask[];
   glossaryRefs: string[];
 }

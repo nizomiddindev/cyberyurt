@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Terminal as TerminalIcon } from "lucide-react";
 import {
   Badge,
@@ -12,6 +12,7 @@ import {
   DiagramTree,
   Input,
   LessonHeader,
+  LessonScene,
   LessonSplitLayout,
   LinkButton,
   Notice,
@@ -28,7 +29,12 @@ import {
 import type { TerminalCommandEvent } from "@/components/terminal/Terminal";
 import { renderRichTextTokens } from "@/components/lessons/RichText";
 import { resolvePath } from "@/lib/terminal/path";
-import type { GlossaryEntry, Lesson, LessonTask } from "@/lib/lessons/types";
+import type {
+  GlossaryEntry,
+  Lesson,
+  LessonContentBlock,
+  LessonTask,
+} from "@/lib/lessons/types";
 import { getMessages } from "@/locales";
 
 export interface PrerequisiteInfo {
@@ -158,6 +164,39 @@ export function LessonRunner({
       messages.glossary.analogyLabel,
     );
 
+  // One renderer for every content block (scenario and tasks).
+  const renderBlock = (block: LessonContentBlock, key: number): ReactNode => {
+    switch (block.type) {
+      case "paragraph":
+        return <ProseParagraph key={key}>{renderText(block.text)}</ProseParagraph>;
+      case "scene":
+        return <LessonScene key={key} scene={block.scene} labels={messages.scenes} />;
+      case "diagram-tree":
+        return <DiagramTree key={key} root={block.root} />;
+      case "diagram-flow":
+        return <DiagramFlow key={key} steps={block.steps} />;
+      case "steps":
+        return (
+          <StepsDiagram
+            key={key}
+            items={block.items}
+            nextLabel={t.nextStep}
+            prevLabel={t.prevStep}
+            renderBody={(body) => renderText(body)}
+          />
+        );
+      case "compare":
+        return (
+          <CompareDiagram
+            key={key}
+            leftTitle={block.leftTitle}
+            rightTitle={block.rightTitle}
+            rows={block.rows}
+          />
+        );
+    }
+  };
+
   const leftColumn = (
     <Stack gap="md">
       <LessonHeader
@@ -202,7 +241,7 @@ export function LessonRunner({
       ) : null}
 
       <Card title={t.scenarioTitle}>
-        <ProseParagraph>{renderText(lesson.scenario)}</ProseParagraph>
+        <Stack gap="md">{lesson.scenarioBlocks.map(renderBlock)}</Stack>
       </Card>
 
       {lesson.tasks.map((task, idx) => {
@@ -225,43 +264,7 @@ export function LessonRunner({
               {isSimpler && task.simpler ? (
                 <ProseParagraph>{renderText(task.simpler)}</ProseParagraph>
               ) : (
-                task.blocks.map((block, blockIdx) => {
-                  if (block.type === "paragraph") {
-                    return (
-                      <ProseParagraph key={blockIdx}>
-                        {renderText(block.text)}
-                      </ProseParagraph>
-                    );
-                  }
-                  if (block.type === "diagram-tree") {
-                    return <DiagramTree key={blockIdx} root={block.root} />;
-                  }
-                  if (block.type === "diagram-flow") {
-                    return <DiagramFlow key={blockIdx} steps={block.steps} />;
-                  }
-                  if (block.type === "steps") {
-                    return (
-                      <StepsDiagram
-                        key={blockIdx}
-                        items={block.items}
-                        nextLabel={t.nextStep}
-                        prevLabel={t.prevStep}
-                        renderBody={(body) => renderText(body)}
-                      />
-                    );
-                  }
-                  if (block.type === "compare") {
-                    return (
-                      <CompareDiagram
-                        key={blockIdx}
-                        leftTitle={block.leftTitle}
-                        rightTitle={block.rightTitle}
-                        rows={block.rows}
-                      />
-                    );
-                  }
-                  return null;
-                })
+                task.blocks.map(renderBlock)
               )}
 
               {task.simpler ? (

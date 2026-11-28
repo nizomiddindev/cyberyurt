@@ -63,7 +63,9 @@ export function Popover({ trigger, closeLabel, children }: PopoverProps) {
             return next;
           });
         }}
-        className="inline-flex min-h-11 items-center underline decoration-accent/70 decoration-dotted decoration-2 underline-offset-4 font-medium text-ink hover:text-accent cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        // Tall padding gives a ~44px touch target; equal negative margins keep the
+        // line height of the paragraph unchanged (no uneven gaps between lines).
+        className="-my-3 inline-block py-3 leading-[inherit] underline decoration-accent/70 decoration-dotted decoration-2 underline-offset-4 font-medium text-ink hover:text-accent cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {trigger}
       </button>

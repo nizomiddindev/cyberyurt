@@ -16,7 +16,20 @@ hasTerminal: false
 
 ## Senariy
 
-Tungi soat 03:00 da katta bank tizimiga 1 daqiqa ichida 10 000 marta noto‘g‘ri parol bilan kirishga urinish bo‘ldi. Foydalanuvchilar uxlab yotibdi, lekin bankning xavfsizlik ekrani darhol ogohlantirish chiqardi va mutaxassislar hujumni 5 daqiqada to‘xtatdi. Buni kim amalga oshirdi?
+Tungi soat 03:00. Shahar uxlayapti, lekin bankning xavfsizlik ekrani bir soniya ham dam olmaydi:
+
+::scene monitor
+title: Bank xavfsizlik markazi
+time: "03:00"
+metric: Noto‘g‘ri parol urinishlari (1 daqiqada)
+from: 14
+to: 10000
+alert: "Ogohlantirish: bitta manzildan 1 daqiqada 10 000 ta noto‘g‘ri parol — bu tasodif emas"
+action: Tahlilchi hujum kelayotgan IP manzilni (185.220.x.x) blokladi
+result: Hujum 5 daqiqada to‘xtatildi. Birorta ham hisob buzilmadi.
+::end
+
+Mijozlar ertalab hech narsani sezmadi. Bu ishni kim va qanday qildi? Bu darsda shuni bilib olamiz.
 
 ## Vazifa 1: SOC jamoasi tuzilishi
 
@@ -61,6 +74,25 @@ explanation: CISO umumiy strategiyani boshqaradi, sayt dizayneri esa SOC tarkibi
 ## Vazifa 2: SOC qanday qilib hujumni to‘xtatadi?
 
 SOC mutaxassislari tizimdagi har bir [[log|logni]] kuzatib borishadi. Agar [[fishing]] xati orqali kimningdir paroli o‘g‘irlansa, tizimda g‘alati kirish qayd etiladi va bu [[insident]] sifatida tekshiriladi.
+
+O‘sha tungi hujum paytida SOC jamoasining ichki chatida nimalar bo‘lganini ko‘ring:
+
+::scene chat
+title: SOC navbatchilari
+subtitle: 4 a'zo · tungi smena
+time: "03:01"
+messages:
+  - from: 1-daraja tahlilchi
+    text: "Yangi signal: bitta IP manzildan daqiqasiga 10 000 ta noto‘g‘ri parol. Tekshiryapman"
+  - from: 1-daraja tahlilchi
+    text: Bu yolg‘on signal emas, haqiqiy hujum. 2-darajaga uzatdim
+  - from: 2-daraja tahlilchi
+    text: Loglarni ko‘rdim. Hujumchi parol tanlayapti, hali birorta ham hisob buzilmagan
+  - from: Insident javobgari
+    text: IP manzil bloklandi, xavf ostidagi hisoblar vaqtincha qulflandi. Ertalab parollar yangilanadi
+  - from: SOC menejeri
+    text: Ajoyib ish! CISO ga hisobot tayyorlayman
+::end
 
 ::steps
 - title: 1. Aniqlash (Detection)

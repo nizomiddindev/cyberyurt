@@ -31,6 +31,14 @@ Pages and logic never write their own Tailwind color/spacing classes; they compo
   as a highlighter (`accent-soft`). Long reading on light paper is easier for students.
 - The terminal is always dark (`.theme-ink` on `TerminalFrame`), like a code block in a book.
 
+## Animated scenes (lessons)
+- Lessons show the story with `::scene` blocks (chat, file, path, terminal, monitor) — see
+  `docs/SCENES.md`. Every lesson opens its scenario with one.
+- Scene stages are dark "device screens" (`.theme-ink`) on the paper page; controls below in
+  the page theme. They autoplay once when scrolled into view, one beat at a time; the stage
+  reserves its final height so the page never jumps; clicking the stage skips a beat.
+- Drawn with HTML/SVG/CSS only (no image files, no animation libraries, no gradients).
+
 ## Patterns
 - Lessons hub: `PathRoadmap` — big "01/02" path header with progress, lessons as stops on one
   vertical line (done = filled check, next = lime-highlighted row + "Boshlash", todo = number).

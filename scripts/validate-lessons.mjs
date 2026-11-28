@@ -19,6 +19,60 @@ function splitFrontmatter(raw) {
   };
 }
 
+// Keep in sync with src/lib/lessons/scenes.ts (the full parser lives there).
+const SCENE_REQUIRED = {
+  chat: ["title", "messages"],
+  file: ["name", "looks", "really"],
+  path: ["path"],
+  terminal: ["prompt", "lines"],
+  monitor: ["title", "time", "metric", "from", "to", "alert", "action", "result"],
+};
+
+export function validateSceneBlocks(body, file) {
+  const errors = [];
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
+    if (!trimmed.startsWith("::scene")) continue;
+    const kind = trimmed.slice("::scene".length).trim();
+    const start = i + 1;
+    let end = start;
+    while (end < lines.length && lines[end].trim() !== "::end") end++;
+    if (end >= lines.length) {
+      errors.push(`Lesson ${file}: "::scene ${kind}" on line ${i + 1} has no closing ::end`);
+      break;
+    }
+    const required = SCENE_REQUIRED[kind];
+    if (!required) {
+      errors.push(
+        `Lesson ${file}: unknown scene kind "${kind}" (use: ${Object.keys(SCENE_REQUIRED).join(", ")})`,
+      );
+    } else {
+      let data;
+      try {
+        data = YAML.parse(lines.slice(start, end).join("\n")) ?? {};
+      } catch (err) {
+        errors.push(`Lesson ${file}: "::scene ${kind}" YAML error: ${err.message}`);
+        i = end;
+        continue;
+      }
+      for (const key of required) {
+        const value = data[key];
+        const missing =
+          value === undefined ||
+          value === null ||
+          (typeof value === "string" && value.trim() === "") ||
+          (Array.isArray(value) && value.length === 0);
+        if (missing) {
+          errors.push(`Lesson ${file}: "::scene ${kind}" is missing "${key}"`);
+        }
+      }
+    }
+    i = end;
+  }
+  return errors;
+}
+
 export function validateLessons(
   lessonsDir = LESSONS_DIR,
   glossaryDir = GLOSSARY_DIR,
@@ -113,6 +167,9 @@ export function validateLessons(
           );
         }
       }
+
+      // Check every ::scene block: known kind, closed with ::end, required fields present
+      errors.push(...validateSceneBlocks(body, file));
 
       // Check every question block has answer and explanation
       const qRegex = /:::question\n([\s\S]*?)\n:::/g;

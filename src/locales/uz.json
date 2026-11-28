@@ -61,6 +61,21 @@
     "guestNotSaved": "Mehmon rejimida natija saqlanmaydi.",
     "notFound": "Dars topilmadi."
   },
+  "scenes": {
+    "play": "Ijro etish",
+    "pause": "To‘xtatish",
+    "replay": "Qayta ko‘rish",
+    "typing": "yozmoqda",
+    "you": "Siz",
+    "looks": "Ko‘rinishi",
+    "really": "Aslida",
+    "fakePart": "aldov",
+    "realExt": "haqiqiy kengaytma",
+    "statusCalm": "Tinch",
+    "statusAttack": "Hujum",
+    "statusBlocked": "Bloklandi",
+    "statusSafe": "Xavfsiz"
+  },
   "ctf": {
     "title": "Mashq (CTF)",
     "allCategories": "Barchasi",

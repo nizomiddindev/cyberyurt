@@ -1,4 +1,5 @@
 import YAML from "yaml";
+import { parseSceneSpec } from "@/lib/lessons/scenes";
 import type {
   CompareRow,
   GlossaryEntry,
@@ -78,6 +79,22 @@ function parseContentBlocks(sectionBody: string): {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const trimmed = line.trim();
+
+    if (trimmed.startsWith("::scene")) {
+      flushParagraph();
+      const kind = trimmed.slice("::scene".length).trim();
+      const inner: string[] = [];
+      i++;
+      while (i < lines.length && lines[i].trim() !== "::end") {
+        inner.push(lines[i]);
+        i++;
+      }
+      if (i >= lines.length) {
+        throw new Error(`::scene ${kind}: missing closing ::end`);
+      }
+      blocks.push({ type: "scene", scene: parseSceneSpec(kind, inner.join("\n")) });
+      continue;
+    }
 
     if (
       trimmed === "::diagram tree" ||
@@ -198,6 +215,7 @@ export function parseLessonMarkdown(raw: string): Lesson {
   const sections = body.split(/^## /m).filter((s) => s.trim().length > 0);
 
   let scenario = "";
+  let scenarioBlocks: LessonContentBlock[] = [];
   const tasks: LessonTask[] = [];
 
   for (const section of sections) {
@@ -210,7 +228,11 @@ export function parseLessonMarkdown(raw: string): Lesson {
     ).trim();
 
     if (heading.toLowerCase() === "senariy") {
-      scenario = content;
+      // The scenario may contain animated scenes between its paragraphs.
+      scenarioBlocks = parseContentBlocks(content).blocks;
+      scenario = scenarioBlocks
+        .flatMap((block) => (block.type === "paragraph" ? [block.text] : []))
+        .join("\n\n");
       continue;
     }
 
@@ -238,6 +260,7 @@ export function parseLessonMarkdown(raw: string): Lesson {
     prerequisites,
     hasTerminal,
     scenario,
+    scenarioBlocks,
     tasks,
     glossaryRefs: extractGlossaryRefs(body),
   };
