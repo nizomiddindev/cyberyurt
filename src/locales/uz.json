@@ -56,6 +56,8 @@
     "prevStep": "Oldingi",
     "progressLabel": "Dars jarayoni",
     "backToLessons": "Barcha darslar",
+    "tasksUnit": "vazifa",
+    "startLesson": "Boshlash",
     "guestNotSaved": "Mehmon rejimida natija saqlanmaydi.",
     "notFound": "Dars topilmadi."
   },

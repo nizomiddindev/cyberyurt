@@ -23,7 +23,17 @@ Pages and logic never write their own Tailwind color/spacing classes; they compo
   `font-sans` (Onest) everywhere else; `font-mono` (JetBrains Mono) for terminal, prompts,
   counters, task labels and section labels.
 
+## Two modes
+- Hacker mode (default, dark): home, Mashq (CTF), Reyting, Terminal, profile.
+- Study mode (light, education section): `/darslar` and `/lugat`, via `<StudyTheme>` in their
+  `layout.tsx`. Same components, different tokens (`.theme-study` in theme.css): warm paper
+  `#F4F2EA`, ink `#171A15`, deep-green "pen" accent `#3B6E00` (text/buttons), the brand lime
+  as a highlighter (`accent-soft`). Long reading on light paper is easier for students.
+- The terminal is always dark (`.theme-ink` on `TerminalFrame`), like a code block in a book.
+
 ## Patterns
+- Lessons hub: `PathRoadmap` — big "01/02" path header with progress, lessons as stops on one
+  vertical line (done = filled check, next = lime-highlighted row + "Boshlash", todo = number).
 - Lists are one bordered panel with divided rows (CTF list, lessons in a path), not separate cards.
 - Section labels: `SectionHeading` (mono, uppercase, hairline to the right).
 - Lesson page: `LessonHeader` banner (breadcrumb, big title, progress bar + %), numbered task

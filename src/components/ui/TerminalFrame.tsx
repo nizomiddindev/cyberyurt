@@ -98,7 +98,7 @@ export function TerminalFrame({
   hiddenInputs,
 }: TerminalFrameProps) {
   return (
-    <section className="overflow-hidden rounded-lg border border-line bg-deep">
+    <section className="theme-ink overflow-hidden rounded-lg border border-line bg-deep">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-card px-3 py-2">
         <div className="flex flex-wrap items-center gap-2">
           <span aria-hidden="true" className="flex gap-1.5 pr-1">

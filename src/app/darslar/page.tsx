@@ -2,12 +2,11 @@ import { Suspense } from "react";
 import {
   Badge,
   Card,
-  LessonLinkRow,
   PageContainer,
   PageTitle,
-  ProgressBar,
-  SectionHeading,
+  PathRoadmap,
   Stack,
+  type RoadmapPath,
 } from "@/components/ui";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getLessonHierarchy } from "@/lib/lessons/loader";
@@ -21,53 +20,52 @@ async function LessonsCatalog() {
   const hierarchy = getLessonHierarchy();
   const progressMap = await getUserLessonProgress(viewer.userId);
 
+  const isLessonDone = (lessonId: string, totalTasks: number) =>
+    totalTasks > 0 && (progressMap[lessonId]?.length ?? 0) >= totalTasks;
+
+  // The first lesson (in path order) that is not finished is the student's "next" stop.
+  const nextLessonId = hierarchy
+    .flatMap((p) => p.modules.flatMap((m) => m.lessons))
+    .find((lesson) => !isLessonDone(lesson.id, lesson.tasks.length))?.id;
+
+  const paths: RoadmapPath[] = hierarchy.map((pathGroup) => ({
+    id: pathGroup.id,
+    title: pathGroup.title,
+    modules: pathGroup.modules.map((mod) => ({
+      id: mod.id,
+      title: mod.title,
+      lessons: mod.lessons.map((lesson) => {
+        const completedTasks = progressMap[lesson.id]?.length ?? 0;
+        const totalTasks = lesson.tasks.length;
+        const status = isLessonDone(lesson.id, totalTasks)
+          ? ("done" as const)
+          : lesson.id === nextLessonId
+            ? ("next" as const)
+            : ("todo" as const);
+        return {
+          id: lesson.id,
+          href: `/darslar/${lesson.id}`,
+          title: lesson.title,
+          completedTasks,
+          totalTasks,
+          status,
+        };
+      }),
+    })),
+  }));
+
   return (
     <Stack gap="lg">
-      {hierarchy.map((pathGroup) => {
-        const pathLessons = pathGroup.modules.flatMap((m) => m.lessons);
-        const totalTasks = pathLessons.reduce(
-          (sum, l) => sum + l.tasks.length,
-          0,
-        );
-        const doneTasks = pathLessons.reduce(
-          (sum, l) => sum + (progressMap[l.id]?.length ?? 0),
-          0,
-        );
-
-        return (
-          <Card key={pathGroup.id} title={pathGroup.title}>
-            <Stack gap="md">
-              <ProgressBar
-                value={doneTasks}
-                max={totalTasks || 1}
-                label={pathGroup.title}
-              />
-
-              {pathGroup.modules.map((mod) => (
-                <Stack key={mod.id} gap="sm">
-                  <SectionHeading>{mod.title}</SectionHeading>
-                  {mod.lessons.map((lesson) => {
-                    const completedCount = progressMap[lesson.id]?.length ?? 0;
-                    const total = lesson.tasks.length;
-                    const done = total > 0 && completedCount >= total;
-                    return (
-                      <LessonLinkRow
-                        key={lesson.id}
-                        href={`/darslar/${lesson.id}`}
-                        title={lesson.title}
-                        done={done}
-                        statusLabel={
-                          done ? t.done : `${completedCount}/${total}`
-                        }
-                      />
-                    );
-                  })}
-                </Stack>
-              ))}
-            </Stack>
-          </Card>
-        );
-      })}
+      {paths.map((path, index) => (
+        <PathRoadmap
+          key={path.id}
+          path={path}
+          index={index}
+          tasksUnit={t.tasksUnit}
+          startLabel={t.startLesson}
+          doneLabel={t.done}
+        />
+      ))}
     </Stack>
   );
 }
@@ -77,7 +75,7 @@ export default function LessonsPage() {
 
   return (
     <PageContainer>
-      <Stack gap="md">
+      <Stack gap="lg">
         <PageTitle>{messages.lessons.title}</PageTitle>
         <Suspense
           fallback={

@@ -7,6 +7,7 @@
 - **Milestone 4 completed** (`83baeeb`, security fix `7b1420e`).
 - **Milestone 5 completed** (`39cfadf`).
 - **Milestone 6 completed** (all 6 core milestones from `docs/SPEC.md` built; lint, validators, 45 unit tests, and production build all pass).
+- **Education section "study mode"** (2026-11-28, by Claude Code, owner asked for a distinct education area): `/darslar` and `/lugat` are light (paper + green pen + lime highlighter) through `StudyTheme` in `src/app/darslar/layout.tsx` and `src/app/lugat/layout.tsx`; the lessons page is a `PathRoadmap` (numbered path headers, lessons as stops on a line, "next" lesson highlighted with a Boshlash button). Terminal stays dark (`.theme-ink`). New strings `lessons.tasksUnit`, `lessons.startLesson`.
 - **Design system v2** (2026-11-28, by Claude Code): owner rejected v1 (deep blue + coral) as AI-looking. Now graphite + acid lime (#C6F432), fonts Unbounded / Onest / JetBrains Mono, sharper corners, divided-row lists, TryHackMe-style `LessonHeader` banner and numbered task accordions, `SectionHeading`, `RowList`. See `docs/DESIGN.md` (rewritten) for the rules. Outside `ui/` only: fonts in `layout.tsx`, `LessonRunner` uses `LessonHeader`, `ChallengeList` uses `RowList`, home/darslar pages use `SectionHeading`.
 
 ### What was done in the design pass

@@ -43,6 +43,14 @@ export {
 } from "./LessonLayout";
 export { Popover } from "./Popover";
 export { ProgressBar } from "./ProgressBar";
+export { PathRoadmap } from "./PathRoadmap";
+export type {
+  RoadmapLesson,
+  RoadmapLessonStatus,
+  RoadmapModule,
+  RoadmapPath,
+} from "./PathRoadmap";
+export { StudyTheme } from "./StudyTheme";
 export { Tabs } from "./Tabs";
 export type { TabItem, TabsProps } from "./Tabs";
 export { TaskAccordion } from "./TaskAccordion";
