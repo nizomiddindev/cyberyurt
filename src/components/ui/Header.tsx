@@ -21,6 +21,18 @@ export interface HeaderProps {
 
 type NavVariant = "desktop" | "mobile";
 
+/** "CyberYurt" -> "Cyber" + accent "Yurt" (last capitalised word gets the accent). */
+function Wordmark({ name }: { name: string }) {
+  const match = name.match(/^(.*?)([A-Z][a-z]+)$/);
+  if (!match || !match[1]) return <span>{name}</span>;
+  return (
+    <span aria-hidden="true">
+      {match[1]}
+      <span className="text-accent">{match[2]}</span>
+    </span>
+  );
+}
+
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -32,13 +44,13 @@ function isActivePath(pathname: string | null, href: string): boolean {
 
 function navLinkClasses(variant: NavVariant, active: boolean): string {
   if (variant === "desktop") {
-    return `relative inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition-colors ${focusRing} ${
+    return `relative inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors ${focusRing} ${
       active
         ? "text-ink after:absolute after:inset-x-3 after:-bottom-2 after:h-0.5 after:rounded-full after:bg-accent"
         : "text-ink-muted hover:bg-card hover:text-ink"
     }`;
   }
-  return `inline-flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium ${
+  return `inline-flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium ${
     active ? "bg-accent-soft text-accent" : "text-ink hover:bg-card"
   }`;
 }
@@ -112,15 +124,11 @@ export function Header({
         <div className="flex min-w-0 items-center gap-4">
           <Link
             href="/"
-            className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl text-base font-semibold text-ink ${focusRing}`}
+            aria-label={brandName}
+            className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md font-display text-[15px] font-bold tracking-tight text-ink ${focusRing}`}
           >
-            <span
-              aria-hidden="true"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-accent"
-            >
-              <Tent size={18} />
-            </span>
-            <span>{brandName}</span>
+            <Tent size={20} strokeWidth={2.25} aria-hidden="true" className="text-accent" />
+            <Wordmark name={brandName} />
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
@@ -135,7 +143,7 @@ export function Header({
           aria-expanded={menuOpen}
           aria-label={menuOpen ? closeLabel : menuLabel}
           onClick={() => setMenuOpen((prev) => !prev)}
-          className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-line text-ink hover:bg-card xl:hidden ${focusRing}`}
+          className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-line text-ink hover:bg-card xl:hidden ${focusRing}`}
         >
           {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>

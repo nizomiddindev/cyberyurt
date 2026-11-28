@@ -1,32 +1,38 @@
 /*
- * CyberYurt design tokens (variant B: deep blue + coral).
+ * CyberYurt design tokens — v2 "graphite + acid lime" (2026-11-28).
  * The whole look of the site lives here and in src/components/ui/*.tsx.
- * To re-theme the site, change the values below; components only use these names.
+ * Components only use these names; change values here to re-theme the site.
  */
 @theme {
-  --color-page: #0b1a2e;
-  --color-deep: #081424;
-  --color-card: #12273f;
-  --color-card-hover: #173150;
-  --color-line: #1f3a5a;
-  --color-line-strong: #2d4f78;
+  /* Surfaces: near-black graphite with a faint green tint (not blue). */
+  --color-page: #0c0f0e;
+  --color-deep: #090b0a;
+  --color-card: #121615;
+  --color-card-hover: #181d1b;
+  --color-line: #232b28;
+  --color-line-strong: #34403b;
 
-  --color-ink: #eef3fa;
-  --color-ink-muted: #a3b5cc;
-  --color-ink-subtle: #7189a6;
+  /* Text */
+  --color-ink: #eef2ee;
+  --color-ink-muted: #a4aea8;
+  --color-ink-subtle: #6f7a74;
 
-  --color-accent: #ff7a59;
-  --color-accent-hover: #ff9273;
-  --color-accent-soft: rgb(255 122 89 / 0.14);
-  --color-on-accent: #0b1a2e;
+  /* One accent: acid lime. Text on it is near-black. */
+  --color-accent: #c6f432;
+  --color-accent-hover: #d6ff52;
+  --color-accent-soft: rgb(198 244 50 / 0.1);
+  --color-on-accent: #0c0f0e;
 
-  --color-ok: #4ade80;
-  --color-ok-soft: rgb(74 222 128 / 0.12);
-  --color-bad: #f87171;
-  --color-bad-soft: rgb(248 113 113 / 0.12);
+  /* Status: success uses the accent family; errors are a clear red. */
+  --color-ok: #c6f432;
+  --color-ok-soft: rgb(198 244 50 / 0.1);
+  --color-bad: #ff5d5d;
+  --color-bad-soft: rgb(255 93 93 / 0.1);
+
+  --font-display: var(--font-unbounded), var(--font-onest), system-ui, sans-serif;
 
   --animate-rise: cy-rise 0.35s ease-out both;
-  --animate-pop: cy-pop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: cy-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-shake: cy-shake 0.4s ease-in-out both;
   --animate-flash: cy-flash 1.4s ease-out 0.2s both;
 
@@ -44,11 +50,11 @@
   @keyframes cy-pop {
     0% {
       opacity: 0;
-      transform: scale(0.85);
+      transform: scale(0.9);
     }
-    55% {
+    60% {
       opacity: 1;
-      transform: scale(1.06);
+      transform: scale(1.04);
     }
     100% {
       opacity: 1;
@@ -69,10 +75,10 @@
 
   @keyframes cy-flash {
     0% {
-      background-color: rgb(255 122 89 / 0.38);
+      background-color: rgb(198 244 50 / 0.28);
     }
     100% {
-      background-color: rgb(255 122 89 / 0.14);
+      background-color: rgb(198 244 50 / 0.08);
     }
   }
 }
@@ -85,10 +91,12 @@
   body {
     background-color: var(--color-page);
     color: var(--color-ink);
+    font-feature-settings: "ss01", "cv11";
   }
 
   ::selection {
-    background-color: rgb(255 122 89 / 0.35);
+    background-color: rgb(198 244 50 / 0.3);
+    color: #ffffff;
   }
 }
 

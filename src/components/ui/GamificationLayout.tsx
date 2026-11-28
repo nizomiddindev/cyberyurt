@@ -23,14 +23,14 @@ export function LeaderboardTable({
 }) {
   if (entries.length === 0) {
     return (
-      <p className="rounded-2xl border border-line bg-card px-4 py-8 text-center text-sm text-ink-muted">
+      <p className="rounded-lg border border-line bg-card px-4 py-8 text-center text-sm text-ink-muted">
         {emptyLabel}
       </p>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-card">
+    <div className="overflow-x-auto rounded-lg border border-line bg-card">
       <table className="w-full border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-line text-xs font-medium text-ink-subtle">
@@ -75,7 +75,7 @@ export function LeaderboardTable({
                   </Link>
                 </td>
                 <td className="px-4 py-2">
-                  <span className="inline-flex min-w-8 items-center justify-center rounded-lg bg-deep px-2 py-0.5 font-mono text-xs text-ink-muted">
+                  <span className="inline-flex min-w-8 items-center justify-center rounded-sm bg-deep px-2 py-0.5 font-mono text-xs text-ink-muted">
                     {entry.level}
                   </span>
                 </td>
@@ -105,7 +105,7 @@ export function StatGrid({
         <div
           key={item.label}
           style={{ animationDelay: `${index * 60}ms` }}
-          className="animate-rise rounded-2xl border border-line bg-card p-4"
+          className="animate-rise rounded-lg border border-line bg-card p-4"
         >
           <dt className="text-xs font-medium text-ink-subtle">{item.label}</dt>
           <dd className="mt-1 font-mono text-2xl font-semibold text-ink">
@@ -134,7 +134,7 @@ export function BadgeList({
         <span
           key={label}
           style={{ animationDelay: `${index * 80}ms` }}
-          className="animate-pop inline-flex min-h-11 items-center gap-2 rounded-xl border border-accent/30 bg-accent-soft px-3 py-2 text-sm font-medium text-ink"
+          className="animate-pop inline-flex min-h-11 items-center gap-2 rounded-md border border-accent/30 bg-accent-soft px-3 py-2 text-sm font-medium text-ink"
         >
           <Award size={16} aria-hidden="true" className="text-accent" />
           <span>{label}</span>

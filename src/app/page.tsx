@@ -16,6 +16,7 @@ import {
   LinkButton,
   PageContainer,
   PageTitle,
+  SectionHeading,
   Stack,
   Tile,
   TileGrid,
@@ -86,6 +87,7 @@ async function HomeContent() {
         />
       ) : null}
 
+      <SectionHeading>{messages.nav.practice}</SectionHeading>
       <TileGrid>
         {CTF_CATEGORIES.map((category) => (
           <Tile

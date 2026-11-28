@@ -7,7 +7,7 @@
 - **Milestone 4 completed** (`83baeeb`, security fix `7b1420e`).
 - **Milestone 5 completed** (`39cfadf`).
 - **Milestone 6 completed** (all 6 core milestones from `docs/SPEC.md` built; lint, validators, 45 unit tests, and production build all pass).
-- **Design system applied** (2026-11-27, by Claude Code): owner picked variant B "deep blue + coral" with light motion. See `docs/DESIGN.md` for the rules.
+- **Design system v2** (2026-11-28, by Claude Code): owner rejected v1 (deep blue + coral) as AI-looking. Now graphite + acid lime (#C6F432), fonts Unbounded / Onest / JetBrains Mono, sharper corners, divided-row lists, TryHackMe-style `LessonHeader` banner and numbered task accordions, `SectionHeading`, `RowList`. See `docs/DESIGN.md` (rewritten) for the rules. Outside `ui/` only: fonts in `layout.tsx`, `LessonRunner` uses `LessonHeader`, `ChallengeList` uses `RowList`, home/darslar pages use `SectionHeading`.
 
 ### What was done in the design pass
 - `src/components/ui/theme.css`: all colors (`page`, `deep`, `card`, `line`, `ink`, `accent`, `ok`, `bad`, ...) and animations (`animate-rise`, `animate-pop`, `animate-shake`, `animate-flash`) as Tailwind v4 `@theme` tokens; imported from `src/app/globals.css`. Respects `prefers-reduced-motion`.

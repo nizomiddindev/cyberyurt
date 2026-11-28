@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 export interface TileProps {
   name: string;
@@ -8,19 +9,30 @@ export interface TileProps {
   onClick?: () => void;
 }
 
+/**
+ * Category tile: icon + name only (DESIGN.md). Left-aligned like a file card,
+ * the corner arrow and a lime top edge appear on hover.
+ */
 const tileClasses =
-  "group flex min-h-28 w-full flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-card px-3 py-4 text-center text-sm font-medium text-ink transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:bg-card-hover active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "group relative flex min-h-28 w-full flex-col justify-between gap-6 overflow-hidden rounded-lg border border-line bg-card p-4 text-left text-ink transition-[border-color,background-color] duration-200 before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-accent before:transition-transform before:duration-300 hover:border-line-strong hover:bg-card-hover hover:before:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function Tile({ name, icon, href, onClick }: TileProps) {
   const content = (
     <>
-      <span
-        aria-hidden="true"
-        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent transition-transform duration-200 group-hover:scale-110 [&_svg]:h-[22px] [&_svg]:w-[22px]"
-      >
-        {icon}
+      <span className="flex items-start justify-between">
+        <span
+          aria-hidden="true"
+          className="text-ink-muted transition-colors duration-200 group-hover:text-accent [&_svg]:h-6 [&_svg]:w-6"
+        >
+          {icon}
+        </span>
+        <ArrowUpRight
+          size={18}
+          aria-hidden="true"
+          className="text-ink-subtle opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent group-hover:opacity-100"
+        />
       </span>
-      <span className="max-w-full truncate">{name}</span>
+      <span className="max-w-full truncate text-[15px] font-semibold">{name}</span>
     </>
   );
 

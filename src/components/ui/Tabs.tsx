@@ -25,7 +25,7 @@ export function Tabs({ items, defaultTabId }: TabsProps) {
     <div>
       <div
         role="tablist"
-        className="inline-flex max-w-full flex-wrap gap-1 rounded-2xl border border-line bg-deep p-1"
+        className="inline-flex max-w-full flex-wrap gap-1 rounded-lg border border-line bg-deep p-1"
       >
         {items.map((item) => {
           const isActive = item.id === activeTab.id;
@@ -36,7 +36,7 @@ export function Tabs({ items, defaultTabId }: TabsProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveId(item.id)}
-              className={`min-h-11 rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent ${
+              className={`min-h-11 rounded-md px-4 py-2 text-sm font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent ${
                 isActive
                   ? "bg-card text-ink"
                   : "text-ink-muted hover:text-ink"

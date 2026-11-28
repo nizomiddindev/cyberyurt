@@ -11,12 +11,11 @@ import {
   DiagramFlow,
   DiagramTree,
   Input,
+  LessonHeader,
   LessonSplitLayout,
   LinkButton,
   Notice,
-  PageTitle,
   PrereqLink,
-  ProgressBar,
   ProseParagraph,
   QuestionBox,
   Stack,
@@ -161,29 +160,29 @@ export function LessonRunner({
 
   const leftColumn = (
     <Stack gap="md">
-      <Stack direction="row" gap="sm">
-        <LinkButton href="/darslar" variant="secondary">
-          {t.backToLessons}
-        </LinkButton>
-        <Button
-          variant="secondary"
-          onClick={() => setShowTerminal((prev) => !prev)}
-        >
-          <TerminalIcon size={16} aria-hidden="true" />
-          <span>{showTerminal ? t.hideTerminal : t.showTerminal}</span>
-        </Button>
-      </Stack>
+      <LessonHeader
+        eyebrow={`${lesson.pathTitle} / ${lesson.moduleTitle}`}
+        title={lesson.title}
+        completed={completedTasks.length}
+        total={lesson.tasks.length}
+        progressLabel={t.progressLabel}
+        actions={
+          <>
+            <LinkButton href="/darslar" variant="ghost">
+              {t.backToLessons}
+            </LinkButton>
+            <Button
+              variant="secondary"
+              onClick={() => setShowTerminal((prev) => !prev)}
+            >
+              <TerminalIcon size={16} aria-hidden="true" />
+              <span>{showTerminal ? t.hideTerminal : t.showTerminal}</span>
+            </Button>
+          </>
+        }
+      />
 
-      <PageTitle>{lesson.title}</PageTitle>
-
-      <Stack gap="sm">
-        <ProgressBar
-          value={completedTasks.length}
-          max={lesson.tasks.length || 1}
-          label={t.progressLabel}
-        />
-        {isGuest ? <Notice>{t.guestNotSaved}</Notice> : null}
-      </Stack>
+      {isGuest ? <Notice>{t.guestNotSaved}</Notice> : null}
 
       {prerequisites.length > 0 ? (
         <Card title={t.prerequisitesTitle}>

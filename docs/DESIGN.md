@@ -1,28 +1,48 @@
 # Design rules
-Status: FINAL design system v1 (variant B, "deep blue + coral"), applied 2026-11-27.
+Status: design system v2 "graphite + acid lime" (2026-11-28). Replaces v1 (deep blue + coral),
+which the owner rejected as looking AI-made.
 All visual code lives in `src/components/ui/` (tokens in `src/components/ui/theme.css`).
 Pages and logic never write their own Tailwind color/spacing classes; they compose ui components.
 
+## Direction
+- Speak the language of cyber-learning platforms (TryHackMe, HTB Academy: dark + one bright
+  green) without copying them: graphite with a faint green tint (not navy), acid lime accent
+  `#C6F432` (THM uses #A3EA2A, HTB #9FEF00).
+- Personality comes from typography and structure, not decoration: Unbounded for display
+  headings, Onest for text, JetBrains Mono for terminal, labels and numbers.
+- Things that made v1 look AI-made and are now banned: icons inside tinted rounded squares,
+  everything as floating rounded-2xl cards, hover lift on every element, soft pastel fills.
+
 ## Tokens (use these names, never raw hex in components)
-- Surfaces: `page` (#0b1a2e), `deep` (#081424, inputs/terminal), `card` (#12273f), `card-hover`.
+- Surfaces: `page` (#0C0F0E), `deep` (#090B0A, inputs/terminal), `card` (#121615), `card-hover`.
 - Lines: `line`, `line-strong`. Text: `ink`, `ink-muted`, `ink-subtle`.
-- One accent: `accent` (#ff7a59 coral), `accent-hover`, `accent-soft`, text on it `on-accent`.
-- Status only: `ok` / `ok-soft` (correct, solved), `bad` / `bad-soft` (wrong answer, errors).
-- Radius: controls `rounded-xl`, cards `rounded-2xl`. Font: Geist / Geist Mono.
+- One accent: `accent` (#C6F432), `accent-hover`, `accent-soft`, text on it `on-accent`.
+- Status: `ok` = accent family (correct, solved), `bad` (#FF5D5D, wrong answers, errors).
+- Radius: controls `rounded-md` (6px), panels `rounded-lg` (8px), tags `rounded-sm`.
+- Fonts: `font-display` (Unbounded) for page/lesson titles and card titles only;
+  `font-sans` (Onest) everywhere else; `font-mono` (JetBrains Mono) for terminal, prompts,
+  counters, task labels and section labels.
+
+## Patterns
+- Lists are one bordered panel with divided rows (CTF list, lessons in a path), not separate cards.
+- Section labels: `SectionHeading` (mono, uppercase, hairline to the right).
+- Lesson page: `LessonHeader` banner (breadcrumb, big title, progress bar + %), numbered task
+  accordions (mono "Vazifa N" label, lime rail on the open one), question boxes under each task.
+- Category tiles: outline icon + name only; lime top edge and corner arrow on hover.
+- Primary button = lime fill; secondary = outline; ghost = text. One primary per area.
 
 ## Motion
 - Allowed: `animate-rise` (things appearing), `animate-pop` (success, rewards), `animate-shake`
-  (wrong answer), `animate-flash` (highlight a difference once), short hover lifts and
-  width/position transitions (progress bars, the `::steps` track).
+  (wrong answer), `animate-flash` (highlight a difference once), width/position transitions
+  (progress bars, the `::steps` track), the tile top-edge reveal.
 - Motion only answers something the student did or something appearing. No looping decoration.
-- Under 1 second. `prefers-reduced-motion` turns it off (handled in theme.css).
-- CSS/SVG only; no animation libraries (must stay fast on cheap phones).
+- Under 1 second. `prefers-reduced-motion` turns it off (handled in theme.css). CSS/SVG only.
 
 ## Rules that will not change
 - Minimal text everywhere (names, labels, buttons). No descriptions under titles, no
   marketing sentences, no "how it works 1-2-3" sections. Exception: lesson/docs content.
 - No gradients, glassmorphism, blur/glow, emoji icons, stock or AI illustrations, lorem ipsum,
-  centered hero + 3 feature cards, all-black "hacker" look.
+  centered hero + 3 feature cards.
 - Category tiles: icon + name only.
 - Mobile-first (390px), touch targets >= 44px, readable contrast.
 - Lesson reading areas must be comfortable for long text (max ~68 characters per line).

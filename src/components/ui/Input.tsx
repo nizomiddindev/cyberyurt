@@ -16,7 +16,7 @@ export function Input({ id, label, error, ...props }: InputProps) {
         id={id}
         aria-invalid={error ? "true" : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`min-h-11 w-full rounded-xl border bg-deep px-3 py-2 text-base text-ink placeholder:text-ink-subtle transition-colors focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent ${
+        className={`min-h-11 w-full rounded-md border bg-deep px-3 py-2 text-base text-ink placeholder:text-ink-subtle transition-colors focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent ${
           error ? "animate-shake border-bad" : "border-line hover:border-line-strong"
         }`}
         {...props}

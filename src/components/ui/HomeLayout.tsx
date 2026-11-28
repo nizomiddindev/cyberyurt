@@ -27,7 +27,7 @@ export function CommandBar({
   onSubmit,
 }: CommandBarProps) {
   return (
-    <div className="animate-rise rounded-2xl border border-line bg-deep p-2 transition-colors focus-within:border-accent/60">
+    <div className="animate-rise rounded-lg border border-line bg-deep p-2 transition-colors focus-within:border-accent/60">
       <form
         onSubmit={onSubmit}
         className="flex flex-wrap items-center gap-2 sm:flex-nowrap"
@@ -44,7 +44,7 @@ export function CommandBar({
           autoCapitalize="none"
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="min-h-11 min-w-0 flex-1 rounded-xl bg-transparent px-2 py-2 font-mono text-sm text-ink caret-accent placeholder:text-ink-subtle focus-visible:outline-none"
+          className="min-h-11 min-w-0 flex-1 rounded-md bg-transparent px-2 py-2 font-mono text-sm text-ink caret-accent placeholder:text-ink-subtle focus-visible:outline-none"
         />
         <Button type="submit" variant="secondary" aria-label={submitLabel}>
           <CornerDownLeft size={16} aria-hidden="true" />
@@ -85,28 +85,22 @@ export function ContinueCard({
   buttonLabel: string;
   href: string;
 }) {
+  const percent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
   return (
     <section
       aria-label={sectionTitle}
-      className="animate-rise rounded-2xl border border-line bg-card p-4 sm:p-5"
+      className="animate-rise relative overflow-hidden rounded-lg border border-line bg-card"
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <span
-          aria-hidden="true"
-          className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent sm:inline-flex"
-        >
-          <PlayCircle size={26} />
-        </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <div className="flex items-baseline justify-between gap-3">
-            <span className="text-xs font-medium text-ink-subtle">
-              {sectionTitle}
-            </span>
-            <span className="font-mono text-xs text-ink-muted">
-              {completedTasks}/{totalTasks}
-            </span>
-          </div>
-          <span className="truncate text-lg font-semibold text-ink">
+      <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:p-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <span className="flex items-center gap-2 font-mono text-xs text-ink-subtle">
+            <PlayCircle size={14} aria-hidden="true" className="text-accent" />
+            {sectionTitle}
+            <span aria-hidden="true">·</span>
+            {completedTasks}/{totalTasks}
+          </span>
+          <span className="font-display text-xl font-bold leading-tight text-ink sm:text-2xl">
             {lessonTitle}
           </span>
           <ProgressBar
@@ -115,8 +109,12 @@ export function ContinueCard({
             label={lessonTitle}
           />
         </div>
-        <div className="shrink-0">
-          <LinkButton href={href} variant="primary" fullWidth>
+        <div className="flex shrink-0 items-end justify-between gap-5 sm:flex-col sm:items-end">
+          <span className="font-mono text-3xl font-semibold leading-none text-ink tabular-nums">
+            {percent}
+            <span className="text-lg text-ink-subtle">%</span>
+          </span>
+          <LinkButton href={href} variant="primary">
             {buttonLabel}
           </LinkButton>
         </div>

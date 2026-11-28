@@ -40,9 +40,18 @@ export function Stack({
 
 export function PageTitle({ children }: { children: ReactNode }) {
   return (
-    <h1 className="animate-rise text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+    <h1 className="animate-rise font-display text-2xl font-bold leading-tight tracking-tight text-ink sm:text-[32px]">
       {children}
     </h1>
+  );
+}
+
+/** Small section label above a group (e.g. category tiles). */
+export function SectionHeading({ children }: { children: ReactNode }) {
+  return (
+    <h2 className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-subtle after:h-px after:flex-1 after:bg-line">
+      {children}
+    </h2>
   );
 }
 
@@ -70,7 +79,7 @@ export function Notice({
   return (
     <div
       role="status"
-      className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 text-sm leading-6 ${noticeClasses[tone]}`}
+      className={`flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm leading-6 ${noticeClasses[tone]}`}
     >
       {noticeIcons[tone]}
       <div className="min-w-0 flex-1">{children}</div>

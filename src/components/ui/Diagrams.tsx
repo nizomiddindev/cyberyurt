@@ -5,7 +5,7 @@ import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import type { CompareRow, StepItem, TreeNode } from "@/lib/lessons/types";
 
-const diagramShell = "rounded-2xl border border-line bg-deep/70 p-4";
+const diagramShell = "rounded-lg border border-line bg-deep/70 p-4";
 
 function TreeBranch({
   node,
@@ -29,7 +29,7 @@ function TreeBranch({
         type="button"
         onClick={() => onSelect(node)}
         aria-pressed={isSelected}
-        className={`min-h-11 rounded-xl border px-4 py-2 text-sm font-medium transition-[background-color,border-color,transform] duration-200 cursor-pointer hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+        className={`min-h-11 rounded-md border px-4 py-2 text-sm font-medium transition-[background-color,border-color,transform] duration-200 cursor-pointer hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
           isSelected
             ? "border-accent bg-accent text-on-accent"
             : "border-line bg-card text-ink hover:border-line-strong hover:bg-card-hover"
@@ -73,7 +73,7 @@ export function DiagramTree({ root }: { root: TreeNode }) {
       </div>
       <div
         key={selected.id}
-        className="animate-rise mt-4 rounded-xl border border-accent/40 bg-card p-3"
+        className="animate-rise mt-4 rounded-md border border-accent/40 bg-card p-3"
       >
         <p className="text-sm font-semibold text-accent">{selected.title}</p>
         <p className="mt-1 text-sm leading-6 text-ink">{selected.description}</p>
@@ -92,7 +92,7 @@ export function DiagramFlow({ steps }: { steps: string[] }) {
             className="animate-rise flex flex-col items-center gap-2 sm:flex-row"
             style={{ animationDelay: `${index * 160}ms` }}
           >
-            <span className="flex w-full items-center gap-2 rounded-xl border border-line bg-card px-3 py-2 text-sm text-ink sm:w-auto">
+            <span className="flex w-full items-center gap-2 rounded-md border border-line bg-card px-3 py-2 text-sm text-ink sm:w-auto">
               <span
                 aria-hidden="true"
                 className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-xs text-accent"
@@ -175,7 +175,7 @@ export function StepsDiagram({
       <StepTrack count={items.length} index={index} />
       <div
         key={index}
-        className="animate-rise mt-3 rounded-xl border border-line bg-card p-4"
+        className="animate-rise mt-3 rounded-md border border-line bg-card p-4"
       >
         <p className="text-base font-semibold text-ink">{current.title}</p>
         <div className="mt-2 text-sm leading-7 text-ink">
@@ -216,7 +216,7 @@ function CompareColumn({
 }) {
   return (
     <div
-      className="animate-rise rounded-xl border border-line bg-card p-3"
+      className="animate-rise rounded-md border border-line bg-card p-3"
       style={{ animationDelay: side === "right" ? "120ms" : "0ms" }}
     >
       <p className="mb-3 border-b border-line pb-2 text-sm font-semibold text-ink">
@@ -226,7 +226,7 @@ function CompareColumn({
         {rows.map((row, idx) => (
           <div
             key={`${side}-${idx}`}
-            className={`rounded-lg border p-2 ${
+            className={`rounded-sm border p-2 ${
               row.diff
                 ? "animate-flash border-accent/60 bg-accent-soft"
                 : "border-line bg-deep/60"

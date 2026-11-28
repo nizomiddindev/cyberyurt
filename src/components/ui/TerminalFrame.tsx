@@ -7,20 +7,20 @@ import { Button } from "@/components/ui/Button";
 
 /** Colors used by xterm.js. Kept here so the whole look lives in src/components/ui/. */
 export const terminalTheme = {
-  background: "#081424",
-  foreground: "#e6edf7",
-  cursor: "#ff7a59",
-  cursorAccent: "#081424",
-  selectionBackground: "rgba(255, 122, 89, 0.35)",
-  black: "#0b1a2e",
-  red: "#f87171",
-  green: "#4ade80",
+  background: "#090b0a",
+  foreground: "#e6ece8",
+  cursor: "#c6f432",
+  cursorAccent: "#090b0a",
+  selectionBackground: "rgba(198, 244, 50, 0.3)",
+  black: "#121615",
+  red: "#ff5d5d",
+  green: "#c6f432",
   yellow: "#facc15",
   blue: "#60a5fa",
   magenta: "#c084fc",
   cyan: "#22d3ee",
-  white: "#e6edf7",
-  brightBlack: "#7189a6",
+  white: "#e6ece8",
+  brightBlack: "#6f7a74",
   brightRed: "#fca5a5",
   brightGreen: "#86efac",
   brightYellow: "#fde047",
@@ -32,13 +32,13 @@ export const terminalTheme = {
 
 /**
  * xterm.js draws on a canvas and cannot read CSS variables, so resolve the real
- * Geist Mono family name that next/font generated.
+ * JetBrains Mono family name that next/font generated.
  */
 export function getTerminalFontFamily(): string {
   const fallback = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
   if (typeof window === "undefined") return fallback;
   const resolved = getComputedStyle(document.documentElement)
-    .getPropertyValue("--font-geist-mono")
+    .getPropertyValue("--font-jetbrains-mono")
     .trim();
   return resolved ? `${resolved}, ${fallback}` : fallback;
 }
@@ -98,7 +98,7 @@ export function TerminalFrame({
   hiddenInputs,
 }: TerminalFrameProps) {
   return (
-    <section className="overflow-hidden rounded-2xl border border-line bg-deep">
+    <section className="overflow-hidden rounded-lg border border-line bg-deep">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-card px-3 py-2">
         <div className="flex flex-wrap items-center gap-2">
           <span aria-hidden="true" className="flex gap-1.5 pr-1">
@@ -180,7 +180,7 @@ export function TerminalFrame({
               type="button"
               aria-label={closeLabel}
               onClick={onToggleDownload}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-ink-muted hover:bg-card-hover hover:text-ink cursor-pointer"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-ink-muted hover:bg-card-hover hover:text-ink cursor-pointer"
             >
               <X size={16} aria-hidden="true" />
             </button>
@@ -194,7 +194,7 @@ export function TerminalFrame({
                   <button
                     type="button"
                     onClick={() => onDownloadFile(file.path)}
-                    className="flex min-h-11 w-full items-center justify-between rounded-lg border border-line bg-deep px-3 py-2 text-left font-mono text-xs text-ink transition-colors hover:border-line-strong hover:text-accent cursor-pointer"
+                    className="flex min-h-11 w-full items-center justify-between rounded-sm border border-line bg-deep px-3 py-2 text-left font-mono text-xs text-ink transition-colors hover:border-line-strong hover:text-accent cursor-pointer"
                   >
                     <span className="truncate">{file.label}</span>
                     <Download size={14} aria-hidden="true" className="shrink-0" />

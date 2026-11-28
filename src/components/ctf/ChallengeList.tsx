@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChallengeRow, FilterButton, Notice, Stack } from "@/components/ui";
+import { ChallengeRow, FilterButton, Notice, RowList, Stack } from "@/components/ui";
 import {
   CTF_CATEGORIES,
   type CtfCategory,
@@ -78,7 +78,7 @@ export function ChallengeList({
       {filtered.length === 0 ? (
         <Notice>{t.empty}</Notice>
       ) : (
-        <Stack gap="sm">
+        <RowList>
           {filtered.map((challenge) => (
             <ChallengeRow
               key={challenge.slug}
@@ -91,7 +91,7 @@ export function ChallengeList({
               solvedLabel={t.solved}
             />
           ))}
-        </Stack>
+        </RowList>
       )}
     </Stack>
   );

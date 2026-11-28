@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { CheckCircle2, Download, Flag, Lightbulb, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -23,20 +24,19 @@ export function ChallengeRow({
   return (
     <Link
       href={href}
-      className={`group flex min-h-16 flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card px-4 py-3 text-sm font-medium text-ink transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:bg-card-hover ${
-        solved ? "border-ok/30" : "border-line hover:border-line-strong"
-      }`}
+      className="group flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-line px-1 py-3 text-sm font-medium text-ink transition-colors duration-150 last:border-b-0 hover:bg-card-hover sm:px-4"
     >
       <span className="flex min-w-0 items-center gap-3">
-        <span
-          aria-hidden="true"
-          className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-            solved ? "bg-ok-soft text-ok" : "bg-accent-soft text-accent"
-          }`}
-        >
-          {solved ? <CheckCircle2 size={18} /> : <Flag size={18} />}
-        </span>
-        <span className="text-base">{title}</span>
+        {solved ? (
+          <CheckCircle2 size={18} aria-hidden="true" className="shrink-0 text-accent" />
+        ) : (
+          <Flag
+            size={18}
+            aria-hidden="true"
+            className="shrink-0 text-ink-subtle transition-colors group-hover:text-accent"
+          />
+        )}
+        <span className="text-base transition-colors group-hover:text-accent">{title}</span>
       </span>
       <span className="flex flex-wrap items-center gap-2">
         <Badge>{category}</Badge>
@@ -45,6 +45,15 @@ export function ChallengeRow({
         {solved ? <Badge tone="success">{solvedLabel}</Badge> : null}
       </span>
     </Link>
+  );
+}
+
+/** One bordered panel that holds ChallengeRow lines (a list, not floating cards). */
+export function RowList({ children }: { children: ReactNode }) {
+  return (
+    <div className="animate-rise overflow-hidden rounded-lg border border-line bg-card px-3 sm:px-0">
+      {children}
+    </div>
   );
 }
 
@@ -59,7 +68,7 @@ export function ChallengeFileLink({
     <a
       href={href}
       download={fileName}
-      className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-deep px-3 py-2 font-mono text-xs text-ink transition-colors hover:border-line-strong hover:text-accent"
+      className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-deep px-3 py-2 font-mono text-xs text-ink transition-colors hover:border-line-strong hover:text-accent"
     >
       <Download size={14} aria-hidden="true" />
       <span>{fileName}</span>
@@ -83,7 +92,7 @@ export function HintRow({
   onUnlock: () => void;
 }) {
   return (
-    <div className="rounded-xl border border-line bg-deep/70 p-3">
+    <div className="rounded-md border border-line bg-deep/70 p-3">
       {unlocked && text ? (
         <div className="animate-rise flex items-start gap-2 text-sm leading-6 text-ink">
           <Lightbulb size={16} aria-hidden="true" className="mt-1 shrink-0 text-accent" />
@@ -118,7 +127,7 @@ export function FilterButton({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`min-h-11 rounded-xl border px-3 py-2 text-sm font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+      className={`min-h-11 rounded-md border px-3 py-2 text-sm font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
         active
           ? "border-accent bg-accent-soft text-accent"
           : "border-line bg-card text-ink-muted hover:border-line-strong hover:text-ink"

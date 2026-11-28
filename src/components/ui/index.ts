@@ -7,6 +7,7 @@ export {
   ChallengeRow,
   FilterButton,
   HintRow,
+  RowList,
 } from "./ChallengeLayout";
 export {
   CompareDiagram,
@@ -20,12 +21,20 @@ export type { HeaderNavItem, HeaderProps } from "./Header";
 export { CommandBar, ContinueCard, TileGrid } from "./HomeLayout";
 export type { CommandBarProps } from "./HomeLayout";
 export { Input } from "./Input";
-export { Divider, Notice, PageContainer, PageTitle, Stack } from "./Layout";
+export {
+  Divider,
+  Notice,
+  PageContainer,
+  PageTitle,
+  SectionHeading,
+  Stack,
+} from "./Layout";
 export type { NoticeTone } from "./Layout";
 export {
   ChoiceList,
   GlossaryCard,
   InlineCode,
+  LessonHeader,
   LessonLinkRow,
   LessonSplitLayout,
   PrereqLink,

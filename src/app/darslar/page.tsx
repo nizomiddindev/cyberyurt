@@ -6,6 +6,7 @@ import {
   PageContainer,
   PageTitle,
   ProgressBar,
+  SectionHeading,
   Stack,
 } from "@/components/ui";
 import { getCurrentViewer } from "@/lib/auth/viewer";
@@ -44,7 +45,7 @@ async function LessonsCatalog() {
 
               {pathGroup.modules.map((mod) => (
                 <Stack key={mod.id} gap="sm">
-                  <Badge>{mod.title}</Badge>
+                  <SectionHeading>{mod.title}</SectionHeading>
                   {mod.lessons.map((lesson) => {
                     const completedCount = progressMap[lesson.id]?.length ?? 0;
                     const total = lesson.tasks.length;
