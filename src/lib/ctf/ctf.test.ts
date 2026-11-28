@@ -21,12 +21,11 @@ describe("CTF Challenges & Security", () => {
       expect(bySlug.get(slug)?.difficulty).toBe("easy");
     }
 
-    // 2026-11-28: 13 more promoted from drafts. Reverse has none live yet: both
-    // Reverse drafts need Python, which the browser terminal does not have.
-    expect(challenges).toHaveLength(18);
+    // 2026-11-28: 13 promoted from drafts + 2 shell-solvable Reverse challenges
+    // (the Python-only Reverse drafts stay in content/challenges-draft).
+    expect(challenges).toHaveLength(20);
     const categories = new Set(challenges.map((c) => c.category));
-    expect(categories.size).toBe(7);
-    expect(categories.has("Reverse")).toBe(false);
+    expect(categories.size).toBe(8);
     expect(new Set(challenges.map((c) => c.slug)).size).toBe(challenges.length);
   });
 

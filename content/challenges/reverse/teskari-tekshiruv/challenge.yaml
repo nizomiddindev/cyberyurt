@@ -1,0 +1,14 @@
+slug: teskari-tekshiruv
+title: Teskari tekshiruv
+category: Reverse
+difficulty: medium
+points: 250
+description: "qulf dasturi kalitni so‘raydi, kiritilganini o‘zgartirib, ichidagi KUTILGAN satri bilan solishtiradi. qulf.asm listingini o‘qing, dastur qanday qadamlar qilishini tushuning va ularni teskari tartibda bekor qiling."
+flag_sha256: 58e6731614d755732a9c5f7e5c11f215987f3dff290503d903f697977c6f3749
+hints:
+  - id: h1
+    cost: 30
+    text: "cat qulf.asm: avval rot13, keyin teskari. KUTILGAN qiymatini strings qulf | grep KUTILGAN bilan toping."
+  - id: h2
+    cost: 50
+    text: "Oxirgi qadamdan boshlang: echo <qiymat> | rev | tr A-Za-z N-ZA-Mn-za-m"

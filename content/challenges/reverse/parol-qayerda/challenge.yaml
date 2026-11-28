@@ -1,0 +1,14 @@
+slug: parol-qayerda
+title: Parol qayerda?
+category: Reverse
+difficulty: easy
+points: 150
+description: "Maktab tarmog‘idan kirish nomli dastur topildi. Dasturni ishga tushirmasdan ichini ko‘ring: dasturchilar ba'zan sirli matnlarni kodning o‘zida qoldirib ketishadi."
+flag_sha256: 30ce2ad12cf577477cd51d360de9ce634f669f65f592d4f1f0dd07b4fc1d6fb7
+hints:
+  - id: h1
+    cost: 20
+    text: "file kirish buyrug‘i bu oddiy matn emas, Linux dasturi (ELF) ekanini ko‘rsatadi. Dastur ichidagi o‘qiladigan matnlarni strings kirish chiqarib beradi."
+  - id: h2
+    cost: 30
+    text: "strings kirish | grep SECRET qatorini toping, keyin = dan keyingi qismni echo <matn> | base64 -d bilan oching."

@@ -57,7 +57,8 @@
 
 ### 13 more CTF challenges live (2026-11-28, by Claude Code)
 - Antigravity wrote 16 drafts in `content/challenges-draft/` (2 per category). Review found that 3 of them (`xor-kalit`, `oddiy-tekshiruv`, `bayt-qulf`) can only be solved by programming (Antigravity's test solved them in JavaScript, not in our shell). Those 3 stay drafts until the terminal has Python (v86 idea) — so the Reverse category has no live challenge yet.
-- The other 13 were moved to `content/challenges/` (18 live total) and inserted into Supabase with `supabase/migrations/006_more_challenges.sql` (applied and verified: 18 rows).
+- 2026-11-28 later: Reverse now has 2 live challenges written by Claude Code that need only the shell: `parol-qayerda` (easy, fake ELF: `file` + `strings` + `base64 -d`) and `teskari-tekshiruv` (medium, `qulf.asm` listing shows rot13 then reverse; undo with `rev | tr`). Added via `supabase/migrations/007_reverse_challenges.sql` (applied, 20 rows). Tests: `src/lib/ctf/reverse.test.ts`.
+- The other 13 were moved to `content/challenges/` (18 live total at that point, 20 with Reverse) and inserted into Supabase with `supabase/migrations/006_more_challenges.sql` (applied and verified: 18 rows).
 - Added real Linux commands so every live challenge is solvable in the browser shell: `rev`, `tr` (ranges, classes, `-d`, `-s`) in `src/lib/terminal/commands/transform.ts`. `base64 -d` now behaves like GNU: on missing `=` padding it still prints the decoded bytes, then `base64: invalid input`, exit 1 (needed for JWT payloads).
 - `src/lib/ctf/drafts.test.ts` now solves every promoted challenge with shell commands only and checks `006` matches the yaml hashes/points. `ctf.test.ts` and `gamification.test.ts` count from data instead of hard-coded "5 challenges".
 - Promoted flags were copied into the gitignored `content/challenges/.flags.local.json` so `generate.py` keeps working.
