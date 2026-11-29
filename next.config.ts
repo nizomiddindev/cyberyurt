@@ -29,6 +29,15 @@ const nextConfig: NextConfig = {
       "./content/challenges/**/files/**/*",
     ],
   },
+  // Solutions, generators and drafts are never needed on the server.
+  outputFileTracingExcludes: {
+    "/*": [
+      "./content/**/solve.*",
+      "./content/**/generate.py",
+      "./content/**/.flags*",
+      "./content/challenges-draft/**/*",
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

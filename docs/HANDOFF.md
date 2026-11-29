@@ -125,9 +125,10 @@ the owner's PC: keep a private backup.
 - The GitHub repo is PUBLIC: plaintext flags must never be committed. Only SHA-256 hashes go in the repo/database, and `submit_ctf_flag` hashes `p_flag` inside Postgres.
 
 ## Next step
-- Owner: decide about the public solutions, then push.
-- Deploy to Vercel (content is included through `outputFileTracingIncludes`; the build needs
-  Python 3 for the challenge validator).
+- Owner: decide about the public solutions (pushed on 2026-11-29, repo is public).
+- Deploy to Vercel: code is ready, steps for the owner are in `docs/DEPLOY.md`. Tested from a clean
+  clone with only the traced server files (all pages, 40 challenges); not yet deployed, and not
+  built on Linux. Security headers are in `next.config.ts`.
 - Before the pilot class: test the full email signup flow live (decide on "Confirm email"; if turned off for testing it MUST be turned back on).
 
 ## Open questions
