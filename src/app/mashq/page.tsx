@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  Badge,
   Caption,
-  Card,
   ForYouCard,
+  ListSkeleton,
   PageContainer,
   PageTitle,
   PracticeShelf,
@@ -211,13 +210,7 @@ export default function PracticePage(props: PageProps<"/mashq">) {
           <PageTitle>{messages.ctf.title}</PageTitle>
           <Caption>{messages.ctf.intro}</Caption>
         </Stack>
-        <Suspense
-          fallback={
-            <Card>
-              <Badge>{messages.auth.loading}</Badge>
-            </Card>
-          }
-        >
+        <Suspense fallback={<ListSkeleton label={messages.auth.loading} rows={6} />}>
           <PracticeCatalog searchParams={props.searchParams} />
         </Suspense>
       </Stack>

@@ -301,7 +301,8 @@
     "searchLabel": "Qidirish",
     "searchPlaceholder": "Atama yozing...",
     "analogyLabel": "O‘xshatish",
-    "empty": "Hech narsa topilmadi."
+    "empty": "Hech narsa topilmadi.",
+    "clearSearch": "Qidiruvni tozalash"
   },
   "leaderboard": {
     "title": "Bellashuv",
@@ -437,7 +438,10 @@
     "haveAccountLink": "Kirish",
     "loading": "Yuklanmoqda...",
     "checkEmail": "Tasdiqlash xati elektron pochtangizga yuborildi.",
-    "supabaseNotConfigured": "Supabase sozlanmagan (.env.local).",
+    "supabaseNotConfigured": "Kirish hozircha ishlamayapti",
+    "loginIntro": "Hisobingizga kiring yoki mehmon rejimida davom eting.",
+    "registerIntro": "Natija va XP saqlanishi uchun o‘quvchi hisobini oching.",
+    "profileBannerText": "Ballar va dars natijalari saqlanishi uchun foydalanuvchi nomini tanlang.",
     "errors": {
       "generic": "Xatolik yuz berdi. Qayta urinib ko‘ring.",
       "invalidCredentials": "Elektron pochta yoki parol noto‘g‘ri.",
@@ -611,6 +615,7 @@
     "searchLabel": "Buyruq qidirish",
     "searchPlaceholder": "Masalan: grep, base64...",
     "empty": "Bunday buyruq topilmadi.",
+    "clearSearch": "Qidiruvni tozalash",
     "emptyOutput": "Ekran tozalanadi",
     "groups": {
       "fayllar": "Fayllar va papkalar",

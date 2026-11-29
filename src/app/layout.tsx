@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { JetBrains_Mono, Onest, Unbounded } from "next/font/google";
 import { SiteHeader, SiteHeaderFallback } from "@/components/auth/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteProfileBanner } from "@/components/SiteProfileBanner";
 import { siteConfig } from "@/config/site";
 import { getMetadataBase } from "@/lib/metadata";
 import { getMessages } from "@/locales";
@@ -60,6 +61,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full font-sans flex flex-col">
         <Suspense fallback={<SiteHeaderFallback />}>
           <SiteHeader />
+        </Suspense>
+        <Suspense fallback={null}>
+          <SiteProfileBanner />
         </Suspense>
         {children}
         <SiteFooter />

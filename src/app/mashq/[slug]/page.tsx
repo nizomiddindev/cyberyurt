@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Badge, Card, PageContainer } from "@/components/ui";
+import { PageContainer, SplitSkeleton } from "@/components/ui";
 import { ChallengeRunner } from "@/components/ctf/ChallengeRunner";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import {
@@ -92,13 +92,7 @@ export default function ChallengeDetailPage(
 
   return (
     <PageContainer>
-      <Suspense
-        fallback={
-          <Card>
-            <Badge>{messages.auth.loading}</Badge>
-          </Card>
-        }
-      >
+      <Suspense fallback={<SplitSkeleton label={messages.auth.loading} />}>
         <ChallengeView params={props.params} />
       </Suspense>
     </PageContainer>

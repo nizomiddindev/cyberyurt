@@ -3,10 +3,10 @@
 import { useState } from "react";
 import {
   Button,
+  EmptyState,
   LeaderboardBanner,
   LeaderboardList,
   LinkButton,
-  Notice,
   Podium,
   SearchInput,
   Stack,
@@ -39,14 +39,14 @@ export function LeaderboardBoard({
 
   if (rows.length === 0) {
     return (
-      <Notice>
-        <Stack direction="row" gap="sm">
-          <span>{t.empty}</span>
+      <EmptyState
+        message={t.empty}
+        action={
           <LinkButton href="/mashq" variant="secondary">
             {t.emptyAction}
           </LinkButton>
-        </Stack>
-      </Notice>
+        }
+      />
     );
   }
 
@@ -78,14 +78,14 @@ export function LeaderboardBoard({
         <Podium rows={rows} selfUsername={selfUsername} labels={labels} />
       ) : null}
       {matches.length === 0 ? (
-        <Notice>
-          <Stack direction="row" gap="sm">
-            <span>{t.searchEmpty}</span>
+        <EmptyState
+          message={t.searchEmpty}
+          action={
             <Button variant="secondary" onClick={() => setQuery("")}>
               {t.clearSearch}
             </Button>
-          </Stack>
-        </Notice>
+          }
+        />
       ) : null}
       {listRows.length > 0 ? (
         <LeaderboardList

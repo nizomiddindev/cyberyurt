@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { GlossaryCard, Input, Notice, Stack } from "@/components/ui";
+import {
+  Button,
+  EmptyState,
+  GlossaryCard,
+  Input,
+  Stack,
+} from "@/components/ui";
 import type { GlossaryEntry } from "@/lib/lessons/types";
 import { getMessages } from "@/locales";
 
@@ -32,7 +38,14 @@ export function GlossaryBrowser({ entries }: { entries: GlossaryEntry[] }) {
       />
 
       {filtered.length === 0 ? (
-        <Notice>{t.empty}</Notice>
+        <EmptyState
+          message={t.empty}
+          action={
+            <Button variant="secondary" onClick={() => setQuery("")}>
+              {t.clearSearch}
+            </Button>
+          }
+        />
       ) : (
         <Stack gap="sm">
           {filtered.map((entry) => (

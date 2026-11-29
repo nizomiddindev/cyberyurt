@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  Badge,
   Caption,
-  Card,
+  ListSkeleton,
   PageContainer,
   PageTitle,
   PathOverviewList,
@@ -98,13 +97,7 @@ export default function LessonsPage() {
           <PageTitle>{messages.lessons.title}</PageTitle>
           <Caption>{messages.lessons.intro}</Caption>
         </Stack>
-        <Suspense
-          fallback={
-            <Card>
-              <Badge>{messages.auth.loading}</Badge>
-            </Card>
-          }
-        >
+        <Suspense fallback={<ListSkeleton label={messages.auth.loading} rows={3} />}>
           <LessonsCatalog />
         </Suspense>
       </Stack>

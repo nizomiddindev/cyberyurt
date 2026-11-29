@@ -4,8 +4,8 @@ import { useState } from "react";
 import {
   Button,
   ChallengeRow,
+  EmptyState,
   FilterButton,
-  Notice,
   RowList,
   SearchInput,
   Stack,
@@ -104,9 +104,9 @@ export function ChallengeList({
       </Stack>
 
       {filtered.length === 0 ? (
-        <Notice>
-          <Stack direction="row" gap="sm">
-            <span>{t.empty}</span>
+        <EmptyState
+          message={t.empty}
+          action={
             <Button
               variant="secondary"
               onClick={() => {
@@ -118,8 +118,8 @@ export function ChallengeList({
             >
               {t.resetFilters}
             </Button>
-          </Stack>
-        </Notice>
+          }
+        />
       ) : (
         <RowList>
           {filtered.map((challenge) => (

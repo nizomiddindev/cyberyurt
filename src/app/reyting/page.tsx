@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  Badge,
   Caption,
-  Card,
+  EmptyState,
   LeaderboardBanner,
   LinkButton,
+  ListSkeleton,
   Notice,
   PageContainer,
   PageTitle,
@@ -38,28 +38,28 @@ async function FriendsTab({ selfUsername }: { selfUsername?: string }) {
 
   if (!selfUsername) {
     return (
-      <Notice>
-        <Stack direction="row" gap="sm">
-          <span>{t.friendsLogin}</span>
+      <EmptyState
+        message={t.friendsLogin}
+        action={
           <LinkButton href="/kirish" variant="secondary">
             {messages.nav.login}
           </LinkButton>
-        </Stack>
-      </Notice>
+        }
+      />
     );
   }
 
   const friends = await getLeaderboardFriends(LIMIT);
   if (friends.status === "unavailable") {
     return (
-      <Notice>
-        <Stack direction="row" gap="sm">
-          <span>{t.friendsUnavailable}</span>
+      <EmptyState
+        message={t.friendsUnavailable}
+        action={
           <LinkButton href="/mashq" variant="secondary">
             {t.emptyAction}
           </LinkButton>
-        </Stack>
-      </Notice>
+        }
+      />
     );
   }
 
@@ -143,13 +143,7 @@ export default function LeaderboardPage() {
           <PageTitle>{messages.leaderboard.title}</PageTitle>
           <Caption>{messages.leaderboard.intro}</Caption>
         </Stack>
-        <Suspense
-          fallback={
-            <Card>
-              <Badge>{messages.auth.loading}</Badge>
-            </Card>
-          }
-        >
+        <Suspense fallback={<ListSkeleton label={messages.auth.loading} rows={6} />}>
           <LeaderboardContent />
         </Suspense>
       </Stack>

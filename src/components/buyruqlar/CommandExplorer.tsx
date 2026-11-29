@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import {
+  Button,
   CommandRowList,
-  Notice,
+  EmptyState,
   SearchInput,
   SectionHeading,
   Stack,
@@ -54,7 +55,14 @@ export function CommandExplorer({ items }: CommandExplorerProps) {
       />
 
       {grouped.size === 0 ? (
-        <Notice>{t.empty}</Notice>
+        <EmptyState
+          message={t.empty}
+          action={
+            <Button variant="secondary" onClick={() => setQuery("")}>
+              {t.clearSearch}
+            </Button>
+          }
+        />
       ) : (
         Array.from(grouped.entries()).map(([group, groupItems]) => (
           <Stack key={group} gap="sm">

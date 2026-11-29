@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Badge, Card, PageContainer, PageTitle, Stack } from "@/components/ui";
+import { PageContainer, PageTitle, Stack, TerminalSkeleton } from "@/components/ui";
 import { HomeCommandBar } from "@/components/home/HomeCommandBar";
 import { TerminalLoader } from "@/components/terminal/TerminalLoader";
 import { getCurrentViewer } from "@/lib/auth/viewer";
@@ -34,13 +34,7 @@ export default function TerminalPage() {
     <PageContainer>
       <Stack gap="md">
         <PageTitle>{messages.terminal.title}</PageTitle>
-        <Suspense
-          fallback={
-            <Card>
-              <Badge>{messages.terminal.loading}</Badge>
-            </Card>
-          }
-        >
+        <Suspense fallback={<TerminalSkeleton label={messages.terminal.loading} />}>
           <TerminalWorkspace />
         </Suspense>
       </Stack>

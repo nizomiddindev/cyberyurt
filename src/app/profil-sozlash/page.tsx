@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { Badge, Card, PageContainer } from "@/components/ui";
+import { FormSkeleton, PageContainer, PageTitle, Stack } from "@/components/ui";
 import { ProfileSetupForm } from "@/components/auth/ProfileSetupForm";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { createPageMetadata } from "@/lib/metadata";
@@ -32,15 +32,12 @@ export default function ProfileSetupPage() {
 
   return (
     <PageContainer narrow>
-      <Suspense
-        fallback={
-          <Card>
-            <Badge>{messages.auth.loading}</Badge>
-          </Card>
-        }
-      >
-        <ProfileSetupGate />
-      </Suspense>
+      <Stack gap="md">
+        <PageTitle>{messages.auth.setupTitle}</PageTitle>
+        <Suspense fallback={<FormSkeleton label={messages.auth.loading} />}>
+          <ProfileSetupGate />
+        </Suspense>
+      </Stack>
     </PageContainer>
   );
 }

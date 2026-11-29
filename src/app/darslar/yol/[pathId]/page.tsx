@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import {
-  Badge,
-  Card,
+  ListSkeleton,
   PageContainer,
   PathRoadmap,
   type RoadmapPath,
@@ -133,13 +132,7 @@ export default async function PathDetailPage({
 
   return (
     <PageContainer>
-      <Suspense
-        fallback={
-          <Card>
-            <Badge>{messages.auth.loading}</Badge>
-          </Card>
-        }
-      >
+      <Suspense fallback={<ListSkeleton label={messages.auth.loading} rows={6} />}>
         <PathDetailContent pathId={pathId} />
       </Suspense>
     </PageContainer>

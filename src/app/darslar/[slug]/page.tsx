@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Badge, Card, PageContainer } from "@/components/ui";
+import { PageContainer, SplitSkeleton } from "@/components/ui";
 import { LessonRunner } from "@/components/lessons/LessonRunner";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getUserCtfState } from "@/lib/ctf/progress";
@@ -110,13 +110,7 @@ export default function LessonDetailPage(props: PageProps<"/darslar/[slug]">) {
 
   return (
     <PageContainer>
-      <Suspense
-        fallback={
-          <Card>
-            <Badge>{messages.auth.loading}</Badge>
-          </Card>
-        }
-      >
+      <Suspense fallback={<SplitSkeleton label={messages.auth.loading} />}>
         <LessonView params={props.params} />
       </Suspense>
     </PageContainer>

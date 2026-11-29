@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  Badge,
-  Card,
   ContinueCard,
   DashboardGreeting,
   FaqList,
   GuestFlowList,
   HomeHero,
   HomeSection,
+  HomeSkeleton,
   HomeStack,
   LessonScene,
   LinkButton,
@@ -219,13 +218,7 @@ export default function HomePage() {
 
   return (
     <PageContainer>
-      <Suspense
-        fallback={
-          <Card>
-            <Badge>{messages.auth.loading}</Badge>
-          </Card>
-        }
-      >
+      <Suspense fallback={<HomeSkeleton label={messages.auth.loading} />}>
         <HomeContent />
       </Suspense>
     </PageContainer>
