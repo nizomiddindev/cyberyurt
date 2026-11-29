@@ -6,6 +6,11 @@ FLAGS_FILE = CHALLENGE_DIR.parents[1] / ".flags.local.json"
 FILES_DIR = CHALLENGE_DIR / "files"
 
 
+def decoy(inner: str) -> str:
+    """Harmless alert that looks like evidence."""
+    return ("KIBER" + "{" + inner + "}").encode("ascii").hex()
+
+
 def main() -> None:
     flags = json.loads(FLAGS_FILE.read_text(encoding="utf-8"))
     flag = flags["arp-soxtakor"].strip()
@@ -26,11 +31,11 @@ def main() -> None:
     arp_lines = [f"{ip} {mac} {host}" for ip, mac, host in entries]
 
     alert_lines = [
-        f"ALERT mac=02:00:5e:10:01:01 EVIDENCE={'normal_link_up'.encode('ascii').hex()}",
-        f"ALERT mac=02:00:5e:10:01:04 EVIDENCE={'dhcp_renew_ok'.encode('ascii').hex()}",
+        f"ALERT mac=02:00:5e:10:01:01 EVIDENCE={decoy('aloqa_tiklandi_01')}",
+        f"ALERT mac=02:00:5e:10:01:04 EVIDENCE={decoy('manzil_yangilandi')}",
         f"ALERT mac={spoof_mac} EVIDENCE={flag.encode('utf-8').hex()}",
-        f"ALERT mac=02:00:5e:10:01:07 EVIDENCE={'printer_idle'.encode('ascii').hex()}",
-        f"ALERT mac=02:00:5e:10:01:08 EVIDENCE={'backup_done'.encode('ascii').hex()}",
+        f"ALERT mac=02:00:5e:10:01:07 EVIDENCE={decoy('printer_kutmoqda')}",
+        f"ALERT mac=02:00:5e:10:01:08 EVIDENCE={decoy('zaxira_tugadi_08')}",
     ]
 
     FILES_DIR.mkdir(parents=True, exist_ok=True)

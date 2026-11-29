@@ -11,4 +11,4 @@ hints:
     text: "cut -d ' ' -f 2 arp_jadval.txt | sort | uniq -d takrorlangan MAC manzilni chiqaradi."
   - id: h2
     cost: 45
-    text: "grep '02:00:5e:aa:bb:cc' net_alerts.log | cut -d '=' -f 2 | xxd -r -p"
+    text: "Takrorlangan MAC manzilni net_alerts.log dan grep bilan toping. EVIDENCE qiymati hex: cut -d '=' -f 3 bilan olib, xxd -r -p ga bering."

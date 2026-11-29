@@ -11,4 +11,4 @@ hints:
     text: "jadval.txt da 0-9 va a-f uchun Morze kodi berilgan; radio.log dan MORZE satrlarini grep bilan ajrating."
   - id: h2
     cost: 70
-    text: "sed -e 's/^-----$/0/' ... orqali har bir Morze satrini hex belgisiga o‘giring, so‘ng tr -d '\\n' | xxd -r -p bajaring."
+    text: "Bitta sed buyrug‘iga ko‘p -e qoidasi yoziladi: sed -e 's/^-----$/0/' -e 's/^\\.----$/1/' va hokazo. Oxirida tr -d '\\n' | xxd -r -p."

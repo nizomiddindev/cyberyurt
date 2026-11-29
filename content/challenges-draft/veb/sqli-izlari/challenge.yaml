@@ -11,4 +11,4 @@ hints:
     text: "Xato taxminlar 404 qaytargan, to‘g‘ri baytlar esa 200; grep ' 200 ' access.log | grep 'hex=' bilan ajrating."
   - id: h2
     cost: 65
-    text: "grep ' 200 ' access.log | grep 'hex=' | cut -d '?' -f 2 | cut -d ' ' -f 1 | sort | cut -d '=' -f 3 | tr -d '\\n' | xxd -r -p"
+    text: "So‘rovdagi p= va hex= qismini cut bilan ajrating, p bo‘yicha sort qiling, hex qiymatlarni birlashtirib xxd -r -p ga bering."

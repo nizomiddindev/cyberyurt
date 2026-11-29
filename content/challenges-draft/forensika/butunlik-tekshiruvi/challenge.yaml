@@ -11,4 +11,4 @@ hints:
     text: "sha256sum zaxira_1.dat ... zaxira_6.dat natijasini faylga yozib, diff manifest.sha256 bilan solishtiring."
   - id: h2
     cost: 45
-    text: "O‘zgargan fayl zaxira_4.dat: grep 'PAYLOAD=' zaxira_4.dat | cut -d '=' -f 4 | xxd -r -p"
+    text: "Farq chiqqan fayl — zaxira_4.dat. Undagi PAYLOAD qiymati hex: uni cut bilan ajratib, xxd -r -p ga bering."

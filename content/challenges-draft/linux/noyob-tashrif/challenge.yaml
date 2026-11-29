@@ -11,4 +11,4 @@ hints:
     text: "cut -d ' ' -f 2 kirish.log | sort | uniq -c | sort -n | head -n 1 eng kam uchragan IP ni beradi."
   - id: h2
     cost: 45
-    text: "grep '192.0.2.99' kirish.log | cut -d '=' -f 3 | xxd -r -p"
+    text: "O‘sha IP ni grep bilan qidiring va token= qiymatini cut -d '=' -f 3 bilan oling. Token hex ko‘rinishida."

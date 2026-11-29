@@ -11,4 +11,4 @@ hints:
     text: "grep '^X-Trace-Chunk:' api_trace.http orqali barcha bo‘laklarni ko‘ring."
   - id: h2
     cost: 45
-    text: "grep '^X-Trace-Chunk:' api_trace.http | cut -d ' ' -f 2 | sort | cut -d : -f 2 | tr -d '\\n' | xxd -r -p"
+    text: "Bo‘lak oldidagi raqam bo‘yicha sort qiling, raqamni cut -d : -f 2 bilan olib tashlang va qolgan hex ni birlashtirib oching."

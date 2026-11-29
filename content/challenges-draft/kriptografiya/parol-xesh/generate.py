@@ -8,6 +8,20 @@ FLAGS_FILE = CHALLENGE_DIR.parents[1] / ".flags.local.json"
 FILES_DIR = CHALLENGE_DIR / "files"
 
 
+def decoy_flag(inner: str) -> str:
+    """Looks like a flag but is not one (wrong candidate)."""
+    return "KIBER" + "{" + inner + "}"
+
+
+DECOYS = {
+    "bahor2026": "sovuq_shamol_yoli",
+    "qwerty123": "uzoq_sahro_izi",
+    "maktab77": "oq_bulut_ostida",
+    "yulduz2025": "baland_tog_sirti",
+    "parol0000": "sokin_dengiz_tubi",
+}
+
+
 def main() -> None:
     flags = json.loads(FLAGS_FILE.read_text(encoding="utf-8"))
     flag = flags["parol-xesh"].strip()
@@ -32,8 +46,7 @@ def main() -> None:
             target_md5 = hashlib.md5(raw).hexdigest()
             token = codecs.encode(flag, "rot_13")[::-1]
         else:
-            decoy = f"DECOY_SESSIYA_{word.upper()}"
-            token = codecs.encode(decoy, "rot_13")[::-1]
+            token = codecs.encode(decoy_flag(DECOYS[word]), "rot_13")[::-1]
         session_lines.append(f"{word}:{token}")
 
     dump = (

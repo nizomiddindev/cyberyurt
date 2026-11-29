@@ -19,7 +19,7 @@ def main() -> None:
     for i in range(120):
         ip = normal_ips[i % len(normal_ips)]
         user = users[i % len(users)]
-        decoy = f"normal_session_{i:03d}".encode("ascii").hex()
+        decoy = ("KIBER" + "{oddiy_kirish_%03d}" % i).encode("ascii").hex()
         mm = i // 60
         ss = i % 60
         lines.append(f"2026-11-12T09:{mm:02d}:{ss:02d}Z {ip} user={user} token={decoy}")

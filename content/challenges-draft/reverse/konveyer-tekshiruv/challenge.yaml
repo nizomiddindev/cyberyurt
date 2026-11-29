@@ -11,4 +11,4 @@ hints:
     text: "strings tekshiruvchi | grep '^CHUNK_' | sort bilan 4 ta hex bo‘lakni oling; ular teskari tartibda saqlangan."
   - id: h2
     cost: 55
-    text: "strings tekshiruvchi | grep '^CHUNK_' | sort | tac | cut -d = -f 2 | tr -d '\\n' | xxd -r -p | tr '-' '_'"
+    text: "Bo‘laklarni sort va tac bilan tartiblang, qiymatlarini birlashtirib xxd -r -p bilan oching. Oxirida tirelarni pastki chiziqqa qaytaring."

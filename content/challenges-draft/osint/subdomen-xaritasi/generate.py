@@ -18,6 +18,11 @@ def atbash(text: str) -> str:
     return "".join(out)
 
 
+def decoy(inner: str) -> str:
+    """Looks like a flag but belongs to another subdomain."""
+    return atbash("KIBER" + "{" + inner + "}")
+
+
 def main() -> None:
     flags = json.loads(FLAGS_FILE.read_text(encoding="utf-8"))
     flag = flags["subdomen-xaritasi"].strip()
@@ -37,12 +42,12 @@ def main() -> None:
         "2026-10-19 CN=cdn.darslik.example OWNER=ADM-312\n"
     )
     subs = [
-        f"www.darslik.example|192.0.2.40|{atbash('DECOY_WWW_RECORD')}",
-        f"mail.darslik.example|192.0.2.41|{atbash('DECOY_MAIL_RECORD')}",
-        f"cdn.darslik.example|192.0.2.42|{atbash('DECOY_CDN_RECORD')}",
+        f"www.darslik.example|192.0.2.40|{decoy('bosh_sahifa_yozuvi')}",
+        f"mail.darslik.example|192.0.2.41|{decoy('pochta_server_yozuvi')}",
+        f"cdn.darslik.example|192.0.2.42|{decoy('tezkor_fayl_yozuvi')}",
         f"staging-409.darslik.example|192.0.2.49|{atbash(flag)}",
-        f"api.darslik.example|192.0.2.43|{atbash('DECOY_API_RECORD')}",
-        f"docs.darslik.example|192.0.2.44|{atbash('DECOY_DOCS_RECORD')}",
+        f"api.darslik.example|192.0.2.43|{decoy('dastur_aloqa_yozuvi')}",
+        f"docs.darslik.example|192.0.2.44|{decoy('hujjatlar_yozuvi')}",
     ]
 
     FILES_DIR.mkdir(parents=True, exist_ok=True)

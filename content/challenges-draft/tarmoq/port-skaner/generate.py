@@ -27,7 +27,7 @@ def main() -> None:
         993, 1433, 3306, 3389, 5432, 6379, 8000, 8080, 8443, 9000,
     ]
     for idx, port in enumerate(scan_ports):
-        note = flag[::-1] if port == 8443 else f"probe_{port}"
+        note = (flag if port == 8443 else "KIBER" + "{yopiq_port_%d}" % port)[::-1]
         lines.append(
             f"2026-11-15T14:01:{idx:02d}Z FW SRC=203.0.113.77 DST=192.0.2.100 DPT={port} FLAG=SYN NOTE={note}"
         )
