@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 45
     text: "cyberyurt-verify= dan keyingi hex qiymatni echo <hex> | xxd -r -p bilan oching."
+takeaway:
+  what: "Domenning ochiq DNS TXT yozuvlari grep bilan tekshirilib, undagi hex tasdiqlash matni ochildi. DNS yozuvlari internetda hammaga ochiq bo‘lgani uchun istalgan odam ularni o‘qiy oladi."
+  life: "Tashkilotlar pochta himoyasi (SPF, DMARC) va domen egaligini tasdiqlash uchun TXT yozuvlaridan foydalanadi, xavfsizlik tekshiruvchilari esa ularni ochiq ma'lumot sifatida tahlil qiladi."
+  defend: "DNS TXT yozuvlariga hech qachon maxfiy kalit yoki ichki parol yozmang. Keraksiz eski tasdiqlash yozuvlarini o‘z vaqtida tozalab turing."

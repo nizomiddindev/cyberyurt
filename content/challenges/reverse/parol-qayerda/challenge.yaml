@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 30
     text: "strings kirish | grep SECRET qatorini toping, keyin = dan keyingi qismni echo <matn> | base64 -d bilan oching."
+takeaway:
+  what: "Dasturni ishga tushirmasdan turib file va strings yordamida uning ichidagi o‘qiladigan satrlar topildi va Base64 dan ochildi. Kompilyatsiya qilingan dastur ham ichidagi ochiq satrlarni yashira olmaydi."
+  life: "Ba'zi ilovalar va o‘yinlarda dasturchilar API kalitlari yoki xizmat parollarini kod ichiga yozib qoldiradi, bu esa ma'lumot sizishiga olib keladi."
+  defend: "Dastur kodiga hech qachon parol yoki maxfiy kalit yozmang. Maxfiy qiymatlarni faqat server tomonida, xavfsiz muhit o‘zgaruvchilarida saqlang."

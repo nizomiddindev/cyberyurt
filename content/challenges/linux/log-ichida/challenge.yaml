@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 30
     text: "token= dan keyingi 16-lik (hex) qismni nusxalab echo <hex> | xxd -r -p bilan oching."
+takeaway:
+  what: "Katta log faylidan grep yordamida aynan ALERT qatori ajratildi va undagi hex qiymat matnga aylantirildi. Filtrlash yuzlab qator ichidan muhim hodisani bir soniyada topish imkonini beradi."
+  life: "SOC tahlilchilari va tizim administratorlari hujum belgilarini aniqlash uchun har kuni server loglarini shu tarzda filtrlaydi."
+  defend: "Tizim loglariga maxfiy parol va tokenlarni yozib qoldirmang. Loglarni muntazam kuzatib borish xavfli harakatni erta to‘xtatadi."

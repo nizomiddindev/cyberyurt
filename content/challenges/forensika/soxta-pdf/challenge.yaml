@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 30
     text: "strings hujjat.pdf | grep FAKEPDF buyrug‘i bilan Base64 qatorini topib base64 -d orqali oching."
+takeaway:
+  what: "file buyrug‘i fayl kengaytmasiga emas, uning boshidagi maxsus baytlarga qarab haqiqiy turini aniqladi. Kengaytmani .pdf deb o‘zgartirish faylning asl tabiatini o‘zgartirmaydi."
+  life: "Hujumchilar ko‘pincha dastur yoki rasm faylini hujjat qilib ko‘rsatish uchun uning nomini almashtirib yuboradi."
+  defend: "Faylning faqat nomiga ishonmang. Shubhali fayllarni ochishdan oldin ularning haqiqiy turini tekshiring va noma'lum yuboruvchilardan fayl yuklamang."

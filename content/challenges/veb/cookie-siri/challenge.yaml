@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 50
     text: "Payload JSON ichidagi debug_hex qiymatini xxd -r -p bilan matnga o‘tkazing."
+takeaway:
+  what: "Cookie ichidagi JWT tokenning o‘rta qismi (payload) Base64URL dan ochildi va undagi hex maydon matnga aylantirildi. JWT imzolangan bo‘lsa ham, uning ichidagi ma'lumot shifrlanmagan bo‘ladi."
+  life: "Ko‘plab zamonaviy saytlar foydalanuvchi sessiyasini saqlash uchun JWT ishlatadi, dasturchilar esa ba'zan unga ortiqcha ichki ma'lumot qo‘shib yuboradi."
+  defend: "JWT payload qismiga hech qachon parol yoki maxfiy ma'lumot joylashtirmang, chunki brauzer egasi uni istalgan payt o‘qiy oladi."

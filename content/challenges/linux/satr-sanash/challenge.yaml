@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 25
     text: "To‘liq zanjir: sort kodlar.txt | uniq -u | base64 -d"
+takeaway:
+  what: "sort buyrug‘i bir xil qatorlarni yonma-yon qo‘ydi, uniq -u esa takrorlanmagan yagona satrni ajratdi. Bu usul minglab odatiy yozuv orasidan g‘ayrioddiy bitta yozuvni tez topishga yordam beradi."
+  life: "Tahlilchilar server loglarida minglab oddiy so‘rovlar ichidan bitta shubhali hodisani topishda sort va uniq zanjiridan ko‘p foydalanadi."
+  defend: "Tizimdagi odatiy harakatlarni bilib qo‘ysangiz, ulardan farq qiluvchi yagona shubhali yozuvni darhol payqaysiz."

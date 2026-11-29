@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 60
     text: "FRAG_1, FRAG_2 va FRAG_3 qiymatlarini tartib bilan birlashtiring, so‘ng echo <hex> | xxd -r -p bilan oching."
+takeaway:
+  what: "Disk tasviri ichida sochilib qolgan bayt bo‘laklari strings va grep yordamida topilib, tartib bilan tiklandi. Oddiy o‘chirish ma'lumot baytlarini diskdan darhol yo‘qotmaydi."
+  life: "Raqamli forensika mutaxassislari insidentdan keyin o‘chirilgan fayl qoldiqlarini va hujum izlarini aynan disk nusxalaridan tiklaydi."
+  defend: "Muhim qurilmani sotish yoki topshirishdan oldin shunchaki fayl o‘chirish yetmaydi. Diskni to‘liq shifrlash va xavfsiz tozalash kerak."

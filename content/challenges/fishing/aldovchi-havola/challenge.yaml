@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 60
     text: "sahifa.html dagi track= qiymatidan %3D ni = ga almashtirib echo <matn> | base64 -d | xxd -r -p bajaring."
+takeaway:
+  what: "Bu mashqda havola parametriga ketma-ket URL-kodlash, Base64 va hex yordamida yashirilgan ma'lumot bosqichma-bosqich ochildi. Kodlash kalitsiz bo‘lgani uchun har bir qatlamni teskari tartibda yechish mumkin."
+  life: "Fishing kampaniyalarida hujumchilar kuzatuv kodlarini va zararli manzillarni filtrlar payqamasligi uchun havola parametrlariga kodlab joylashtiradi."
+  defend: "Noma'lum sovrin havolalarini hech qachon bosmang va ularning asl domenini hamda parametrlarini xavfsiz muhitda tekshiring."

@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 30
     text: "X-Campaign-Ref qiymati Base64 formatida: echo <qiymat> | base64 -d"
+takeaway:
+  what: "Elektron xatning texnik sarlavhalari (Return-Path va Authentication-Results) yuboruvchi aslida soxta ekanini ko‘rsatdi. Qo‘shimcha sarlavhadagi Base64 qiymat esa kampaniya izini ochib berdi."
+  life: "Aldovchi elektron xatlar ko‘pincha bank yoki rasmiy xizmat nomini ko‘rsatadi, lekin texnik sarlavhalarda begona domen chiqib qoladi."
+  defend: "Shubhali xat kelganda faqat ko‘rinib turgan ismga ishonmang. Haqiqiy manzilni tekshiring va rasmiy ilovadan o‘zingiz kiring."
