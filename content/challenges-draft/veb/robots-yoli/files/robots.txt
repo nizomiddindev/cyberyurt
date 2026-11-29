@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /maxfiy-panel/zaxira.txt
+Sitemap: https://portal.cyberyurt.example/sitemap.xml

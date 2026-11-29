@@ -1,0 +1,41 @@
+# Git commit patch arxivi (app.conf.example)
+commit 9f2a11c
+Author: dev@portal.example
+    Tizim nomini yangilash
+diff --git a/app.conf b/app.conf
+@@ -1,4 +1,4 @@
+-APP_HOST=old.portal.example
++APP_HOST=new.portal.example
+-OLD_PART_3=eng_gv
++OLD_PART_3=REMOVED
+
+commit 7c4e80a
+Author: dev@portal.example
+    Vaqtinchalik kalitni tozalash
+diff --git a/app.conf b/app.conf
+@@ -1,4 +1,4 @@
+-DEBUG_MODE=true
++DEBUG_MODE=false
+-OLD_PART_1=}mnzgh
++OLD_PART_1=REMOVED
+
+commit 5a1b33d
+Author: ops@portal.example
+    Zaxira portni almashtirish
+diff --git a/app.conf b/app.conf
+@@ -1,4 +1,4 @@
+-PORT=8080
++PORT=8443
+-OLD_PART_4=t{EROVX
++OLD_PART_4=REMOVED
+
+commit 2d8f09e
+Author: ops@portal.example
+    Oxirgi eski o‘zgaruvchini o‘chirish
+diff --git a/app.conf b/app.conf
+@@ -1,4 +1,4 @@
+-TRANSFORM_NOTE=rot13_then_rev
++TRANSFORM_NOTE=clean
+-OLD_PART_2=ah_vkv
++OLD_PART_2=REMOVED
+

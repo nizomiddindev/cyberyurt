@@ -1,0 +1,14 @@
+slug: ustun-shifri
+title: Ustun shifri
+category: Kriptografiya
+difficulty: medium
+points: 200
+description: "Sensor jadvalidagi har bir satr oddiy ko‘rinadi, ammo maxfiy xabar ma'lum bir ustun bo‘ylab pastdan yuqoriga yashirilgan. Satrlar tartibini ag‘darib, kerakli ustundagi belgilarni birlashtiring."
+flag_sha256: 7c3ca7b861ce47c5e53adfd629c284b6b6a20c61b1a3153045b20d0b28a32e75
+hints:
+  - id: h1
+    cost: 25
+    text: "eslatma.txt ni o‘qing: har bir satrning 5-belgisiga va pastdan yuqoriga o‘qishga e'tibor bering."
+  - id: h2
+    cost: 45
+    text: "tac satrlarni ag‘daradi, cut -c 5 bitta ustunni oladi, tr -d '\\n' esa satrlarni birlashtiradi."

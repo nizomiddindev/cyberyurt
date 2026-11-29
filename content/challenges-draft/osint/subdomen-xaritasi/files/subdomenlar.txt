@@ -1,0 +1,6 @@
+www.darslik.example|192.0.2.40|PRYVI{ylhs_hzsruz_blafer}
+mail.darslik.example|192.0.2.41|PRYVI{klxsgz_hvievi_blafer}
+cdn.darslik.example|192.0.2.42|PRYVI{gvapli_uzbo_blafer}
+staging-409.darslik.example|192.0.2.49|PRYVI{lhrmg_ra_azmqrir}
+api.darslik.example|192.0.2.43|PRYVI{wzhgfi_zoljz_blafer}
+docs.darslik.example|192.0.2.44|PRYVI{sfqqzgozi_blafer}

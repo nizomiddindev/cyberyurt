@@ -1,0 +1,10 @@
+192.0.2.1 02:00:5e:aa:bb:cc gateway.maktab.example
+192.0.2.10 02:00:5e:10:01:01 pc01.maktab.example
+192.0.2.11 02:00:5e:10:01:02 pc02.maktab.example
+192.0.2.12 02:00:5e:10:01:03 pc03.maktab.example
+192.0.2.13 02:00:5e:10:01:04 pc04.maktab.example
+192.0.2.14 02:00:5e:10:01:05 pc05.maktab.example
+192.0.2.15 02:00:5e:10:01:06 pc06.maktab.example
+192.0.2.55 02:00:5e:aa:bb:cc unknown55.maktab.example
+192.0.2.20 02:00:5e:10:01:07 printer.maktab.example
+192.0.2.21 02:00:5e:10:01:08 nas.maktab.example

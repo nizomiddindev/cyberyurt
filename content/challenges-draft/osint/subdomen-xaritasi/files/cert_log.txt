@@ -1,0 +1,5 @@
+# Certificate Transparency arxivi (darslik.example)
+2026-09-01 CN=www.darslik.example OWNER=ADM-101
+2026-09-14 CN=mail.darslik.example OWNER=ADM-205
+2026-10-03 CN=staging-409.darslik.example OWNER=ADM-409 NOTE=atbash_verify
+2026-10-19 CN=cdn.darslik.example OWNER=ADM-312

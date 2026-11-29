@@ -1,0 +1,47 @@
+HTTP/1.1 200 OK
+Host: api.maktab.example
+Server: nginx/1.24
+X-Request-Id: req-1001
+X-Trace-Chunk: 03:61726c617668
+
+{"status":"ok","page":1}
+
+HTTP/1.1 304 Not Modified
+Host: api.maktab.example
+Server: nginx/1.24
+X-Request-Id: req-1002
+Cache-Control: max-age=60
+
+
+
+HTTP/1.1 200 OK
+Host: api.maktab.example
+Server: nginx/1.24
+X-Request-Id: req-1003
+X-Trace-Chunk: 01:4b494245527b
+
+{"status":"ok","page":2}
+
+HTTP/1.1 200 OK
+Host: api.maktab.example
+Server: nginx/1.24
+X-Request-Id: req-1004
+X-Trace-Chunk: 04:615f736972697d
+
+{"status":"ok","page":3}
+
+HTTP/1.1 403 Forbidden
+Host: api.maktab.example
+Server: nginx/1.24
+X-Request-Id: req-1005
+X-Debug-Hint: only-valid-chunks
+
+{"error":"forbidden"}
+
+HTTP/1.1 200 OK
+Host: api.maktab.example
+Server: nginx/1.24
+X-Request-Id: req-1006
+X-Trace-Chunk: 02:687474705f73
+
+{"status":"ok","page":4}

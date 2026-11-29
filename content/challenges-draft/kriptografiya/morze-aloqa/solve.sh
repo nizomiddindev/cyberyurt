@@ -1,0 +1,2 @@
+# Radio jurnalidan Morze belgilarini olib, hex va matnga o‘girish
+grep '^RX_' radio.log | cut -d ' ' -f 3 | sed -e 's/^-----$/0/' -e 's/^\.----$/1/' -e 's/^\.\.---$/2/' -e 's/^\.\.\.--$/3/' -e 's/^\.\.\.\.-$/4/' -e 's/^\.\.\.\.\.$/5/' -e 's/^-\.\.\.\.$/6/' -e 's/^--\.\.\.$/7/' -e 's/^---\.\.$/8/' -e 's/^----\.$/9/' -e 's/^\.-$/a/' -e 's/^-\.\.\.$/b/' -e 's/^-\.-\.$/c/' -e 's/^-\.\.$/d/' -e 's/^\.$/e/' -e 's/^\.\.-\.$/f/' | tr -d '\n' | xxd -r -p

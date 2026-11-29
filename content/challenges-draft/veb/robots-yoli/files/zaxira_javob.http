@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Host: portal.cyberyurt.example
+X-Request-Path: /maxfiy-panel/zaxira.txt
+X-Backup-Token: S0lCRVJ7cm9ib3RzX3lhc2hpcm1heWRpfQ==
+Content-Type: text/plain; charset=utf-8
+
+Zaxira nusxa sarlavhada saqlangan.

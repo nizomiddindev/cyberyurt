@@ -1,0 +1,3 @@
+Sensor hisobotlari (stansiya.example)
+Har bir yozuv RXX:<belgi>:OK:<ip> ko‘rinishida saqlanadi.
+Muhim: arxiv oxirgi yozuvdan birinchisiga qarab (pastdan yuqoriga) o‘qiladi.

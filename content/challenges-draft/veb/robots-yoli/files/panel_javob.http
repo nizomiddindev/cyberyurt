@@ -1,0 +1,6 @@
+HTTP/1.1 403 Forbidden
+Host: portal.cyberyurt.example
+X-Request-Path: /maxfiy-panel/
+Content-Type: text/plain
+
+Kirish taqiqlangan
