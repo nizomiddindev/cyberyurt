@@ -40,7 +40,7 @@ spotting the only line with braces, full-solution hints, sed acting like JavaScr
 factual slips in lessons, one text mistake in an example.
 
 **Verified:** lint, types, 192 tests, production build; 45 checks of all migrations in a local
-Postgres (PGlite); 101 browser checks (headless Edge, desktop + 390 px, guest + signed in) against
+Postgres (PGlite); 120 browser checks (headless Edge, desktop + 390 px, guest + signed in, solving a flag, terminal tasks) against
 the production build with a local stand-in for Supabase. **Not verified:** real Supabase with
 008–011, real e-mail login, real phones, true parallel flag requests (simulated with a trigger).
 
