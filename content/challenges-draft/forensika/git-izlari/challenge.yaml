@@ -1,0 +1,14 @@
+slug: git-izlari
+title: Git izlari
+category: Forensika
+difficulty: hard
+points: 300
+description: "Dasturchi maxfiy kalit bo‘laklarini konfiguratsiyadan o‘chirib tashlagan, ammo tarix.log patch yozuvlarida eski satrlar saqlanib qolgan. O‘chirilgan bo‘laklarni tartiblab yig‘ing hamda teskari va ROT13 o‘zgarishini bekor qiling."
+flag_sha256: 67430e162d5bab737da8fc99b528faa70bb20c9c80dc0f07accfd60f8b0b6d6f
+hints:
+  - id: h1
+    cost: 40
+    text: "tarix.log ichida '-' bilan boshlangan OLD_PART_ satrlarini grep va sort bilan toping."
+  - id: h2
+    cost: 65
+    text: "grep '^-OLD_PART_' tarix.log | sort | cut -d = -f 2 | tr -d '\\n' | rev | tr A-Za-z N-ZA-Mn-za-m"

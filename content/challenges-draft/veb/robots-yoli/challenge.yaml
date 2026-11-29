@@ -1,0 +1,14 @@
+slug: robots-yoli
+title: Robots yo‘li
+category: Veb
+difficulty: easy
+points: 100
+description: "portal.cyberyurt.example saytining robots.txt faylida qidiruv robotlaridan yashirilgan sahifa ko‘rsatilgan. O‘sha yo‘lga mos saqlangan HTTP javobni topib, maxfiy tokenni dekodlang."
+flag_sha256: 1ea8f5f1fd81e7feafe650a742b466e63a94d6eef74453e59eef39860f281887
+hints:
+  - id: h1
+    cost: 15
+    text: "cat robots.txt orqali Disallow yo‘lini ko‘ring va qaysi .http fayl shu yo‘lga tegishli ekanini aniqlang."
+  - id: h2
+    cost: 30
+    text: "grep '^X-Backup-Token:' zaxira_javob.http | cut -d ' ' -f 2 | base64 -d"

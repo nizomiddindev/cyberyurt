@@ -1,0 +1,14 @@
+slug: sarlavha-siri
+title: Sarlavha siri
+category: Veb
+difficulty: medium
+points: 200
+description: "api.maktab.example serverining bir nechta HTTP javoblarida X-Trace-Chunk nomli maxsus sarlavha bo‘laklari tartibsiz holda qolgan. Bo‘laklarni ajratib tartiblang va hex qiymatni matnga o‘giring."
+flag_sha256: 15501b3f822a6b5f8200e9c4bac30c3ccb31ce1c3717c18b6d21fe3f58a20034
+hints:
+  - id: h1
+    cost: 25
+    text: "grep '^X-Trace-Chunk:' api_trace.http orqali barcha bo‘laklarni ko‘ring."
+  - id: h2
+    cost: 45
+    text: "grep '^X-Trace-Chunk:' api_trace.http | cut -d ' ' -f 2 | sort | cut -d : -f 2 | tr -d '\\n' | xxd -r -p"

@@ -1,0 +1,4 @@
+Yuboruvchi: stansiya-01.example
+Mavzu: Oyna alifbosi sinovi
+Eslatma: Har bir lotin harfi alifbodagi qarama-qarshi harfga almashtirildi (A<->Z, a<->z).
+SHIFR: PRYVI{zgyzhs_lbmz_zoruyl}

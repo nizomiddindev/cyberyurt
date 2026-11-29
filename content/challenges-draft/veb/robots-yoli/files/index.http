@@ -1,0 +1,6 @@
+HTTP/1.1 200 OK
+Host: portal.cyberyurt.example
+X-Request-Path: /
+Content-Type: text/html; charset=utf-8
+
+<h1>Portal bosh sahifasi</h1>
