@@ -26,17 +26,28 @@
   },
   "nav": {
     "home": "Bosh sahifa",
+    "learn": "O‘rganish",
     "lessons": "Darslar",
     "practice": "Mashq",
+    "compete": "Bellashuv",
     "leaderboard": "Reyting",
+    "helpers": "Yordamchi",
+    "commands": "Buyruqlar",
     "glossary": "Lug‘at",
     "terminal": "Terminal",
+    "profile": "Profil",
     "login": "Kirish",
     "register": "Ro‘yxatdan o‘tish",
     "logout": "Chiqish",
     "menu": "Menyu",
     "tools": "Asboblar",
-    "qopqon": "Qopqon"
+    "qopqon": "Qopqon",
+    "helperDesc": {
+      "terminal": "Brauzerda ishlaydigan Linux terminali",
+      "commands": "Barcha buyruqlar va haqiqiy misollar",
+      "tools": "Kodlash, shifr va tahlil vositalari",
+      "glossary": "Atamalarning oddiy o‘zbekcha izohi"
+    }
   },
   "roles": {
     "student": "O‘quvchi",

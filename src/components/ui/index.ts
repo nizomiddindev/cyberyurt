@@ -23,8 +23,13 @@ export {
 export { StatGrid } from "./GamificationLayout";
 export { FactList, Footer } from "./Footer";
 export type { FooterGroup } from "./Footer";
-export { Header } from "./Header";
-export type { HeaderNavItem, HeaderProps } from "./Header";
+export { Header, HeaderStreakXp, HeaderUserMenu } from "./Header";
+export type {
+  HeaderDropdown,
+  HeaderDropdownItem,
+  HeaderNavItem,
+  HeaderProps,
+} from "./Header";
 export { CommandRowList } from "./CommandCheatsheet";
 export type { CommandRowListProps } from "./CommandCheatsheet";
 export { CommandBar, ContinueCard, TileGrid } from "./HomeLayout";

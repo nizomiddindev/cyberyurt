@@ -17,7 +17,7 @@ export function Footer({
   groups: FooterGroup[];
 }) {
   return (
-    <footer className="mt-auto border-t border-line bg-deep">
+    <footer className="mt-auto border-t border-line bg-deep pb-[var(--bottom-nav-h)]">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-10 sm:grid-cols-[minmax(0,1.6fr)_1fr_1fr] sm:gap-12">
         <div className="col-span-2 flex flex-col gap-3 sm:col-span-1">
           <span className="inline-flex items-center gap-2 font-display text-[15px] font-bold tracking-tight text-ink">
