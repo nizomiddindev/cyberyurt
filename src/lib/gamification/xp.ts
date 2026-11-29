@@ -26,12 +26,24 @@ export function getLevelProgress(xp: number): LevelProgress {
   };
 }
 
-export type BadgeId =
-  | "first-flag"
-  | "crypto-starter"
-  | "linux-starter"
-  | "forensics-starter"
-  | "five-solves";
+/** Every badge, in the order it is shown. Names and goals are in uz.json. */
+export const BADGE_IDS = [
+  "first-flag",
+  "five-solves",
+  "ten-solves",
+  "crypto-starter",
+  "forensics-starter",
+  "web-starter",
+  "linux-starter",
+  "osint-starter",
+  "network-starter",
+  "reverse-starter",
+  "phishing-starter",
+  "hard-solver",
+  "all-rounder",
+] as const;
+
+export type BadgeId = (typeof BADGE_IDS)[number];
 
 export function computeCategoryStats(
   solvedSlugs: readonly string[],
@@ -66,17 +78,26 @@ export function computeCategoryStats(
 
 export function computeBadges(
   solvedSlugs: readonly string[],
-  challenges: readonly Pick<ServerChallenge, "slug" | "category">[],
+  challenges: readonly Pick<ServerChallenge, "slug" | "category" | "difficulty">[],
 ): BadgeId[] {
-  const uniqueCount = new Set(solvedSlugs).size;
+  const solved = new Set(solvedSlugs);
   const stats = computeCategoryStats(solvedSlugs, challenges);
-  const badges: BadgeId[] = [];
 
-  if (uniqueCount >= 1) badges.push("first-flag");
-  if (stats.Kriptografiya >= 1) badges.push("crypto-starter");
-  if (stats.Linux >= 1) badges.push("linux-starter");
-  if (stats.Forensika >= 1) badges.push("forensics-starter");
-  if (uniqueCount >= 5) badges.push("five-solves");
+  const earned: Record<BadgeId, boolean> = {
+    "first-flag": solved.size >= 1,
+    "five-solves": solved.size >= 5,
+    "ten-solves": solved.size >= 10,
+    "crypto-starter": stats.Kriptografiya >= 1,
+    "forensics-starter": stats.Forensika >= 1,
+    "web-starter": stats.Veb >= 1,
+    "linux-starter": stats.Linux >= 1,
+    "osint-starter": stats.OSINT >= 1,
+    "network-starter": stats.Tarmoq >= 1,
+    "reverse-starter": stats.Reverse >= 1,
+    "phishing-starter": stats.Fishing >= 1,
+    "hard-solver": challenges.some((c) => c.difficulty === "hard" && solved.has(c.slug)),
+    "all-rounder": Object.values(stats).every((count) => count >= 1),
+  };
 
-  return badges;
+  return BADGE_IDS.filter((id) => earned[id]);
 }

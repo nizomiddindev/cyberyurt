@@ -3,46 +3,164 @@ import type { ReactNode } from "react";
 import { CheckCircle2, Download, Flag, Lightbulb, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { ProgressBar } from "@/components/ui/ProgressBar";
+
+type Difficulty = "easy" | "medium" | "hard";
+
+const meterLevel: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
+const meterColor: Record<Difficulty, string> = {
+  easy: "bg-ok",
+  medium: "bg-warn",
+  hard: "bg-bad",
+};
+
+/** Difficulty as 1-3 rising bars plus its name (never colour alone). */
+export function DifficultyMeter({
+  difficulty,
+  label,
+}: {
+  difficulty: Difficulty;
+  label: string;
+}) {
+  return (
+    <span className="inline-flex min-h-6 items-center gap-2 text-xs font-medium text-ink-muted">
+      <span className="flex items-end gap-0.5" aria-hidden="true">
+        {[1, 2, 3].map((step) => (
+          <span
+            key={step}
+            style={{ height: `${4 + step * 3}px` }}
+            className={`w-1 rounded-[1px] ${
+              step <= meterLevel[difficulty] ? meterColor[difficulty] : "bg-line-strong"
+            }`}
+          />
+        ))}
+      </span>
+      {label}
+    </span>
+  );
+}
+
+/** "Nimani o‘rgandik": shown after a challenge is solved. */
+export function TakeawayCard({
+  title,
+  items,
+}: {
+  title: string;
+  items: { label: string; text: string }[];
+}) {
+  return (
+    <section className="animate-rise overflow-hidden rounded-lg border border-accent/40 bg-card">
+      <h2 className="border-b border-line bg-accent-soft px-4 py-3 font-display text-base font-bold text-ink sm:px-6">
+        {title}
+      </h2>
+      <dl className="flex flex-col divide-y divide-line px-4 sm:px-6">
+        {items.map((item) => (
+          <div key={item.label} className="flex flex-col gap-1 py-4">
+            <dt className="font-mono text-xs text-accent">{item.label}</dt>
+            <dd className="max-w-[68ch] text-[15px] leading-7 text-ink">{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/** Solved / total with a bar, on top of the challenge list. */
+export function PracticeProgress({
+  title,
+  solved,
+  total,
+}: {
+  title: string;
+  solved: number;
+  total: number;
+}) {
+  const percent = total > 0 ? Math.round((solved / total) * 100) : 0;
+  return (
+    <section
+      aria-label={title}
+      className="animate-rise flex h-full flex-col justify-between gap-4 rounded-lg border border-line bg-card p-5"
+    >
+      <span className="text-sm font-medium text-ink-muted">{title}</span>
+      <div className="flex flex-col gap-3">
+        <span className="flex items-baseline justify-between gap-3">
+          <span className="font-display text-4xl font-bold leading-none text-ink tabular-nums">
+            {solved}
+            <span className="text-xl text-ink-subtle">/{total}</span>
+          </span>
+          <span className="font-mono text-sm tabular-nums text-ink-muted">{percent}%</span>
+        </span>
+        <ProgressBar value={solved} max={total || 1} label={title} />
+      </div>
+    </section>
+  );
+}
 
 export function ChallengeRow({
   href,
   title,
   category,
+  difficulty,
   difficultyLabel,
   pointsLabel,
+  statsLabel,
   solved,
   solvedLabel,
+  daily,
+  dailyLabel,
 }: {
   href: string;
   title: string;
   category: string;
+  difficulty: Difficulty;
   difficultyLabel: string;
   pointsLabel: string;
+  /** "12 kishi yechgan" (left out when statistics are not available). */
+  statsLabel?: string;
   solved: boolean;
   solvedLabel: string;
+  daily?: boolean;
+  dailyLabel: string;
 }) {
   return (
     <Link
       href={href}
-      className="group flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-line px-1 py-3 text-sm font-medium text-ink transition-colors duration-150 last:border-b-0 hover:bg-card-hover sm:px-4"
+      className="group flex min-h-16 items-center gap-3 border-b border-line px-1 py-3 text-ink transition-colors duration-150 last:border-b-0 hover:bg-card-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-4"
     >
-      <span className="flex min-w-0 items-center gap-3">
-        {solved ? (
-          <CheckCircle2 size={18} aria-hidden="true" className="shrink-0 text-accent" />
-        ) : (
-          <Flag
-            size={18}
-            aria-hidden="true"
-            className="shrink-0 text-ink-subtle transition-colors group-hover:text-accent"
-          />
-        )}
-        <span className="text-base transition-colors group-hover:text-accent">{title}</span>
+      {solved ? (
+        <CheckCircle2 size={18} aria-hidden="true" className="shrink-0 text-accent" />
+      ) : (
+        <Flag
+          size={18}
+          aria-hidden="true"
+          className="shrink-0 text-ink-subtle transition-colors group-hover:text-accent"
+        />
+      )}
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="text-base font-medium transition-colors group-hover:text-accent">
+            {title}
+          </span>
+          {daily ? <Badge tone="accent">{dailyLabel}</Badge> : null}
+          {solved ? <span className="sr-only">{solvedLabel}</span> : null}
+        </span>
+        <span className="flex flex-wrap items-center gap-x-2 text-xs text-ink-subtle">
+          <span>{category}</span>
+          {statsLabel ? (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{statsLabel}</span>
+            </>
+          ) : null}
+        </span>
       </span>
-      <span className="flex flex-wrap items-center gap-2">
-        <Badge>{category}</Badge>
-        <Badge>{difficultyLabel}</Badge>
-        <Badge tone="accent">{pointsLabel}</Badge>
-        {solved ? <Badge tone="success">{solvedLabel}</Badge> : null}
+      <span className="flex shrink-0 flex-col items-end gap-0.5 sm:flex-row sm:items-center sm:gap-6">
+        <span className="sm:w-20">
+          <DifficultyMeter difficulty={difficulty} label={difficultyLabel} />
+        </span>
+        <span className="font-mono text-sm font-medium tabular-nums text-ink sm:w-20 sm:text-right">
+          {pointsLabel}
+        </span>
       </span>
     </Link>
   );

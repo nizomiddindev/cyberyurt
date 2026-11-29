@@ -1,7 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ChallengeRow, FilterButton, Notice, RowList, Stack } from "@/components/ui";
+import { useState } from "react";
+import {
+  ChallengeRow,
+  FilterButton,
+  Notice,
+  RowList,
+  SearchInput,
+  Stack,
+} from "@/components/ui";
 import {
   CTF_CATEGORIES,
   type CtfCategory,
@@ -10,69 +17,89 @@ import {
 } from "@/lib/ctf/types";
 import { getMessages } from "@/locales";
 
+const DIFFICULTIES: (CtfDifficulty | "all")[] = ["all", "easy", "medium", "hard"];
+
+/** Lower-case text with the Uzbek apostrophes made equal, so "o'qish" finds "O‘qish". */
+function normalize(text: string): string {
+  return text.toLowerCase().replace(/[‘’ʻʼ`]/g, "'");
+}
+
 export function ChallengeList({
   challenges,
   initialCategory = "all",
+  dailySlug,
 }: {
   challenges: PublicChallengeSummary[];
   initialCategory?: CtfCategory | "all";
+  dailySlug: string | null;
 }) {
   const messages = getMessages();
   const t = messages.ctf;
 
-  const [selectedCategory, setSelectedCategory] = useState<CtfCategory | "all">(
-    initialCategory,
+  const [category, setCategory] = useState<CtfCategory | "all">(initialCategory);
+  const [difficulty, setDifficulty] = useState<CtfDifficulty | "all">("all");
+  const [hideSolved, setHideSolved] = useState(false);
+  const [query, setQuery] = useState("");
+
+  const needle = normalize(query.trim());
+  const filtered = challenges.filter(
+    (c) =>
+      (category === "all" || c.category === category) &&
+      (difficulty === "all" || c.difficulty === difficulty) &&
+      (!hideSolved || !c.solved) &&
+      (!needle || normalize(c.title).includes(needle)),
   );
-  const [selectedDifficulty, setSelectedDifficulty] = useState<
-    CtfDifficulty | "all"
-  >("all");
 
-  const filtered = useMemo(() => {
-    return challenges.filter((c) => {
-      if (selectedCategory !== "all" && c.category !== selectedCategory) {
-        return false;
-      }
-      if (selectedDifficulty !== "all" && c.difficulty !== selectedDifficulty) {
-        return false;
-      }
-      return true;
-    });
-  }, [challenges, selectedCategory, selectedDifficulty]);
-
-  const difficulties: (CtfDifficulty | "all")[] = [
-    "all",
-    "easy",
-    "medium",
-    "hard",
-  ];
+  function statsLabel(challenge: PublicChallengeSummary): string | undefined {
+    if (challenge.solvesCount === null) return undefined;
+    if (challenge.solvesCount === 0) return t.solvedByNobody;
+    const count = `${challenge.solvesCount} ${t.solvedBy}`;
+    return challenge.firstSolver
+      ? `${count}, ${t.firstSolver.toLowerCase()} ${challenge.firstSolver}`
+      : count;
+  }
 
   return (
     <Stack gap="md">
       <Stack direction="row" gap="sm">
         <FilterButton
           label={t.allCategories}
-          active={selectedCategory === "all"}
-          onClick={() => setSelectedCategory("all")}
+          active={category === "all"}
+          onClick={() => setCategory("all")}
         />
-        {CTF_CATEGORIES.map((category) => (
+        {CTF_CATEGORIES.map((name) => (
           <FilterButton
-            key={category}
-            label={category}
-            active={selectedCategory === category}
-            onClick={() => setSelectedCategory(category)}
+            key={name}
+            label={name}
+            active={category === name}
+            onClick={() => setCategory(name)}
           />
         ))}
       </Stack>
 
       <Stack direction="row" gap="sm">
-        {difficulties.map((diff) => (
+        <SearchInput
+          label={t.searchLabel}
+          placeholder={t.searchPlaceholder}
+          clearLabel={messages.ui.close}
+          value={query}
+          onChange={setQuery}
+        />
+        {DIFFICULTIES.map((diff) => (
           <FilterButton
             key={diff}
             label={t.difficulty[diff]}
-            active={selectedDifficulty === diff}
-            onClick={() => setSelectedDifficulty(diff)}
+            active={difficulty === diff}
+            onClick={() => setDifficulty(diff)}
           />
         ))}
+        {challenges.some((c) => c.solved) ? (
+          <FilterButton
+            label={t.hideSolved}
+            active={hideSolved}
+            onClick={() => setHideSolved((prev) => !prev)}
+          />
+        ) : null}
       </Stack>
 
       {filtered.length === 0 ? (
@@ -85,10 +112,14 @@ export function ChallengeList({
               href={`/mashq/${challenge.slug}`}
               title={challenge.title}
               category={challenge.category}
+              difficulty={challenge.difficulty}
               difficultyLabel={t.difficulty[challenge.difficulty]}
               pointsLabel={`${challenge.points} ${t.pointsUnit}`}
+              statsLabel={statsLabel(challenge)}
               solved={challenge.solved}
               solvedLabel={t.solved}
+              daily={challenge.slug === dailySlug}
+              dailyLabel={messages.home.dailyTitle}
             />
           ))}
         </RowList>

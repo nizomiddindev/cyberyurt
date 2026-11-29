@@ -1,3 +1,4 @@
+export { Avatar } from "./Avatar";
 export { Badge } from "./Badge";
 export type { BadgeTone } from "./Badge";
 export { Button, LinkButton } from "./Button";
@@ -5,29 +6,52 @@ export { Card } from "./Card";
 export {
   ChallengeFileLink,
   ChallengeRow,
+  DifficultyMeter,
   FilterButton,
   HintRow,
+  PracticeProgress,
   RowList,
+  TakeawayCard,
 } from "./ChallengeLayout";
+export { DailyCard } from "./DailyCard";
 export {
   CompareDiagram,
   DiagramFlow,
   DiagramTree,
   StepsDiagram,
 } from "./Diagrams";
-export { BadgeList, LeaderboardTable, StatGrid } from "./GamificationLayout";
+export { StatGrid } from "./GamificationLayout";
+export { FactList, Footer } from "./Footer";
+export type { FooterGroup } from "./Footer";
 export { Header } from "./Header";
 export type { HeaderNavItem, HeaderProps } from "./Header";
 export { CommandBar, ContinueCard, TileGrid } from "./HomeLayout";
+export {
+  CategoryBoard,
+  ConvertExample,
+  EmptyRanks,
+  FaqList,
+  FeatureLink,
+  HomeHero,
+  HomeSection,
+  LessonIsland,
+  MessageExample,
+  Panel,
+  StatusStrip,
+} from "./HomeSections";
+export type { CategoryBoardItem, IslandPath } from "./HomeSections";
 export type { CommandBarProps } from "./HomeLayout";
 export { Input } from "./Input";
 export {
   Divider,
+  HomeStack,
   Notice,
   PageContainer,
   PageTitle,
+  ReadingColumn,
   SectionHeading,
   Stack,
+  TwoColumns,
 } from "./Layout";
 export type { NoticeTone } from "./Layout";
 export {
@@ -41,7 +65,23 @@ export {
   ProseParagraph,
   QuestionBox,
 } from "./LessonLayout";
+export { LeaderboardList, MiniLeaderboard, Podium } from "./Leaderboard";
+export { MidnightCountdown } from "./MidnightCountdown";
+export type { LeaderboardLabels, LeaderboardRowView } from "./Leaderboard";
 export { Popover } from "./Popover";
+export {
+  ActivityHeatmap,
+  BadgeWall,
+  ChallengeMap,
+  DifficultyBars,
+  ProfileHero,
+} from "./ProfileLayout";
+export type {
+  BadgeView,
+  ChallengeMapGroup,
+  DifficultyTone,
+  HeatmapCell,
+} from "./ProfileLayout";
 export { ProgressBar } from "./ProgressBar";
 export { LessonScene } from "./scenes/LessonScene";
 export type { SceneLabels } from "./scenes/shared";
@@ -52,6 +92,15 @@ export type {
   RoadmapModule,
   RoadmapPath,
 } from "./PathRoadmap";
+export {
+  ClueList,
+  QopqonAnswers,
+  QopqonResult,
+  QopqonStage,
+  RoundDots,
+} from "./QopqonLayout";
+export type { QopqonStagePart, QopqonStageView } from "./QopqonLayout";
+export { SearchInput } from "./SearchInput";
 export { StudyTheme } from "./StudyTheme";
 export { Tabs } from "./Tabs";
 export type { TabItem, TabsProps } from "./Tabs";
@@ -63,3 +112,15 @@ export {
 } from "./TerminalFrame";
 export type { TerminalFileItem, TerminalFrameProps } from "./TerminalFrame";
 export { Tile } from "./Tile";
+export {
+  BarList,
+  OutputBox,
+  RangeInput,
+  StrengthMeter,
+  TextArea,
+  ToolNavButton,
+  ToolNavGroup,
+  ToolPanel,
+  ToolShell,
+  VariantList,
+} from "./ToolLayout";

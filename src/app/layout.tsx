@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { JetBrains_Mono, Onest, Unbounded } from "next/font/google";
 import { SiteHeader, SiteHeaderFallback } from "@/components/auth/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { siteConfig } from "@/config/site";
 import { getMessages } from "@/locales";
 import "./globals.css";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
         </Suspense>
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

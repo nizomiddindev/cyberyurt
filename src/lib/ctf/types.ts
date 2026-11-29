@@ -19,6 +19,16 @@ export interface ChallengeHint {
   text: string;
 }
 
+/** Shown only after the student solved the challenge. */
+export interface ChallengeTakeaway {
+  /** Which technique was used and why it worked. */
+  what: string;
+  /** Where it is met in real life. */
+  life: string;
+  /** How people protect themselves. */
+  defend: string;
+}
+
 export interface ServerChallenge {
   slug: string;
   categoryFolder: string;
@@ -30,6 +40,7 @@ export interface ServerChallenge {
   flagSha256: string;
   hints: ChallengeHint[];
   files: string[];
+  takeaway: ChallengeTakeaway | null;
 }
 
 export interface PublicChallengeHint {
@@ -46,6 +57,10 @@ export interface PublicChallengeSummary {
   difficulty: CtfDifficulty;
   points: number;
   solved: boolean;
+  /** How many students solved it (null when statistics are not available). */
+  solvesCount: number | null;
+  /** Username of the first student who solved it. */
+  firstSolver: string | null;
 }
 
 export interface PublicChallengeDetail extends PublicChallengeSummary {
@@ -53,4 +68,6 @@ export interface PublicChallengeDetail extends PublicChallengeSummary {
   files: string[];
   hints: PublicChallengeHint[];
   pointsAwarded: number | null;
+  /** null until solved. */
+  takeaway: ChallengeTakeaway | null;
 }

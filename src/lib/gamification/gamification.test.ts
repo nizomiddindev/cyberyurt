@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getAllServerChallenges } from "@/lib/ctf/loader";
 import {
+  BADGE_IDS,
   calculateLevel,
   computeBadges,
   computeCategoryStats,
@@ -36,14 +37,14 @@ describe("XP, levels, badges, and category stats", () => {
     expect(oneCrypto).toEqual(["first-flag", "crypto-starter"]);
 
     const allSlugs = challenges.map((c) => c.slug);
-    const allBadges = computeBadges(allSlugs, challenges);
-    expect(allBadges).toEqual([
-      "first-flag",
-      "crypto-starter",
-      "linux-starter",
-      "forensics-starter",
-      "five-solves",
-    ]);
+    expect(computeBadges(allSlugs, challenges)).toEqual([...BADGE_IDS]);
+
+    // "all-rounder" needs every category, "hard-solver" needs a hard one.
+    const withoutWeb = challenges.filter((c) => c.category !== "Veb").map((c) => c.slug);
+    expect(computeBadges(withoutWeb, challenges)).not.toContain("all-rounder");
+    expect(computeBadges(withoutWeb, challenges)).not.toContain("web-starter");
+    const onlyEasy = challenges.filter((c) => c.difficulty !== "hard").map((c) => c.slug);
+    expect(computeBadges(onlyEasy, challenges)).not.toContain("hard-solver");
 
     const stats = computeCategoryStats(allSlugs, challenges);
     for (const [category, count] of Object.entries(stats)) {

@@ -12,7 +12,9 @@
     "login": "Kirish",
     "register": "Ro‘yxatdan o‘tish",
     "logout": "Chiqish",
-    "menu": "Menyu"
+    "menu": "Menyu",
+    "tools": "Asboblar",
+    "qopqon": "Qopqon"
   },
   "roles": {
     "student": "O‘quvchi",
@@ -22,9 +24,6 @@
   },
   "home": {
     "greeting": "Salom",
-    "guestLabel": "Mehmon rejimi",
-    "accountLabel": "Hisob",
-    "continueGuest": "Mehmon sifatida",
     "completeProfile": "Profilni yakunlash",
     "continueTitle": "Davom etish",
     "continueButton": "Davom etish",
@@ -32,9 +31,57 @@
     "commandAriaLabel": "Buyruq satri",
     "commandRun": "O‘tish",
     "commandUnknown": "Topilmadi",
-    "openLessons": "Darslar",
-    "openPractice": "Mashq",
-    "openTerminal": "Terminal"
+    "heroTitle": "Kiberxavfsizlikni o‘zbek tilida",
+    "heroText": "13–17 yoshlilar uchun bepul platforma. Har bir atama oddiy tilda izohlanadi, voqealar jonli sahnalarda ko‘rsatiladi, Linux terminali brauzerning o‘zida ishlaydi.",
+    "heroStart": "Darslarni boshlash",
+    "heroPractice": "Masala yechish",
+    "statChallenges": "masala",
+    "statCategories": "yo‘nalish",
+    "statLessons": "dars",
+    "statTerms": "atama",
+    "dailyTitle": "Kun masalasi",
+    "dailySolve": "Yechish",
+    "dailySolved": "Bugungi masala yechildi",
+    "topTitle": "Eng kuchlilar",
+    "topAll": "To‘liq reyting",
+    "topEmpty": "Reyting hali bo‘sh. Birinchi bayroqni topgan birinchi o‘rinni egallaydi.",
+    "pathsTitle": "O‘quv yo‘llari",
+    "pathsAll": "Barcha darslar",
+    "categoriesTitle": "Yo‘nalishlar",
+    "solvedOf": "yechildi",
+    "whyTitle": "Nega CyberYurt?",
+    "why": [
+      {
+        "q": "Nimadir o‘rnatish kerakmi?",
+        "a": "Yo‘q. Terminal, darslar va masalalar brauzerda ishlaydi, hatto telefonda ham."
+      },
+      {
+        "q": "Men hech narsa bilmayman, boshlay olamanmi?",
+        "a": "Ha. 0-daraja fayl nima degan savoldan boshlanadi. Tushunmagan joyda «Tushunmadim» tugmasi soddaroq izoh beradi."
+      },
+      {
+        "q": "Ma'lumotlarim xavfsizmi?",
+        "a": "Reyting va profilda faqat foydalanuvchi nomi ko‘rinadi. Ism, pochta va maktab hech kimga ko‘rsatilmaydi."
+      },
+      {
+        "q": "Bu buzishni o‘rgatadimi?",
+        "a": "Hujum qanday ishlashini bilmasdan himoya qilib bo‘lmaydi. Barcha masalalar o‘quv fayllari bilan ishlaydi, haqiqiy tizimlarga tegilmaydi."
+      }
+    ],
+    "streakLabel": "kunlik seriya",
+    "dailyNext": "Keyingisi:",
+    "heroTitleAccent": "noldan o‘rgan",
+    "demo": {
+      "ls": "Papkada bitta sirli fayl bor",
+      "cat": "Ichida g‘alati matn: oxiridagi = belgisi Base64 ekanini bildiradi",
+      "decode": "Bitta buyruq bilan xabar ochildi"
+    },
+    "tryTitle": "Hoziroq sinab ko‘ring",
+    "tryQopqon": "Xabar haqiqiymi yoki soxta? Belgilarni topishni mashq qiling.",
+    "tryTools": "Kod va shifrlarni ochish uchun 13 ta vosita.",
+    "exampleMessage": "Kartangiz 15 daqiqada bloklanadi. Tasdiqlang:",
+    "exampleMark": "yulduzbank-tasdiq.example",
+    "exampleNote": "Bankning manzili emas"
   },
   "lessons": {
     "title": "Darslar",
@@ -87,7 +134,6 @@
     },
     "pointsUnit": "ball",
     "solved": "Yechilgan",
-    "unsolved": "Yechilmagan",
     "backToList": "Barcha masalalar",
     "filesTitle": "Fayllar",
     "loadIntoTerminal": "Terminalga yuklash",
@@ -106,7 +152,32 @@
     "statusRateLimited": "Juda ko‘p urinish (daqiqasiga 5 marta). Biroz kuting.",
     "statusError": "Xatolik yuz berdi.",
     "guestNotSaved": "Mehmon rejimida ballar saqlanmaydi.",
-    "empty": "Bu bo‘limda masalalar yo‘q."
+    "empty": "Bu bo‘limda masalalar yo‘q.",
+    "categoryInfo": {
+      "Kriptografiya": "Shifrlar va kodlarni ochish",
+      "Forensika": "Fayllardan dalil va izlarni topish",
+      "Veb": "Saytlar ichidagi sirlar va xatolar",
+      "Linux": "Terminal va buyruqlar ustasi bo‘lish",
+      "OSINT": "Ochiq manbalardan ma'lumot izlash",
+      "Tarmoq": "Trafik va jurnallarni o‘qish",
+      "Reverse": "Dastur ichida nima borligini tushunish",
+      "Fishing": "Soxta xat va sahifalarni fosh qilish"
+    },
+    "searchLabel": "Masala qidirish",
+    "searchPlaceholder": "Nomini yozing...",
+    "hideSolved": "Yechilganlarni yashirish",
+    "progressTitle": "Natijangiz",
+    "hintError": "Maslahatni ochib bo‘lmadi. Qayta urinib ko‘ring.",
+    "statusCorrectGuest": "To‘g‘ri! Mehmon rejimida ball yozilmaydi, hisob ochsangiz saqlanadi.",
+    "solvedBy": "kishi yechgan",
+    "solvedByNobody": "Hali hech kim yechmagan",
+    "firstSolver": "Birinchi",
+    "takeawayTitle": "Nimani o‘rgandik?",
+    "takeawayWhat": "Nima bo‘ldi",
+    "takeawayLife": "Hayotda qayerda uchraydi",
+    "takeawayDefend": "Qanday himoyalanamiz",
+    "nextChallenge": "Keyingisi",
+    "sortLabel": "Tartib"
   },
   "glossary": {
     "title": "Lug‘at",
@@ -127,7 +198,15 @@
     "colSolves": "Masalalar",
     "empty": "Hozircha ma'lumot yo‘q.",
     "classLoginRequired": "Sinf reytingi uchun hisobga kiring.",
-    "classNotAssigned": "Sinf belgilanmagan."
+    "classNotAssigned": "Sinf belgilanmagan.",
+    "tabFriends": "Do‘stlar",
+    "searchLabel": "Foydalanuvchi qidirish",
+    "searchPlaceholder": "Foydalanuvchi nomi...",
+    "searchEmpty": "Bunday foydalanuvchi topilmadi.",
+    "you": "Siz",
+    "friendsLogin": "Do‘stlar reytingi uchun hisobga kiring.",
+    "friendsUnavailable": "Do‘stlar bo‘limi tez orada ochiladi.",
+    "friendsEmpty": "Hali hech kimni kuzatmayapsiz. Reytingdan do‘stingizni toping va profilida «Kuzatish» tugmasini bosing."
   },
   "profile": {
     "levelLabel": "Daraja",
@@ -137,15 +216,62 @@
     "badgesCountLabel": "Nishonlar",
     "levelProgressTitle": "Keyingi daraja",
     "badgesTitle": "Nishonlar",
-    "noBadges": "Hozircha nishonlar yo‘q.",
-    "statsTitle": "Bo‘limlar bo‘yicha",
     "badges": {
       "first-flag": "Birinchi bayroq",
+      "five-solves": "Beshlik",
+      "ten-solves": "O‘nlik",
       "crypto-starter": "Kriptograf",
-      "linux-starter": "Linux ustasi",
       "forensics-starter": "Detektiv",
-      "five-solves": "5 ta masala"
-    }
+      "web-starter": "Veb kuzatuvchi",
+      "linux-starter": "Linux ustasi",
+      "osint-starter": "Izlovchi",
+      "network-starter": "Tarmoqchi",
+      "reverse-starter": "Teskari muhandis",
+      "phishing-starter": "Qarmoqbuzar",
+      "hard-solver": "Toshyorar",
+      "all-rounder": "Universal"
+    },
+    "follow": "Kuzatish",
+    "following": "Kuzatyapsiz",
+    "followError": "Saqlab bo‘lmadi. Qayta urinib ko‘ring.",
+    "followLimit": "100 tadan ortiq foydalanuvchini kuzatib bo‘lmaydi.",
+    "difficultyTitle": "Qiyinlik bo‘yicha",
+    "mapTitle": "Masalalar xaritasi",
+    "mapSolved": "Yechilgan",
+    "mapUnsolved": "Yechilmagan",
+    "activityTitle": "Faollik",
+    "activityOwnOnly": "Faollikni faqat o‘zingiz ko‘rasiz.",
+    "streakCurrent": "Joriy seriya",
+    "streakLongest": "Eng uzun seriya",
+    "days": "kun",
+    "less": "Kamroq",
+    "more": "Ko‘proq",
+    "memberSince": "A'zo bo‘lgan",
+    "titles": {
+      "yangi": "Yangi",
+      "izquvar": "Izquvar",
+      "tahlilchi": "Tahlilchi",
+      "himoyachi": "Himoyachi",
+      "usta": "Usta",
+      "afsona": "Afsona"
+    },
+    "badgeGoals": {
+      "first-flag": "Birinchi masalani yeching",
+      "five-solves": "5 ta masala yeching",
+      "ten-solves": "10 ta masala yeching",
+      "crypto-starter": "Kriptografiyadan 1 ta masala",
+      "forensics-starter": "Forensikadan 1 ta masala",
+      "web-starter": "Vebdan 1 ta masala",
+      "linux-starter": "Linuxdan 1 ta masala",
+      "osint-starter": "OSINTdan 1 ta masala",
+      "network-starter": "Tarmoqdan 1 ta masala",
+      "reverse-starter": "Reversedan 1 ta masala",
+      "phishing-starter": "Fishingdan 1 ta masala",
+      "hard-solver": "Bitta qiyin masalani yeching",
+      "all-rounder": "Har bir yo‘nalishdan 1 ta masala"
+    },
+    "activitySummary": "Oxirgi 18 haftada faol kunlar",
+    "activityDay": "ta ish"
   },
   "terminal": {
     "title": "Terminal",
@@ -205,5 +331,218 @@
   },
   "ui": {
     "close": "Yopish"
+  },
+  "dates": {
+    "months": [
+      "yanvar",
+      "fevral",
+      "mart",
+      "aprel",
+      "may",
+      "iyun",
+      "iyul",
+      "avgust",
+      "sentabr",
+      "oktabr",
+      "noyabr",
+      "dekabr"
+    ]
+  },
+  "tools": {
+    "title": "Asboblar",
+    "localOnly": "Hammasi brauzeringizda ishlaydi, hech narsa yuborilmaydi",
+    "input": "Kirish",
+    "inputPlaceholder": "Matnni shu yerga yozing yoki qo‘ying",
+    "output": "Natija",
+    "encode": "Kodlash",
+    "decode": "Ochish",
+    "key": "Kalit",
+    "shift": "Siljish",
+    "allShifts": "Barcha variantlar",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "reuse": "Kirishga qo‘yish",
+    "passwordLabel": "Parol namunasi",
+    "passwordWarning": "Haqiqiy parolingizni yozmang. Shunga o‘xshash namunani sinab ko‘ring.",
+    "chars": "belgi",
+    "bits": "bit",
+    "strength": [
+      "Juda zaif",
+      "Zaif",
+      "O‘rtacha",
+      "Kuchli",
+      "Juda kuchli"
+    ],
+    "passwordIssues": {
+      "short": "Qisqa: kamida 12 belgi ishlating. 3–4 ta tasodifiy so‘z ham yaxshi.",
+      "common": "Bu parol eng ko‘p ishlatiladigan parollar ro‘yxatida bor.",
+      "oneKind": "Faqat bir xil turdagi belgilar ishlatilgan.",
+      "repeat": "Bitta belgi ketma-ket takrorlangan.",
+      "sequence": "Oson taxmin qilinadigan ketma-ketlik bor (abcd, 1234, qwer).",
+      "year": "Yil yozilgan. Tug‘ilgan yilni birinchi bo‘lib sinab ko‘rishadi."
+    },
+    "errors": {
+      "base64": "Bu Base64 matni emas: faqat A–Z, a–z, 0–9, + va / belgilari bo‘ladi.",
+      "hex": "Bu hex emas: 0–9 va a–f belgilaridan juft sonda bo‘lishi kerak.",
+      "binary": "Ikkilik kod faqat 0 va 1 dan iborat, har bir belgi 8 xona.",
+      "url": "Havola kodi noto‘g‘ri: % belgisidan keyin ikkita hex belgi turadi.",
+      "utf8": "Ochildi, lekin natija oddiy matn emas (rasm yoki shifrlangan ma'lumot bo‘lishi mumkin).",
+      "morse": "Morze jadvalida yo‘q belgi uchradi.",
+      "key": "Kalitni kiriting.",
+      "keyLetters": "Bu shifrda kalit faqat lotin harflaridan iborat bo‘ladi.",
+      "generic": "Natija chiqmadi. Kirishni tekshiring."
+    },
+    "groups": {
+      "encodings": "Kodlash",
+      "ciphers": "Shifrlar",
+      "analysis": "Tahlil"
+    },
+    "items": {
+      "base64": {
+        "name": "Base64",
+        "info": "Har qanday ma'lumotni 64 ta oddiy belgi bilan yozish usuli. Shifr emas: kalit yo‘q, istalgan odam ochadi. Oxiridagi = belgisi uni tanitadi."
+      },
+      "hex": {
+        "name": "Hex (16-lik)",
+        "info": "Har bir baytni ikkita belgi bilan yozadi: 0–9 va a–f. Fayllar ichini ko‘rishda doim uchraydi."
+      },
+      "binary": {
+        "name": "Ikkilik (0 va 1)",
+        "info": "Kompyuter matnni aslida shunday saqlaydi: har bir bayt 8 ta 0 yoki 1."
+      },
+      "url": {
+        "name": "URL kod",
+        "info": "Havolada yozib bo‘lmaydigan belgilar %20 kabi yoziladi. Soxta havolalar haqiqiy manzilni shu kod orqasiga yashirishi mumkin."
+      },
+      "morse": {
+        "name": "Morze",
+        "info": "Nuqta va chiziqlar. Harflar orasiga bo‘sh joy, so‘zlar orasiga / qo‘yiladi."
+      },
+      "caesar": {
+        "name": "Sezar",
+        "info": "Har bir harf alifboda bir xil songa suriladi. Faqat 25 ta variant bor, shuning uchun hammasini sinab ochish mumkin."
+      },
+      "atbash": {
+        "name": "Atbash",
+        "info": "Alifbo teskari o‘giriladi: A o‘rniga Z, B o‘rniga Y. Ikkinchi marta qo‘llasangiz, asl matn qaytadi."
+      },
+      "vigenere": {
+        "name": "Vijener",
+        "info": "Sezarning kuchliroq turi: har bir harf kalit so‘zdagi harfga qarab turli songa suriladi."
+      },
+      "xor": {
+        "name": "XOR",
+        "info": "Har bir bayt kalit bayti bilan solishtiriladi: farq bo‘lsa 1, bir xil bo‘lsa 0. Xuddi shu kalit bilan yana XOR qilinsa, asl matn chiqadi. Shifrlangan natija hex ko‘rinishida."
+      },
+      "reverse": {
+        "name": "Teskari matn",
+        "info": "Matnni oxiridan boshiga o‘qiydi. Oddiy, lekin masalalarda tez-tez uchraydi."
+      },
+      "sha256": {
+        "name": "SHA-256",
+        "info": "Matnning «barmoq izi». Bitta harf o‘zgarsa, iz butunlay boshqacha bo‘ladi va izdan matnni qaytarib bo‘lmaydi. CyberYurt bayroqlarni ham shunday saqlaydi."
+      },
+      "frequency": {
+        "name": "Harflar chastotasi",
+        "info": "Qaysi harf necha marta uchraganini sanaydi. O‘zbek tilida a va i eng ko‘p uchraydi: shifrdagi eng ko‘p harf ko‘pincha o‘shalardan biri."
+      },
+      "password": {
+        "name": "Parol kuchi",
+        "info": "Parolni taxmin qilish qanchalik qiyinligini baholaydi. Uzunlik g‘alati belgilardan ko‘ra ko‘proq yordam beradi."
+      }
+    }
+  },
+  "qopqon": {
+    "title": "Qopqon",
+    "intro": "Telefoningizga kelgandek xabarlar, xatlar va saytlarni ko‘rasiz. Har birini o‘qib, xavfli yoki xavfsiz ekanini ayting. Javobdan keyin qaysi belgiga qarash kerakligi ko‘rsatiladi.",
+    "start": "Boshlash",
+    "messagesUnit": "ta xabar",
+    "safe": "Xavfsiz",
+    "danger": "Xavfli",
+    "from": "Kimdan",
+    "subject": "Mavzu",
+    "sms": "SMS",
+    "chat": "Messenjer",
+    "correct": "To‘g‘ri!",
+    "wrong": "Xato.",
+    "wasDanger": "Bu qopqon edi.",
+    "wasSafe": "Bu oddiy, xavfsiz xabar edi.",
+    "next": "Keyingisi",
+    "finish": "Natija",
+    "again": "Yana o‘ynash",
+    "resultAll": "Hammasini topdingiz. Endi ota-onangiz va do‘stlaringizga ham o‘rgating.",
+    "resultGood": "Yaxshi natija. Xato qilgan xabarlarning belgilarini yana bir ko‘rib chiqing.",
+    "resultLow": "Bu xabarlar ataylab ishonarli yozilgan. Yana o‘ynang: manzil, shoshirish va so‘ralayotgan ma'lumotga qarang."
+  },
+  "footer": {
+    "learn": "O‘rganish",
+    "practise": "Mashq qilish",
+    "privacy": "Maxfiylik",
+    "rule": "Bu yerda o‘rganganlaringizni faqat o‘zingizning yoki ruxsat berilgan tizimlarda qo‘llang. Birovning hisobi yoki saytiga ruxsatsiz kirish qonunga zid."
+  },
+  "privacy": {
+    "title": "Maxfiylik",
+    "intro": "Bu platformadan asosan 13–17 yoshlilar foydalanadi, shuning uchun imkon qadar kam ma'lumot yig‘amiz. Quyida hammasi oddiy tilda yozilgan.",
+    "publicTitle": "Hammaga ko‘rinadi",
+    "public": [
+      {
+        "label": "Foydalanuvchi nomi",
+        "text": "Reytingda va profilda ko‘rinadi. Haqiqiy ismingizni yozmasligingizni maslahat beramiz."
+      },
+      {
+        "label": "Natijalar",
+        "text": "Daraja, XP, yechilgan masalalar, nishonlar va hisob ochilgan sana."
+      },
+      {
+        "label": "Avatar",
+        "text": "Foydalanuvchi nomidan avtomatik chiziladigan naqsh. Rasm yuklab bo‘lmaydi."
+      }
+    ],
+    "privateTitle": "Faqat sizga ko‘rinadi",
+    "private": [
+      {
+        "label": "Elektron pochta",
+        "text": "Faqat kirish va parolni tiklash uchun. Boshqa foydalanuvchilarga ko‘rsatilmaydi."
+      },
+      {
+        "label": "Parol",
+        "text": "Ochiq holda saqlanmaydi. Bazada uning xeshi turadi, undan parolni qaytarib bo‘lmaydi."
+      },
+      {
+        "label": "Ko‘rinadigan ism",
+        "text": "Uni faqat o‘zingiz ko‘rasiz."
+      },
+      {
+        "label": "Faollik va seriya",
+        "text": "Qaysi kuni shug‘ullanganingizni faqat o‘zingiz ko‘rasiz."
+      },
+      {
+        "label": "Do‘stlar ro‘yxati",
+        "text": "Kimni kuzatayotganingiz hech kimga, hatto o‘sha odamga ham ko‘rinmaydi. Xabar yozish imkoniyati yo‘q."
+      },
+      {
+        "label": "Bayroq urinishlari",
+        "text": "Vaqti saqlanadi. Bu bayroqni tanlab topishga urinishni to‘xtatish uchun kerak."
+      }
+    ],
+    "neverTitle": "Saqlanmaydi",
+    "never": [
+      {
+        "label": "Shaxsiy ma'lumot",
+        "text": "Haqiqiy ism, maktab, telefon raqami, rasm va joylashuv so‘ralmaydi."
+      },
+      {
+        "label": "Terminal fayllari",
+        "text": "Faqat o‘z brauzeringizda turadi, serverga yuborilmaydi."
+      },
+      {
+        "label": "Asboblarga yozganingiz",
+        "text": "Hisob-kitob brauzeringizda bo‘ladi, hech qayerga yuborilmaydi."
+      },
+      {
+        "label": "Reklama va kuzatuv",
+        "text": "Reklama ham, statistika yig‘uvchi kod ham yo‘q. Yagona cookie hisobga kirganingizni eslab turadi."
+      }
+    ]
   }
 }

@@ -2,8 +2,10 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
+import type { ChallengeStats } from "@/lib/ctf/stats";
 import type {
   ChallengeHint,
+  ChallengeTakeaway,
   CtfCategory,
   CtfDifficulty,
   PublicChallengeDetail,
@@ -27,6 +29,17 @@ export function verifyFlagHash(
     return false;
   }
   return crypto.timingSafeEqual(actualBuf, expectedBuf);
+}
+
+function parseTakeaway(raw: unknown): ChallengeTakeaway | null {
+  if (!raw || typeof raw !== "object") return null;
+  const data = raw as Record<string, unknown>;
+  const takeaway = {
+    what: String(data.what ?? "").trim(),
+    life: String(data.life ?? "").trim(),
+    defend: String(data.defend ?? "").trim(),
+  };
+  return takeaway.what && takeaway.life && takeaway.defend ? takeaway : null;
 }
 
 export function getAllServerChallenges(): ServerChallenge[] {
@@ -79,6 +92,7 @@ export function getAllServerChallenges(): ServerChallenge[] {
         flagSha256: String(data.flag_sha256 ?? ""),
         hints,
         files,
+        takeaway: parseTakeaway(data.takeaway),
       });
     }
   }
@@ -124,6 +138,7 @@ export function toPublicChallengeDetail(
   challenge: ServerChallenge,
   unlockedHintIds: Set<string>,
   solvedInfo: { solved: boolean; pointsAwarded: number | null },
+  stats: ChallengeStats | null = null,
 ): PublicChallengeDetail {
   return {
     slug: challenge.slug,
@@ -135,6 +150,9 @@ export function toPublicChallengeDetail(
     files: challenge.files,
     solved: solvedInfo.solved,
     pointsAwarded: solvedInfo.pointsAwarded,
+    solvesCount: stats ? (stats[challenge.slug]?.solvesCount ?? 0) : null,
+    firstSolver: stats?.[challenge.slug]?.firstSolver ?? null,
+    takeaway: solvedInfo.solved ? challenge.takeaway : null,
     hints: challenge.hints.map((hint) => {
       const unlocked = unlockedHintIds.has(hint.id);
       return {

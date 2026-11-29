@@ -55,20 +55,17 @@ export async function POST(request: Request) {
       if (row.status === "rate_limited") {
         return NextResponse.json({ status: "rate_limited" }, { status: 429 });
       }
+      const solved = row.status === "correct" || row.status === "already_solved";
       return NextResponse.json({
         status: row.status,
         pointsAwarded: row.points_awarded ?? 0,
         saved: true,
+        takeaway: solved ? challenge.takeaway : null,
       });
     }
 
-    // Fallback when 003_ctf.sql has not been run yet in Supabase
-    const ok = verifyFlagHash(flag, challenge.flagSha256);
-    return NextResponse.json({
-      status: ok ? "correct" : "wrong",
-      pointsAwarded: ok ? challenge.points : 0,
-      saved: false,
-    });
+    // The database did not answer: never claim points that were not saved.
+    return NextResponse.json({ status: "error" }, { status: 503 });
   }
 
   // Guest mode: verify on server only, never save
@@ -78,5 +75,6 @@ export async function POST(request: Request) {
     pointsAwarded: isCorrect ? challenge.points : 0,
     saved: false,
     guest: true,
+    takeaway: isCorrect ? challenge.takeaway : null,
   });
 }

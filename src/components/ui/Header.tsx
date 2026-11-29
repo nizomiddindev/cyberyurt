@@ -78,7 +78,9 @@ function NavList({
             onClick={onNavigate}
             className={navLinkClasses(variant, active)}
           >
-            <span className={active ? "text-accent" : undefined}>{item.icon}</span>
+            {variant === "mobile" ? (
+              <span className={active ? "text-accent" : undefined}>{item.icon}</span>
+            ) : null}
             <span>{item.label}</span>
           </Link>
         );

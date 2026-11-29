@@ -1,0 +1,215 @@
+# "Qopqon" o‘yini vaziyatlari: xabar xavflimi yoki xavfsizmi?
+#
+# Har bir vaziyat:
+#   id       — noyob nom
+#   kind     — sms | chat | email | site   (qanday ko‘rinishda chizilishi)
+#   verdict  — xavfli | xavfsiz
+#   context  — vaziyat (bitta gap)
+#   from     — kim yuborgan (ekranda ko‘rinadigan nom)
+#   address  — email manzili yoki sayt manzili (email va site uchun)
+#   subject  — xat mavzusi (faqat email)
+#   body     — xabar bo‘laklari. "clue" bo‘lsa, o‘sha bo‘lak belgilanadi va izohi chiqadi.
+#              address ham belgi bo‘lishi mumkin: addressClue
+#   explain  — javobdan keyingi xulosa
+#
+# Hamma nom va manzillar o‘ylab topilgan (.example — hech qachon haqiqiy sayt bo‘lmaydi).
+
+- id: karta-bloklandi
+  kind: sms
+  verdict: xavfli
+  context: Dars paytida telefoningizga SMS keldi.
+  from: "+998 00 000 14 77"
+  fromClue: Bank oddiy telefon raqamidan emas, o‘z nomi bilan yozadi.
+  body:
+    - text: "Yulduz Bank: kartangiz "
+    - text: "15 daqiqadan keyin bloklanadi"
+      clue: Shoshirish. O‘ylashga vaqt qoldirmaslik uchun qo‘rqitishadi.
+    - text: ". To‘xtatish uchun "
+    - text: "yulduzbank-tasdiq.example"
+      clue: Bankning o‘z manzili emas. Nomga “-tasdiq” qo‘shilgan, bu butunlay boshqa sayt.
+    - text: " saytida "
+    - text: "karta raqami va SMS kodni kiriting"
+      clue: Karta raqami bilan SMS kodni bilgan odam pulni olib qo‘yadi. Bank buni so‘ramaydi.
+    - text: "."
+  explain: Qo‘rqitish, shoshirish va karta ma'lumotini so‘rash birga kelsa, bu deyarli doim fishing. Bankni o‘zingiz bilgan raqam orqali tekshiring.
+
+- id: ovoz-bering
+  kind: chat
+  verdict: xavfli
+  context: Sinfdoshingiz Telegramdan yozdi. Odatda u bunday yozmaydi.
+  from: Jasur (sinfdosh)
+  body:
+    - text: "Salom! Jiyanim rasm tanlovida qatnashyapti, "
+    - text: "ovoz berib yubor, 10 soniya ketadi"
+      clue: Arzimas iltimos shubha uyg‘otmaydi. Aynan shuning uchun shunday yozishadi.
+    - text: ": "
+    - text: "ovoz-ber.example/jiyan"
+      clue: Notanish sayt. Do‘stingiz yozgan bo‘lsa ham, akkaunti o‘g‘irlangan bo‘lishi mumkin.
+    - text: ". Kirish uchun "
+    - text: "telefon raqaming va Telegramdan kelgan kodni yoz"
+      clue: Bu kod akkauntingizning kaliti. Uni yozsangiz, akkaunt boshqaga o‘tadi.
+  explain: Do‘stingizning akkaunti o‘g‘irlangan bo‘lishi mumkin. Unga qo‘ng‘iroq qilib so‘rang. Telegram kodini hech kimga, hech qaysi saytga bermang.
+
+- id: kirish-kodi
+  kind: sms
+  verdict: xavfsiz
+  context: Hozirgina bank ilovasiga o‘zingiz kirayotgan edingiz.
+  from: YulduzBank
+  fromClue: Bank nomi bilan kelgan va siz aynan shu kodni kutayotgan edingiz.
+  body:
+    - text: "Kirish kodi: 482 913. "
+    - text: "Kodni hech kimga aytmang, bank xodimiga ham."
+      clue: Kod so‘ralmayapti, aksincha sir saqlash so‘ralyapti.
+    - text: " Agar siz kirmayotgan bo‘lsangiz, kodni kiritmang."
+  explain: Kodni o‘zingiz so‘ragansiz, xabarda havola ham, iltimos ham yo‘q. Agar kodni so‘ramaganingizda kelsa, demak kimdir parolingizni biladi va uni almashtirish kerak.
+
+- id: posilka
+  kind: email
+  verdict: xavfli
+  context: Hech narsa buyurtma qilmagansiz.
+  from: TezPost yetkazib berish
+  address: tezpost@xabar-markazi.example
+  addressClue: Nom “TezPost”, lekin manzil boshqa saytniki. Nomni istalgancha yozish mumkin, manzilga qarang.
+  subject: Posilkangiz ushlab qolindi!!!
+  subjectClue: Undov belgilari va qo‘rqituvchi mavzu diqqatni tortish uchun.
+  body:
+    - text: "Hurmatli mijoz, posilkangiz omborda qoldi. Yetkazish uchun "
+    - text: "4 900 so‘m to‘lang"
+      clue: Summa ataylab kichik. Maqsad 4 900 so‘m emas, karta ma'lumotingiz.
+    - text: ". Batafsil ilovadagi faylda: "
+    - text: "kvitansiya.pdf.exe"
+      clue: Oxiri .exe, bu hujjat emas, dastur.
+  explain: Kutmagan posilka, boshqa manzil va .exe fayl. Buyurtma bo‘lsa, uni rasmiy ilovadan tekshiring, xatdagi faylni ochmang.
+
+- id: buyurtma-yolda
+  kind: email
+  verdict: xavfsiz
+  context: Ikki kun oldin TezPost ilovasidan kitob buyurtma qilgansiz.
+  from: TezPost
+  address: xabar@tezpost.example
+  addressClue: Manzil tezpost.example, ya'ni kompaniyaning o‘z sayti.
+  subject: 4821-buyurtma yo‘lga chiqdi
+  body:
+    - text: "Salom! "
+    - text: "4821-buyurtmangiz"
+      clue: Sizning haqiqiy buyurtma raqamingiz yozilgan.
+    - text: " bugun yo‘lga chiqdi. Qayerdaligini "
+    - text: "ilovani ochib"
+      clue: Havola bosish so‘ralmayapti, ilovani o‘zingiz ochasiz.
+    - text: " ko‘rishingiz mumkin. Kuryer sizdan kod yoki karta so‘ramaydi."
+  explain: Kutilgan xabar, to‘g‘ri manzil, hech qanday ma'lumot so‘ralmagan. Shubha bo‘lsa ham ilovadan tekshirish eng xavfsiz yo‘l.
+
+- id: bepul-olmos
+  kind: site
+  verdict: xavfli
+  context: Videodagi izohdan o‘yin uchun bepul olmos beradigan saytga o‘tdingiz.
+  from: Bepul olmoslar
+  address: https://olmos-sovga.example/login
+  addressClue: Bu o‘yinning sayti emas. Qulf belgisi (https) sayt halol degani emas.
+  body:
+    - text: "Faqat bugun 5 000 olmos bepul!"
+      clue: Juda zo‘r taklif va muddat. Bepul narsa uchun nega parol kerak?
+    - text: " Olish uchun o‘yin akkauntingiz bilan kiring. "
+    - text: "Login va parolni kiriting"
+      clue: Parol shu saytga ketadi. Keyin akkauntingizga o‘zlari kirishadi.
+    - text: ". Qolgan joy: 3 ta"
+      clue: Soxta hisoblagich. Shoshirish uchun.
+  explain: O‘yin paroli faqat o‘yinning o‘z ilovasida kiritiladi. Boshqa saytdagi “bepul” sovg‘alar akkaunt o‘g‘irlashning eng keng tarqalgan usuli.
+
+- id: bank-xodimi
+  kind: chat
+  verdict: xavfli
+  context: Messenjerda notanish odam yozdi, rasmida bank logotipi.
+  from: Yulduz Bank xavfsizlik bo‘limi
+  fromClue: Nom va rasmni istagan odam qo‘ya oladi. Bank messenjerda bunday yozmaydi.
+  body:
+    - text: "Assalomu alaykum. Hisobingizdan "
+    - text: "hozir 2 000 000 so‘m yechilmoqda"
+      clue: Vahima. Qo‘rqqan odam tekshirmasdan javob beradi.
+    - text: ". To‘xtatishimiz uchun telefoningizga kelgan "
+    - text: "6 xonali kodni yozib yuboring"
+      clue: Aynan shu kod bilan pul yechiladi. Kodni bergan odam o‘g‘riga yordam beradi.
+    - text: ". "
+    - text: "Hech kimga aytmang"
+      clue: Maslahatlashmasligingiz uchun. Halol odam buni so‘ramaydi.
+  explain: Bank xodimi hech qachon SMS kodni so‘ramaydi. Yozishmani to‘xtating, ota-onangizga ayting va bankka karta orqasidagi raqam bilan qo‘ng‘iroq qiling.
+
+- id: baholar-fayli
+  kind: email
+  verdict: xavfli
+  context: Maktab pochtasiga o‘xshagan manzildan xat keldi.
+  from: Maktab ma'muriyati
+  address: maktab.mamuriyat@tezkor-pochta.example
+  addressClue: Oddiy pochta xizmati. Maktabning o‘z manzili emas.
+  subject: Chorak baholaringiz
+  body:
+    - text: "Chorak baholari ilovada: "
+    - text: "baholar.xlsm"
+      clue: Oxiridagi “m” harfi faylda makros, ya'ni kichik dastur borligini bildiradi.
+    - text: ". Ochilganda "
+    - text: "“Makroslarni yoqish” tugmasini bosing"
+      clue: Shu tugma zararli dasturni ishga tushiradi. Baholar jadvaliga makros kerak emas.
+    - text: "."
+  explain: Qiziqtiradigan mavzu, begona manzil va makrosni yoqish talabi. Baholarni elektron kundalikdan ko‘ring.
+
+- id: togarak
+  kind: email
+  verdict: xavfsiz
+  context: Siz kod to‘garagiga yozilgansiz, mashg‘ulot har shanba.
+  from: Kod to‘garagi
+  address: kod@togarak.example
+  addressClue: Avvalgi xatlar ham shu manzildan kelgan.
+  subject: Shanba mashg‘uloti 16:00 da
+  body:
+    - text: "Salom! Shanba kuni mashg‘ulot "
+    - text: "16:00 da, 204-xonada"
+      clue: Oddiy ma'lumot. Hech narsa so‘ralmayapti.
+    - text: ". Noutbukingizni olib keling. Kelolmasangiz, guruhda yozib qo‘ying."
+  explain: Havola ham, fayl ham, parol so‘rash ham yo‘q. Har bir xatdan qo‘rqish shart emas, belgilarga qarash kifoya.
+
+- id: yulduzbank-sayti
+  kind: site
+  verdict: xavfli
+  context: Qidiruvdagi reklama orqali bank saytiga kirdingiz.
+  from: Yulduz Bank — shaxsiy kabinet
+  address: https://yu1duzbank.example/kirish
+  addressClue: Diqqat bilan o‘qing, “l” o‘rnida “1” raqami turibdi.
+  body:
+    - text: "Shaxsiy kabinetga xush kelibsiz. "
+    - text: "Karta raqami, muddati va PIN kodni kiriting"
+      clue: Kabinetga kirish uchun PIN kod kerak emas. U faqat bankomatda ishlatiladi.
+    - text: ". Ulanish himoyalangan."
+      clue: Qulf belgisi faqat aloqa shifrlanganini bildiradi. Soxta saytda ham bo‘ladi.
+  explain: Bitta belgi almashtirilgan manzil ko‘zga tashlanmaydi. Bank saytini reklamadan emas, o‘zingiz saqlagan manzildan oching.
+
+- id: parol-ozgardi
+  kind: email
+  verdict: xavfsiz
+  context: Besh daqiqa oldin o‘zingiz o‘quv platformasidagi parolni almashtirdingiz.
+  from: O‘quv platformasi
+  address: xavfsizlik@oquv.example
+  addressClue: Platformaning o‘z manzili.
+  subject: Parolingiz o‘zgartirildi
+  body:
+    - text: "Parolingiz "
+    - text: "bugun 14:05 da"
+      clue: Vaqti siz almashtirgan vaqtga mos keladi.
+    - text: " o‘zgartirildi. Agar bu siz bo‘lmasangiz, "
+    - text: "saytni o‘zingiz ochib, parolni tiklang"
+      clue: Havola berilmagan, saytga o‘zingiz kirasiz.
+    - text: "."
+  explain: Harakatni o‘zingiz qilgansiz va xatda bosish kerak bo‘lgan havola yo‘q. Siz almashtirmagan bo‘lsangiz, darhol tekshirish kerak edi.
+
+- id: wifi-qr
+  kind: site
+  verdict: xavfli
+  context: Kafedagi devorda “Bepul Wi-Fi” QR kodi bor ekan, skanerladingiz.
+  from: Bepul Wi-Fi ulanishi
+  address: http://wifi-ulanish.example/telegram
+  addressClue: Manzilda https ham yo‘q, kafe nomi ham yo‘q. QR kodni istagan odam yopishtirishi mumkin.
+  body:
+    - text: "Internetga ulanish uchun "
+    - text: "Telegram raqamingizni va kelgan kodni kiriting"
+      clue: Wi-Fi uchun Telegram kodi kerak emas. Bu kod akkauntni o‘g‘irlash uchun.
+    - text: ". Ulanish tezligi: 100 Mbit/s."
+  explain: QR kod ham havola, faqat ko‘zga ko‘rinmaydi. Skanerlagandan keyin ochiladigan manzilni o‘qing va Wi-Fi parolini kafe xodimidan so‘rang.

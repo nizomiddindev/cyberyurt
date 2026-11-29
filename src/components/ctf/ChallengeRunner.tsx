@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { FolderDown, Terminal as TerminalIcon } from "lucide-react";
+import { ArrowRight, FolderDown, Terminal as TerminalIcon } from "lucide-react";
 import {
   Badge,
   Button,
   Card,
   ChallengeFileLink,
+  DifficultyMeter,
   HintRow,
   Input,
   LessonSplitLayout,
@@ -15,11 +16,13 @@ import {
   PageTitle,
   ProseParagraph,
   Stack,
+  TakeawayCard,
   type NoticeTone,
 } from "@/components/ui";
 import { TerminalLoader } from "@/components/terminal/TerminalLoader";
 import type { TerminalSeedRequest } from "@/components/terminal/Terminal";
 import type {
+  ChallengeTakeaway,
   PublicChallengeDetail,
   PublicChallengeHint,
 } from "@/lib/ctf/types";
@@ -46,6 +49,8 @@ export interface ChallengeRunnerProps {
   username: string;
   userId: string | null;
   isGuest: boolean;
+  /** Next challenge the student has not solved yet. */
+  next: { slug: string; title: string } | null;
 }
 
 export function ChallengeRunner({
@@ -53,6 +58,7 @@ export function ChallengeRunner({
   username,
   userId,
   isGuest,
+  next,
 }: ChallengeRunnerProps) {
   const messages = getMessages();
   const t = messages.ctf;
@@ -61,7 +67,9 @@ export function ChallengeRunner({
   const [showTerminal, setShowTerminal] = useState(true);
   const [hints, setHints] = useState<PublicChallengeHint[]>(challenge.hints);
   const [unlockingHintId, setUnlockingHintId] = useState<string | null>(null);
+  const [hintError, setHintError] = useState<string | null>(null);
   const [solved, setSolved] = useState(challenge.solved);
+  const [takeaway, setTakeaway] = useState<ChallengeTakeaway | null>(challenge.takeaway);
   const [flagInput, setFlagInput] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -122,13 +130,17 @@ export function ChallengeRunner({
 
   async function handleUnlockHint(hintId: string) {
     setUnlockingHintId(hintId);
+    setHintError(null);
     try {
       const res = await fetch("/api/ctf/hint", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ slug: challenge.slug, hintId }),
       });
-      if (!res.ok) return;
+      if (!res.ok) {
+        setHintError(t.hintError);
+        return;
+      }
       const data = (await res.json()) as {
         hintId: string;
         text: string;
@@ -139,6 +151,8 @@ export function ChallengeRunner({
           h.id === data.hintId ? { ...h, unlocked: true, text: data.text } : h,
         ),
       );
+    } catch {
+      setHintError(t.hintError);
     } finally {
       setUnlockingHintId(null);
     }
@@ -163,7 +177,9 @@ export function ChallengeRunner({
       const data = (await res.json()) as {
         status?: string;
         pointsAwarded?: number;
+        takeaway?: ChallengeTakeaway | null;
       };
+      if (data.takeaway) setTakeaway(data.takeaway);
 
       if (res.status === 429 || data.status === "rate_limited") {
         setFeedbackTone("info");
@@ -172,7 +188,9 @@ export function ChallengeRunner({
         setSolved(true);
         const pts = data.pointsAwarded ?? challenge.points;
         setFeedbackTone("success");
-        setFeedback(`${t.statusCorrect} +${pts} ${t.statusCorrectPoints}`);
+        setFeedback(
+          isGuest ? t.statusCorrectGuest : `${t.statusCorrect} +${pts} ${t.statusCorrectPoints}`,
+        );
       } else if (data.status === "already_solved") {
         setSolved(true);
         setFeedbackTone("success");
@@ -211,11 +229,26 @@ export function ChallengeRunner({
 
       <Stack direction="row" gap="sm">
         <Badge>{challenge.category}</Badge>
-        <Badge>{t.difficulty[challenge.difficulty]}</Badge>
-        <Badge>
+        <DifficultyMeter
+          difficulty={challenge.difficulty}
+          label={t.difficulty[challenge.difficulty]}
+        />
+        <Badge tone="accent">
           {challenge.points} {t.pointsUnit}
         </Badge>
-        <Badge>{solved ? t.solved : t.unsolved}</Badge>
+        {solved ? <Badge tone="success">{t.solved}</Badge> : null}
+        {challenge.solvesCount !== null ? (
+          <Badge>
+            {challenge.solvesCount > 0
+              ? `${challenge.solvesCount} ${t.solvedBy}`
+              : t.solvedByNobody}
+          </Badge>
+        ) : null}
+        {challenge.firstSolver ? (
+          <Badge>
+            {t.firstSolver}: {challenge.firstSolver}
+          </Badge>
+        ) : null}
       </Stack>
 
       {isGuest ? <Notice>{t.guestNotSaved}</Notice> : null}
@@ -267,6 +300,7 @@ export function ChallengeRunner({
                 }}
               />
             ))}
+            {hintError ? <Notice tone="error">{hintError}</Notice> : null}
           </Stack>
         </Card>
       ) : null}
@@ -297,6 +331,28 @@ export function ChallengeRunner({
           </Stack>
         </form>
       </Card>
+
+      {solved && takeaway ? (
+        <TakeawayCard
+          title={t.takeawayTitle}
+          items={[
+            { label: t.takeawayWhat, text: takeaway.what },
+            { label: t.takeawayLife, text: takeaway.life },
+            { label: t.takeawayDefend, text: takeaway.defend },
+          ]}
+        />
+      ) : null}
+
+      {solved && next ? (
+        <Stack direction="row" gap="sm">
+          <LinkButton href={`/mashq/${next.slug}`} variant="primary">
+            <span>
+              {t.nextChallenge}: {next.title}
+            </span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </LinkButton>
+        </Stack>
+      ) : null}
     </Stack>
   );
 

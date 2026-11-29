@@ -15,7 +15,7 @@
   /* Text */
   --color-ink: #eef2ee;
   --color-ink-muted: #a4aea8;
-  --color-ink-subtle: #6f7a74;
+  --color-ink-subtle: #7f8a84;
 
   /* One accent: acid lime. Text on it is near-black. */
   --color-accent: #c6f432;
@@ -28,6 +28,8 @@
   --color-ok-soft: rgb(198 244 50 / 0.1);
   --color-bad: #ff5d5d;
   --color-bad-soft: rgb(255 93 93 / 0.1);
+  /* Only for "medium" difficulty (always next to a text label). */
+  --color-warn: #f5b83d;
 
   --font-display: var(--font-unbounded), var(--font-onest), system-ui, sans-serif;
 
@@ -206,7 +208,7 @@
 
   --color-ink: #171a15;
   --color-ink-muted: #4f564d;
-  --color-ink-subtle: #6b7269;
+  --color-ink-subtle: #646b62;
 
   --color-accent: #3b6e00;
   --color-accent-hover: #2f5900;
@@ -217,6 +219,7 @@
   --color-ok-soft: rgb(198 244 50 / 0.4);
   --color-bad: #c0392b;
   --color-bad-soft: rgb(192 57 43 / 0.08);
+  --color-warn: #a86700;
 
   background-color: var(--color-page);
   color: var(--color-ink);
@@ -238,7 +241,7 @@
   --color-line-strong: #34403b;
   --color-ink: #eef2ee;
   --color-ink-muted: #a4aea8;
-  --color-ink-subtle: #6f7a74;
+  --color-ink-subtle: #7f8a84;
   --color-accent: #c6f432;
   --color-accent-hover: #d6ff52;
   --color-accent-soft: rgb(198 244 50 / 0.1);
@@ -247,6 +250,7 @@
   --color-ok-soft: rgb(198 244 50 / 0.1);
   --color-bad: #ff5d5d;
   --color-bad-soft: rgb(255 93 93 / 0.1);
+  --color-warn: #f5b83d;
   color: var(--color-ink);
 }
 

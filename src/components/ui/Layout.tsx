@@ -90,3 +90,36 @@ export function Notice({
 export function Divider() {
   return <hr className="border-line" />;
 }
+
+/** Big gaps between the sections of the home page. */
+export function HomeStack({ children }: { children: ReactNode }) {
+  return <div className="flex flex-col gap-10 sm:gap-14">{children}</div>;
+}
+
+/** Centered column for things that are read or played one at a time. */
+export function ReadingColumn({ children }: { children: ReactNode }) {
+  return <div className="mx-auto w-full max-w-3xl">{children}</div>;
+}
+
+/** Two panels next to each other on wide screens, stacked on phones. */
+export function TwoColumns({
+  left,
+  right,
+  stretch = false,
+}: {
+  left: ReactNode;
+  right: ReactNode;
+  /** Same height for both panels. */
+  stretch?: boolean;
+}) {
+  return (
+    <div
+      className={`grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2 ${
+        stretch ? "items-stretch" : "items-start"
+      }`}
+    >
+      <div className="min-w-0">{left}</div>
+      <div className="min-w-0">{right}</div>
+    </div>
+  );
+}

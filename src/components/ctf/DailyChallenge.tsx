@@ -1,0 +1,30 @@
+import { DailyCard, MidnightCountdown } from "@/components/ui";
+import type { PublicChallengeSummary } from "@/lib/ctf/types";
+import { formatDay } from "@/lib/time/today";
+import { getMessages } from "@/locales";
+
+/** Today's challenge, the same for everyone. */
+export function DailyChallenge({
+  challenge,
+  today,
+}: {
+  challenge: PublicChallengeSummary;
+  today: string;
+}) {
+  const messages = getMessages();
+  const t = messages.home;
+
+  return (
+    <DailyCard
+      eyebrow={t.dailyTitle}
+      dateLabel={formatDay(today)}
+      title={challenge.title}
+      meta={`${challenge.category} · ${messages.ctf.difficulty[challenge.difficulty]} · ${challenge.points} ${messages.ctf.pointsUnit}`}
+      href={`/mashq/${challenge.slug}`}
+      actionLabel={t.dailySolve}
+      solvedLabel={t.dailySolved}
+      solved={challenge.solved}
+      countdown={<MidnightCountdown label={t.dailyNext} />}
+    />
+  );
+}

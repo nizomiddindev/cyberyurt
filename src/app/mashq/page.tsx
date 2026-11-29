@@ -1,14 +1,22 @@
 import { Suspense } from "react";
-import { Badge, Card, PageContainer, PageTitle, Stack } from "@/components/ui";
-import { ChallengeList } from "@/components/ctf/ChallengeList";
-import { getCurrentViewer } from "@/lib/auth/viewer";
-import { getAllServerChallenges } from "@/lib/ctf/loader";
-import { getUserCtfState } from "@/lib/ctf/progress";
 import {
-  CTF_CATEGORIES,
-  type CtfCategory,
-  type PublicChallengeSummary,
-} from "@/lib/ctf/types";
+  Badge,
+  Card,
+  PageContainer,
+  PageTitle,
+  PracticeProgress,
+  Stack,
+  TwoColumns,
+} from "@/components/ui";
+import { ChallengeList } from "@/components/ctf/ChallengeList";
+import { DailyChallenge } from "@/components/ctf/DailyChallenge";
+import { getCurrentViewer } from "@/lib/auth/viewer";
+import { getDailySlug } from "@/lib/ctf/daily";
+import { getUserCtfState } from "@/lib/ctf/progress";
+import { getChallengeStats } from "@/lib/ctf/stats";
+import { getChallengeSummaries } from "@/lib/ctf/summaries";
+import { CTF_CATEGORIES, type CtfCategory } from "@/lib/ctf/types";
+import { getToday } from "@/lib/time/today";
 import { getMessages } from "@/locales";
 
 function parseCategoryParam(
@@ -26,28 +34,39 @@ async function PracticeCatalog({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const [viewer, resolvedParams] = await Promise.all([
+  const [viewer, resolvedParams, today, stats] = await Promise.all([
     getCurrentViewer(),
     searchParams,
+    getToday(),
+    getChallengeStats(),
   ]);
-  const serverChallenges = getAllServerChallenges();
   const ctfState = await getUserCtfState(viewer.userId);
-  const initialCategory = parseCategoryParam(resolvedParams.kategoriya);
-
-  const summaries: PublicChallengeSummary[] = serverChallenges.map((c) => ({
-    slug: c.slug,
-    title: c.title,
-    category: c.category,
-    difficulty: c.difficulty,
-    points: c.points,
-    solved: Object.prototype.hasOwnProperty.call(ctfState.solves, c.slug),
-  }));
+  const challenges = getChallengeSummaries(ctfState.solves, stats);
+  const dailySlug = getDailySlug(
+    challenges.map((c) => c.slug),
+    today,
+  );
+  const daily = challenges.find((c) => c.slug === dailySlug);
 
   return (
-    <ChallengeList
-      challenges={summaries}
-      initialCategory={initialCategory}
-    />
+    <Stack gap="lg">
+      <TwoColumns
+        stretch
+        left={
+          <PracticeProgress
+            title={getMessages().ctf.progressTitle}
+            solved={challenges.filter((c) => c.solved).length}
+            total={challenges.length}
+          />
+        }
+        right={daily ? <DailyChallenge challenge={daily} today={today} /> : null}
+      />
+      <ChallengeList
+        challenges={challenges}
+        initialCategory={parseCategoryParam(resolvedParams.kategoriya)}
+        dailySlug={dailySlug}
+      />
+    </Stack>
   );
 }
 

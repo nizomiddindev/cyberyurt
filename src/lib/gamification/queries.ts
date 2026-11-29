@@ -6,6 +6,7 @@ import {
   computeCategoryStats,
   type BadgeId,
 } from "@/lib/gamification/xp";
+import { tashkentDay } from "@/lib/gamification/activity";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { validateUsername } from "@/lib/validation/username";
 
@@ -22,6 +23,8 @@ export interface PublicProfileData {
   level: number;
   xp: number;
   solvesCount: number;
+  /** Slugs of solved challenges (already public through get_public_profile_stats). */
+  solvedSlugs: string[];
   badges: BadgeId[];
   categoryStats: Record<CtfCategory, number>;
   createdAt: string;
@@ -91,6 +94,56 @@ export async function getLeaderboardClass(
   return mapLeaderboardRows(data);
 }
 
+export interface FriendsLeaderboard {
+  /** "unavailable" until supabase/migrations/009_friends.sql has been run. */
+  status: "ok" | "unavailable";
+  entries: LeaderboardEntry[];
+}
+
+/** Me + the students I follow (009_friends.sql). */
+export async function getLeaderboardFriends(limit = 100): Promise<FriendsLeaderboard> {
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) return { status: "unavailable", entries: [] };
+
+  const { data, error } = await supabase.rpc("get_leaderboard_friends", {
+    p_limit: limit,
+  });
+
+  if (error) return { status: "unavailable", entries: [] };
+  return { status: "ok", entries: mapLeaderboardRows(data) };
+}
+
+/** Does the signed-in student follow this username? null = friends not available. */
+export async function getIsFollowing(username: string): Promise<boolean | null> {
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc("is_following", { target_username: username });
+  return error ? null : Boolean(data);
+}
+
+/**
+ * Days (Tashkent) on which the student solved a challenge or finished a lesson
+ * task, one entry per thing done. Own rows only (RLS): never call it to show
+ * one student's activity to another.
+ */
+export async function getOwnActivityDays(userId: string | null): Promise<string[]> {
+  if (!userId) return [];
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) return [];
+
+  const [solves, lessons] = await Promise.all([
+    supabase.from("challenge_solves").select("solved_at").eq("user_id", userId),
+    supabase.from("lesson_progress").select("completed_at").eq("user_id", userId),
+  ]);
+
+  return [
+    ...(solves.data ?? []).map((row) => String(row.solved_at)),
+    ...(lessons.data ?? []).map((row) => String(row.completed_at)),
+  ]
+    .filter((iso) => !Number.isNaN(Date.parse(iso)))
+    .map((iso) => tashkentDay(iso));
+}
+
 export async function getPublicProfileData(
   rawUsername: string,
 ): Promise<PublicProfileData | null> {
@@ -123,6 +176,7 @@ export async function getPublicProfileData(
       level: Number(row.level ?? calculateLevel(xp)),
       xp,
       solvesCount: Number(row.solves_count ?? solvedSlugs.length),
+      solvedSlugs,
       badges: computeBadges(solvedSlugs, challenges),
       categoryStats: computeCategoryStats(solvedSlugs, challenges),
       createdAt: String(row.created_at ?? ""),
@@ -151,6 +205,7 @@ export async function getPublicProfileData(
       level: Number(row.level ?? calculateLevel(xp)),
       xp,
       solvesCount: 0,
+      solvedSlugs: [],
       badges: [],
       categoryStats: computeCategoryStats([], challenges),
       createdAt: String(row.created_at ?? ""),

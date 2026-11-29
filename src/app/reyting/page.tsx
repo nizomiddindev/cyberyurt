@@ -2,39 +2,69 @@ import { Suspense } from "react";
 import {
   Badge,
   Card,
-  LeaderboardTable,
+  LinkButton,
+  Notice,
   PageContainer,
   PageTitle,
   Stack,
   Tabs,
 } from "@/components/ui";
+import { LeaderboardBoard } from "@/components/gamification/LeaderboardBoard";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import {
+  getLeaderboardFriends,
   getLeaderboardOverall,
   getLeaderboardWeekly,
 } from "@/lib/gamification/queries";
+import { toLeaderboardRows } from "@/lib/gamification/view";
 import { getMessages } from "@/locales";
 
-async function LeaderboardContent() {
+const LIMIT = 100;
+
+/** Students I follow. Needs an account; polite message until 009_friends.sql is run. */
+async function FriendsTab({ selfUsername }: { selfUsername?: string }) {
   const messages = getMessages();
   const t = messages.leaderboard;
+
+  if (!selfUsername) {
+    return (
+      <Stack gap="md">
+        <Notice>{t.friendsLogin}</Notice>
+        <Stack direction="row" gap="sm">
+          <LinkButton href="/kirish" variant="primary">
+            {messages.nav.login}
+          </LinkButton>
+        </Stack>
+      </Stack>
+    );
+  }
+
+  const friends = await getLeaderboardFriends(LIMIT);
+  if (friends.status === "unavailable") {
+    return <Notice>{t.friendsUnavailable}</Notice>;
+  }
+
+  return (
+    <Stack gap="md">
+      {friends.entries.length <= 1 ? <Notice>{t.friendsEmpty}</Notice> : null}
+      <LeaderboardBoard
+        rows={toLeaderboardRows(friends.entries)}
+        selfUsername={selfUsername}
+      />
+    </Stack>
+  );
+}
+
+async function LeaderboardContent() {
+  const t = getMessages().leaderboard;
   const viewer = await getCurrentViewer();
+  const selfUsername =
+    viewer.isGuest || viewer.needsProfileSetup ? undefined : viewer.username;
 
-  // "Sinfim" (class) tab removed for the pilot: no classes yet (see DECISIONS.md).
   const [overall, weekly] = await Promise.all([
-    getLeaderboardOverall(50),
-    getLeaderboardWeekly(50),
+    getLeaderboardOverall(LIMIT),
+    getLeaderboardWeekly(LIMIT),
   ]);
-
-  const tableLabels = {
-    currentUsername: viewer.isGuest ? undefined : viewer.username,
-    rankLabel: t.colRank,
-    userLabel: t.colUser,
-    levelLabel: t.colLevel,
-    xpLabel: t.colXp,
-    solvesLabel: t.colSolves,
-    emptyLabel: t.empty,
-  };
 
   return (
     <Tabs
@@ -43,12 +73,21 @@ async function LeaderboardContent() {
         {
           id: "umumiy",
           label: t.tabOverall,
-          content: <LeaderboardTable entries={overall} {...tableLabels} />,
+          content: (
+            <LeaderboardBoard rows={toLeaderboardRows(overall)} selfUsername={selfUsername} />
+          ),
         },
         {
           id: "haftalik",
           label: t.tabWeekly,
-          content: <LeaderboardTable entries={weekly} {...tableLabels} />,
+          content: (
+            <LeaderboardBoard rows={toLeaderboardRows(weekly)} selfUsername={selfUsername} />
+          ),
+        },
+        {
+          id: "dostlar",
+          label: t.tabFriends,
+          content: <FriendsTab selfUsername={selfUsername} />,
         },
       ]}
     />

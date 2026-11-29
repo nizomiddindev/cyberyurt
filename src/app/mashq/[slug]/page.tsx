@@ -8,7 +8,9 @@ import {
   getServerChallengeBySlug,
   toPublicChallengeDetail,
 } from "@/lib/ctf/loader";
+import { getNextChallenge } from "@/lib/ctf/next";
 import { getUserCtfState } from "@/lib/ctf/progress";
+import { getChallengeStats } from "@/lib/ctf/stats";
 import { getMessages } from "@/locales";
 
 export function generateStaticParams() {
@@ -27,7 +29,10 @@ async function ChallengeView({
   }
 
   const viewer = await getCurrentViewer();
-  const ctfState = await getUserCtfState(viewer.userId);
+  const [ctfState, stats] = await Promise.all([
+    getUserCtfState(viewer.userId),
+    getChallengeStats(),
+  ]);
   const unlockedHints = new Set(ctfState.unlockedHints[challenge.slug] ?? []);
   const solved = Object.prototype.hasOwnProperty.call(
     ctfState.solves,
@@ -35,10 +40,17 @@ async function ChallengeView({
   );
   const pointsAwarded = solved ? ctfState.solves[challenge.slug] : null;
 
-  const publicChallenge = toPublicChallengeDetail(challenge, unlockedHints, {
-    solved,
-    pointsAwarded,
-  });
+  const publicChallenge = toPublicChallengeDetail(
+    challenge,
+    unlockedHints,
+    { solved, pointsAwarded },
+    stats,
+  );
+  const next = getNextChallenge(
+    getAllServerChallenges(),
+    challenge.slug,
+    new Set(Object.keys(ctfState.solves)),
+  );
 
   return (
     <ChallengeRunner
@@ -46,6 +58,7 @@ async function ChallengeView({
       username={viewer.username}
       userId={viewer.userId}
       isGuest={viewer.isGuest}
+      next={next}
     />
   );
 }

@@ -1,10 +1,11 @@
 import {
   BookOpen,
   BookText,
+  Fish,
   Flag,
-  Home,
   Terminal as TerminalIcon,
   Trophy,
+  Wrench,
 } from "lucide-react";
 import { Badge, Header, LinkButton, Stack } from "@/components/ui";
 import { LogoutButton } from "@/components/auth/LogoutButton";
@@ -16,11 +17,6 @@ function getNavItems() {
   const messages = getMessages();
   return [
     {
-      href: "/",
-      label: messages.nav.home,
-      icon: <Home size={16} aria-hidden="true" />,
-    },
-    {
       href: "/darslar",
       label: messages.nav.lessons,
       icon: <BookOpen size={16} aria-hidden="true" />,
@@ -29,6 +25,16 @@ function getNavItems() {
       href: "/mashq",
       label: messages.nav.practice,
       icon: <Flag size={16} aria-hidden="true" />,
+    },
+    {
+      href: "/qopqon",
+      label: messages.nav.qopqon,
+      icon: <Fish size={16} aria-hidden="true" />,
+    },
+    {
+      href: "/asboblar",
+      label: messages.nav.tools,
+      icon: <Wrench size={16} aria-hidden="true" />,
     },
     {
       href: "/reyting",
