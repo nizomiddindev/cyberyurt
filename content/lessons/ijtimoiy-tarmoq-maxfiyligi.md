@@ -61,11 +61,11 @@ Ochiq profil shisha devorli xonaga o‘xshaydi. Har bir joylagan rasm va yozuvni
 :::
 
 :::question
-prompt: Begona odam ochiq profil va rasmlardan sizning maktabingiz hamda yoshingizni bilib olishi qanday usulga misol?
+prompt: Begona odam profil va rasmlaringizdan maktabingiz hamda yoshingizni bilib olishi qanday usulga misol?
 options:
-  - Telefon xotirasini masofadan o‘chirish
+  - Telefon xotirasini masofadan butunlay o‘chirish
   - Ochiq manbalardan ma'lumot yig‘ish (OSINT)
-  - Parolni brute-force bilan topish
+  - Hisob parolini brute-force dasturi bilan topish
 answer: Ochiq manbalardan ma'lumot yig‘ish (OSINT)
 explanation: Bu yerda na telefon xotirasi o‘chirilgan, na parol taxmin qilingan. Begona odam faqat hammaga ko‘rinib turgan ochiq ma'lumotlarni (OSINT) birlashtirib foydalangan.
 :::
@@ -166,8 +166,8 @@ Bir marta internetga tushgan rasmni butunlay o‘chirib tashlash qiyin, chunki k
 prompt: Quyidagi rasmlardan qaysi birini ochiq ijtimoiy tarmoqqa joylash eng xavfli?
 options:
   - Parkda tushirilgan oddiy daraxt va osmon manzarasi
-  - Maktab guvohnomasi va bank kartasi ko‘rinib turgan surat
+  - Maktab guvohnomasi va karta ko‘ringan surat
   - O‘zingiz chizgan mavhum geometrik naqsh surati
-answer: Maktab guvohnomasi va bank kartasi ko‘rinib turgan surat
+answer: Maktab guvohnomasi va karta ko‘ringan surat
 explanation: Oddiy tabiat manzarasi yoki mavhum rasm shaxsiy ma'lumot bermaydi. Guvohnoma va bank kartasidagi raqamlar esa firibgarlik va hisob o‘g‘irlash uchun ishlatilishi mumkin.
 :::

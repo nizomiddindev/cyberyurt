@@ -50,7 +50,7 @@ Har bir buyruq [[standart-oqim]] orqali ishlaydi: kirish ma'lumotini oladi va na
 :::question
 prompt: "Terminalda > va >> belgilari o‘rtasidagi asosiy farq nima?"
 options:
-  - Ikkalasi ham faylni butunlay o‘chirib tashlaydi
+  - Ikkalasi ham fayldagi eski matnni butunlay o‘chiradi
   - "> faylni yangidan yozadi, >> esa oxiriga qo‘shadi"
   - ">> faqat rasmlarni yozish uchun ishlatiladi"
 answer: "> faylni yangidan yozadi, >> esa oxiriga qo‘shadi"

@@ -112,8 +112,8 @@ Fayl nomining eng oxirgi nuqtasidan keyingi harflarga qarang. Agar `.pdf.exe` yo
 prompt: '"imtihon.pdf.exe" fayli aslida qanday fayl?'
 options:
   - Oddiy PDF hujjat
-  - Ishga tushadigan dastur (.exe)
-  - Rasm fayli
-answer: Ishga tushadigan dastur (.exe)
+  - Ishga tushadigan dastur
+  - Rasm yoki musiqa fayli
+answer: Ishga tushadigan dastur
 explanation: Tizim fayl nomidagi birinchi nuqtani (.pdf) emas, faqat eng oxirgi nuqtadan keyingi kengaytmani (.exe) hisobga oladi. Hujumchilar foydalanuvchini chalg‘itish uchun nomga ".pdf" qo‘shib qo‘yishadi.
 :::

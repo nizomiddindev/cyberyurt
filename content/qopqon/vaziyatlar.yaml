@@ -404,7 +404,7 @@
     - text: " kirildi. "
     - text: "Agar bu siz bo‘lsangiz, hech narsa qilishingiz shart emas."
       clue: Bosish uchun havola yoki parol kiritish talabi yo‘q.
-  explain: O‘zingiz bajarib turgan kirish haqidagi oddiy ogohlantirish. Agar o‘sha vaqtda siz kirmagan bo‘lsangiz, saytga o‘zingiz kirib parolni yangilaysiz.
+  explain: O‘zingiz hozirgina qilgan kirish haqidagi oddiy ogohlantirish. Agar o‘sha vaqtda siz kirmagan bo‘lsangiz, saytga o‘zingiz kirib parolni yangilaysiz.
 
 - id: sinfdosh-uy-vazifa
   kind: chat
@@ -416,7 +416,7 @@
     - text: "Salom! "
     - text: "Ertaga geometriyadan 45-betdagi 3 va 4-masalalar edi, to‘g‘rimi?"
       clue: Oddiy dars haqidagi savol, shoshirish yoki vahima yo‘q.
-    - text: " Daftarimda yozmay qolibman."
+    - text: " Daftarimga yozmay qolibman."
       clue: Havola, fayl, pul yoki kod so‘ralmayapti.
   explain: Tanish sinfdoshdan kelgan oddiy savol. Hech qanday xavf belgisi yo‘q.
 

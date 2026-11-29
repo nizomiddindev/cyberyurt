@@ -85,8 +85,8 @@ prompt: Yangiliklar saytida «Brauzeringiz eskirgan, yangila.exe faylini yuklang
 options:
   - Faylni darhol yuklab olib, ishga tushirasiz
   - Havolani do‘stlaringizga yuborib, ularga ham yangilatirasiz
-  - Oynani yopib, yangilanishni brauzer sozlamasidan tekshirasiz
-answer: Oynani yopib, yangilanishni brauzer sozlamasidan tekshirasiz
+  - Oynani yopib, rasmiy sozlamadan tekshirasiz
+answer: Oynani yopib, rasmiy sozlamadan tekshirasiz
 explanation: Begona saytdan .exe fayl yuklash qurilmaga zararli dastur olib kiradi, uni tarqatish esa do‘stlaringizni ham xavfga qo‘yadi. Yangilanish faqat brauzerning o‘z sozlamasidan tekshiriladi.
 :::
 
@@ -151,8 +151,8 @@ Bitta ryukzakning ikki cho‘ntagiga nusxa solish xavfsiz emas, chunki ryukzak y
 prompt: Quyidagilardan qaysi biri maktab loyihasi uchun haqiqiy zaxira nusxa hisoblanadi?
 options:
   - Faylni o‘sha noutbukning Ish stoli papkasiga qayta nusxalash
-  - Faylni tashqi fleshkaga ko‘chirib, fleshkani chiqarib saqlash
+  - Faylni tashqi fleshkaga ko‘chirib, uzib saqlash
   - Fayl nomini loyiha_muhim.pptx deb o‘zgartirib qo‘yish
-answer: Faylni tashqi fleshkaga ko‘chirib, fleshkani chiqarib saqlash
+answer: Faylni tashqi fleshkaga ko‘chirib, uzib saqlash
 explanation: O‘sha diskdagi boshqa papkaga ko‘chirish yoki nomini o‘zgartirish disk buzilganda yordam bermaydi. Haqiqiy zaxira alohida va uzilgan tashuvchida saqlanadi.
 :::

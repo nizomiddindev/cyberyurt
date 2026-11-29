@@ -145,9 +145,9 @@ Faylning nomi esingizda bo‘lsa `find` yozing. Fayl ichidagi biror so‘z esing
 :::question
 prompt: O‘nlab papkalar ichidagi qaysi faylda XATO so‘zi yozilganini topish uchun qaysi buyruq mos keladi?
 options:
-  - touch XATO
+  - find . -name XATO
   - grep -r XATO .
-  - pwd -a
+  - ls -a XATO
 answer: grep -r XATO .
-explanation: touch faqat bo‘sh fayl yaratadi, pwd esa joriy katalog manzilini ko‘rsatadi. Barcha pastki papkalardagi fayllar ichidan matn qidiradigan buyruq — grep -r.
+explanation: find . -name XATO fayl ichidagi matnni emas, faqat XATO nomli faylni izlaydi, ls -a esa papkadagi fayllar ro‘yxatini ko‘rsatadi. Barcha pastki papkalardagi fayllar ichidan matn qidiradigan buyruq — grep -r.
 :::
