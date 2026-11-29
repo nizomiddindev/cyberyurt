@@ -1,0 +1,14 @@
+slug: subdomen-xaritasi
+title: Subdomen xaritasi
+category: OSINT
+difficulty: medium
+points: 200
+description: "darslik.example domening ochiq WHOIS, sertifikat va subdomen yozuvlari bir-biriga bog‘langan. Texnik administrator identifikatori orqali tegishli subdomenni toping va uning Atbash tokenini oching."
+flag_sha256: 1d9aebf9af3e7c3db57ce3a575fdd61c1b40a85beecf925714b4c19d05cf75f6
+hints:
+  - id: h1
+    cost: 25
+    text: "Avval whois.txt dan Tech-ID ni toping, so‘ng uni cert_log.txt da qidirib subdomen nomini aniqlang."
+  - id: h2
+    cost: 45
+    text: "grep '^staging-409\\.darslik\\.example' subdomenlar.txt | cut -d '|' -f 3 | tr A-Za-z ZYXWVUTSRQPONMLKJIHGFEDCBAzyxwvutsrqponmlkjihgfedcba"

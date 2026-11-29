@@ -1,0 +1,4 @@
+Jurnal tahlili ko‘rsatmasi (srv.example)
+Kerakli satr raqamlari: 14, 37, 52, 79, 93
+Har bir satrdagi DATA= qiymatidan #NOISE# yozuvini olib tashlang,
+bo‘laklarni ketma-ket ulang va oxirida teskari (rev) o‘qing.

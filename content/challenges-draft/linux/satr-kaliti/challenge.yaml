@@ -1,0 +1,14 @@
+slug: satr-kaliti
+title: Satr kaliti
+category: Linux
+difficulty: medium
+points: 250
+description: "jurnal.txt ichida 100 ta satr bor, lekin haqiqiy xabar faqat ko‘rsatma.txt da aytilgan 5 ta satrda bo‘lib-bo‘lib yashirilgan. nl va sed orqali o‘sha satrlarni ajrating, shovqin teglarini tozalang va natijani teskari o‘qing."
+flag_sha256: e624cc1593600b67728d8fffb01c88cc5a540742cb8fbb710da8c399ac9b6ea1
+hints:
+  - id: h1
+    cost: 30
+    text: "cat korsatma.txt da 14, 37, 52, 79 va 93-satrlar hamda #NOISE# shovqini haqida yozilgan."
+  - id: h2
+    cost: 50
+    text: "sed -n -e 14p -e 37p -e 52p -e 79p -e 93p jurnal.txt | sed \"s/.*DATA=//\" | sed \"s/#NOISE#//g\" | tr -d '\\n' | rev"

@@ -1,0 +1,14 @@
+slug: parol-xesh
+title: Parol xesh
+category: Tarmoq
+difficulty: hard
+points: 350
+description: "Eski login arxivida administrator parolining MD5 xeshi qolib ketgan. Oltita nomzod parol faylini md5sum bilan tekshirib haqiqiy parolni toping va sessiyalar.tsv dan mos kalitni oching."
+flag_sha256: cbc0014096b0537a949847b5e322911b95dd71d44273283e4f8d2f3813687d77
+hints:
+  - id: h1
+    cost: 45
+    text: "cat auth_dump.txt da TARGET_MD5 bor; md5sum soz_1.txt ... soz_6.txt orqali mos keladigan faylni toping."
+  - id: h2
+    cost: 70
+    text: "soz_3.txt (toshkent2026) mos keladi; grep '^toshkent2026:' sessiyalar.tsv | cut -d : -f 2 | rev | tr A-Za-z N-ZA-Mn-za-m"

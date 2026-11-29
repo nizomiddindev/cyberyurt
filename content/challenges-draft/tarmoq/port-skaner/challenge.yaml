@@ -1,0 +1,14 @@
+slug: port-skaner
+title: Port skaner
+category: Tarmoq
+difficulty: easy
+points: 150
+description: "firewall.log faylida tarmoqqa ko‘plab SYN so‘rov yuborgan port skaneri qayd etilgan. Eng faol skaner IP manzilini topib, uning 8443-portga yuborgan teskari izohini o‘qing."
+flag_sha256: 56a1d2b46f4881ae113c48895bc066b3b1187f4c0cfec314a7138bc16601735f
+hints:
+  - id: h1
+    cost: 20
+    text: "grep 'FLAG=SYN' firewall.log | cut -d ' ' -f 3 | sort | uniq -c | sort -n | tail -n 1 skaner IP ni topadi."
+  - id: h2
+    cost: 35
+    text: "grep 'SRC=203.0.113.77' firewall.log | grep 'DPT=8443' | cut -d '=' -f 6 | rev"

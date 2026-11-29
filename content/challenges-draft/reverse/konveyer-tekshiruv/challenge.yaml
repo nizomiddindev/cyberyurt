@@ -1,0 +1,14 @@
+slug: konveyer-tekshiruv
+title: Konveyer tekshiruv
+category: Reverse
+difficulty: medium
+points: 250
+description: "tekshiruvchi dasturi kalitdagi pastki chiziqlarni tirega almashtirib, uni 4 ta teng bo‘lakka ajratadi va bo‘laklar tartibini teskari qilib hex ko‘rinishda saqlaydi. qulf.asm ni o‘rganib, asl kalitni tiklang."
+flag_sha256: e2f6cd7b60511f552978a74ab875f0643b03710603966dec334813222f55e256
+hints:
+  - id: h1
+    cost: 30
+    text: "strings tekshiruvchi | grep '^CHUNK_' | sort bilan 4 ta hex bo‘lakni oling; ular teskari tartibda saqlangan."
+  - id: h2
+    cost: 55
+    text: "strings tekshiruvchi | grep '^CHUNK_' | sort | tac | cut -d = -f 2 | tr -d '\\n' | xxd -r -p | tr '-' '_'"

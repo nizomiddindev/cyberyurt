@@ -1,0 +1,4 @@
+# Eski kirish jurnali: auth.maktab.example
+USER=admin
+TARGET_MD5=e7f99ab4fae457f9084f7ea765846c53
+NOTE=MD5 xesh nomzod fayllardan birining aynan o‘ziga mos keladi.

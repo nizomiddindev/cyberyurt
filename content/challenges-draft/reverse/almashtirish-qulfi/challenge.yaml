@@ -1,0 +1,14 @@
+slug: almashtirish-qulfi
+title: Almashtirish qulfi
+category: Reverse
+difficulty: easy
+points: 150
+description: "kalit_bin dasturi foydalanuvchi kalitini ikki bosqichda o‘zgartirib, ichidagi KUTILGAN satri bilan solishtiradi. tekshir.c kodini o‘qing va ikki bosqichni teskari tartibda tr buyrug‘i bilan bekor qiling."
+flag_sha256: ba38b2d3dcb8f08e0643624a0c190be4cc8514b3b8ee1991750583a7fda3842c
+hints:
+  - id: h1
+    cost: 20
+    text: "tekshir.c avval katta-kichik harflarni almashtiradi, keyin harflarni +5 ga siljitadi; strings kalit_bin | grep '^KUTILGAN=' bilan qiymatni oling."
+  - id: h2
+    cost: 35
+    text: "strings kalit_bin | grep '^KUTILGAN=' | cut -d = -f 2 | tr F-ZA-Ef-za-e A-Za-z | tr A-Za-z a-zA-Z"

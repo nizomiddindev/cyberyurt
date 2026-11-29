@@ -1,0 +1,8 @@
+HOST=node.maktab.example
+PORT=2222
+LOG_LEVEL=info
+RETRY_COUNT=3
+TIMEOUT=30
+BACKUP_REV=}idpot_inqraf_ffid{REBIK
+REGION=uz-center
+MODE=safe

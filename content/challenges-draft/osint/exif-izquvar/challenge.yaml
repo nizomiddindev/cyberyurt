@@ -1,0 +1,14 @@
+slug: exif-izquvar
+title: EXIF izquvar
+category: OSINT
+difficulty: easy
+points: 150
+description: "Ochiq tarmoqqa yuklangan sayohat.jpg rasmi ichidan kamera metama’lumotlari (EXIF) tozalanmagan. Rasm ichidagi UserComment satrini topib, Base64 kodini oching."
+flag_sha256: a5a4cb5a7d78da7d88b70afdcceae5c871aa9e80dfaed004a50251a215676e4c
+hints:
+  - id: h1
+    cost: 20
+    text: "file sayohat.jpg va strings sayohat.jpg orqali EXIF maydonlarini ko‘ring."
+  - id: h2
+    cost: 35
+    text: "strings sayohat.jpg | grep '^UserComment:' | cut -d ' ' -f 2 | base64 -d"

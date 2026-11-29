@@ -1,0 +1,3 @@
+Administrator eslatmasi (node.maktab.example):
+Yashirin sozlama faylining yangi nusxasida bitta qator o‘zgartirildi.
+Barcha fayllarni ko‘rish va ikki nusxani taqqoslash uchun Linux buyruqlaridan foydalaning.
