@@ -21,7 +21,8 @@
       "privacy": "Qaysi ma'lumotlar saqlanishi va nimalar hech qachon yig‘ilmasligi haqida oddiy izoh.",
       "login": "Hisobingizga kiring yoki mehmon rejimida davom eting.",
       "register": "Yangi o‘quvchi hisobini oching va yutuqlaringizni saqlab boring.",
-      "setup": "Foydalanuvchi nomi va ko‘rinadigan ismingizni tanlang."
+      "setup": "Foydalanuvchi nomi va ko‘rinadigan ismingizni tanlang.",
+      "start": "5 ta qisqa savol orqali qaysi yo‘l va darsdan boshlash kerakligini aniqlang."
     }
   },
   "nav": {
@@ -642,5 +643,69 @@
     "description": "Bu manzilda sahifa yo‘q yoki u boshqa joyga ko‘chirilgan.",
     "home": "Bosh sahifa",
     "practice": "Mashqlarga o‘tish"
+  },
+  "start": {
+    "title": "Qayerdan boshlash kerak?",
+    "intro": "5 ta qisqa savolga javob bering, sizga mos yo‘l va birinchi darsni tanlab beramiz.",
+    "backButton": "Orqaga",
+    "resultEyebrow": "Sizga mos boshlang‘ich dars",
+    "pathLabel": "Yo‘l",
+    "startButton": "Darsni boshlash",
+    "restartButton": "Qaytadan javob berish",
+    "questions": {
+      "files": {
+        "prompt": "Fayl kengaytmasi (masalan, .pdf yoki .exe) nimaligini bilasizmi?",
+        "options": {
+          "none": "Yo‘q, hali uchratmaganman",
+          "some": "Eshitganman, lekin farqini aniq bilmayman",
+          "yes": "Ha, yaxshi bilaman"
+        }
+      },
+      "terminal": {
+        "prompt": "Linux terminalida ls, cd, cat kabi buyruqlarni ishlatganmisiz?",
+        "options": {
+          "none": "Yo‘q, birinchi marta ko‘ryapman",
+          "some": "Biroz sinab ko‘rganman",
+          "yes": "Ha, erkin ishlayman"
+        }
+      },
+      "internet": {
+        "prompt": "Havoladagi domen va subdomenni ajrata olasizmi?",
+        "options": {
+          "none": "Yo‘q, ularning farqini bilmayman",
+          "some": "Taxminan tushunaman",
+          "yes": "Ha, oson ajrataman"
+        }
+      },
+      "safety": {
+        "prompt": "Fishing xabarlari va kuchli parol qoidalarini qanchalik bilasiz?",
+        "options": {
+          "none": "Endi o‘rganmoqchiman",
+          "some": "Asosiy qoidalarni bilaman",
+          "yes": "Ikki bosqichli himoya va fishingni yaxshi bilaman"
+        }
+      },
+      "goal": {
+        "prompt": "Hozir nimadan boshlash sizga qiziqroq?",
+        "options": {
+          "basics": "Hammasini eng boshidan tartib bilan o‘rganish",
+          "safety": "Shaxsiy hisob va xabarlarni himoya qilish",
+          "crypto": "Kodlash, shifrlar va kriptografiya",
+          "defense": "Tizim himoyasi, loglar va Linux",
+          "forensics": "Fayllar ichidan yashirin dalil topish"
+        }
+      }
+    },
+    "reasons": {
+      "startZero": "Eng boshidan boshlash eng to‘g‘ri yo‘l: fayllar qanday tuzilishini tushunsangiz, keyingi barcha mavzular osonlashadi.",
+      "personalSafety": "Shaxsiy hisobingizni himoya qilish kuchli paroldan boshlanadi — keyin fishing va ikki bosqichli himoyaga o‘tasiz.",
+      "internetBasics": "Havolalar va tarmoq xavfsizligini tushunish uchun avval internet qanday ishlashini ko‘rib chiqish foydali.",
+      "terminalFirst": "Fayllarni bilasiz, endi brauzerdagi Linux terminalini o‘zlashtiring — barcha amaliy mashqlar shunga tayanadi.",
+      "phishingSafety": "Asoslarni bilasiz, endi soxta xabarlar va aldov havolalarni ajratishni mashq qiling.",
+      "cryptoStart": "Terminalda ishlashni bilganingiz uchun to‘g‘ridan-to‘g‘ri kodlash va shifrlash farqidan boshlashingiz mumkin.",
+      "forensicsStart": "Terminal ko‘nikmangiz bor — faylning haqiqiy turini sehrli baytlar orqali aniqlashdan boshlang.",
+      "defenseStart": "Asosiy ko‘nikmalaringiz yetarli — xavfsizlik markazi (SOC) qanday ishlashi va loglarni o‘qishdan boshlang.",
+      "readyForSecurity": "0-daraja ko‘nikmalari sizda bor, shuning uchun kiberxavfsizlik asoslari yo‘lini boshlashingiz mumkin."
+    }
   }
 }
