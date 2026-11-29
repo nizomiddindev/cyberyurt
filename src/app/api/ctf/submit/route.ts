@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { hasProfile } from "@/lib/auth/has-profile";
 import {
   getServerChallengeBySlug,
   verifyFlagHash,
@@ -45,6 +46,11 @@ export async function POST(request: Request) {
 
   // Signed-in user: send plaintext flag over HTTPS so Postgres hashes it itself (no pass-the-hash)
   if (supabase && user) {
+    // Without a profile the solve would be saved but its XP lost.
+    if (!(await hasProfile(supabase, user.id))) {
+      return NextResponse.json({ status: "no_profile" }, { status: 409 });
+    }
+
     const { data, error } = await supabase.rpc("submit_ctf_flag", {
       p_slug: slug,
       p_flag: flag,

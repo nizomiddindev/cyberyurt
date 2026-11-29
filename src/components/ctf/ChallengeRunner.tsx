@@ -195,6 +195,9 @@ export function ChallengeRunner({
         setSolved(true);
         setFeedbackTone("success");
         setFeedback(t.statusAlreadySolved);
+      } else if (data.status === "no_profile") {
+        setFeedbackTone("info");
+        setFeedback(t.statusNoProfile);
       } else if (data.status === "wrong") {
         setFeedbackTone("error");
         setFeedback(t.statusWrong);

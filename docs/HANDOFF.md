@@ -59,6 +59,12 @@ command patterns, and ran all checks; the lesson texts were not read line by lin
 lesson command runs in the real shell), `/buyruqlar` cheat sheet, page titles, Open Graph image and
 favicon. Review fix: the profile title showed any text from the link; now only a valid username.
 
+**2026-11-30, live test:** site is live at cyberyurt.vercel.app with Supabase and Google sign-in.
+Verified there with a real Google account: wrong flag, hint cost, right flag, two submissions at
+once count once. Bug found and fixed: a Google student without a profile could solve a challenge and
+lose the XP; the submit route now answers `no_profile`. Still to do: the same guard inside
+`submit_ctf_flag` (SQL 012, needs the owner's OK); e-mail sign-up needs SMTP.
+
 ## Earlier status (2026-11-27)
 - **Milestone 1 completed** (`4ff9cf9`, `c75389b`).
 - **Milestone 2 completed** (`2f4394d`).

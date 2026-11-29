@@ -199,7 +199,8 @@
     "takeawayLife": "Hayotda qayerda uchraydi",
     "takeawayDefend": "Qanday himoyalanamiz",
     "nextChallenge": "Keyingisi",
-    "sortLabel": "Tartib"
+    "sortLabel": "Tartib",
+    "statusNoProfile": "Avval bosh sahifadagi «Profilni yakunlash» orqali foydalanuvchi nomini tanlang. Shunda ball saqlanadi."
   },
   "glossary": {
     "title": "Lug‘at",
