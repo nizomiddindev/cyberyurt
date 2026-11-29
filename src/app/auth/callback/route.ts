@@ -1,17 +1,11 @@
 import { NextResponse } from "next/server";
+import { getSafeNextPath } from "@/lib/auth/safe-next";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-
-function getSafeNextPath(nextParam: string | null): string {
-  if (!nextParam || !nextParam.startsWith("/") || nextParam.startsWith("//")) {
-    return "/";
-  }
-  return nextParam;
-}
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
-  const nextPath = getSafeNextPath(url.searchParams.get("next"));
+  const nextPath = getSafeNextPath(url.searchParams.get("next"), url.origin);
 
   const supabase = await createServerSupabaseClient();
   if (!supabase || !code) {

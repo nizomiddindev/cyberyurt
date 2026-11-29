@@ -27,15 +27,20 @@ export async function POST(request: Request) {
   const userResult = supabase ? await supabase.auth.getUser() : null;
   const user = userResult?.data.user ?? null;
 
+  // Signed in: the text is revealed only after the database recorded the unlock
+  // (its cost is taken from the points later). Guests earn no points, so they
+  // may read hints for practice.
   let saved = false;
   if (supabase && user) {
-    const { error } = await supabase.rpc("unlock_ctf_hint", {
+    const { data, error } = await supabase.rpc("unlock_ctf_hint", {
       p_slug: slug,
       p_hint_id: hintId,
     });
-    if (!error) {
-      saved = true;
+    const row = Array.isArray(data) ? (data[0] as { status?: string } | undefined) : undefined;
+    if (error || row?.status !== "unlocked") {
+      return NextResponse.json({ error: "Hint could not be unlocked" }, { status: 503 });
     }
+    saved = true;
   }
 
   return NextResponse.json({
