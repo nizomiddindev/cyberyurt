@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 /**
- * Challenge of the day: the one solid lime block on a page. Everything on it is
- * near-black on lime, so it is found at a glance.
+ * Challenge of the day. Full mode is the solid lime highlight card; compact
+ * mode sits quietly alongside the dashboard's primary "Davom et" panel.
  */
 export function DailyCard({
   eyebrow,
@@ -16,6 +16,7 @@ export function DailyCard({
   solvedLabel,
   solved,
   countdown,
+  compact = false,
 }: {
   eyebrow: string;
   dateLabel: string;
@@ -26,7 +27,50 @@ export function DailyCard({
   solvedLabel: string;
   solved: boolean;
   countdown?: ReactNode;
+  compact?: boolean;
 }) {
+  if (compact) {
+    return (
+      <Link
+        href={href}
+        className="animate-rise group flex h-full flex-col justify-between gap-3 rounded-lg border border-line bg-card p-4 transition-colors hover:border-line-strong hover:bg-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5"
+      >
+        <span className="flex items-center justify-between gap-3 font-mono text-xs">
+          <span className="rounded-sm bg-accent-soft px-2 py-0.5 font-medium text-accent">
+            {eyebrow}
+          </span>
+          <span className="text-ink-subtle">{dateLabel}</span>
+        </span>
+        <span className="flex flex-col gap-1">
+          <span className="font-display text-lg font-bold leading-snug text-ink group-hover:text-accent">
+            {title}
+          </span>
+          <span className="text-xs text-ink-muted">{meta}</span>
+        </span>
+        <span className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+            {solved ? (
+              <>
+                <CheckCircle2 size={15} aria-hidden="true" className="text-ok" />
+                {solvedLabel}
+              </>
+            ) : (
+              <>
+                {actionLabel}
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
+              </>
+            )}
+          </span>
+          <span className="text-ink-subtle">{countdown}</span>
+        </span>
+      </Link>
+    );
+  }
+
   return (
     <Link
       href={href}

@@ -7,9 +7,11 @@ import { getMessages } from "@/locales";
 export function DailyChallenge({
   challenge,
   today,
+  compact = false,
 }: {
   challenge: PublicChallengeSummary;
   today: string;
+  compact?: boolean;
 }) {
   const messages = getMessages();
   const t = messages.home;
@@ -25,6 +27,7 @@ export function DailyChallenge({
       solvedLabel={t.dailySolved}
       solved={challenge.solved}
       countdown={<MidnightCountdown label={t.dailyNext} />}
+      compact={compact}
     />
   );
 }

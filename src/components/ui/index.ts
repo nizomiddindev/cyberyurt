@@ -34,19 +34,22 @@ export { CommandRowList } from "./CommandCheatsheet";
 export type { CommandRowListProps } from "./CommandCheatsheet";
 export { CommandBar, ContinueCard, TileGrid } from "./HomeLayout";
 export {
-  CategoryBoard,
-  ConvertExample,
-  EmptyRanks,
+  DashboardGreeting,
   FaqList,
-  FeatureLink,
+  GuestFlowList,
   HomeHero,
   HomeSection,
-  LessonIsland,
-  MessageExample,
   Panel,
-  StatusStrip,
+  PathProgressCard,
+  QuietLink,
+  RecommendedChallengesCard,
+  WeekStreakCard,
 } from "./HomeSections";
-export type { CategoryBoardItem, IslandPath } from "./HomeSections";
+export type {
+  GuestStepItem,
+  RecommendedChallengeItem,
+  WeekCircleItem,
+} from "./HomeSections";
 export type { CommandBarProps } from "./HomeLayout";
 export { Input } from "./Input";
 export {
