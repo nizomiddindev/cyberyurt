@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 45
     text: "REVHEX: dan keyingi matn teskari yozilgan. rev buyrug‘i qatorni teskari o‘giradi: echo <matn> | rev | xxd -r -p"
+takeaway:
+  what: "Sozlama faylidan kerakli manzil va belgi topilib, boshqa fayldagi teskari hex qator rev va xxd bilan tiklandi. Terminalda bir nechta kichik buyruqni quvur orqali ulab murakkab tahlilni tez bajarish mumkin."
+  life: "Server sozlamalari va skriptlarni tekshirganda muammo izi ko‘pincha bitta fayldan ikkinchisiga olib boradi."
+  defend: "Sozlama fayllariga maxfiy kalit yoki parollarni yashirib saqlamang. Ularga faqat kerakli foydalanuvchilar kirish huquqini bering."

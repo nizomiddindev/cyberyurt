@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 30
     text: "Raqamlar, pastki chiziq (_) va qavslar ({ }) o‘zgarmaydi — faqat A-Z va a-z harflarini 13 o‘ringa suring."
+takeaway:
+  what: "ROT13 usulida har bir lotin harfi alifboda 13 o‘rin siljitilgan edi, shu amalni qayta bajarish asl matnni qaytardi. Oddiy harf siljitishda jami 25 xil variant borligi uchun uni bir soniyada sinab topish mumkin."
+  life: "ROT13 bugun xavfsizlik uchun emas, faqat forumlarda spoyler yoki javoblarni tasodifiy ko‘zdan yashirish uchun ishlatiladi."
+  defend: "Haqiqiy ma'lumotlarni himoyalashda Sezar yoki o‘zingiz o‘ylab topgan oddiy shifrlarni ishlatmang. Zamonaviy standart shifrlash protokollariga tayaning."

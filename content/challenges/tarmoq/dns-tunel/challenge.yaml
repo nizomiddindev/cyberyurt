@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 60
     text: "Har bir subdomen 01.<hex>.exfil.example ko‘rinishida. Raqam tartibi bo‘yicha hex bo‘laklarni ulab xxd -r -p bilan oching."
+takeaway:
+  what: "DNS jurnalidagi noodatiy uzun subdomenlar ajratilib, tartib raqami bo‘yicha birlashtirildi va hex dan matnga o‘tkazildi. DNS so‘rovlari odatda ochiq qolgani uchun ma'lumot bo‘laklab tashqariga chiqarilishi mumkin."
+  life: "Ayrim murakkab zararli dasturlar tarmoq to‘siqlaridan o‘tish uchun ma'lumotni aynan DNS so‘rovlari ichiga yashirib yuboradi (DNS tuneli)."
+  defend: "Tarmoq himoyachilari DNS loglarini kuzatib, haddan tashqari uzun yoki tez-tez takrorlanuvchi noma'lum subdomen so‘rovlarini bloklaydi."

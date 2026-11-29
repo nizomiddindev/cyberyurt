@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 30
     text: "Ikkala buyruqni birlashtiring: cat shifr.txt | xxd -r -p | base64 -d"
+takeaway:
+  what: "Ma'lumot ketma-ket Base64 va hex formatiga o‘tkazilgan edi, uni teskari tartibda ochib asl matn olindi. Bir nechta kodlash qatlamini ustma-ust qo‘yish ham haqiqiy shifrlash o‘rnini bosa olmaydi."
+  life: "Ba'zi dasturlar yoki fishing skriptlari matnni ko‘zdan yashirish uchun ikki-uch marta kodlashdan foydalanadi, ammo tahlilchilar buni tezda yechadi."
+  defend: "Maxfiy ma'lumotlarni himoyalash uchun kodlash qatlamlariga tayanmang. Faqat tekshirilgan zamonaviy shifrlash algoritmlaridan foydalaning."

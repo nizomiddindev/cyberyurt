@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 40
     text: "HTTP Basic Auth shifrlash emas — oddiy Base64. echo <token> | base64 -d login:parol ko‘rinishini chiqaradi."
+takeaway:
+  what: "Shifrlanmagan HTTP so‘rovidagi Authorization sarlavhasi topildi va undagi Base64 qiymatdan parol ochildi. HTTP Basic Auth parolni shifrlamaydi, faqat Base64 formatida yuboradi."
+  life: "Umumiy Wi-Fi tarmoqlarida HTTPS yoqilmagan saytga parol kiritilsa, tarmoqni tinglayotgan begona odam bu sarlavhani ko‘rib qolishi mumkin."
+  defend: "Parol kiritishdan oldin manzil https:// bilan boshlanishini tekshiring. Sayt yaratuvchilar esa barcha kirish sahifalarida majburiy HTTPS ishlatishi shart."

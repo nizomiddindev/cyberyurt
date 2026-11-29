@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 30
     text: "Base64 shifrlash emas, kodlashdir. -d bayrog‘i (decode) asl matnni qaytaradi."
+takeaway:
+  what: "Bu mashqda Base64 bilan kodlangan matn base64 -d buyrug‘i orqali kalitsiz asl holiga qaytarildi. Base64 qoidasi hammaga ochiq bo‘lgani uchun uni istalgan odam ochadi."
+  life: "Base64 elektron pochta ilovalarida, veb-sahifalarda va tarmoq so‘rovlarida ma'lumotni buzilmasdan uzatish uchun keng ishlatiladi."
+  defend: "Parol yoki shaxsiy sirlarni hech qachon Base64 bilan himoyalashga urinmang. Maxfiylik uchun faqat kalitli shifrlash yoki xeshlash ishlatiladi."

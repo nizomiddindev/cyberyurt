@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 25
     text: "ADMIN_NOTE= dan keyingi qiymatni echo <matn> | base64 -d orqali oching."
+takeaway:
+  what: "Veb-sahifaning HTML manba kodidagi izoh qatori topildi va undagi Base64 matn ochildi. Brauzerga yuborilgan har bir HTML izohini istalgan foydalanuvchi ko‘ra oladi."
+  life: "Ba'zan sayt ishga tushirilayotganda sinov eslatmalari, vaqtinchalik havolalar yoki eski parollar HTML izohlarida unutib qoldiriladi."
+  defend: "Saytni omma oldiga chiqarishdan oldin HTML va JavaScript fayllaridan barcha sinov izohlari va maxfiy ma'lumotlarni olib tashlang."

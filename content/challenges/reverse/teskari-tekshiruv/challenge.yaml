@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 50
     text: "Oxirgi qadamdan boshlang: echo <qiymat> | rev | tr A-Za-z N-ZA-Mn-za-m"
+takeaway:
+  what: "Dastur listingini o‘qib, u avval ROT13 va keyin teskari o‘girish bajarishi aniqlandi, so‘ng shu amallar teskari tartibda bekor qilindi. Dastur mantiqi ochiq bo‘lganda oddiy almashtirishlar sirni saqlay olmaydi."
+  life: "Teskari muhandislik mutaxassislari zararli dasturlar qanday ishlashini tushunish va himoya yaratish uchun dastur kodini xuddi shunday bosqichma-bosqich tahlil qiladi."
+  defend: "Foydalanuvchi kompyuterida ishlaydigan dastur ichida maxfiy tekshiruvni yashirishga urinmang. Muhim tekshiruvlar va parollar har doim serverda bajarilishi kerak."

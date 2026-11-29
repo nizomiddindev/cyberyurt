@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 35
     text: "SECRET_B64= dan keyingi matn Base64 formatida. Uni echo <matn> | base64 -d bilan oching."
+takeaway:
+  what: "Rasm faylining baytlari ichiga yashirilgan matn strings buyrug‘i bilan topildi va Base64 dan ochildi. Tasvir dasturlari ortiqcha matnli baytlarni e'tiborsiz qoldiradi, lekin tahlil vositalari ularni ko‘radi."
+  life: "Zararli dasturlar yoki maxfiy xabarlar ba'zan oddiy rasm va hujjatlar oxiriga yashirincha qo‘shib yuboriladi."
+  defend: "Noma'lum manbadan kelgan fayllarni tekshirmasdan ochmang. Tahlilchilar fayl ichini avval file va strings bilan xavfsiz tekshiradi."

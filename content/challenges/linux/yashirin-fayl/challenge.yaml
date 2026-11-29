@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 30
     text: "Topilgan faylni cat .yashirin | xxd -r -p orqali oddiy matnga aylantiring."
+takeaway:
+  what: "Linuxda nuqta (.) bilan boshlanadigan fayllar oddiy ls da ko‘rinmaydi, lekin ls -a hammasini chiqaradi. Faylni yashirin nomlash uni himoyalamaydi, faqat ko‘zdan chetda tutadi."
+  life: "Sozlama fayllari (.env, .bashrc) ko‘pincha nuqta bilan boshlanadi, ba'zan zararli skriptlar ham ko‘zga tashlanmaslik uchun shunday nomlanadi."
+  defend: "Faylni nuqta bilan yashirish xavfsizlik chorasi emas. Maxfiy fayllarni parol va kirish huquqlari bilan himoyalang, tekshiruvda esa doim ls -a ishlating."

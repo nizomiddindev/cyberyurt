@@ -12,3 +12,7 @@ hints:
   - id: h2
     cost: 30
     text: "META_B64= dan keyingi Base64 matnini base64 -d bilan oching."
+takeaway:
+  what: "Surat fayli ichida saqlanib qolgan EXIF metama'lumotlari o‘qilib, yashirin izoh Base64 dan ochildi. Telefonlar suratga joylashuv, vaqt va qurilma modelini avtomatik yozib qo‘yishi mumkin."
+  life: "Ochiq tarmoqlarga asl holida yuklangan rasmlardan foydalanuvchining uyi, maktabi yoki surat olingan aniq vaqtini bilib olish holatlari uchraydi."
+  defend: "Shaxsiy suratlarni internetga joylashdan oldin kamera sozlamalarida joylashuv yozishni o‘chiring yoki metama'lumotlarni tozalab yuboring."
