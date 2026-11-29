@@ -7,14 +7,16 @@ import {
   ProseParagraph,
   Stack,
 } from "@/components/ui";
-import { siteConfig } from "@/config/site";
+import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
 
-const t = getMessages().privacy;
+const messages = getMessages();
+const t = messages.privacy;
 
-export const metadata: Metadata = {
-  title: `${t.title} · ${siteConfig.siteName}`,
-};
+export const metadata: Metadata = createPageMetadata(
+  t.title,
+  messages.meta.pages.privacy,
+);
 
 export default function PrivacyPage() {
   return (

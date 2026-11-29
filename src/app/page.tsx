@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import {
   Cpu,
@@ -53,7 +54,28 @@ import {
 } from "@/lib/lessons/loader";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { getToday } from "@/lib/time/today";
+import { siteConfig } from "@/config/site";
 import { getMessages } from "@/locales";
+
+const homeMeta = getMessages().meta;
+const homeTitle = `${siteConfig.siteName} — ${homeMeta.homeTitle}`;
+
+export const metadata: Metadata = {
+  title: { absolute: homeTitle },
+  description: homeMeta.homeDescription,
+  openGraph: {
+    title: homeTitle,
+    description: homeMeta.homeDescription,
+    siteName: siteConfig.siteName,
+    locale: "uz_UZ",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: homeMeta.homeDescription,
+  },
+};
 
 const TOP_COUNT = 5;
 

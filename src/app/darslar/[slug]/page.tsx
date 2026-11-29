@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Badge, Card, PageContainer } from "@/components/ui";
@@ -9,10 +10,24 @@ import {
   getLessonById,
 } from "@/lib/lessons/loader";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
+import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
 
 export function generateStaticParams() {
   return getAllLessons().map((lesson) => ({ slug: lesson.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/darslar/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const messages = getMessages();
+  const lesson = getLessonById(slug);
+  if (!lesson) {
+    return createPageMetadata(messages.lessons.notFound, messages.meta.pages.lessons);
+  }
+  const description = `${lesson.pathTitle} — ${lesson.moduleTitle}: ${lesson.title} ${messages.meta.pages.lessonDetailSuffix}`;
+  return createPageMetadata(lesson.title, description);
 }
 
 async function LessonView({

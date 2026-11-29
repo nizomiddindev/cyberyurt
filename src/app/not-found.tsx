@@ -9,14 +9,15 @@ import {
   ReadingColumn,
   Stack,
 } from "@/components/ui";
-import { siteConfig } from "@/config/site";
+import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
 
 const t = getMessages().notFound;
 
-export const metadata: Metadata = {
-  title: `${t.code} · ${siteConfig.siteName}`,
-};
+export const metadata: Metadata = createPageMetadata(
+  `${t.code} — ${t.title}`,
+  t.description,
+);
 
 export default function NotFound() {
   return (

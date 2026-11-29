@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
   Badge,
@@ -16,8 +17,15 @@ import { getUserCtfState } from "@/lib/ctf/progress";
 import { getChallengeStats } from "@/lib/ctf/stats";
 import { getChallengeSummaries } from "@/lib/ctf/summaries";
 import { CTF_CATEGORIES, type CtfCategory } from "@/lib/ctf/types";
+import { createPageMetadata } from "@/lib/metadata";
 import { getToday } from "@/lib/time/today";
 import { getMessages } from "@/locales";
+
+const pageMessages = getMessages();
+export const metadata: Metadata = createPageMetadata(
+  pageMessages.ctf.title,
+  pageMessages.meta.pages.practice,
+);
 
 function parseCategoryParam(
   raw: string | string[] | undefined,

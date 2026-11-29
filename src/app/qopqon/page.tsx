@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { PageContainer, PageTitle, ReadingColumn, Stack } from "@/components/ui";
 import { QopqonGame } from "@/components/qopqon/QopqonGame";
-import { siteConfig } from "@/config/site";
+import { createPageMetadata } from "@/lib/metadata";
 import { getQopqonCases } from "@/lib/qopqon/loader";
 import { getMessages } from "@/locales";
 
-const t = getMessages().qopqon;
+const messages = getMessages();
+const t = messages.qopqon;
 
-export const metadata: Metadata = {
-  title: `${t.title} · ${siteConfig.siteName}`,
-};
+export const metadata: Metadata = createPageMetadata(
+  t.title,
+  messages.meta.pages.qopqon,
+);
 
 export default function QopqonPage() {
   return (

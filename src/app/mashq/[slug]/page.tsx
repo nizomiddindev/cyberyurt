@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Badge, Card, PageContainer } from "@/components/ui";
@@ -11,10 +12,25 @@ import {
 import { getNextChallenge } from "@/lib/ctf/next";
 import { getUserCtfState } from "@/lib/ctf/progress";
 import { getChallengeStats } from "@/lib/ctf/stats";
+import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
 
 export function generateStaticParams() {
   return getAllServerChallenges().map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/mashq/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const messages = getMessages();
+  const challenge = getServerChallengeBySlug(slug);
+  if (!challenge) {
+    return createPageMetadata(messages.ctf.title, messages.meta.pages.practice);
+  }
+  const diffLabel = messages.ctf.difficulty[challenge.difficulty].toLowerCase();
+  const description = `${challenge.category} ${messages.meta.pages.challengeCategoryUnit} ${diffLabel} ${messages.meta.pages.challengeSummarySuffix} (${challenge.points} ${messages.ctf.pointsUnit}).`;
+  return createPageMetadata(challenge.title, description);
 }
 
 async function ChallengeView({

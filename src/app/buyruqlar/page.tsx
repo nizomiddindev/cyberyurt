@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { Caption, PageContainer, PageTitle, Stack } from "@/components/ui";
 import { CommandExplorer } from "@/components/buyruqlar/CommandExplorer";
-import { siteConfig } from "@/config/site";
 import { getBuyruqlar } from "@/lib/buyruqlar/loader";
+import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
 
-const t = getMessages().commands;
+const messages = getMessages();
+const t = messages.commands;
 
-export const metadata: Metadata = {
-  title: `${t.title} · ${siteConfig.siteName}`,
-  description: t.intro,
-};
+export const metadata: Metadata = createPageMetadata(
+  t.title,
+  messages.meta.pages.commands,
+);
 
 export default function CommandsPage() {
   const items = getBuyruqlar();

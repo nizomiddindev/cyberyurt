@@ -4,6 +4,7 @@ import { JetBrains_Mono, Onest, Unbounded } from "next/font/google";
 import { SiteHeader, SiteHeaderFallback } from "@/components/auth/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { siteConfig } from "@/config/site";
+import { getMetadataBase } from "@/lib/metadata";
 import { getMessages } from "@/locales";
 import "./globals.css";
 
@@ -27,9 +28,27 @@ const jetbrainsMono = JetBrains_Mono({
 
 const messages = getMessages();
 
+const defaultTitle = `${siteConfig.siteName} — ${messages.meta.homeTitle}`;
+
 export const metadata: Metadata = {
-  title: siteConfig.siteName,
+  metadataBase: getMetadataBase(),
+  title: {
+    default: defaultTitle,
+    template: `%s · ${siteConfig.siteName}`,
+  },
   description: messages.meta.description,
+  openGraph: {
+    title: defaultTitle,
+    description: messages.meta.description,
+    siteName: siteConfig.siteName,
+    locale: "uz_UZ",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: messages.meta.description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
