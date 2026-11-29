@@ -89,9 +89,15 @@ describe("CTF Draft Challenges (content/challenges-draft/)", () => {
     expect(validateChallenges(LIVE_DIR)).toEqual([]);
   });
 
-  it("keeps only the programming-only challenges as drafts", () => {
-    const draftSlugs = readChallengeDir(DRAFTS_DIR).map((d) => d.slug).sort();
-    expect(draftSlugs).toEqual([...PROGRAMMING_ONLY].sort());
+  it("keeps the programming-only challenges as drafts; any other draft proves it is shell-solvable", () => {
+    const drafts = readChallengeDir(DRAFTS_DIR);
+    const draftSlugs = drafts.map((d) => d.slug);
+    expect(draftSlugs).toEqual(expect.arrayContaining(PROGRAMMING_ONLY));
+    for (const draft of drafts) {
+      if (PROGRAMMING_ONLY.includes(draft.slug)) continue;
+      // New drafts must ship solve.sh (run by shell-solve.test.ts).
+      expect(fs.existsSync(path.join(draft.dirPath, "solve.sh")), draft.slug).toBe(true);
+    }
     const liveSlugs = new Set(readChallengeDir(LIVE_DIR).map((d) => d.slug));
     for (const slug of PROMOTED) expect(liveSlugs.has(slug)).toBe(true);
   });
