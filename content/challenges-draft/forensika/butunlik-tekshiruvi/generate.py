@@ -21,20 +21,13 @@ def main() -> None:
     for i in range(1, 7):
         name = f"zaxira_{i}.dat"
         clean_payload = f"DECOY_SNAPSHOT_0{i}_OK".encode("ascii").hex()
-        clean_body = (
-            f"# Zaxira nusxa #{i} (server.maktab.example)\n"
-            f"ID=SNAP_0{i}\n"
-            f"STATUS=CLEAN\n"
-            f"PAYLOAD={clean_payload}\n"
-        ).encode("utf-8")
+        # Single-line without newline so Git autocrlf never alters file bytes/hashes.
+        clean_body = f"ID=SNAP_0{i} STATUS=CLEAN PAYLOAD={clean_payload}".encode("utf-8")
         manifest_lines.append(f"{sha256_bytes(clean_body)}  {name}")
 
         if i == 4:
             tampered_body = (
-                f"# Zaxira nusxa #{i} (server.maktab.example)\n"
-                f"ID=SNAP_0{i}\n"
-                f"STATUS=CLEAN\n"
-                f"PAYLOAD={flag.encode('utf-8').hex()}\n"
+                f"ID=SNAP_0{i} STATUS=CLEAN PAYLOAD={flag.encode('utf-8').hex()}"
             ).encode("utf-8")
             (FILES_DIR / name).write_bytes(tampered_body)
         else:

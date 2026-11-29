@@ -13,10 +13,10 @@ def main() -> None:
     for name, exp_hash in expected.items():
         raw = (FILES_DIR / name).read_bytes()
         if hashlib.sha256(raw).hexdigest() != exp_hash:
-            for line in raw.decode("utf-8").splitlines():
-                if line.startswith("PAYLOAD="):
-                    print(bytes.fromhex(line.split("=", 1)[1]).decode("utf-8"))
-                    return
+            text = raw.decode("utf-8").strip()
+            payload = text.split("PAYLOAD=", 1)[1]
+            print(bytes.fromhex(payload).decode("utf-8"))
+            return
 
 
 if __name__ == "__main__":

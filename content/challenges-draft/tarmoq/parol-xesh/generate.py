@@ -25,7 +25,8 @@ def main() -> None:
     target_md5 = ""
     session_lines = ["# Parol -> sessiya tokeni (rot13 + teskari)"]
     for fname, word in candidates:
-        raw = f"{word}\n".encode("utf-8")
+        # No trailing newline so Git autocrlf never alters file bytes/hashes.
+        raw = word.encode("utf-8")
         (FILES_DIR / fname).write_bytes(raw)
         if word == "toshkent2026":
             target_md5 = hashlib.md5(raw).hexdigest()
