@@ -1,0 +1,3 @@
+# Challenge files must stay byte-for-byte the same on every computer (hashes, rev, cut).
+content/challenges/** -text
+content/challenges-draft/** -text
