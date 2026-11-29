@@ -51,6 +51,10 @@ use on the real Supabase (there are no accounts yet), real e-mail login, real ph
 copy of the flag files. The real flags exist only in `content/challenges/.flags.local.json` on
 the owner's PC: keep a private backup.
 
+**Later the same day:** Antigravity added 6 lessons (17), 20 terms (71), 18 Qopqon messages (30) and
+an Uzbek 404 page (branch `drafts/content-2`). Claude checked the scope, secrets, domains, answers and
+command patterns, and ran all checks; the lesson texts were not read line by line.
+
 ## Earlier status (2026-11-27)
 - **Milestone 1 completed** (`4ff9cf9`, `c75389b`).
 - **Milestone 2 completed** (`2f4394d`).

@@ -13,8 +13,8 @@ terminal runs inside the browser, even on a phone.
 
 | | |
 |---|---|
-| **11 lessons** | Each one opens with an animated story (a suspicious file in a class chat, an attack on a monitor), then short tasks with a question. Wrong answers explain *why*. A "Tushunmadim" ("I don't get it") button swaps in a simpler explanation. |
-| **51 glossary terms** | Tap any underlined word in a lesson to see its definition and an everyday analogy. The build fails if a lesson uses a term that is not explained. |
+| **17 lessons** | Each one opens with an animated story (a suspicious file in a class chat, an attack on a monitor), then short tasks with a question. Wrong answers explain *why*. A "Tushunmadim" ("I don't get it") button swaps in a simpler explanation. |
+| **71 glossary terms** | Tap any underlined word in a lesson to see its definition and an everyday analogy. The build fails if a lesson uses a term that is not explained. |
 | **40 CTF challenges** | Cryptography, forensics, web, Linux, OSINT, networking, reverse engineering and phishing. All of them are solvable in the browser terminal. After solving, students see what they learned and how people defend against it. |
 | **Browser terminal** | 37 commands (`grep`, `sed`, `cut`, `xxd`, `base64`, `sha256sum`…), pipes, redirection, `&&`/`\|\|`, Tab completion and history. Files stay in the student's own browser (OPFS). |
 | **Qopqon** ("Trap") | A spot-the-scam game: SMS, messenger, e-mail and web pages, with every clue marked and explained afterwards. |
