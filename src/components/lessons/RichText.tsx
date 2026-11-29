@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { InlineCode, Popover } from "@/components/ui";
+import { termLabel } from "@/lib/lessons/term-label";
 import type { GlossaryEntry } from "@/lib/lessons/types";
 import { getMessages } from "@/locales";
 
@@ -31,7 +32,8 @@ export function renderRichTextTokens(
       const inner = part.slice(2, -2);
       const [slug, customLabel] = inner.split("|");
       const entry = glossary[slug];
-      const displayLabel = customLabel ?? entry?.term ?? slug;
+      const before = parts.slice(0, index).join("");
+      const displayLabel = customLabel ?? (entry ? termLabel(entry.term, before) : slug);
 
       if (entry && !seenSlugs.has(slug)) {
         seenSlugs.add(slug);

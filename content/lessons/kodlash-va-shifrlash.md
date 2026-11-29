@@ -89,7 +89,7 @@ checkFile: ~/kod.txt
 
 ## Vazifa 3: Shifrlash va maxfiy kalit
 
-[[shifrlash|Shifrlash]] esa [[ochiq-matn|ochiq matnni]] maxfiy [[kalit]] yordamida [[shifrmatn|shifrmatnga]] aylantiradi. Kalitni bilmagan odam matnni ocha olmaydi.
+[[shifrlash|Shifrlash]] esa [[ochiq-matn|ochiq matnni]] maxfiy [[kalit|kalit]] yordamida [[shifrmatn|shifrmatnga]] aylantiradi. Kalitni bilmagan odam matnni ocha olmaydi.
 
 Tushunish uchun qadimgi Sezar usulini `tr` buyrug‘i bilan ko‘ramiz: har bir harf 3 qadam oldinga suriladi (kalit = 3). Haqiqiy himoyada bunday oddiy siljitish emas, zamonaviy kuchli algoritmlar ishlatiladi.
 
