@@ -544,5 +544,12 @@
         "text": "Reklama ham, statistika yig‘uvchi kod ham yo‘q. Yagona cookie hisobga kirganingizni eslab turadi."
       }
     ]
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Sahifa topilmadi",
+    "description": "Bu manzilda sahifa yo‘q yoki u boshqa joyga ko‘chirilgan.",
+    "home": "Bosh sahifa",
+    "practice": "Mashqlarga o‘tish"
   }
 }
