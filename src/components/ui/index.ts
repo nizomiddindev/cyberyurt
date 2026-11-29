@@ -89,7 +89,12 @@ export type {
   LessonStepNavItem,
   UnfinishedPrereqLink,
 } from "./LessonPlayerLayout";
-export { LeaderboardList, MiniLeaderboard, Podium } from "./Leaderboard";
+export {
+  LeaderboardBanner,
+  LeaderboardList,
+  MiniLeaderboard,
+  Podium,
+} from "./Leaderboard";
 export { MidnightCountdown } from "./MidnightCountdown";
 export type { LeaderboardLabels, LeaderboardRowView } from "./Leaderboard";
 export { Popover } from "./Popover";
