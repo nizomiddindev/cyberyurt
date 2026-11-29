@@ -159,7 +159,7 @@ export function getCurrentPathProgress(
       title: path.title,
       doneLessons,
       totalLessons: pathLessons.length,
-      href: "/darslar",
+      href: `/darslar/yol/${path.id}`,
     };
   });
 

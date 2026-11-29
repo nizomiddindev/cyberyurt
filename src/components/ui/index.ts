@@ -96,13 +96,16 @@ export type {
 export { ProgressBar } from "./ProgressBar";
 export { LessonScene } from "./scenes/LessonScene";
 export type { SceneLabels } from "./scenes/shared";
-export { PathRoadmap } from "./PathRoadmap";
+export { PathOverviewList, PathRoadmap } from "./PathRoadmap";
 export type {
+  PathOverviewCardItem,
   RoadmapLesson,
   RoadmapLessonStatus,
   RoadmapModule,
   RoadmapPath,
 } from "./PathRoadmap";
+export { RecapQuestionCard, RecapResultCard } from "./RecapLayout";
+export type { RecapReviewLesson } from "./RecapLayout";
 export {
   ClueList,
   QopqonAnswers,

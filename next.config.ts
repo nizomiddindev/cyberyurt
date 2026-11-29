@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   // Lessons, challenges and Qopqon messages are read from disk at run time.
   outputFileTracingIncludes: {
     "/*": [
+      "./content/paths.yaml",
       "./content/lessons/**/*",
       "./content/glossary/**/*",
       "./content/qopqon/**/*",
