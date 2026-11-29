@@ -8,11 +8,16 @@ export {
   ChallengeRow,
   DifficultyMeter,
   FilterButton,
+  ForYouCard,
+  HelpingLessonBanner,
   HintRow,
   PracticeProgress,
+  PracticeShelf,
+  QopqonShelfCard,
   RowList,
   TakeawayCard,
 } from "./ChallengeLayout";
+export type { PracticeShelfItem } from "./ChallengeLayout";
 export { DailyCard } from "./DailyCard";
 export {
   CompareDiagram,

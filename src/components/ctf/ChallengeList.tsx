@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  Button,
   ChallengeRow,
   FilterButton,
   Notice,
@@ -103,7 +104,22 @@ export function ChallengeList({
       </Stack>
 
       {filtered.length === 0 ? (
-        <Notice>{t.empty}</Notice>
+        <Notice>
+          <Stack direction="row" gap="sm">
+            <span>{t.empty}</span>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setCategory("all");
+                setDifficulty("all");
+                setHideSolved(false);
+                setQuery("");
+              }}
+            >
+              {t.resetFilters}
+            </Button>
+          </Stack>
+        </Notice>
       ) : (
         <RowList>
           {filtered.map((challenge) => (
