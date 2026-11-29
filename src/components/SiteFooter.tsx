@@ -24,6 +24,7 @@ export function SiteFooter() {
           links: [
             { href: "/mashq", label: nav.practice },
             { href: "/terminal", label: nav.terminal },
+            { href: "/buyruqlar", label: footer.commands },
             { href: "/asboblar", label: nav.tools },
             { href: "/reyting", label: nav.leaderboard },
           ],

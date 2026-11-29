@@ -1,0 +1,247 @@
+# CyberYurt terminalidagi barcha buyruqlar qo‘llanmasi.
+# Har bir misol buyruqlar.test.ts da haqiqiy ShellSession orqali tekshiriladi.
+
+- name: ls
+  group: fayllar
+  summary: Joriy papkadagi fayl va kataloglar ro‘yxatini ko‘rsatadi (-a yashirin fayllarni ham chiqaradi).
+  example: ls
+  output: challenges
+
+- name: cd
+  group: fayllar
+  summary: Boshqa papkaga o‘tadi (cd .. bir qadam yuqoriga chiqadi).
+  example: cd challenges && pwd
+  output: /home/ali/challenges
+
+- name: pwd
+  group: fayllar
+  summary: Hozir turgan katalogingizning to‘liq yo‘lini ko‘rsatadi.
+  example: pwd
+  output: /home/ali
+
+- name: touch
+  group: fayllar
+  summary: Yangi bo‘sh fayl yaratadi.
+  example: touch a.txt && ls
+  output: "a.txt  challenges"
+
+- name: mkdir
+  group: fayllar
+  summary: Yangi papka yaratadi (-p ichma-ich papkalarni birga ochadi).
+  example: mkdir dars && ls
+  output: "challenges  dars"
+
+- name: cp
+  group: fayllar
+  summary: Fayl yoki papkadan nusxa ko‘chiradi (-r papka uchun).
+  example: touch a.txt && cp a.txt b.txt && ls
+  output: "a.txt  b.txt  challenges"
+
+- name: mv
+  group: fayllar
+  summary: Fayl nomini o‘zgartiradi yoki uni boshqa papkaga ko‘chiradi.
+  example: touch a.txt && mv a.txt b.txt && ls
+  output: "b.txt  challenges"
+
+- name: rm
+  group: fayllar
+  summary: Fayl yoki papkani o‘chiradi (-r papka uchun).
+  example: touch a.txt && rm a.txt && ls
+  output: challenges
+
+- name: cat
+  group: fayllar
+  summary: Fayl ichidagi matnni ekranga chiqaradi (-n qatorlarni raqamlaydi).
+  example: echo salom > a.txt && cat a.txt
+  output: salom
+
+- name: echo
+  group: fayllar
+  summary: Matnni ekranga chiqaradi yoki > orqali faylga yozadi.
+  example: echo salom yurt
+  output: salom yurt
+
+- name: head
+  group: matn
+  summary: Fayl yoki oqimning boshidagi qatorlarni ko‘rsatadi (odatda 10 ta).
+  example: echo -e "bir\nikki\nuch" | head -n 2
+  output: |-
+    bir
+    ikki
+
+- name: tail
+  group: matn
+  summary: Fayl yoki oqimning oxiridagi qatorlarni ko‘rsatadi (odatda 10 ta).
+  example: echo -e "bir\nikki\nuch" | tail -n 2
+  output: |-
+    ikki
+    uch
+
+- name: wc
+  group: matn
+  summary: Qator (-l), so‘z (-w) va baytlar (-c) sonini hisoblaydi.
+  example: echo -e "bir\nikki" | wc -l
+  output: "2"
+
+- name: sort
+  group: matn
+  summary: Qatorlarni alifbo yoki son (-n) bo‘yicha tartiblaydi.
+  example: echo -e "b\na\nc" | sort
+  output: |-
+    a
+    b
+    c
+
+- name: uniq
+  group: matn
+  summary: Yonma-yon takrorlangan qatorlarni birlashtiradi (-c sanaydi, -u yagonasini oladi).
+  example: echo -e "a\na\nb" | uniq
+  output: |-
+    a
+    b
+
+- name: rev
+  group: matn
+  summary: Har bir qatordagi belgilarni o‘ngdan chapga teskari o‘giradi.
+  example: echo salom | rev
+  output: molas
+
+- name: tr
+  group: matn
+  summary: Belgilarni boshqasiga almashtiradi yoki -d bilan o‘chiradi.
+  example: echo salom | tr a-z A-Z
+  output: SALOM
+
+- name: cut
+  group: matn
+  summary: Har qatordan belgilangan ustun (-d, -f) yoki harflarni (-c) kesib oladi.
+  example: echo "ali,10" | cut -d , -f 1
+  output: ali
+
+- name: tac
+  group: matn
+  summary: Qatorlarni oxiridan boshiga qarab teskari tartibda chiqaradi.
+  example: echo -e "bir\nikki" | tac
+  output: |-
+    ikki
+    bir
+
+- name: nl
+  group: matn
+  summary: Bo‘sh bo‘lmagan har bir qator boshiga tartib raqami qo‘yadi.
+  example: echo -e "bir\nikki" | nl
+  output: "     1\tbir\n     2\tikki"
+
+- name: tee
+  group: matn
+  summary: Oqimni bir vaqtning o‘zida ham ekranga chiqaradi, ham faylga yozadi.
+  example: echo salom | tee a.txt
+  output: salom
+
+- name: diff
+  group: matn
+  summary: Ikki faylni qatorma-qator solishtirib, faqat farqli joylarini chiqaradi.
+  example: echo bir > a.txt && echo ikki > b.txt && diff a.txt b.txt
+  output: |-
+    1c1
+    < bir
+    ---
+    > ikki
+
+- name: sed
+  group: matn
+  summary: Matn qatorlarida so‘z almashtiradi yoki kerakli qatorlarni ajratadi.
+  example: echo 'salom dunyo' | sed 's/dunyo/yurt/'
+  output: salom yurt
+
+- name: grep
+  group: qidirish
+  summary: Matn yoki fayllardan kerakli so‘z qatnashgan qatorlarni ajratadi (-r papka bo‘ylab).
+  example: echo -e "OK\nXATO" | grep XATO
+  output: XATO
+
+- name: find
+  group: qidirish
+  summary: Pastki papkalar ichidan nomi yoki turi bo‘yicha fayllarni topadi.
+  example: touch a.txt && find . -name "*.txt"
+  output: ./a.txt
+
+- name: base64
+  group: kodlash
+  summary: Ma'lumotni Base64 ga o‘tkazadi yoki -d bayrog‘i bilan qayta ochadi.
+  example: echo salom | base64
+  output: c2Fsb20K
+
+- name: xxd
+  group: kodlash
+  summary: Fayl baytlarini 16-lik (hex) ko‘rinishda chiqaradi (-r -p bilan qayta tiklaydi).
+  example: echo salom | xxd
+  output: "00000000: 7361 6c6f 6d0a                           salom."
+
+- name: hexdump
+  group: kodlash
+  summary: Baytlarni 16-lik jadvalda ko‘rsatadi (-C yonida ASCII matnini ham chiqaradi).
+  example: echo salom | hexdump -C
+  output: |-
+    00000000  73 61 6c 6f 6d 0a                                 |salom.|
+    00000006
+
+- name: file
+  group: kodlash
+  summary: Fayl nomiga emas, boshidagi baytlariga qarab uning haqiqiy turini aniqlaydi.
+  example: echo salom > a.txt && file a.txt
+  output: "a.txt: ASCII text"
+
+- name: strings
+  group: kodlash
+  summary: Ikkilik fayllar ichidan inson o‘qiy oladigan matn satrlarini chiqaradi.
+  example: echo salom_yurt | strings
+  output: salom_yurt
+
+- name: sha256sum
+  group: kodlash
+  summary: Fayl yoki matnning 64 belgili SHA-256 xeshini hisoblaydi.
+  example: echo salom | sha256sum
+  output: "20f87952311db64860a4ed2b4a7cbce8f348b43e31456da7298a2b5d9474c24f  -"
+
+- name: md5sum
+  group: kodlash
+  summary: Fayl yoki matnning 32 belgili MD5 xeshini hisoblaydi.
+  example: echo salom | md5sum
+  output: "efddfad2700ed519e05e7f854ccf9a6b  -"
+
+- name: wget
+  group: tarmoq
+  summary: Faqat platformaning ruxsat etilgan manzilidan fayl yuklab oladi.
+  example: wget https://boshqa.example/fayl.txt
+  output: "wget: blocked (only cyberyurt.com is allowed)"
+
+- name: help
+  group: yordam
+  summary: Terminalda mavjud barcha buyruqlarning qisqa ro‘yxatini chiqaradi.
+  example: help
+  output: |-
+    Mavjud buyruqlar:
+      Fayl va papkalar : ls, cd, pwd, cat, echo, mkdir, rm, cp, mv, touch
+      Matn va qidiruv  : head, tail, wc, grep, find, sort, uniq, rev, tr, cut, tac, nl, tee, diff, sed
+      Tahlil va kodlash: file, strings, base64, xxd, hexdump, sha256sum, md5sum
+      Tarmoq va tizim  : wget, clear, help, history, whoami
+      Qo‘shimcha       : | (pipe), > va >> (yo‘naltirish), Tab, ↑/↓
+
+- name: clear
+  group: yordam
+  summary: Terminal ekranidagi oldingi chiqishlarni tozalaydi.
+  example: clear
+  output: ""
+
+- name: history
+  group: yordam
+  summary: Shu seansda yozilgan buyruqlar tarixini raqamlab ko‘rsatadi.
+  example: history
+  output: "   1  history"
+
+- name: whoami
+  group: yordam
+  summary: Hozir terminalda qaysi foydalanuvchi nomi bilan turganingizni ko‘rsatadi.
+  example: whoami
+  output: ali
