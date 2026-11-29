@@ -100,7 +100,7 @@ options:
   - Hujjat katta bo‘lgani uchun xesh umuman o‘zgarmaydi
   - Butun 64 belgili xesh tamoman boshqacha bo‘ladi
 answer: Butun 64 belgili xesh tamoman boshqacha bo‘ladi
-explanation: Xesh funksiyasi matndagi eng kichik o‘zgarishga ham keskin javob beradi, shuning uchun natija o‘zgarishsiz qolmaydi va faqat bitta harfi emas, barcha 64 belgisi yangilanadi.
+explanation: Xesh funksiyasi matndagi eng kichik o‘zgarishga ham keskin javob beradi, shuning uchun natija o‘zgarishsiz qolmaydi va bitta belgi emas, deyarli hamma belgilar almashadi.
 :::
 
 ## Vazifa 3: Saytlar parolingizni qanday saqlaydi?

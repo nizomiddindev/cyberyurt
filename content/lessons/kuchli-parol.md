@@ -78,7 +78,7 @@ So‘zlar orasiga raqam va belgi qo‘shilsa, uzunligi kamida 16 belgi bo‘ladi
 - title: 1. To‘rtta tasodifiy so‘z tanlang
   body: Masalan, `olma`, `ko‘prik`, `bulut`, `soat` kabi bog‘liq bo‘lmagan so‘zlar.
 - title: 2. Raqam va belgi qo‘shing
-  body: So‘zlarni belgi bilan ulang va bitta raqam qo‘shing (`Olma-Koprik-84-Bulut!`).
+  body: So‘zlarni belgi bilan ulang va bitta raqam qo‘shing (`Olma-Koprik-84-Bulut-Soat!`).
 - title: 3. Shaxsiy ma'lumot qo‘shmang
   body: O‘z ismingiz, maktab raqami yoki tug‘ilgan sanangizni hech qachon ishlatmang.
 ::end

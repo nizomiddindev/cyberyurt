@@ -64,7 +64,7 @@ explanation: Havola ichida fayl hajmi ham, do‘kon narxi ham https so‘zi bila
 
 Asosiy domen chap tomoniga nuqta bilan [[subdomen]] qo‘shish mumkin (masalan, `tolov.kitob-dokon.example`). Hujumchilar bundan chalg‘itish uchun foydalanishadi.
 
-Asl domenni topish uchun `https://` dan keyingi birinchi yakka `/` belgisini toping. Undan chapdagi oxirgi ikki qism haqiqiy domen bo‘ladi.
+Asl domenni topish uchun `https://` dan keyingi birinchi yakka `/` belgisini toping. Undan chapdagi oxirgi ikki qism haqiqiy domen bo‘ladi. Faqat `gov.uz` yoki `edu.uz` kabi umumiy oxirlarda oxirgi uch qismga qarang (masalan, `maktab.edu.uz`).
 
 ::compare
 leftTitle: Haqiqiy do‘kon

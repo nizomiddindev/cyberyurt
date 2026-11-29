@@ -135,9 +135,9 @@ rows:
     left: Kerak emas
     right: Albatta kerak
     diff: true
-  - label: Parol himoyasi
+  - label: Maxfiy xabar uchun
     left: Mutlaqo yaroqsiz
-    right: Xavfsiz saqlashga yordam beradi
+    right: Kalitsiz o‘qib bo‘lmaydi
     diff: true
 ::end
 
