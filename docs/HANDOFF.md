@@ -5,13 +5,16 @@ Owner asked for: a robocontest-like ranking with a friends board, more CTFs, a b
 and good ideas from other sites, before an interview.
 
 **Needs the owner**
-- SQL `008`–`011` are written and tested but NOT run on the live Supabase. Until then: friends
-  tab says "tez orada", solve counts are hidden, and the 20 new challenges cannot be submitted
-  by signed-in students (guests can). Run them in order. `008` fixes a real bug (see below).
 - The e-mail sign-up flow has still never been tested with a real inbox; "Confirm email" must be
   ON before real students.
 - `solve.py`/`solve.sh` are in the PUBLIC repo, so anyone can read solutions and climb the
   ranking. Decide: make the repo private, or move solutions out of it.
+
+**Live Supabase:** `008`–`011` were run on 2026-11-29 by Claude Code with the owner's OK (editor
+text hash-checked against the files). Verified afterwards: 40 challenges whose hashes, points and
+hint costs match the files exactly (md5 of all rows), the lock is in `submit_ctf_flag`, `follows`
+has RLS with no policies and no rights for clients, the anon key is refused by every friends
+function, `get_challenge_stats` answers. No real student has used these functions yet (0 users).
 
 **Security bugs found in our own code and fixed**
 - `submit_ctf_flag` (003/004): parallel requests could add XP several times and pass the 5/min
@@ -41,8 +44,8 @@ factual slips in lessons, one text mistake in an example.
 
 **Verified:** lint, types, 192 tests, production build; 45 checks of all migrations in a local
 Postgres (PGlite); 120 browser checks (headless Edge, desktop + 390 px, guest + signed in, solving a flag, terminal tasks) against
-the production build with a local stand-in for Supabase. **Not verified:** real Supabase with
-008–011, real e-mail login, real phones, true parallel flag requests (simulated with a trigger).
+the production build with a local stand-in for Supabase. **Not verified:** signed-in
+use on the real Supabase (there are no accounts yet), real e-mail login, real phones, true parallel flag requests (simulated with a trigger).
 
 **Files:** `.gitattributes` keeps challenge files byte-for-byte; `.gitignore` now covers every
 copy of the flag files. The real flags exist only in `content/challenges/.flags.local.json` on
@@ -83,7 +86,7 @@ the owner's PC: keep a private backup.
 - Added unit + SQL privacy/security invariant tests (`src/lib/gamification/gamification.test.ts`).
 
 ### Supabase migrations
-- `001`–`005` have all been run on the live project (`004` and `005` run by Claude Code in the SQL Editor on 2026-11-27, editor text hash-checked against the files; verified afterwards with the anon key: leaderboards/profile stats return 200, `get_leaderboard_class` returns permission denied).
+- `001`–`011` have all been run on the live project (`006`/`007` on 2026-11-28, `008`–`011` on 2026-11-29; `004` and `005` run by Claude Code in the SQL Editor on 2026-11-27, editor text hash-checked against the files; verified afterwards with the anon key: leaderboards/profile stats return 200, `get_leaderboard_class` returns permission denied).
 - Note: an earlier note here wrongly said `004` had been run; it had not until 2026-11-27.
 
 ### Pilot without classes (2026-11-27, by Claude Code)
@@ -122,7 +125,7 @@ the owner's PC: keep a private backup.
 - The GitHub repo is PUBLIC: plaintext flags must never be committed. Only SHA-256 hashes go in the repo/database, and `submit_ctf_flag` hashes `p_flag` inside Postgres.
 
 ## Next step
-- Owner: OK the SQL `008`–`011`, then run and verify them; decide about the public solutions.
+- Owner: decide about the public solutions, then push.
 - Deploy to Vercel (content is included through `outputFileTracingIncludes`; the build needs
   Python 3 for the challenge validator).
 - Before the pilot class: test the full email signup flow live (decide on "Confirm email"; if turned off for testing it MUST be turned back on).
