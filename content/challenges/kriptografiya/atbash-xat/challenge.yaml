@@ -1,0 +1,18 @@
+slug: atbash-xat
+title: Atbash xat
+category: Kriptografiya
+difficulty: easy
+points: 100
+description: "Qadimiy oyna usulida A harfi Z ga, B esa Y ga almashtirib yozilgan xat topildi. xat.txt ichidagi shifrlangan satrni tr buyrug‘i yordamida asl holiga qaytaring."
+flag_sha256: e3bbfcb48e61a6625a48413727c80c52fecd4945d20d85279e34116efac86c09
+hints:
+  - id: h1
+    cost: 15
+    text: "cat xat.txt orqali SHIFR satrini toping; bu Atbash (oyna alifbo) shifri."
+  - id: h2
+    cost: 30
+    text: "grep '^SHIFR:' xat.txt | cut -d ' ' -f 2 | tr A-Za-z ZYXWVUTSRQPONMLKJIHGFEDCBAzyxwvutsrqponmlkjihgfedcba"
+takeaway:
+  what: "Atbash har bir harfni alifboning teskari tomonidagi harfga almashtiradi, shuning uchun o‘sha qoidani yana bir marta qo‘llash matnni ochdi. Bu shifrda kalit yo‘q."
+  life: "Atbash ikki ming yildan oldin ishlatilgan. Bugun u faqat topishmoq va o‘yinlarda uchraydi."
+  defend: "Qoidasi bitta va o‘zgarmas bo‘lgan shifr sir saqlay olmaydi. Maxfiy xabar uchun kalitli zamonaviy shifrlash kerak."

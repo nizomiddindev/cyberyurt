@@ -1,0 +1,18 @@
+slug: git-izlari
+title: Git izlari
+category: Forensika
+difficulty: medium
+points: 250
+description: "Dasturchi maxfiy kalit bo‘laklarini konfiguratsiyadan o‘chirib tashlagan, ammo tarix.log patch yozuvlarida eski satrlar saqlanib qolgan. O‘chirilgan bo‘laklarni tartiblab yig‘ing hamda teskari va ROT13 o‘zgarishini bekor qiling."
+flag_sha256: 67430e162d5bab737da8fc99b528faa70bb20c9c80dc0f07accfd60f8b0b6d6f
+hints:
+  - id: h1
+    cost: 30
+    text: "tarix.log ichida '-' bilan boshlangan OLD_PART_ satrlarini grep va sort bilan toping."
+  - id: h2
+    cost: 55
+    text: "Bo‘laklarni sort qiling, cut -d = -f 2 bilan qiymatini oling va tr -d '\\n' bilan birlashtiring. Keyin rev va ROT13 (tr) qoladi."
+takeaway:
+  what: "Dasturchi kalitni fayldan o‘chirgan, lekin tarixdagi eski satrlar qolgan edi. Bo‘laklarni tartiblab, teskari o‘girib va ROT13 ni bekor qilib kalit tiklandi."
+  life: "Ochiq kod omborlarida tasodifan yuborilgan parol va kalitlar har kuni topiladi, chunki tarix hech narsani unutmaydi."
+  defend: "Sirni kodga yozmang. Yozib qo‘ygan bo‘lsangiz, o‘chirish yetmaydi: kalitni darhol yangisiga almashtiring."

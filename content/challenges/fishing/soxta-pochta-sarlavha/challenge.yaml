@@ -1,0 +1,18 @@
+slug: soxta-pochta-sarlavha
+title: Soxta pochta sarlavha
+category: Fishing
+difficulty: easy
+points: 150
+description: "talaba@maktab.example manziliga go‘yo maktab ma'muriyatidan mukofot haqida shubhali xat keldi. mukofot.eml sarlavhalarida SPF xatosini va haqiqiy yuboruvchini aniqlab, X-Mailer-ID kodini oching."
+flag_sha256: e3804ed7b169476affe1a216e0db6a19d57622c533088269e95915b0915f30b1
+hints:
+  - id: h1
+    cost: 20
+    text: "From va Return-Path satrlarini hamda Authentication-Results (spf=fail) natijasini solishtiring."
+  - id: h2
+    cost: 35
+    text: "grep '^X-Mailer-ID:' mukofot.eml | cut -d ' ' -f 2 | xxd -r -p"
+takeaway:
+  what: "Xatda “From” maktab deb yozilgan, lekin Return-Path boshqa domen va SPF natijasi fail edi. Demak xat maktabdan emas."
+  life: "Ko‘rinadigan yuboruvchi nomini istalgancha yozish mumkin, texnik sarlavhalar esa haqiqiy yo‘lni ko‘rsatadi."
+  defend: "Shubhali xatda yuboruvchi manzilini oching, javob berish manzilini solishtiring va parol so‘ragan havolani bosmang."

@@ -510,7 +510,7 @@ export const nlCommand: CommandHandler = async (args, ctx) => {
 
   const { lines } = splitLinesPreserve(src.text);
   let num = startNum;
-  const blankPrefix = " ".repeat(width) + sep;
+  const blankPrefix = " ".repeat(width + sep.length);
   const outLines = lines.map((line) => {
     const shouldNumber =
       bodyStyle === "a" || (bodyStyle === "t" && line.length > 0);
@@ -569,6 +569,9 @@ export const teeCommand: CommandHandler = async (args, ctx) => {
 // ---------------------------------------------------------------------------
 // diff: compare 2 files line by line (exit 0 equal, 1 different, 2 error)
 // ---------------------------------------------------------------------------
+
+/** Two files of 2000 lines each; more would make the page slow. */
+const MAX_DIFF_CELLS = 4_000_000;
 
 type DiffOp = { type: "equal" | "delete" | "insert"; line: string };
 
@@ -707,6 +710,9 @@ export const diffCommand: CommandHandler = async (args, ctx) => {
 
   const linesA = splitLinesPreserve(texts[0]).lines;
   const linesB = splitLinesPreserve(texts[1]).lines;
+  if (linesA.length * linesB.length > MAX_DIFF_CELLS) {
+    return errResult("diff: memory exhausted", 2);
+  }
   const output = formatNormalDiff(linesA, linesB);
 
   return {
@@ -728,7 +734,96 @@ type SedAddress =
 type SedAction =
   | { kind: "print"; addr: SedAddress }
   | { kind: "delete"; addr: SedAddress }
-  | { kind: "sub"; addr: SedAddress; regex: RegExp; replacement: string; printOnMatch: boolean };
+  | {
+      kind: "sub";
+      addr: SedAddress;
+      regex: RegExp;
+      replacement: ReplacementPart[];
+      printOnMatch: boolean;
+    };
+
+/** Text, or a group number (0 = the whole match, written as & in sed). */
+type ReplacementPart = string | number;
+
+const POSIX_CLASSES: Record<string, string> = {
+  "[:digit:]": "0-9",
+  "[:alpha:]": "A-Za-z",
+  "[:alnum:]": "A-Za-z0-9",
+  "[:upper:]": "A-Z",
+  "[:lower:]": "a-z",
+  "[:space:]": "\\s",
+  "[:xdigit:]": "0-9A-Fa-f",
+};
+
+/**
+ * sed's basic regular expressions -> JavaScript: in sed ( ) { } + ? | are plain
+ * characters unless a backslash is put before them. With -E they are special.
+ */
+function sedRegexToJs(pattern: string, extended: boolean): string {
+  let out = "";
+  for (let i = 0; i < pattern.length; i++) {
+    const ch = pattern[i];
+    if (ch === "[") {
+      // A ] right after [ or [^ is a plain character.
+      let end = i + 1;
+      if (pattern[end] === "^") end++;
+      if (pattern[end] === "]") end++;
+      while (end < pattern.length && pattern[end] !== "]") {
+        if (pattern.startsWith("[:", end)) {
+          const close = pattern.indexOf(":]", end);
+          end = close === -1 ? end + 1 : close + 2;
+        } else {
+          end++;
+        }
+      }
+      let inner = pattern.slice(i + 1, end);
+      for (const [name, chars] of Object.entries(POSIX_CLASSES)) {
+        inner = inner.split(name).join(chars);
+      }
+      // JavaScript needs the plain ] escaped.
+      inner = inner.replace(/^(\^?)\]/, "$1\\]");
+      out += `[${inner}]`;
+      i = end;
+    } else if (ch === "\\" && i + 1 < pattern.length) {
+      const next = pattern[++i];
+      out += !extended && "(){}+?|".includes(next) ? next : `\\${next}`;
+    } else if (!extended && "(){}+?|".includes(ch)) {
+      out += `\\${ch}`;
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+/** Parses the right side of s/old/new/: & and \1..\9, \n, \t, escaped characters. */
+function parseReplacement(raw: string): ReplacementPart[] {
+  const parts: ReplacementPart[] = [];
+  let text = "";
+  const flush = () => {
+    if (text) parts.push(text);
+    text = "";
+  };
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    if (ch === "&") {
+      flush();
+      parts.push(0);
+    } else if (ch === "\\" && i + 1 < raw.length) {
+      const next = raw[++i];
+      if (/[1-9]/.test(next)) {
+        flush();
+        parts.push(Number(next));
+      } else {
+        text += next === "n" ? "\n" : next === "t" ? "\t" : next;
+      }
+    } else {
+      text += ch;
+    }
+  }
+  flush();
+  return parts;
+}
 
 function parseAddressValue(raw: string): number | null {
   if (raw === "$") return -1;
@@ -737,7 +832,10 @@ function parseAddressValue(raw: string): number | null {
   return n >= 1 ? n : null;
 }
 
-function parseSedScript(script: string): SedAction[] | { error: string } {
+function parseSedScript(
+  script: string,
+  extended: boolean,
+): SedAction[] | { error: string } {
   const trimmed = script.trim();
   if (trimmed.length === 0) return [];
 
@@ -810,17 +908,8 @@ function parseSedScript(script: string): SedAction[] | { error: string } {
         const ch = trimmed[pos++];
         if (ch === "\\" && pos < trimmed.length) {
           const next = trimmed[pos++];
-          if (next === delim) {
-            replacement += delim;
-          } else if (next === "n") {
-            replacement += "\n";
-          } else if (next === "t") {
-            replacement += "\t";
-          } else if (next === "&") {
-            replacement += "\u0000AMP\u0000";
-          } else {
-            replacement += next;
-          }
+          // Escapes are read later by parseReplacement; only the delimiter is plain now.
+          replacement += next === delim && next !== "&" ? delim : `\\${next}`;
           continue;
         }
         if (ch === delim) {
@@ -844,12 +933,21 @@ function parseSedScript(script: string): SedAction[] | { error: string } {
 
       let regex: RegExp;
       try {
-        regex = new RegExp(pattern, `${global ? "g" : ""}${ignoreCase ? "i" : ""}`);
+        regex = new RegExp(
+          sedRegexToJs(pattern, extended),
+          `${global ? "g" : ""}${ignoreCase ? "i" : ""}`,
+        );
       } catch {
         return { error: `sed: invalid regular expression '${pattern}'` };
       }
 
-      actions.push({ kind: "sub", addr, regex, replacement, printOnMatch });
+      actions.push({
+        kind: "sub",
+        addr,
+        regex,
+        replacement: parseReplacement(replacement),
+        printOnMatch,
+      });
     } else {
       return { error: `sed: unknown command: '${cmd ?? ""}'` };
     }
@@ -865,12 +963,14 @@ function matchesAddress(addr: SedAddress, lineNum: number, totalLines: number): 
     return lineNum === resolve(addr.line);
   }
   const start = resolve(addr.start);
-  const end = resolve(addr.end);
+  // Like GNU sed: if the range ends before it starts, only its first line matches.
+  const end = Math.max(start, resolve(addr.end));
   return lineNum >= start && lineNum <= end;
 }
 
 export const sedCommand: CommandHandler = async (args, ctx) => {
   let quiet = false;
+  let extended = false;
   const scripts: string[] = [];
   const positional: string[] = [];
 
@@ -878,6 +978,8 @@ export const sedCommand: CommandHandler = async (args, ctx) => {
     const arg = args[i];
     if (arg === "-n") {
       quiet = true;
+    } else if (arg === "-E" || arg === "-r") {
+      extended = true;
     } else if (arg === "-e") {
       const next = args[i + 1];
       if (next === undefined) return errResult("sed: option requires an argument -- 'e'");
@@ -899,7 +1001,7 @@ export const sedCommand: CommandHandler = async (args, ctx) => {
 
   const actions: SedAction[] = [];
   for (const script of scripts) {
-    const parsed = parseSedScript(script);
+    const parsed = parseSedScript(script, extended);
     if ("error" in parsed) return errResult(parsed.error);
     actions.push(...parsed);
   }
@@ -927,11 +1029,19 @@ export const sedCommand: CommandHandler = async (args, ctx) => {
         outLines.push(current);
       } else if (action.kind === "sub") {
         let matched = false;
-        current = current.replace(action.regex, (match) => {
+        current = current.replace(action.regex, (...found: unknown[]) => {
           matched = true;
           return action.replacement
-            .replace(/&/g, () => match)
-            .replace(/\u0000AMP\u0000/g, "&");
+            .map((part) =>
+              // found[0] is the whole match, found[1..9] the groups; then come
+              // the position (a number) and the line itself.
+              typeof part === "string"
+                ? part
+                : part <= found.length - 3
+                  ? String(found[part] ?? "")
+                  : "",
+            )
+            .join("");
         });
         if (matched && action.printOnMatch) {
           outLines.push(current);

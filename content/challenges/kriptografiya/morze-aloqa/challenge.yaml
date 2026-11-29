@@ -1,0 +1,18 @@
+slug: morze-aloqa
+title: Morze aloqa
+category: Kriptografiya
+difficulty: hard
+points: 350
+description: "Radio stansiya jurnalida o‘n oltilik baytlar Xalqaro Morze kodi ko‘rinishida uzatilgan. Morze belgilarini ajratib, jadval asosida hex belgilarga almashtiring va matnga o‘giring."
+flag_sha256: 33929ce2f43b8df51a37748beb6b733f1706f285ae0a2ef5496c251ec82f13d4
+hints:
+  - id: h1
+    cost: 45
+    text: "jadval.txt da 0-9 va a-f uchun Morze kodi berilgan; radio.log dan MORZE satrlarini grep bilan ajrating."
+  - id: h2
+    cost: 70
+    text: "Bitta sed buyrug‘iga ko‘p -e qoidasi yoziladi: sed -e 's/^-----$/0/' -e 's/^\\.----$/1/' va hokazo. Oxirida tr -d '\\n' | xxd -r -p."
+takeaway:
+  what: "Radio jurnalidagi Morze belgilari hex raqamlarni bildirar edi. Ularni sed qoidalari bilan almashtirib, xxd orqali matnga aylantirdingiz."
+  life: "Tahlilchilar ko‘pincha bir xil ma'lumotni ketma-ket bir nechta ko‘rinishdan o‘tkazishadi: signal, belgi, bayt, matn."
+  defend: "Kodlash qavatlari ko‘p bo‘lsa ham sir saqlamaydi. Aloqa shifrlangan bo‘lishi kerak."

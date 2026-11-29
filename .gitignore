@@ -45,3 +45,6 @@ content/challenges-draft/.flags.local.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Any copy of the real flags (backups too)
+*.flags.local.json*

@@ -1,0 +1,18 @@
+slug: sqli-izlari
+title: SQLi izlari
+category: Veb
+difficulty: hard
+points: 300
+description: "shop.yurt.example serveriga qilingan ko‘r-ko‘rona SQL inyeksiya urinishlari access.log faylida qolgan. Faqat 200 javob qaytargan muvaffaqiyatli so‘rovlardan o‘g‘irlangan belgilarni tartiblab tiklang."
+flag_sha256: af912432bd9ccd62462c715e24b69e549c4cfb705dcf6be82096578a76afad4c
+hints:
+  - id: h1
+    cost: 40
+    text: "Xato taxminlar 404 qaytargan, to‘g‘ri baytlar esa 200; grep ' 200 ' access.log | grep 'hex=' bilan ajrating."
+  - id: h2
+    cost: 65
+    text: "So‘rovdagi p= va hex= qismini cut bilan ajrating, p bo‘yicha sort qiling, hex qiymatlarni birlashtirib xxd -r -p ga bering."
+takeaway:
+  what: "Jurnalda ko‘r SQL inyeksiya izi bor edi: hujumchi har bir baytni taxmin qilgan, to‘g‘ri taxminda server 200 qaytargan. O‘sha so‘rovlardan o‘g‘irlangan matn tiklandi."
+  life: "Himoyachilar hujumdan keyin aynan shunday loglardan nima o‘g‘irlanganini aniqlashadi."
+  defend: "Dasturchi so‘rovlarni tayyorlangan (parametrli) ko‘rinishda yozadi, himoyachi esa ketma-ket g‘alati so‘rovlarni kuzatib bloklaydi."

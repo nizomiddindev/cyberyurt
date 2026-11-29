@@ -1,0 +1,18 @@
+slug: yashirin-nuqta
+title: Yashirin nuqta
+category: Linux
+difficulty: easy
+points: 100
+description: "Papkada yashirin konfiguratsiya faylining eski va yangi nusxasi saqlangan. ls -a va diff yordamida o‘zgargan yagona satrni toping hamda teskari yozuvni to‘g‘rilang."
+flag_sha256: 1256c2687b512aa19ebe47cf312208fd48a1f29bbf07873473fd6c28447ca4b1
+hints:
+  - id: h1
+    cost: 15
+    text: "ls -a buyrug‘i .sozlama.old va .sozlama.new fayllarini ko‘rsatadi; ularni diff bilan solishtiring."
+  - id: h2
+    cost: 30
+    text: "diff .sozlama.old .sozlama.new | grep '^> BACKUP_REV=' | cut -d = -f 2 | rev"
+takeaway:
+  what: "Nuqta bilan boshlangan ikki sozlama fayli diff bilan solishtirildi va o‘zgargan yagona satr topildi."
+  life: "Serverda nimadir buzilsa, birinchi savol: oxirgi marta nima o‘zgardi? diff shunga javob beradi."
+  defend: "Muhim sozlamalarning oldingi nusxasini saqlang va o‘zgarishlarni yozib boring."

@@ -21,9 +21,9 @@ describe("CTF Challenges & Security", () => {
       expect(bySlug.get(slug)?.difficulty).toBe("easy");
     }
 
-    // 2026-11-28: 13 promoted from drafts + 2 shell-solvable Reverse challenges
-    // (the Python-only Reverse drafts stay in content/challenges-draft).
-    expect(challenges).toHaveLength(20);
+    // 2026-11-28: 13 promoted from drafts + 2 Reverse; 2026-11-29: 20 more with solve.sh
+    // (3 programming-only drafts stay in content/challenges-draft).
+    expect(challenges).toHaveLength(40);
     const categories = new Set(challenges.map((c) => c.category));
     expect(categories.size).toBe(8);
     expect(new Set(challenges.map((c) => c.slug)).size).toBe(challenges.length);
@@ -45,6 +45,49 @@ describe("CTF Challenges & Security", () => {
     expect(pub.hints[0]?.text).toBeTruthy();
     expect(pub.hints[1]?.unlocked).toBe(false);
     expect(pub.hints[1]?.text).toBeNull();
+  });
+
+  it("shows what was learned only after solving, and never a flag in it", () => {
+    for (const challenge of getAllServerChallenges()) {
+      expect(challenge.takeaway, challenge.slug).not.toBeNull();
+      const text = Object.values(challenge.takeaway ?? {}).join(" ");
+      expect(text, challenge.slug).not.toContain("KIBER{");
+      expect(text, challenge.slug).not.toMatch(/[oOgG]'/);
+
+      const hidden = toPublicChallengeDetail(challenge, new Set(), {
+        solved: false,
+        pointsAwarded: null,
+      });
+      expect(hidden.takeaway).toBeNull();
+      const shown = toPublicChallengeDetail(challenge, new Set(), {
+        solved: true,
+        pointsAwarded: 10,
+      });
+      expect(shown.takeaway).toEqual(challenge.takeaway);
+    }
+  });
+
+  it("has the same flag hash, points and hint costs in the migrations as in the files", () => {
+    const dir = path.join(process.cwd(), "supabase", "migrations");
+    const sql = fs
+      .readdirSync(dir)
+      .sort()
+      .map((name) => fs.readFileSync(path.join(dir, name), "utf-8"))
+      .join("\n");
+    for (const challenge of getAllServerChallenges()) {
+      const row = new RegExp(
+        "'" + challenge.slug + "',\\s*'([0-9a-f]{64})',\\s*(\\d+),\\s*'(\\[[^']*\\])'",
+        "g",
+      );
+      const last = [...sql.matchAll(row)].at(-1);
+      expect(last, challenge.slug + " is missing in supabase/migrations").toBeDefined();
+      expect(last?.[1], challenge.slug).toBe(challenge.flagSha256);
+      expect(Number(last?.[2]), challenge.slug).toBe(challenge.points);
+      const costs = (JSON.parse(last?.[3] ?? "[]") as { id: string; cost: number }[]).map(
+        (h) => [h.id, h.cost],
+      );
+      expect(costs, challenge.slug).toEqual(challenge.hints.map((h) => [h.id, h.cost]));
+    }
   });
 
   it("verifies flags by SHA-256 hash using synthetic non-production inputs", () => {

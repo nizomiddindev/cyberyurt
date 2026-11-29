@@ -79,7 +79,7 @@ describe("nl", () => {
     await run(shell, 'echo -e "alpha\\n\\nbeta" > f.txt');
     const def = await run(shell, "nl f.txt");
     expect(def.code).toBe(0);
-    expect(def.out).toBe("     1\talpha\n      \t\n     2\tbeta\n");
+    expect(def.out).toBe("     1\talpha\n       \n     2\tbeta\n");
 
     const all = await run(shell, "nl -ba f.txt");
     expect(all.out).toBe("     1\talpha\n     2\t\n     3\tbeta\n");
@@ -226,5 +226,58 @@ describe("sed", () => {
     expect((await run(shell, "echo a | sed 's/unterminated'")).code).not.toBe(0);
     expect((await run(shell, "echo a | sed 'q'")).code).not.toBe(0);
     expect((await run(shell, "sed '1d' nope.txt")).err).toContain("sed: nope.txt");
+  });
+});
+
+describe("sed regular expressions behave like GNU sed", () => {
+  it("basic: ( ) + ? | { } are plain characters unless escaped", async () => {
+    const shell = await createShell();
+    expect((await run(shell, "echo 'f(x)+1' | sed 's/(x)/[y]/'")).out).toBe("f[y]+1\n");
+    expect((await run(shell, "echo aaab | sed 's/a\\+/X/'")).out).toBe("Xb\n");
+    expect((await run(shell, "echo a+b | sed 's/a+/X/'")).out).toBe("Xb\n");
+    expect((await run(shell, "echo aaab | sed 's/a\\{2\\}/X/'")).out).toBe("Xab\n");
+  });
+
+  it("extended with -E, groups and &", async () => {
+    const shell = await createShell();
+    expect((await run(shell, "echo aaab | sed -E 's/a+/X/'")).out).toBe("Xb\n");
+    expect((await run(shell, "echo ali=15 | sed 's/\\(.*\\)=\\(.*\\)/\\2:\\1/'")).out).toBe("15:ali\n");
+    expect((await run(shell, "echo ali=15 | sed -E 's/(.*)=(.*)/\\2:\\1/'")).out).toBe("15:ali\n");
+    expect((await run(shell, "echo port 80 | sed 's/[0-9][0-9]*/<&>/'")).out).toBe("port <80>\n");
+    expect((await run(shell, "echo port 80 | sed 's/80/\\&/'")).out).toBe("port &\n");
+  });
+
+  it("character classes", async () => {
+    const shell = await createShell();
+    expect((await run(shell, "echo a1b22 | sed 's/[[:digit:]]/#/g'")).out).toBe("a#b##\n");
+    expect((await run(shell, "echo 'a]b' | sed 's/[]]/-/'")).out).toBe("a-b\n");
+    expect((await run(shell, "echo a.b | sed 's/[^.]/x/g'")).out).toBe("x.x\n");
+  });
+
+  it("a range that ends before it starts matches one line", async () => {
+    const shell = await createShell();
+    await run(shell, 'echo -e "l1\\nl2\\nl3" > r.txt');
+    expect((await run(shell, "sed -n '3,1p' r.txt")).out).toBe("l3\n");
+  });
+});
+
+describe("diff and nl details", () => {
+  it("diff refuses huge inputs instead of freezing the page", async () => {
+    const fs = new MemoryFileSystem("ali");
+    await fs.init();
+    const shell = new ShellSession({ fs, username: "ali", allowedOrigin: "http://localhost:3000" });
+    const lines = (letter: string) =>
+      encodeText(Array.from({ length: 2500 }, (_, i) => letter + i).join("\n"));
+    await fs.writeFile("/home/ali/a.txt", lines("a"));
+    await fs.writeFile("/home/ali/b.txt", lines("b"));
+    const result = await run(shell, "diff a.txt b.txt");
+    expect(result.code).toBe(2);
+    expect(result.err).toContain("memory exhausted");
+  });
+
+  it("nl leaves empty lines without a number", async () => {
+    const shell = await createShell();
+    await run(shell, 'echo -e "a\\n\\nb" > n.txt');
+    expect((await run(shell, "nl n.txt")).out).toBe("     1\ta\n       \n     2\tb\n");
   });
 });
