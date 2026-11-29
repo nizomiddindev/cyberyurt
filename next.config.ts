@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
       "./content/lessons/**/*",
       "./content/glossary/**/*",
       "./content/qopqon/**/*",
+      "./content/buyruqlar/**/*",
       "./content/challenges/**/challenge.yaml",
       "./content/challenges/**/files/**/*",
     ],

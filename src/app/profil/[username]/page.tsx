@@ -46,6 +46,7 @@ import { getRankTitle } from "@/lib/gamification/titles";
 import { BADGE_IDS, getLevelProgress, type BadgeId } from "@/lib/gamification/xp";
 import { createPageMetadata } from "@/lib/metadata";
 import { formatDay, formatDayWithYear, getToday } from "@/lib/time/today";
+import { validateUsername } from "@/lib/validation/username";
 import { getMessages } from "@/locales";
 
 export async function generateMetadata({
@@ -53,10 +54,14 @@ export async function generateMetadata({
 }: PageProps<"/profil/[username]">): Promise<Metadata> {
   const { username } = await params;
   const messages = getMessages();
-  const safeName = decodeURIComponent(username).slice(0, 20);
+  // Only a real username may appear in the title, never free text from the link.
+  const check = validateUsername(username);
+  if (!check.valid) {
+    return createPageMetadata(messages.notFound.title, messages.notFound.description);
+  }
   return createPageMetadata(
-    `${safeName} — ${messages.meta.pages.profileSuffix}`,
-    `${safeName} ${messages.meta.pages.profileDescriptionSuffix}`,
+    `${check.normalized} — ${messages.meta.pages.profileSuffix}`,
+    `${check.normalized} ${messages.meta.pages.profileDescriptionSuffix}`,
   );
 }
 

@@ -55,6 +55,10 @@ the owner's PC: keep a private backup.
 an Uzbek 404 page (branch `drafts/content-2`). Claude checked the scope, secrets, domains, answers and
 command patterns, and ran all checks; the lesson texts were not read line by line.
 
+**Quality pass (Antigravity, reviewed by Claude):** proofreading, `lesson-commands.test.ts` (every
+lesson command runs in the real shell), `/buyruqlar` cheat sheet, page titles, Open Graph image and
+favicon. Review fix: the profile title showed any text from the link; now only a valid username.
+
 ## Earlier status (2026-11-27)
 - **Milestone 1 completed** (`4ff9cf9`, `c75389b`).
 - **Milestone 2 completed** (`2f4394d`).
