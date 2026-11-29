@@ -19,6 +19,7 @@ import {
   ActivityHeatmap,
   Badge,
   BadgeWall,
+  Caption,
   Card,
   ChallengeMap,
   DifficultyBars,
@@ -95,7 +96,7 @@ async function OwnActivity({ userId }: { userId: string }) {
             {t.streakLongest}: {streak.longest} {t.days}
           </Badge>
         </Stack>
-        <Badge>{t.activityOwnOnly}</Badge>
+        <Caption>{t.activityOwnOnly}</Caption>
       </Stack>
     </Card>
   );

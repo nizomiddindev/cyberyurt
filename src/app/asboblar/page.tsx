@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Badge, PageContainer, PageTitle, Stack } from "@/components/ui";
+import { Caption, PageContainer, PageTitle, Stack } from "@/components/ui";
 import { ToolBench } from "@/components/tools/ToolBench";
 import { siteConfig } from "@/config/site";
 import { getMessages } from "@/locales";
@@ -14,9 +14,9 @@ export default function ToolsPage() {
   return (
     <PageContainer>
       <Stack gap="md">
-        <Stack direction="row" gap="sm">
+        <Stack gap="sm">
           <PageTitle>{t.title}</PageTitle>
-          <Badge>{t.localOnly}</Badge>
+          <Caption>{t.localOnly}</Caption>
         </Stack>
         <ToolBench />
       </Stack>

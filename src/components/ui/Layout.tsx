@@ -46,6 +46,11 @@ export function PageTitle({ children }: { children: ReactNode }) {
   );
 }
 
+/** One quiet line under a title or inside a card. */
+export function Caption({ children }: { children: ReactNode }) {
+  return <p className="max-w-[68ch] text-sm leading-6 text-ink-muted">{children}</p>;
+}
+
 /** Small section label above a group (e.g. category tiles). */
 export function SectionHeading({ children }: { children: ReactNode }) {
   return (

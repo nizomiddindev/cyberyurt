@@ -8,4 +8,7 @@
 - Teacher tools: classes, join codes, progress view, CSV export.
 - Real Linux in browser via v86 (not WebVM/CheerpX, license).
 - Server-side attack labs in isolated Docker containers on a separate VPS.
-- Telegram login, Russian language, certificates, badges, streaks, events, teams.
+- Telegram login, Russian language, certificates, events, teams. (Badges and streaks: done
+  2026-11-29.)
+- Let students delete their own account (privacy page then says how).
+- More Qopqon messages; a daily Qopqon round.

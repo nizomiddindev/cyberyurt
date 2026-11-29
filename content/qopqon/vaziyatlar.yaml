@@ -112,7 +112,8 @@
     - text: " Olish uchun o‘yin akkauntingiz bilan kiring. "
     - text: "Login va parolni kiriting"
       clue: Parol shu saytga ketadi. Keyin akkauntingizga o‘zlari kirishadi.
-    - text: ". Qolgan joy: 3 ta"
+    - text: ". "
+    - text: "Qolgan joy: 3 ta"
       clue: Soxta hisoblagich. Shoshirish uchun.
   explain: O‘yin paroli faqat o‘yinning o‘z ilovasida kiritiladi. Boshqa saytdagi “bepul” sovg‘alar akkaunt o‘g‘irlashning eng keng tarqalgan usuli.
 
@@ -178,7 +179,8 @@
     - text: "Shaxsiy kabinetga xush kelibsiz. "
     - text: "Karta raqami, muddati va PIN kodni kiriting"
       clue: Kabinetga kirish uchun PIN kod kerak emas. U faqat bankomatda ishlatiladi.
-    - text: ". Ulanish himoyalangan."
+    - text: ". "
+    - text: "Ulanish himoyalangan."
       clue: Qulf belgisi faqat aloqa shifrlanganini bildiradi. Soxta saytda ham bo‘ladi.
   explain: Bitta belgi almashtirilgan manzil ko‘zga tashlanmaydi. Bank saytini reklamadan emas, o‘zingiz saqlagan manzildan oching.
 

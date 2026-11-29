@@ -262,7 +262,7 @@ export function ChallengeRunner({
           <Stack gap="md">
             <Stack direction="row" gap="sm">
               <Button
-                variant="primary"
+                variant="secondary"
                 onClick={() => {
                   void handleLoadIntoTerminal();
                 }}
@@ -321,7 +321,7 @@ export function ChallengeRunner({
             />
             <Button
               type="submit"
-              variant="primary"
+              variant={solved ? "secondary" : "primary"}
               fullWidth
               disabled={submitting}
             >

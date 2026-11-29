@@ -18,8 +18,8 @@ export function Footer({
 }) {
   return (
     <footer className="mt-auto border-t border-line bg-deep">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-[minmax(0,1.6fr)_1fr_1fr] sm:gap-12">
-        <div className="flex flex-col gap-3">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-10 sm:grid-cols-[minmax(0,1.6fr)_1fr_1fr] sm:gap-12">
+        <div className="col-span-2 flex flex-col gap-3 sm:col-span-1">
           <span className="inline-flex items-center gap-2 font-display text-[15px] font-bold tracking-tight text-ink">
             <Tent size={20} strokeWidth={2.25} aria-hidden="true" className="text-accent" />
             {brandName}

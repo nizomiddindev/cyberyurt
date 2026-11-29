@@ -28,6 +28,7 @@ import {
   MiniLeaderboard,
   PageContainer,
   Panel,
+  Stack,
   StatusStrip,
   TwoColumns,
 } from "@/components/ui";
@@ -136,11 +137,23 @@ async function HomeContent() {
   return (
     <HomeStack>
       {hasAccount ? (
-        <SignedInTop
-          username={viewer.username}
-          xp={viewer.xp}
-          streak={computeStreak(activityDays, today).current}
-        />
+        <Stack gap="md">
+          <SignedInTop
+            username={viewer.username}
+            xp={viewer.xp}
+            streak={computeStreak(activityDays, today).current}
+          />
+          {continueTarget ? (
+            <ContinueCard
+              sectionTitle={t.continueTitle}
+              lessonTitle={continueTarget.title}
+              completedTasks={continueTarget.completedTasks}
+              totalTasks={continueTarget.totalTasks}
+              buttonLabel={t.continueButton}
+              href={continueTarget.href}
+            />
+          ) : null}
+        </Stack>
       ) : (
         <HomeHero
           titleStart={t.heroTitle}
@@ -171,17 +184,6 @@ async function HomeContent() {
           visual={<LessonScene scene={getDemoScene()} labels={messages.scenes} />}
         />
       )}
-
-      {continueTarget ? (
-        <ContinueCard
-          sectionTitle={t.continueTitle}
-          lessonTitle={continueTarget.title}
-          completedTasks={continueTarget.completedTasks}
-          totalTasks={continueTarget.totalTasks}
-          buttonLabel={t.continueButton}
-          href={continueTarget.href}
-        />
-      ) : null}
 
       <TwoColumns
         stretch

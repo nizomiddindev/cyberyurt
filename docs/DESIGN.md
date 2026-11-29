@@ -15,6 +15,7 @@ Pages and logic never write their own Tailwind color/spacing classes; they compo
 
 ## Tokens (use these names, never raw hex in components)
 - Surfaces: `page` (#0C0F0E), `deep` (#090B0A, inputs/terminal), `card` (#121615), `card-hover`.
+- `ink-subtle` is #7F8A84 (raised on 2026-11-29 so small text passes 4.5:1 on `card`).
 - Lines: `line`, `line-strong`. Text: `ink`, `ink-muted`, `ink-subtle`.
 - One accent: `accent` (#C6F432), `accent-hover`, `accent-soft`, text on it `on-accent`.
 - Status: `ok` = accent family (correct, solved), `bad` (#FF5D5D, wrong answers, errors).
@@ -46,7 +47,18 @@ Pages and logic never write their own Tailwind color/spacing classes; they compo
 - Section labels: `SectionHeading` (mono, uppercase, hairline to the right).
 - Lesson page: `LessonHeader` banner (breadcrumb, big title, progress bar + %), numbered task
   accordions (mono "Vazifa N" label, lime rail on the open one), question boxes under each task.
-- Category tiles: outline icon + name only; lime top edge and corner arrow on hover.
+- Home: `HomeHero` (guests: title left, live terminal story right, real counts) or
+  `StatusStrip` (signed in); then daily challenge + top 5, the lessons as a sheet of paper
+  (`LessonIsland`, study tokens on the dark page), `CategoryBoard` (one panel, hairline grid,
+  one line about each category), two feature links, and questions and answers for guests.
+- `DailyCard` is the one solid lime block on a page. Never put two on a page.
+- Difficulty: `DifficultyMeter` (1-3 rising bars + word). Easy = ok, medium = warn, hard = bad.
+  `warn` (#F5B83D) exists only for this.
+- Avatars are generated ornaments (`Avatar`, "naqsh"); no uploaded pictures.
+- Badges are eight-point stars like the tile patterns (`BadgeWall`): filled = earned, outline =
+  what to do.
+- Ranking: `Podium` (2-1-3 steps, first one lime) and `LeaderboardList`.
+- Every page ends with the dark `Footer`.
 - Primary button = lime fill; secondary = outline; ghost = text. One primary per area.
 
 ## Motion
@@ -57,11 +69,12 @@ Pages and logic never write their own Tailwind color/spacing classes; they compo
 - Under 1 second. `prefers-reduced-motion` turns it off (handled in theme.css). CSS/SVG only.
 
 ## Rules that will not change
-- Minimal text everywhere (names, labels, buttons). No descriptions under titles, no
-  marketing sentences, no "how it works 1-2-3" sections. Exception: lesson/docs content.
+- Text is short and concrete (owner, 2026-11-29: the old "as little text as possible" rule
+  left pages looking empty). One plain line that tells a student what something is or does is
+  welcome. Still banned: slogans, marketing adjectives, "how it works 1-2-3" sections, and any
+  number that is not computed from real data.
 - No gradients, glassmorphism, blur/glow, emoji icons, stock or AI illustrations, lorem ipsum,
   centered hero + 3 feature cards.
-- Category tiles: icon + name only.
 - Mobile-first (390px), touch targets >= 44px, readable contrast.
 - Lesson reading areas must be comfortable for long text (max ~68 characters per line).
 - Diagrams are rendered from code (::diagram, ::steps, ::compare), never image files.

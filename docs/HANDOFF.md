@@ -1,6 +1,54 @@
 # Handoff
 
-## Status (2026-11-27)
+## Latest session (2026-11-29, Claude Code; Antigravity in parallel worktrees)
+Owner asked for: a robocontest-like ranking with a friends board, more CTFs, a better home page
+and good ideas from other sites, before an interview.
+
+**Needs the owner**
+- SQL `008`–`011` are written and tested but NOT run on the live Supabase. Until then: friends
+  tab says "tez orada", solve counts are hidden, and the 20 new challenges cannot be submitted
+  by signed-in students (guests can). Run them in order. `008` fixes a real bug (see below).
+- The e-mail sign-up flow has still never been tested with a real inbox; "Confirm email" must be
+  ON before real students.
+- `solve.py`/`solve.sh` are in the PUBLIC repo, so anyone can read solutions and climb the
+  ranking. Decide: make the repo private, or move solutions out of it.
+
+**Security bugs found in our own code and fixed**
+- `submit_ctf_flag` (003/004): parallel requests could add XP several times and pass the 5/min
+  limit. `008` locks per user and adds XP only when the solve row was inserted.
+- `/auth/callback`: `next=/\evil.com` left the site. Now resolved and compared by origin
+  (`src/lib/auth/safe-next.ts`).
+- Hint route gave the hint text even when the unlock was not recorded. Now 503.
+- Submit route claimed "+points" when the database did not answer. Now an error.
+
+**New features**
+- `/reyting`: podium, search, rank titles, ornament avatars, friends tab (`009`: private
+  one-way follows, no messages, max 100).
+- `/profil`: challenge map, difficulty bars, 13 badges with goals, follow button; streak and
+  activity calendar only for the owner of the profile.
+- `/mashq`: challenge of the day, search, hide solved, solve counts and first solver (`010`),
+  "what we learned" after solving (`takeaway` in challenge.yaml), next challenge.
+- `/qopqon`: spot-the-scam game (`content/qopqon/vaziyatlar.yaml`, 12 messages).
+- `/asboblar`: 13 browser-only tools (`src/lib/tools/codecs.ts`).
+- `/maxfiylik`: what is stored, in plain Uzbek. New home page and footer.
+- 20 new challenges (40 live, `011`), 8 new lessons (11), 38 new terms (51), 8 new shell
+  commands (37): `cut tac nl tee sha256sum md5sum diff sed`.
+
+**How Antigravity's work was checked:** two branches in their own folders, every commit scanned
+for flags, every file read. Fixed in review: a wrong hint, six challenges that could be skipped by
+spotting the only line with braces, full-solution hints, sed acting like JavaScript regex, two
+factual slips in lessons, one text mistake in an example.
+
+**Verified:** lint, types, 192 tests, production build; 45 checks of all migrations in a local
+Postgres (PGlite); 101 browser checks (headless Edge, desktop + 390 px, guest + signed in) against
+the production build with a local stand-in for Supabase. **Not verified:** real Supabase with
+008–011, real e-mail login, real phones, true parallel flag requests (simulated with a trigger).
+
+**Files:** `.gitattributes` keeps challenge files byte-for-byte; `.gitignore` now covers every
+copy of the flag files. The real flags exist only in `content/challenges/.flags.local.json` on
+the owner's PC: keep a private backup.
+
+## Earlier status (2026-11-27)
 - **Milestone 1 completed** (`4ff9cf9`, `c75389b`).
 - **Milestone 2 completed** (`2f4394d`).
 - **Milestone 3 completed** (`4813017`).
@@ -74,6 +122,9 @@
 - The GitHub repo is PUBLIC: plaintext flags must never be committed. Only SHA-256 hashes go in the repo/database, and `submit_ctf_flag` hashes `p_flag` inside Postgres.
 
 ## Next step
+- Owner: OK the SQL `008`–`011`, then run and verify them; decide about the public solutions.
+- Deploy to Vercel (content is included through `outputFileTracingIncludes`; the build needs
+  Python 3 for the challenge validator).
 - Before the pilot class: test the full email signup flow live (decide on "Confirm email"; if turned off for testing it MUST be turned back on).
 
 ## Open questions

@@ -11,7 +11,9 @@
 - Never build items from docs/IDEAS.md unless the owner asks.
 - Never put secrets in code, chat or git. Use .env.example; the owner fills .env.local.
 - Do not invent design. Follow docs/DESIGN.md. All visual UI only in src/components/ui/.
-- Text rule: minimal text everywhere except lesson/docs content.
+- Text rule: short and concrete. Say what a thing is or does in one line where it helps;
+  no filler, no slogans, no invented numbers. (Relaxed by the owner on 2026-11-29; see
+  docs/DESIGN.md.)
 - Users are minors: collect minimum data; never expose real names, emails or schools.
 - If something in SPEC is unclear or contradictory, ask the owner instead of guessing.
 

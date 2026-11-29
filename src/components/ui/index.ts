@@ -43,6 +43,7 @@ export type { CategoryBoardItem, IslandPath } from "./HomeSections";
 export type { CommandBarProps } from "./HomeLayout";
 export { Input } from "./Input";
 export {
+  Caption,
   Divider,
   HomeStack,
   Notice,
