@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
   Badge,
@@ -17,7 +18,14 @@ import {
   getLeaderboardWeekly,
 } from "@/lib/gamification/queries";
 import { toLeaderboardRows } from "@/lib/gamification/view";
+import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+
+const pageMessages = getMessages();
+export const metadata: Metadata = createPageMetadata(
+  pageMessages.leaderboard.title,
+  pageMessages.meta.pages.leaderboard,
+);
 
 const LIMIT = 100;
 

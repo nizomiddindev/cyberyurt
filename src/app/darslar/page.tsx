@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
   Badge,
@@ -11,7 +12,14 @@ import {
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getLessonHierarchy } from "@/lib/lessons/loader";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
+import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+
+const pageMessages = getMessages();
+export const metadata: Metadata = createPageMetadata(
+  pageMessages.lessons.title,
+  pageMessages.meta.pages.lessons,
+);
 
 async function LessonsCatalog() {
   const messages = getMessages();

@@ -1,6 +1,28 @@
 {
   "meta": {
-    "description": "O‘zbekiston yoshlari uchun kiberxavfsizlik ta'lim platformasi"
+    "description": "O‘zbekiston yoshlari uchun kiberxavfsizlik ta'lim platformasi",
+    "homeTitle": "Kiberxavfsizlikni noldan o‘rgan",
+    "homeDescription": "13–17 yoshlilar uchun o‘zbek tilidagi bepul kiberxavfsizlik darslari, brauzer Linux terminali va CTF masalalari.",
+    "ogAlt": "O‘zbekiston yoshlari uchun kiberxavfsizlik ta'lim platformasi",
+    "pages": {
+      "lessons": "0-darajadan kiberxavfsizlik asoslarigacha bosqichma-bosqich o‘zbekcha darslar va jonli sahnalar.",
+      "lessonDetailSuffix": "darsi va amaliy vazifalar.",
+      "practice": "Kriptografiya, forensika, Linux, veb, tarmoq, OSINT, reverse va fishing bo‘yicha amaliy CTF masalalari.",
+      "challengeCategoryUnit": "yo‘nalishidagi",
+      "challengeSummarySuffix": "CTF masalasi",
+      "qopqon": "Xavfli fishing va xavfsiz xabarlarni ajratishni mashq qiladigan interaktiv o‘yin.",
+      "tools": "Base64, hex, Sezar, Vijener, XOR, SHA-256 va parol kuchi tekshiruvi — hammasi brauzeringizda.",
+      "commands": "Brauzer terminalida ishlaydigan barcha Linux buyruqlari, qisqa vazifasi va haqiqiy misollari.",
+      "terminal": "O‘rnatishsiz, to‘g‘ridan-to‘g‘ri brauzer ichida ishlaydigan o‘quv Linux terminali.",
+      "glossary": "Kiberxavfsizlik va kompyuter asoslari atamalarining sodda o‘zbekcha izohi va o‘xshatishlari.",
+      "leaderboard": "O‘quvchilarning umumiy, haftalik va do‘stlar reytingi.",
+      "profileSuffix": "profili",
+      "profileDescriptionSuffix": "foydalanuvchisining darajasi, nishonlari va yechgan masalalari.",
+      "privacy": "Qaysi ma'lumotlar saqlanishi va nimalar hech qachon yig‘ilmasligi haqida oddiy izoh.",
+      "login": "Hisobingizga kiring yoki mehmon rejimida davom eting.",
+      "register": "Yangi o‘quvchi hisobini oching va yutuqlaringizni saqlab boring.",
+      "setup": "Foydalanuvchi nomi va ko‘rinadigan ismingizni tanlang."
+    }
   },
   "nav": {
     "home": "Bosh sahifa",
@@ -478,7 +500,24 @@
     "learn": "O‘rganish",
     "practise": "Mashq qilish",
     "privacy": "Maxfiylik",
+    "commands": "Buyruqlar",
     "rule": "Bu yerda o‘rganganlaringizni faqat o‘zingizning yoki ruxsat berilgan tizimlarda qo‘llang. Birovning hisobi yoki saytiga ruxsatsiz kirish qonunga zid."
+  },
+  "commands": {
+    "title": "Buyruqlar qo‘llanmasi",
+    "intro": "Brauzer terminalida ishlaydigan barcha Linux buyruqlari, ularning qisqa vazifasi va haqiqiy natijali misoli.",
+    "searchLabel": "Buyruq qidirish",
+    "searchPlaceholder": "Masalan: grep, base64...",
+    "empty": "Bunday buyruq topilmadi.",
+    "emptyOutput": "Ekran tozalanadi",
+    "groups": {
+      "fayllar": "Fayllar va papkalar",
+      "matn": "Matn bilan ishlash",
+      "qidirish": "Qidirish",
+      "kodlash": "Kodlash va tahlil",
+      "tarmoq": "Tarmoq",
+      "yordam": "Yordam va tizim"
+    }
   },
   "privacy": {
     "title": "Maxfiylik",

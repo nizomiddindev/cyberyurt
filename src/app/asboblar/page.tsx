@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { Caption, PageContainer, PageTitle, Stack } from "@/components/ui";
 import { ToolBench } from "@/components/tools/ToolBench";
-import { siteConfig } from "@/config/site";
+import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
 
-const t = getMessages().tools;
+const messages = getMessages();
+const t = messages.tools;
 
-export const metadata: Metadata = {
-  title: `${t.title} · ${siteConfig.siteName}`,
-};
+export const metadata: Metadata = createPageMetadata(
+  t.title,
+  messages.meta.pages.tools,
+);
 
 export default function ToolsPage() {
   return (

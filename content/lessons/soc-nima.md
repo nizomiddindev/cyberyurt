@@ -25,7 +25,7 @@ metric: Noto‘g‘ri parol urinishlari (1 daqiqada)
 from: 14
 to: 10000
 alert: "Ogohlantirish: bitta manzildan 1 daqiqada 10 000 ta noto‘g‘ri parol — bu tasodif emas"
-action: Tahlilchi hujum kelayotgan IP manzilni (185.220.x.x) blokladi
+action: Tahlilchi hujum kelayotgan IP manzilni (198.51.100.42) blokladi
 result: Hujum 5 daqiqada to‘xtatildi. Birorta ham hisob buzilmadi.
 ::end
 
@@ -40,7 +40,7 @@ Quyidagi tuzilmadagi har bir kartani bosib, vazifasini o‘qing:
 ::diagram tree
 id: ciso
 title: CISO
-description: Kompaniya rahbariyatida axborot xavfsizligi strategiyasi, byudjeti va umumiy siyosatiga javobgar bosh rahbar.
+description: Kompaniya rahbariyatida axborot xavfsizligi strategiyasi, budjeti va umumiy siyosatiga javobgar bosh rahbar.
 children:
   - id: soc-menejeri
     title: SOC menejeri

@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Badge, Card, PageContainer, PageTitle, Stack } from "@/components/ui";
 import { TerminalLoader } from "@/components/terminal/TerminalLoader";
 import { getCurrentViewer } from "@/lib/auth/viewer";
+import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+
+const pageMessages = getMessages();
+export const metadata: Metadata = createPageMetadata(
+  pageMessages.terminal.title,
+  pageMessages.meta.pages.terminal,
+);
 
 async function TerminalWorkspace() {
   const viewer = await getCurrentViewer();

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import {
@@ -43,8 +44,21 @@ import {
 } from "@/lib/gamification/queries";
 import { getRankTitle } from "@/lib/gamification/titles";
 import { BADGE_IDS, getLevelProgress, type BadgeId } from "@/lib/gamification/xp";
+import { createPageMetadata } from "@/lib/metadata";
 import { formatDay, formatDayWithYear, getToday } from "@/lib/time/today";
 import { getMessages } from "@/locales";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/profil/[username]">): Promise<Metadata> {
+  const { username } = await params;
+  const messages = getMessages();
+  const safeName = decodeURIComponent(username).slice(0, 20);
+  return createPageMetadata(
+    `${safeName} — ${messages.meta.pages.profileSuffix}`,
+    `${safeName} ${messages.meta.pages.profileDescriptionSuffix}`,
+  );
+}
 
 const BADGE_ICONS: Record<BadgeId, ReactNode> = {
   "first-flag": <Flag />,
