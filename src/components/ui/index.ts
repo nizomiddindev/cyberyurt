@@ -69,13 +69,21 @@ export {
   ChoiceList,
   GlossaryCard,
   InlineCode,
-  LessonHeader,
-  LessonLinkRow,
   LessonSplitLayout,
-  PrereqLink,
   ProseParagraph,
   QuestionBox,
 } from "./LessonLayout";
+export {
+  LessonBottomBar,
+  LessonPlayerShell,
+  LessonResultStep,
+  LessonStepBody,
+} from "./LessonPlayerLayout";
+export type {
+  LessonRelatedChallenge,
+  LessonStepNavItem,
+  UnfinishedPrereqLink,
+} from "./LessonPlayerLayout";
 export { LeaderboardList, MiniLeaderboard, Podium } from "./Leaderboard";
 export { MidnightCountdown } from "./MidnightCountdown";
 export type { LeaderboardLabels, LeaderboardRowView } from "./Leaderboard";
@@ -120,7 +128,6 @@ export type { StartOptionItem } from "./StartQuizLayout";
 export { StudyTheme } from "./StudyTheme";
 export { Tabs } from "./Tabs";
 export type { TabItem, TabsProps } from "./Tabs";
-export { TaskAccordion } from "./TaskAccordion";
 export {
   getTerminalFontFamily,
   TerminalFrame,
