@@ -89,7 +89,7 @@ lines:
 
 :::terminal-task
 instruction: Avval `echo -e "ali,XATO\nvali,OK\nali,XATO" > iz.txt` buyrug‘i bilan fayl yarating, so‘ng `cut -d , -f 1 iz.txt` buyrug‘ini bajaring.
-matchCommand: ^cut\s+-d\s*['"]?,['"]?\s+-f\s*1\s+['"]?iz\.txt['"]?$
+matchCommand: ^cut\s+-d\s*['"]?,['"]?\s+-f\s*1\s+['"]?iz\.txt['"]?(?:\s*\|.*)?$
 checkFile: ~/iz.txt
 :::
 
