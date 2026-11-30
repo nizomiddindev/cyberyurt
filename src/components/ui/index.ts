@@ -1,4 +1,18 @@
 export { Avatar } from "./Avatar";
+export {
+  BannerArt,
+  CategoryBadge,
+  CategoryCardArt,
+  LessonBadge,
+  TopicBadge,
+} from "./art";
+export type {
+  BadgeGlyphKind,
+  BadgeRingTone,
+  BannerArtProps,
+  BannerArtVariant,
+  TopicBadgeProps,
+} from "./art";
 export { Badge } from "./Badge";
 export type { BadgeTone } from "./Badge";
 export { Button, LinkButton } from "./Button";
