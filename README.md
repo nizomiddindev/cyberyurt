@@ -7,6 +7,8 @@ Good cybersecurity material for beginners is almost always in English and assume
 computer. CyberYurt needs neither: every term is explained in plain Uzbek, and a Linux
 terminal runs inside the browser, even on a phone.
 
+**Live: [cyberyurt.vercel.app](https://cyberyurt.vercel.app)** (no account needed to try it)
+
 ![Home page](docs/screenshots/home.png)
 
 ## What is inside
@@ -17,8 +19,9 @@ terminal runs inside the browser, even on a phone.
 | **71 glossary terms** | Tap any underlined word in a lesson to see its definition and an everyday analogy. The build fails if a lesson uses a term that is not explained. |
 | **40 CTF challenges** | Cryptography, forensics, web, Linux, OSINT, networking, reverse engineering and phishing. All of them are solvable in the browser terminal. After solving, students see what they learned and how people defend against it. |
 | **Browser terminal** | 37 commands (`grep`, `sed`, `cut`, `xxd`, `base64`, `sha256sum`…), pipes, redirection, `&&`/`\|\|`, Tab completion and history. Files stay in the student's own browser (OPFS). |
-| **Qopqon** ("Trap") | A spot-the-scam game: SMS, messenger, e-mail and web pages, with every clue marked and explained afterwards. |
+| **Qopqon** ("Trap") | A spot-the-scam game with 30 messages: SMS, messenger, e-mail and web pages, with every clue marked and explained afterwards. |
 | **Tools** | 13 encoders, ciphers and analysers (Caesar, Vigenère, XOR, SHA-256, letter frequency, password strength). Nothing typed there leaves the browser. |
+| **Learning paths** | Two paths split into modules with time estimates and a recap quiz that sends students back to the lessons they got wrong. A 5-question finder suggests where to start, and every lesson points to challenges on the same topic. |
 | **Ranking** | Overall, weekly and friends-only, with levels, 13 badges, a challenge of the day, streaks and an activity calendar. |
 
 | Lesson | Challenge |
