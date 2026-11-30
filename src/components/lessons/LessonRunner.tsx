@@ -428,6 +428,7 @@ export function LessonRunner({
       {/* 2-vazifa .. N+1-vazifa: Lesson tasks */}
       {lesson.tasks.map((task, idx) => {
         const accordionIdx = idx + 1;
+        const cleanTitle = task.title.replace(/^Vazifa\s+\d+:\s*/i, "");
         const taskDone = completedSet.has(task.id);
         const isSimplerActive = Boolean(simplerMode[task.id]);
         const taskFeedback = feedback[task.id];
@@ -440,7 +441,7 @@ export function LessonRunner({
           <LessonTaskAccordion
             key={task.id}
             numberLabel={`${accordionIdx + 1}${t.taskNumberSuffix}`}
-            title={task.title}
+            title={cleanTitle}
             done={taskDone}
             open={openIndex === accordionIdx}
             doneLabel={t.done}
@@ -572,7 +573,7 @@ export function LessonRunner({
         learnedTitle={t.learnedTitle}
         tasks={lesson.tasks.map((task) => ({
           id: task.id,
-          title: task.title,
+          title: task.title.replace(/^Vazifa\s+\d+:\s*/i, ""),
           done: completedSet.has(task.id),
         }))}
         practiceTitle={t.practiceNowTitle}

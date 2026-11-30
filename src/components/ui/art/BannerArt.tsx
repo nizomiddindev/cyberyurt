@@ -51,33 +51,30 @@ function renderBannerScene(variant: BannerArtVariant): ReactNode {
         <>
           <rect width="480" height="220" fill="var(--color-deep)" />
           {/* Distant mountain silhouettes */}
-          <path d="M0 175 L85 95 L165 148 L260 66 L365 138 L440 88 L480 124 V220 H0 Z" fill="var(--color-card)" />
+          <path d="M0 175 L85 95 L165 148 L240 66 L345 138 L420 88 L480 124 V220 H0 Z" fill="var(--color-card)" />
           <path d="M0 192 L120 128 L225 170 L330 112 L480 168 V220 H0 Z" fill="var(--color-header)" />
           {/* Network guide path climbing across the ridge */}
           <path
-            d="M42 174 L118 142 L198 156 L278 106 L378 122 L438 78"
+            d="M72 164 L148 134 L240 144 L318 98 L404 114"
             fill="none"
             stroke="var(--color-accent)"
             strokeWidth="2.4"
             strokeDasharray="5 5"
           />
           {[
-            [42, 174],
-            [118, 142],
-            [198, 156],
-            [278, 106],
-            [378, 122],
-            [438, 78],
+            [72, 164],
+            [148, 134],
+            [318, 98],
+            [404, 114],
           ].map(([cx, cy], idx) => (
             <g key={idx}>
               <circle cx={cx} cy={cy} r="7" fill="var(--color-deep)" stroke="var(--color-accent)" strokeWidth="2.2" />
-              <circle cx={cx} cy={cy} r="2.6" fill={idx < 3 ? "var(--color-accent)" : "var(--color-info)"} />
+              <circle cx={cx} cy={cy} r="2.6" fill={idx < 2 ? "var(--color-accent)" : "var(--color-info)"} />
             </g>
           ))}
-          {/* Stylized CyberYurt base camp */}
-          <YurtMark x={156} y={118} scale={1.15} />
-          {/* Horizon grid ticks */}
-          <path d="M24 202 H456" stroke="var(--color-line-strong)" strokeWidth="1.4" />
+          {/* Centered CyberYurt base camp so narrow side panels never clip it */}
+          <YurtMark x={196} y={114} scale={1.12} />
+          <path d="M40 202 H440" stroke="var(--color-line-strong)" strokeWidth="1.4" />
         </>
       );
 
@@ -85,39 +82,36 @@ function renderBannerScene(variant: BannerArtVariant): ReactNode {
       return (
         <>
           <rect width="480" height="220" fill="var(--color-deep)" />
-          {/* Geometric radar / telemetry rings */}
-          <circle cx="348" cy="110" r="88" stroke="var(--color-line)" strokeWidth="1.5" />
-          <circle cx="348" cy="110" r="56" stroke="var(--color-line-strong)" strokeWidth="1.5" strokeDasharray="4 5" />
+          {/* Centered geometric radar / telemetry rings */}
+          <circle cx="240" cy="110" r="88" stroke="var(--color-line)" strokeWidth="1.5" />
+          <circle cx="240" cy="110" r="56" stroke="var(--color-line-strong)" strokeWidth="1.5" strokeDasharray="4 5" />
           {/* Mountain skyline */}
           <path d="M0 184 L96 116 L186 156 L284 96 L388 152 L480 118 V220 H0 Z" fill="var(--color-card)" />
-          {/* Shield center */}
+          {/* Side telemetry links */}
+          <path d="M48 110 H186 M294 110 H432" fill="none" stroke="var(--color-info)" strokeWidth="2.2" strokeDasharray="5 5" />
+          <circle cx="132" cy="110" r="5" fill="var(--color-accent)" />
+          <circle cx="348" cy="110" r="5" fill="var(--color-warn)" />
+          {/* Centered shield */}
           <path
-            d="M348 44 L402 66 V112 C402 146 378 172 348 186 C318 172 294 146 294 112 V66 Z"
+            d="M240 44 L294 66 V112 C294 146 270 172 240 186 C210 172 186 146 186 112 V66 Z"
             fill="var(--color-header)"
             stroke="var(--color-info)"
             strokeWidth="2.6"
           />
           <path
-            d="M348 64 L384 79 V110 C384 134 368 152 348 163 C328 152 312 134 312 110 V79 Z"
+            d="M240 64 L276 79 V110 C276 134 260 152 240 163 C220 152 204 134 204 110 V79 Z"
             fill="var(--color-deep)"
             stroke="var(--color-accent)"
             strokeWidth="2"
           />
           <path
-            d="M332 112 L343 123 L366 98"
+            d="M224 112 L235 123 L258 98"
             fill="none"
             stroke="var(--color-accent)"
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* Left network links connecting yurt to shield */}
-          <path d="M98 148 H210 L256 112 H294" fill="none" stroke="var(--color-info)" strokeWidth="2.2" />
-          <path d="M126 112 H198 L234 86 H294" fill="none" stroke="var(--color-line-strong)" strokeWidth="1.8" />
-          <circle cx="210" cy="148" r="5" fill="var(--color-accent)" />
-          <circle cx="256" cy="112" r="5" fill="var(--color-info)" />
-          <circle cx="198" cy="112" r="4.5" fill="var(--color-warn)" />
-          <YurtMark x={48} y={122} scale={1.1} accent="var(--color-info)" />
         </>
       );
 

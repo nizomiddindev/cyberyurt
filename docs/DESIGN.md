@@ -1,84 +1,84 @@
-# Design rules
-Status: design system v2 "graphite + acid lime" (2026-11-28). Replaces v1 (deep blue + coral),
-which the owner rejected as looking AI-made.
-All visual code lives in `src/components/ui/` (tokens in `src/components/ui/theme.css`).
-Pages and logic never write their own Tailwind color/spacing classes; they compose ui components.
+# Design rules (v3)
+Status: design system v3 — dark navy + bright lime + cobalt secondary action (2026-11-30).
+Replaces v2 (graphite + light study mode). The light study theme has been removed everywhere;
+lessons, glossary, and practice all share one dark design system.
+All visual code lives in `src/components/ui/` (tokens in `src/components/ui/theme.css`,
+illustrations in `src/components/ui/art/`). Pages compose UI components rather than writing
+raw Tailwind color classes.
 
 ## Direction
-- Speak the language of cyber-learning platforms (TryHackMe, HTB Academy: dark + one bright
-  green) without copying them: graphite with a faint green tint (not navy), acid lime accent
-  `#C6F432` (THM uses #A3EA2A, HTB #9FEF00).
-- Personality comes from typography and structure, not decoration: Unbounded for display
-  headings, Onest for text, JetBrains Mono for terminal, labels and numbers.
-- Things that made v1 look AI-made and are now banned: icons inside tinted rounded squares,
-  everything as floating rounded-2xl cards, hover lift on every element, soft pastel fills.
+- TryHackMe-class visual density, card shapes, hierarchy, and action placement, while keeping
+  CyberYurt's own identity: tent mark, stacked wordmark, Uzbek Latin copy, and character-free
+  code-drawn SVG illustrations (mountains, yurt geometry, shields, network lines).
+- Never copy external logos, names, mascots, images, icons, or room names.
+- Soft elevation shadows (`shadow-card`) on raised cards and small rounded-square icon tiles
+  are part of the v3 system. No glowing text, no emoji icons.
 
-## Tokens (use these names, never raw hex in components)
-- Surfaces: `page` (#0C0F0E), `deep` (#090B0A, inputs/terminal), `card` (#121615), `card-hover`.
-- `ink-subtle` is #7F8A84 (raised on 2026-11-29 so small text passes 4.5:1 on `card`).
-- Lines: `line`, `line-strong`. Text: `ink`, `ink-muted`, `ink-subtle`.
-- One accent: `accent` (#C6F432), `accent-hover`, `accent-soft`, text on it `on-accent`.
-- Status: `ok` = accent family (correct, solved), `bad` (#FF5D5D, wrong answers, errors).
-- Radius: controls `rounded-md` (6px), panels `rounded-lg` (8px), tags `rounded-sm`.
-- Fonts: `font-display` (Unbounded) for page/lesson titles and card titles only;
-  `font-sans` (Onest) everywhere else; `font-mono` (JetBrains Mono) for terminal, prompts,
-  counters, task labels and section labels.
+## Tokens (`src/components/ui/theme.css`)
+- Surfaces: `page` (`#141B2A`), `header` (`#202B41`), `card` (`#1B2437`),
+  `card-hover` (`#222D44`), `deep` (`#101623`), `terminal` (`#090D14`, near black).
+- Borders: `line` (`#2B3750`), `line-strong` (`#3A4864`).
+- Text (all verified >= 4.5:1 across surfaces): `ink` (`#F9F9FB`), `ink-muted` (`#B8C0D0`),
+  `ink-subtle` (`#8A95AC`).
+- Actions:
+  - Primary: `accent` (`#A3E635`), `accent-hover` (`#B6F04F`), `on-accent` (`#141B2A`).
+  - Secondary action (`info`): `#2563EB`, `info-hover` (`#1D4ED8`), `on-info` (`#FFFFFF`).
+- Status: `ok` (`#A3E635`), `warn` (`#F5B83D`), `bad` (`#FF5D6C`).
 
-## Two modes
-- Hacker mode (default, dark): home, Mashq (CTF), Reyting, Terminal, profile.
-- Study mode (light, education section): `/darslar` and `/lugat`, via `<StudyTheme>` in their
-  `layout.tsx`. Same components, different tokens (`.theme-study` in theme.css): warm paper
-  `#F4F2EA`, ink `#171A15`, deep-green "pen" accent `#3B6E00` (text/buttons), the brand lime
-  as a highlighter (`accent-soft`). Long reading on light paper is easier for students.
-- The terminal is always dark (`.theme-ink` on `TerminalFrame`), like a code block in a book.
+## Typography & Geometry
+- Fonts (`next/font/google`):
+  - Headings (`font-display`): **Ubuntu** (500, 700)
+  - Body (`font-sans`): **Source Sans 3** (400, 600)
+  - Code / terminal / counters (`font-mono`): **JetBrains Mono**
+- Scale: base text `16px`, `h1` `32–40px`, `h2` `20–24px`, reading prose `max-w-[72ch]`.
+- Radii: buttons/inputs `5px` (`rounded-[5px]`), cards `8px` (`rounded-lg`), tags `4px` (`rounded-[4px]`).
+- Controls: buttons visually `36px` high on desktop (`sm:min-h-9`) and `>= 44px` (`min-h-11`)
+  touch targets on phones (`390px`).
 
-## Animated scenes (lessons)
-- Lessons show the story with `::scene` blocks (chat, file, path, terminal, monitor) — see
-  `docs/SCENES.md`. Every lesson opens its scenario with one.
-- Scene stages are dark "device screens" (`.theme-ink`) on the paper page; controls below in
-  the page theme. They autoplay once when scrolled into view, one beat at a time; the stage
-  reserves its final height so the page never jumps; clicking the stage skips a beat.
-- Drawn with HTML/SVG/CSS only (no image files, no animation libraries, no gradients).
+## Code-Drawn Illustrations (`src/components/ui/art/`)
+- Flat 2–3 tone SVGs using CSS token variables, deterministic, `aria-hidden="true"`, character-free:
+  - `LessonBadge` / `CategoryBadge` / `TopicBadge`: round badge emblem per lesson and challenge
+    category inside a colored progress ring.
+  - `BannerArt` / `CategoryCardArt`: wide geometric mountain/yurt + network-line banners for
+    Hero, learning paths (`0-daraja`, `kiberxavfsizlik-asoslari`), Learn hub, Mashq, Qopqon,
+    Dashboard greeting, Auth split panel, and vertical challenge cards.
 
-## Patterns
-- Structure rule (2026-11-30): every page has ONE primary action and one sentence saying what it is for.
-  Lessons are one step per screen; the terminal appears only in terminal steps. Where older lines below
-  disagree (home sections, accordions, daily lime card on home), this rule wins.
-- Lessons hub: `PathRoadmap` — big "01/02" path header with progress, lessons as stops on one
-  vertical line (done = filled check, next = lime-highlighted row + "Boshlash", todo = number).
-- Lists are one bordered panel with divided rows (CTF list, lessons in a path), not separate cards.
-- Section labels: `SectionHeading` (mono, uppercase, hairline to the right).
-- Lesson page: `LessonHeader` banner (breadcrumb, big title, progress bar + %), numbered task
-  accordions (mono "Vazifa N" label, lime rail on the open one), question boxes under each task.
-- Home: `HomeHero` (guests: title left, live terminal story right, real counts) or
-  `StatusStrip` (signed in); then daily challenge + top 5, the lessons as a sheet of paper
-  (`LessonIsland`, study tokens on the dark page), `CategoryBoard` (one panel, hairline grid,
-  one line about each category), two feature links, and questions and answers for guests.
-- `DailyCard` is the one solid lime block on a page. Never put two on a page.
-- Difficulty: `DifficultyMeter` (1-3 rising bars + word). Easy = ok, medium = warn, hard = bad.
-  `warn` (#F5B83D) exists only for this.
-- Avatars are generated ornaments (`Avatar`, "naqsh"); no uploaded pictures.
-- Badges are eight-point stars like the tile patterns (`BadgeWall`): filled = earned, outline =
-  what to do.
-- Ranking: `Podium` (2-1-3 steps, first one lime) and `LeaderboardList`.
-- Every page ends with the dark `Footer`.
-- Primary button = lime fill; secondary = outline; ghost = text. One primary per area.
+## Page Patterns
+- **Header (`68px`, `bg-header`, `max-w-[1280px]`)**: tent icon + stacked wordmark; desktop nav
+  items with icon above label (`opacity-50` inactive, white label + green icon active);
+  two-column `Yordamchi` dropdown; global `Ctrl+K` `SearchDialog` (safe client index over
+  lessons, challenges, and terms — never hints, flags, or answers); streak + XP + round avatar
+  menu (guests: `"Kirish"` outline + `"Bepul qo‘shilish"` green); phone header with logo, search,
+  menu + restyled bottom tab bar.
+- **Guest Home**: split hero (headline + sentence + green/outline CTAs left; animated terminal
+  story in a raised window over banner art right), 4 real-number stat strip, 3 `"Qanday o‘rganasiz"`
+  art cards, wide path cards, FAQ accordion, final CTA band.
+- **Signed-in Dashboard**: two columns on `>= 1024px` (`62%` main / `38%` side). Main: slim
+  greeting banner, tabbed `"O‘qishim"` (`Joriy` / `Yaqinda`) card with path progress + next 4
+  lessons (round badge progress rings + connector line), `"Siz uchun masalalar"` row of 3 cards.
+  Side: weekly mission card (7 day circles, streak, `"3 ta masala yeching"` from own solves),
+  daily challenge, Bellashuv mini list.
+- **Learn (`/darslar`, `/darslar/yol/[id]`)**: art page banner with real stats, wide path cards;
+  path detail with art banner, 4-stat bar, green start/continue CTA, `"Nimani o‘rganasiz"`
+  checklist, and numbered expandable module cards with lesson progress badges and recap rows.
+- **Lesson Room (`/darslar/[slug]`)**: room banner (breadcrumb, badge, tags, terminal toggle,
+  full-width progress bar + `%`), numbered task accordions (`1-vazifa Senariy`, ...; `?qadam=`
+  opens a task; completing collapses with green check and opens/scrolls to next), `"Savollarga
+  javob bering"` block with inline `"Tekshirish"` / green `"To‘g‘ri javob"` button state,
+  `"Tushunmadim"` toggle, resizable right split terminal (saved in `localStorage`, keeps session),
+  completion summary card.
+- **Mashq (`/mashq`, `/mashq/[slug]`)**: art banner, wide raised `"Siz uchun"` card, keyboard-
+  scrollable horizontal shelves of vertical cards, wide Qopqon card, search + filter card grid.
+  Challenge room mirrors the lesson room banner, inline `"Bayroq"` submit row, accordion hints
+  with copyable `CommandBlock`, resizable terminal split, and takeaway card.
+- **Bellashuv, Profile, Auth, Helpers, Footer**: league-style leaderboard header, raised podium,
+  zebra-striped table; profile banner hero, round avatar, stat tiles, badge tiles, challenge map,
+  own-only activity heatmap; split auth cards (Google button first, form left, art + 3 facts
+  right); 4-column footer.
 
-## Motion
-- Allowed: `animate-rise` (things appearing), `animate-pop` (success, rewards), `animate-shake`
-  (wrong answer), `animate-flash` (highlight a difference once), width/position transitions
-  (progress bars, the `::steps` track), the tile top-edge reveal.
-- Motion only answers something the student did or something appearing. No looping decoration.
-- Under 1 second. `prefers-reduced-motion` turns it off (handled in theme.css). CSS/SVG only.
-
-## Rules that will not change
-- Text is short and concrete (owner, 2026-11-29: the old "as little text as possible" rule
-  left pages looking empty). One plain line that tells a student what something is or does is
-  welcome. Still banned: slogans, marketing adjectives, "how it works 1-2-3" sections, and any
-  number that is not computed from real data.
-- No gradients, glassmorphism, blur/glow, emoji icons, stock or AI illustrations, lorem ipsum,
-  centered hero + 3 feature cards.
-- Mobile-first (390px), touch targets >= 44px, readable contrast.
-- Lesson reading areas must be comfortable for long text (max ~68 characters per line).
-- Diagrams are rendered from code (::diagram, ::steps, ::compare), never image files.
-- Lesson page layout stays as SPEC: tasks (accordion) left, terminal right.
+## Rules That Stay Constant
+- Uzbek Latin (`‘` U+2018 in `o‘`/`g‘`, tutuq `'`). Short concrete copy; no invented numbers,
+  no lorem, no "coming soon".
+- Zero sideways scroll across `390 / 768 / 1024 / 1440`; visible focus rings; `prefers-reduced-motion`
+  respected globally.
+- Security & privacy unchanged: minors' data stays private, plaintext flags never enter git/client.

@@ -93,10 +93,6 @@ export function Notice({
   );
 }
 
-export function Divider() {
-  return <hr className="border-line" />;
-}
-
 /** Generous vertical rhythm between major page bands. */
 export function HomeStack({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-10 sm:gap-14">{children}</div>;

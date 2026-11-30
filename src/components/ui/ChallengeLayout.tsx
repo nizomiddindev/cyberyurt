@@ -17,7 +17,6 @@ import { CommandBlock } from "@/components/ui/CommandBlock";
 import { isCommandHint } from "@/lib/ctf/hint-command";
 import { Badge } from "@/components/ui/Badge";
 import { Button, LinkButton } from "@/components/ui/Button";
-import { ProgressBar } from "@/components/ui/ProgressBar";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -201,37 +200,6 @@ export function TakeawayCard({
           </div>
         ))}
       </dl>
-    </section>
-  );
-}
-
-/** Solved / total with a bar. */
-export function PracticeProgress({
-  title,
-  solved,
-  total,
-}: {
-  title: string;
-  solved: number;
-  total: number;
-}) {
-  const percent = total > 0 ? Math.round((solved / total) * 100) : 0;
-  return (
-    <section
-      aria-label={title}
-      className="animate-rise flex h-full flex-col justify-between gap-4 rounded-lg border border-line bg-card p-5 shadow-card"
-    >
-      <span className="text-sm font-semibold text-ink-muted">{title}</span>
-      <div className="flex flex-col gap-3">
-        <span className="flex items-baseline justify-between gap-3">
-          <span className="font-display text-4xl font-bold leading-none text-ink tabular-nums">
-            {solved}
-            <span className="text-xl text-ink-subtle">/{total}</span>
-          </span>
-          <span className="font-mono text-sm tabular-nums text-ink-muted">{percent}%</span>
-        </span>
-        <ProgressBar value={solved} max={total || 1} label={title} />
-      </div>
     </section>
   );
 }

@@ -1,9 +1,8 @@
 "use client";
 
-import type { FormEvent, ReactNode } from "react";
-import { CornerDownLeft, PlayCircle } from "lucide-react";
-import { Button, LinkButton } from "@/components/ui/Button";
-import { ProgressBar } from "@/components/ui/ProgressBar";
+import type { FormEvent } from "react";
+import { CornerDownLeft } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 
 export interface CommandBarProps {
   prompt: string;
@@ -27,7 +26,7 @@ export function CommandBar({
   onSubmit,
 }: CommandBarProps) {
   return (
-    <div className="animate-rise rounded-lg border border-line bg-deep p-2 transition-colors focus-within:border-accent/60">
+    <div className="animate-rise rounded-lg border border-line bg-deep p-2 shadow-card transition-colors focus-within:border-accent/60">
       <form
         onSubmit={onSubmit}
         className="flex flex-wrap items-center gap-2 sm:flex-nowrap"
@@ -44,7 +43,7 @@ export function CommandBar({
           autoCapitalize="none"
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="min-h-11 min-w-0 flex-1 rounded-md bg-transparent px-2 py-2 font-mono text-sm text-ink caret-accent placeholder:text-ink-subtle focus-visible:outline-none"
+          className="min-h-11 min-w-0 flex-1 rounded-[5px] bg-transparent px-2 py-2 font-mono text-sm text-ink caret-accent placeholder:text-ink-subtle focus-visible:outline-none"
         />
         <Button type="submit" variant="secondary" aria-label={submitLabel}>
           <CornerDownLeft size={16} aria-hidden="true" />
@@ -61,83 +60,5 @@ export function CommandBar({
         </p>
       ) : null}
     </div>
-  );
-}
-
-export function TileGrid({ children }: { children: ReactNode }) {
-  return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{children}</div>
-  );
-}
-
-export function ContinueCard({
-  sectionTitle,
-  lessonTitle,
-  subtitle,
-  completedTasks,
-  totalTasks,
-  buttonLabel,
-  href,
-}: {
-  sectionTitle: string;
-  lessonTitle: string;
-  subtitle?: string | null;
-  completedTasks?: number;
-  totalTasks?: number;
-  buttonLabel: string;
-  href: string;
-}) {
-  const hasProgress =
-    typeof completedTasks === "number" &&
-    typeof totalTasks === "number" &&
-    totalTasks > 0;
-  const percent = hasProgress ? Math.round((completedTasks / totalTasks) * 100) : null;
-
-  return (
-    <section
-      aria-label={sectionTitle}
-      className="animate-rise relative overflow-hidden rounded-lg border border-line-strong bg-card"
-    >
-      <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:p-7">
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <span className="flex items-center gap-2 font-mono text-xs text-ink-subtle">
-            <PlayCircle size={14} aria-hidden="true" className="text-accent" />
-            <span className="uppercase tracking-[0.12em] text-accent">{sectionTitle}</span>
-            {hasProgress ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums">
-                  {completedTasks}/{totalTasks}
-                </span>
-              </>
-            ) : null}
-          </span>
-          <h2 className="font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
-            {lessonTitle}
-          </h2>
-          {subtitle ? (
-            <p className="text-sm leading-6 text-ink-muted">{subtitle}</p>
-          ) : null}
-          {hasProgress ? (
-            <ProgressBar
-              value={completedTasks}
-              max={totalTasks}
-              label={lessonTitle}
-            />
-          ) : null}
-        </div>
-        <div className="flex shrink-0 items-end justify-between gap-5 sm:flex-col sm:items-end">
-          {percent !== null ? (
-            <span className="font-mono text-3xl font-semibold leading-none text-ink tabular-nums">
-              {percent}
-              <span className="text-lg text-ink-subtle">%</span>
-            </span>
-          ) : null}
-          <LinkButton href={href} variant="primary">
-            {buttonLabel}
-          </LinkButton>
-        </div>
-      </div>
-    </section>
   );
 }

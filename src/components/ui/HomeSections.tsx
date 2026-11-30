@@ -1,10 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, BookOpen, Check, Clock, Flame, Layers } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, Layers } from "lucide-react";
 import { BannerArt, type BannerArtVariant } from "@/components/ui/art";
 import { Badge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
-import { ProgressBar } from "@/components/ui/ProgressBar";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -45,18 +44,6 @@ export function HomeHero({
         </div>
       </div>
     </section>
-  );
-}
-
-/** Quiet inline text link. */
-export function QuietLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-accent ${focusRing}`}
-    >
-      {children}
-    </Link>
   );
 }
 
@@ -312,236 +299,10 @@ export function Panel({
   );
 }
 
-/** Quiet top greeting for the signed-in dashboard. */
-export function DashboardGreeting({
-  greeting,
-  subtitle,
-}: {
-  greeting: string;
-  subtitle: string;
-}) {
-  return (
-    <div className="flex flex-col gap-1">
-      <h1 className="animate-rise font-display text-2xl font-bold leading-tight tracking-tight text-ink sm:text-[28px]">
-        {greeting}
-      </h1>
-      <p className="text-sm leading-6 text-ink-muted">{subtitle}</p>
-    </div>
-  );
-}
-
 export interface WeekCircleItem {
   day: string;
   label: string;
   done: boolean;
   isToday: boolean;
   statusLabel: string;
-}
-
-/** Current week (Mon–Sun) as 7 day circles alongside the streak count. */
-export function WeekStreakCard({
-  title,
-  streak,
-  streakLabel,
-  days,
-}: {
-  title: string;
-  streak: number;
-  streakLabel: string;
-  days: WeekCircleItem[];
-}) {
-  return (
-    <section
-      aria-label={title}
-      className="flex h-full flex-col justify-between gap-4 rounded-lg border border-line bg-card p-5 shadow-card"
-    >
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
-          {title}
-        </h2>
-        <span className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-ink tabular-nums">
-          <Flame
-            size={16}
-            aria-hidden="true"
-            className={streak > 0 ? "text-warn" : "text-ink-subtle"}
-          />
-          <span>{streak}</span>
-          <span className="font-sans text-xs font-normal text-ink-muted">
-            {streakLabel}
-          </span>
-        </span>
-      </div>
-
-      <ol className="grid grid-cols-7 gap-1.5 sm:gap-2">
-        {days.map((item) => {
-          const circleClass = item.done
-            ? `bg-accent text-on-accent ${
-                item.isToday ? "ring-2 ring-accent ring-offset-2 ring-offset-card" : ""
-              }`
-            : item.isToday
-              ? "border-2 border-accent bg-accent-soft text-accent"
-              : "border border-line bg-deep text-ink-subtle";
-
-          return (
-            <li key={item.day} className="flex flex-col items-center gap-1.5">
-              <span
-                aria-label={`${item.label}: ${item.statusLabel}`}
-                title={`${item.label} — ${item.statusLabel}`}
-                className={`flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-semibold ${circleClass}`}
-              >
-                {item.done ? (
-                  <Check size={16} strokeWidth={3} aria-hidden="true" />
-                ) : item.isToday ? (
-                  <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-                ) : null}
-              </span>
-              <span
-                className={`font-mono text-[11px] ${
-                  item.isToday ? "font-semibold text-ink" : "text-ink-subtle"
-                }`}
-              >
-                {item.label}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  );
-}
-
-/** Current learning path progress card on the dashboard. */
-export function PathProgressCard({
-  eyebrow,
-  title,
-  countText,
-  done,
-  total,
-  href,
-  linkLabel,
-}: {
-  eyebrow: string;
-  title: string;
-  countText: string;
-  done: number;
-  total: number;
-  href: string;
-  linkLabel: string;
-}) {
-  return (
-    <section className="flex h-full flex-col justify-between gap-4 rounded-lg border border-line bg-card p-5 shadow-card">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
-            {eyebrow}
-          </span>
-          <h2 className="mt-1 font-display text-lg font-bold tracking-tight text-ink">
-            {title}
-          </h2>
-        </div>
-        <span className="shrink-0 font-mono text-xs tabular-nums text-ink-muted">
-          {countText}
-        </span>
-      </div>
-      <div className="flex flex-col gap-3">
-        <ProgressBar value={done} max={total || 1} label={title} />
-        <Link
-          href={href}
-          className={`group inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-ink-muted transition-colors hover:text-accent ${focusRing}`}
-        >
-          <span>{linkLabel}</span>
-          <ArrowRight
-            size={16}
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover:translate-x-0.5"
-          />
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-export interface RecommendedChallengeItem {
-  slug: string;
-  title: string;
-  meta: string;
-  href: string;
-}
-
-/** Compact list of 3 recommended challenges on the dashboard. */
-export function RecommendedChallengesCard({
-  title,
-  allHref,
-  allLabel,
-  items,
-  emptyText,
-  emptyHref,
-  emptyActionLabel,
-}: {
-  title: string;
-  allHref: string;
-  allLabel: string;
-  items: RecommendedChallengeItem[];
-  emptyText: string;
-  emptyHref: string;
-  emptyActionLabel: string;
-}) {
-  return (
-    <section className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-x-4">
-        <h2 className="font-display text-lg font-bold tracking-tight text-ink">
-          {title}
-        </h2>
-        <Link
-          href={allHref}
-          className={`group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink-muted hover:text-accent ${focusRing}`}
-        >
-          <span>{allLabel}</span>
-          <ArrowRight
-            size={16}
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover:translate-x-0.5"
-          />
-        </Link>
-      </div>
-
-      {items.length > 0 ? (
-        <ul className="overflow-hidden rounded-lg border border-line bg-card shadow-card">
-          {items.map((item) => (
-            <li key={item.slug} className="border-b border-line last:border-b-0">
-              <Link
-                href={item.href}
-                className={`group flex min-h-14 items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-card-hover ${focusRing}`}
-              >
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-ink group-hover:text-accent sm:text-base">
-                    {item.title}
-                  </span>
-                  <span className="mt-0.5 block font-mono text-xs text-ink-subtle">
-                    {item.meta}
-                  </span>
-                </span>
-                <ArrowRight
-                  size={16}
-                  aria-hidden="true"
-                  className="shrink-0 text-ink-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-card px-5 py-4">
-          <p className="text-sm text-ink-muted">{emptyText}</p>
-          <Link
-            href={emptyHref}
-            className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent hover:underline ${focusRing}`}
-          >
-            <span>{emptyActionLabel}</span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-      )}
-    </section>
-  );
 }

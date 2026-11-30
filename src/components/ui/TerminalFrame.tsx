@@ -206,10 +206,9 @@ export function TerminalFrame({
         </div>
       ) : null}
 
-      <div
-        ref={terminalContainerRef}
-        className="h-[60vh] min-h-[340px] max-h-[640px] w-full bg-terminal p-3"
-      />
+      <div className="h-[60vh] min-h-[340px] max-h-[640px] w-full bg-terminal p-3">
+        <div ref={terminalContainerRef} className="h-full w-full" />
+      </div>
 
       {hiddenInputs}
     </section>

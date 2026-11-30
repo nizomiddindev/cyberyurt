@@ -30,7 +30,6 @@ export {
   HelpingLessonBanner,
   HintRow,
   PracticePageBanner,
-  PracticeProgress,
   PracticeShelf,
   QopqonShelfCard,
   TakeawayCard,
@@ -68,9 +67,8 @@ export type {
 } from "./Header";
 export { CommandRowList } from "./CommandCheatsheet";
 export type { CommandRowListProps } from "./CommandCheatsheet";
-export { CommandBar, ContinueCard, TileGrid } from "./HomeLayout";
+export { CommandBar } from "./HomeLayout";
 export {
-  DashboardGreeting,
   GuestFinalCta,
   GuestHowCards,
   GuestPathsList,
@@ -78,23 +76,17 @@ export {
   HomeHero,
   HomeSection,
   Panel,
-  PathProgressCard,
-  QuietLink,
-  RecommendedChallengesCard,
-  WeekStreakCard,
 } from "./HomeSections";
 export type {
   GuestPathCardItem,
   GuestStatItem,
   GuestStepItem,
-  RecommendedChallengeItem,
   WeekCircleItem,
 } from "./HomeSections";
 export type { CommandBarProps } from "./HomeLayout";
 export { Input } from "./Input";
 export {
   Caption,
-  Divider,
   HomeStack,
   Notice,
   PageContainer,
@@ -198,7 +190,6 @@ export {
   terminalTheme,
 } from "./TerminalFrame";
 export type { TerminalFileItem, TerminalFrameProps } from "./TerminalFrame";
-export { Tile } from "./Tile";
 export {
   BarList,
   OutputBox,

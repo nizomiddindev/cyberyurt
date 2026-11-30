@@ -89,7 +89,7 @@ export function LessonSplitLayout({
     };
   }, [dragging]);
 
-  // Persist whenever rightPct settles.
+  // Persist whenever rightPct settles and notify terminal FitAddon to refit.
   useEffect(() => {
     if (dragging) return;
     try {
@@ -97,13 +97,23 @@ export function LessonSplitLayout({
     } catch {
       // Ignore storage errors
     }
-  }, [dragging, rightPct, storageKey]);
+    if (showRight) {
+      requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+    }
+  }, [dragging, rightPct, showRight, storageKey]);
 
   const leftPct = 100 - rightPct;
+  const splitVars = showRight
+    ? ({
+        "--split-left": `${leftPct}%`,
+        "--split-right": `${rightPct}%`,
+      } as React.CSSProperties)
+    : undefined;
 
   return (
     <div
       ref={containerRef}
+      style={splitVars}
       className={
         showRight
           ? `flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0 ${
@@ -113,8 +123,9 @@ export function LessonSplitLayout({
       }
     >
       <div
-        className="flex min-w-0 flex-1 flex-col gap-5 lg:pr-3"
-        style={showRight ? { flexBasis: `${leftPct}%` } : undefined}
+        className={`flex w-full min-w-0 flex-1 flex-col gap-5 ${
+          showRight ? "lg:basis-[var(--split-left)] lg:pr-3" : ""
+        }`}
       >
         {left}
       </div>
@@ -148,10 +159,9 @@ export function LessonSplitLayout({
         <div
           className={
             showRight
-              ? "animate-rise min-w-0 lg:sticky lg:top-20 lg:shrink-0 lg:pl-2"
+              ? "animate-rise w-full min-w-0 lg:sticky lg:top-20 lg:w-auto lg:shrink-0 lg:basis-[var(--split-right)] lg:pl-2"
               : "hidden"
           }
-          style={showRight ? { flexBasis: `${rightPct}%` } : undefined}
         >
           {right}
         </div>
