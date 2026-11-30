@@ -206,10 +206,18 @@
     "backToPath": "Yo‘lga qaytish",
     "stepLabel": "Qadam",
     "tasksUnit": "vazifa",
+    "pathsUnit": "yo‘l",
     "modulesUnit": "modul",
     "lessonsUnit": "dars",
     "minutesUnit": "daqiqa",
     "minutesShort": "daq",
+    "statModules": "Modullar",
+    "statLessons": "Darslar",
+    "statTime": "Vaqt",
+    "statLevel": "Daraja",
+    "startPath": "Yo‘lni boshlash",
+    "continuePath": "Davom etish",
+    "whatYouLearn": "Nimani o‘rganasiz",
     "pathLevels": {
       "0-daraja": "Boshlang‘ich",
       "kiberxavfsizlik-asoslari": "Asosiy"

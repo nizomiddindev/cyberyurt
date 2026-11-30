@@ -146,8 +146,10 @@ export type {
 export { ProgressBar } from "./ProgressBar";
 export { LessonScene } from "./scenes/LessonScene";
 export type { SceneLabels } from "./scenes/shared";
-export { PathOverviewList, PathRoadmap } from "./PathRoadmap";
+export { LearnPageBanner, PathOverviewList, PathRoadmap } from "./PathRoadmap";
 export type {
+  LearnBannerStat,
+  PathDetailLabels,
   PathOverviewCardItem,
   RoadmapLesson,
   RoadmapLessonStatus,

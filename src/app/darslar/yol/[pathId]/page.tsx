@@ -5,6 +5,7 @@ import {
   ListSkeleton,
   PageContainer,
   PathRoadmap,
+  type BannerArtVariant,
   type RoadmapPath,
 } from "@/components/ui";
 import { getCurrentViewer } from "@/lib/auth/viewer";
@@ -40,6 +41,7 @@ export async function generateMetadata({
 async function PathDetailContent({ pathId }: { pathId: string }) {
   const messages = getMessages();
   const t = messages.lessons;
+  const levelMap = t.pathLevels as Record<string, string>;
   const pathGroup = getLessonHierarchy().find((p) => p.id === pathId);
   if (!pathGroup) notFound();
 
@@ -52,9 +54,12 @@ async function PathDetailContent({ pathId }: { pathId: string }) {
     totalTasks > 0 && (progressMap[lessonId]?.length ?? 0) >= totalTasks;
 
   const allLessons = pathGroup.modules.flatMap((m) => m.lessons);
-  const nextLessonId = allLessons.find(
-    (lesson) => !isLessonDone(lesson.id, lesson.tasks.length),
-  )?.id;
+  const doneCount = allLessons.filter((l) =>
+    isLessonDone(l.id, l.tasks.length),
+  ).length;
+  const nextLesson =
+    allLessons.find((lesson) => !isLessonDone(lesson.id, lesson.tasks.length)) ??
+    allLessons[0];
 
   const totalMinutes = allLessons.reduce(
     (sum, lesson) =>
@@ -64,12 +69,20 @@ async function PathDetailContent({ pathId }: { pathId: string }) {
     0,
   );
 
+  const artVariant: BannerArtVariant =
+    pathGroup.id === "0-daraja" ? "0-daraja" : "kiberxavfsizlik-asoslari";
+
   const roadmapPath: RoadmapPath = {
     id: pathGroup.id,
     title: pathGroup.title,
     outcome: pathMeta?.outcome ?? "",
-    lessonCountLabel: `${allLessons.length} ${t.lessonsUnit}`,
-    minutesLabel: `~${totalMinutes} ${t.minutesUnit}`,
+    levelLabel: levelMap[pathGroup.id] ?? t.title,
+    artVariant,
+    modulesCount: pathGroup.modules.length,
+    lessonsCount: allLessons.length,
+    minutesText: `~${totalMinutes} ${t.minutesShort}`,
+    ctaHref: nextLesson ? `/darslar/${nextLesson.id}` : "/darslar",
+    ctaLabel: doneCount > 0 ? t.continuePath : t.startPath,
     modules: pathGroup.modules.map((mod) => {
       const modMeta = pathMeta?.modules.find((m) => m.id === mod.id);
       const recapCount = buildModuleRecapQuestions(mod.lessons, 6, 1).length;
@@ -88,7 +101,7 @@ async function PathDetailContent({ pathId }: { pathId: string }) {
           const totalTasks = lesson.tasks.length;
           const status = isLessonDone(lesson.id, totalTasks)
             ? ("done" as const)
-            : lesson.id === nextLessonId
+            : lesson.id === nextLesson?.id
               ? ("next" as const)
               : ("todo" as const);
           return {
@@ -110,11 +123,19 @@ async function PathDetailContent({ pathId }: { pathId: string }) {
     <PathRoadmap
       path={roadmapPath}
       backHref="/darslar"
-      backLabel={t.backToLessons}
-      tasksUnit={t.tasksUnit}
-      startLabel={t.startLesson}
-      continueLabel={t.continueLesson}
-      doneLabel={t.done}
+      labels={{
+        backLabel: t.backToLessons,
+        statModules: t.statModules,
+        statLessons: t.statLessons,
+        statTime: t.statTime,
+        statLevel: t.statLevel,
+        whatYouLearn: t.whatYouLearn,
+        tasksUnit: t.tasksUnit,
+        lessonsUnit: t.lessonsUnit,
+        startLabel: t.startLesson,
+        continueLabel: t.continueLesson,
+        doneLabel: t.done,
+      }}
     />
   );
 }
