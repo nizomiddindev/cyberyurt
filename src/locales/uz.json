@@ -39,8 +39,17 @@
     "profile": "Profil",
     "login": "Kirish",
     "register": "Ro‘yxatdan o‘tish",
+    "joinFree": "Bepul qo‘shilish",
     "logout": "Chiqish",
     "menu": "Menyu",
+    "search": "Qidirish",
+    "searchPlaceholder": "Dars, masala yoki atama qidiring...",
+    "searchEmpty": "Mos natija topilmadi.",
+    "searchKinds": {
+      "lesson": "Dars",
+      "challenge": "Masala",
+      "term": "Atama"
+    },
     "tools": "Asboblar",
     "qopqon": "Qopqon",
     "helperDesc": {

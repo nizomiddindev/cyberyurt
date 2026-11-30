@@ -157,6 +157,12 @@ export {
   SplitSkeleton,
   TerminalSkeleton,
 } from "./Skeleton";
+export { SearchDialog } from "./SearchDialog";
+export type {
+  SearchDialogItem,
+  SearchDialogItemKind,
+  SearchDialogLabels,
+} from "./SearchDialog";
 export { SearchInput } from "./SearchInput";
 export { StartQuizCard, StartResultCard } from "./StartQuizLayout";
 export type { StartOptionItem } from "./StartQuizLayout";
