@@ -11,7 +11,7 @@ import {
   getGlossaryMap,
   getLessonById,
 } from "@/lib/lessons/loader";
-import { getLessonMeta } from "@/lib/lessons/paths";
+import { estimateLessonMinutes, getLessonMeta } from "@/lib/lessons/paths";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { getNextLesson } from "@/lib/lessons/steps";
 import { createPageMetadata } from "@/lib/metadata";
@@ -89,9 +89,16 @@ async function LessonView({
       Boolean(item),
     );
 
+  const levelMap = messages.lessons.pathLevels as Record<string, string>;
+  const minutes =
+    lessonMeta?.minutes ?? estimateLessonMinutes(lesson.tasks.length);
+
   return (
     <LessonRunner
       lesson={lesson}
+      summary={lessonMeta?.summary ?? ""}
+      minutes={minutes}
+      levelLabel={levelMap[lesson.pathId] ?? messages.lessons.title}
       glossary={glossary}
       prerequisites={prerequisites}
       initialCompletedTaskIds={progressMap[lesson.id] ?? []}

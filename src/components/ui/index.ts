@@ -111,16 +111,17 @@ export {
   QuestionBox,
 } from "./LessonLayout";
 export {
-  LessonBottomBar,
-  LessonPlayerShell,
-  LessonResultStep,
-  LessonStepBody,
-} from "./LessonPlayerLayout";
+  LessonAnswerBlock,
+  LessonCompletionCard,
+  LessonPrereqRow,
+  LessonRoomBanner,
+  LessonTaskAccordion,
+  SimplerToggleRow,
+} from "./LessonRoomLayout";
 export type {
   LessonRelatedChallenge,
-  LessonStepNavItem,
   UnfinishedPrereqLink,
-} from "./LessonPlayerLayout";
+} from "./LessonRoomLayout";
 export {
   LeaderboardBanner,
   LeaderboardList,
