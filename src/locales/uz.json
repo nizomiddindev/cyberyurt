@@ -77,7 +77,10 @@
     "heroTitle": "Kiberxavfsizlikni o‘zbek tilida",
     "heroText": "Har bir atama oddiy tilda izohlanadi, Linux terminali brauzerda ishlaydi.",
     "heroFirstLesson": "Birinchi darsni boshlash",
-    "heroUnsure": "Qayerdan boshlashni bilmayman",
+    "heroUnsure": "Qayerdan boshlay?",
+    "howYouLearnTitle": "Qanday o‘rganasiz",
+    "finalCtaTitle": "Birinchi darsdan boshlang",
+    "finalCtaText": "Brauzerning o‘zida sinab ko‘ring — dastur o‘rnatish shart emas.",
     "heroStart": "Darslarni boshlash",
     "heroPractice": "Masala yechish",
     "guestSteps": [
@@ -196,9 +199,14 @@
     "backToPath": "Yo‘lga qaytish",
     "stepLabel": "Qadam",
     "tasksUnit": "vazifa",
+    "modulesUnit": "modul",
     "lessonsUnit": "dars",
     "minutesUnit": "daqiqa",
     "minutesShort": "daq",
+    "pathLevels": {
+      "0-daraja": "Boshlang‘ich",
+      "kiberxavfsizlik-asoslari": "Asosiy"
+    },
     "startLesson": "Boshlash",
     "continueLesson": "Davom et",
     "viewPath": "Ko‘rish",

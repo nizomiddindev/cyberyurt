@@ -3,8 +3,11 @@ import { Suspense } from "react";
 import {
   ContinueCard,
   DashboardGreeting,
-  FaqList,
-  GuestFlowList,
+  FaqAccordion,
+  GuestFinalCta,
+  GuestHowCards,
+  GuestPathsList,
+  GuestStatsStrip,
   HomeHero,
   HomeSection,
   HomeSkeleton,
@@ -13,17 +16,20 @@ import {
   LinkButton,
   PageContainer,
   PathProgressCard,
-  QuietLink,
   RecommendedChallengesCard,
   Stack,
   TwoColumns,
   WeekStreakCard,
+  type BannerArtVariant,
+  type GuestPathCardItem,
 } from "@/components/ui";
 import { DailyChallenge } from "@/components/ctf/DailyChallenge";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getDailySlug } from "@/lib/ctf/daily";
+import { getAllServerChallenges } from "@/lib/ctf/loader";
 import { getUserCtfState } from "@/lib/ctf/progress";
 import { getChallengeSummaries } from "@/lib/ctf/summaries";
+import { CTF_CATEGORIES } from "@/lib/ctf/types";
 import { buildCurrentWeek, computeStreak } from "@/lib/gamification/activity";
 import { getOwnActivityDays } from "@/lib/gamification/queries";
 import {
@@ -32,7 +38,12 @@ import {
   getRecommendedChallenges,
 } from "@/lib/home/continue";
 import { getDemoScene } from "@/lib/home/demo";
-import { getAllLessons, getLessonHierarchy } from "@/lib/lessons/loader";
+import {
+  getAllGlossaryEntries,
+  getAllLessons,
+  getLessonHierarchy,
+} from "@/lib/lessons/loader";
+import { estimateLessonMinutes, loadPathsConfig } from "@/lib/lessons/paths";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { getToday } from "@/lib/time/today";
 import { siteConfig } from "@/config/site";
@@ -61,6 +72,46 @@ export const metadata: Metadata = {
 function GuestHome() {
   const messages = getMessages();
   const t = messages.home;
+  const lessons = getAllLessons();
+  const challenges = getAllServerChallenges();
+  const glossary = getAllGlossaryEntries();
+  const hierarchy = getLessonHierarchy();
+  const pathsConfig = loadPathsConfig();
+
+  const stats = [
+    { value: lessons.length, label: t.statLessons },
+    { value: challenges.length, label: t.statChallenges },
+    { value: CTF_CATEGORIES.length, label: t.statCategories },
+    { value: glossary.length, label: t.statTerms },
+  ];
+
+  const pathCards: GuestPathCardItem[] = hierarchy.map((pathGroup) => {
+    const pathMeta = pathsConfig.paths.find((p) => p.id === pathGroup.id);
+    const pathLessons = pathGroup.modules.flatMap((m) => m.lessons);
+    const totalMinutes = pathLessons.reduce(
+      (sum, l) =>
+        sum +
+        (pathsConfig.lessons[l.id]?.minutes ??
+          estimateLessonMinutes(l.tasks.length)),
+      0,
+    );
+    const levelMap = messages.lessons.pathLevels as Record<string, string>;
+    const artVariant: BannerArtVariant =
+      pathGroup.id === "0-daraja" ? "0-daraja" : "kiberxavfsizlik-asoslari";
+
+    return {
+      id: pathGroup.id,
+      title: pathGroup.title,
+      levelLabel: levelMap[pathGroup.id] ?? messages.lessons.title,
+      outcome: pathMeta?.outcome ?? "",
+      modulesLabel: `${pathGroup.modules.length} ${messages.lessons.modulesUnit}`,
+      lessonsLabel: `${pathLessons.length} ${messages.lessons.lessonsUnit}`,
+      minutesLabel: `~${totalMinutes} ${messages.lessons.minutesUnit}`,
+      href: `/darslar/yol/${pathGroup.id}`,
+      actionLabel: t.openPath,
+      artVariant,
+    };
+  });
 
   return (
     <HomeStack>
@@ -70,20 +121,42 @@ function GuestHome() {
         text={t.heroText}
         actions={
           <>
-            <LinkButton href="/darslar/fayl-nima" variant="primary">
+            <LinkButton href="/darslar/fayl-nima" variant="primary" size="lg">
               {t.heroFirstLesson}
             </LinkButton>
-            <QuietLink href="/boshlash">{t.heroUnsure}</QuietLink>
+            <LinkButton href="/boshlash" variant="secondary" size="lg">
+              {t.heroUnsure}
+            </LinkButton>
           </>
         }
         visual={<LessonScene scene={getDemoScene()} labels={messages.scenes} />}
       />
 
-      <GuestFlowList items={t.guestSteps} />
+      <GuestStatsStrip items={stats} />
+
+      <HomeSection title={t.howYouLearnTitle}>
+        <GuestHowCards items={t.guestSteps} />
+      </HomeSection>
+
+      <HomeSection
+        title={t.pathsTitle}
+        link={{ href: "/darslar", label: t.pathsAll }}
+      >
+        <GuestPathsList items={pathCards} />
+      </HomeSection>
 
       <HomeSection title={t.whyTitle}>
-        <FaqList items={t.why} />
+        <FaqAccordion items={t.why} />
       </HomeSection>
+
+      <GuestFinalCta
+        title={t.finalCtaTitle}
+        text={t.finalCtaText}
+        primaryHref="/darslar/fayl-nima"
+        primaryLabel={t.heroFirstLesson}
+        secondaryHref="/royxat"
+        secondaryLabel={messages.nav.joinFree}
+      />
     </HomeStack>
   );
 }

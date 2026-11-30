@@ -41,6 +41,8 @@ export {
   StepsDiagram,
 } from "./Diagrams";
 export { StatGrid } from "./GamificationLayout";
+export { FaqAccordion } from "./FaqAccordion";
+export type { FaqItem } from "./FaqAccordion";
 export { FactList, Footer } from "./Footer";
 export type { FooterGroup } from "./Footer";
 export { Header, HeaderStreakXp, HeaderUserMenu } from "./Header";
@@ -55,8 +57,10 @@ export type { CommandRowListProps } from "./CommandCheatsheet";
 export { CommandBar, ContinueCard, TileGrid } from "./HomeLayout";
 export {
   DashboardGreeting,
-  FaqList,
-  GuestFlowList,
+  GuestFinalCta,
+  GuestHowCards,
+  GuestPathsList,
+  GuestStatsStrip,
   HomeHero,
   HomeSection,
   Panel,
@@ -66,6 +70,8 @@ export {
   WeekStreakCard,
 } from "./HomeSections";
 export type {
+  GuestPathCardItem,
+  GuestStatItem,
   GuestStepItem,
   RecommendedChallengeItem,
   WeekCircleItem,
