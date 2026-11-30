@@ -3,9 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
+  AuthOrDivider,
   Button,
-  Card,
-  Divider,
   Input,
   LinkButton,
   Notice,
@@ -84,64 +83,65 @@ export function LoginForm() {
   }
 
   return (
-    <Card>
-      <Stack gap="md">
-        {!configured ? (
-          <Notice>{messages.auth.supabaseNotConfigured}</Notice>
-        ) : null}
+    <Stack gap="md">
+      {!configured ? (
+        <Notice>{messages.auth.supabaseNotConfigured}</Notice>
+      ) : null}
 
-        {error ? <Notice>{error}</Notice> : null}
+      {error ? <Notice tone="error">{error}</Notice> : null}
 
-        <form onSubmit={handleSubmit} noValidate>
-          <Stack gap="md">
-            <Input
-              id="login-email"
-              label={messages.auth.emailLabel}
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              disabled={!configured || loading}
-            />
-            <Input
-              id="login-password"
-              label={messages.auth.passwordLabel}
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              disabled={!configured || loading}
-            />
-            <Button
-              type="submit"
-              variant="primary"
-              fullWidth
-              disabled={!configured || loading}
-            >
-              {loading ? messages.auth.loading : messages.auth.loginButton}
-            </Button>
-          </Stack>
-        </form>
+      <Button
+        variant="info"
+        size="lg"
+        fullWidth
+        onClick={handleGoogleLogin}
+        disabled={!configured || loading}
+      >
+        {messages.auth.googleButton}
+      </Button>
 
-        <Divider />
+      <AuthOrDivider label={messages.auth.orDivider} />
 
-        <Stack gap="sm">
+      <form onSubmit={handleSubmit} noValidate>
+        <Stack gap="md">
+          <Input
+            id="login-email"
+            label={messages.auth.emailLabel}
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            disabled={!configured || loading}
+          />
+          <Input
+            id="login-password"
+            label={messages.auth.passwordLabel}
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            disabled={!configured || loading}
+          />
           <Button
-            variant="secondary"
+            type="submit"
+            variant="primary"
+            size="lg"
             fullWidth
-            onClick={handleGoogleLogin}
             disabled={!configured || loading}
           >
-            {messages.auth.googleButton}
+            {loading ? messages.auth.loading : messages.auth.loginButton}
           </Button>
-          <LinkButton href="/royxat" variant="ghost" fullWidth>
-            {messages.auth.noAccountLink}
-          </LinkButton>
-          <LinkButton href="/" variant="ghost" fullWidth>
-            {messages.auth.continueAsGuest}
-          </LinkButton>
         </Stack>
+      </form>
+
+      <Stack gap="sm">
+        <LinkButton href="/royxat" variant="secondary" fullWidth>
+          {messages.auth.noAccountLink}
+        </LinkButton>
+        <LinkButton href="/" variant="ghost" fullWidth>
+          {messages.auth.continueAsGuest}
+        </LinkButton>
       </Stack>
-    </Card>
+    </Stack>
   );
 }

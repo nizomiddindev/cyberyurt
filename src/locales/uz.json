@@ -472,6 +472,13 @@
     "registerButton": "Hisob yaratish",
     "saveProfileButton": "Saqlash",
     "googleButton": "Google bilan kirish",
+    "orDivider": "yoki",
+    "sideTitle": "Hisob ochish nima beradi?",
+    "sidePoints": [
+      "Brauzerning o‘zida ishlaydigan Linux terminali — dastur o‘rnatish shart emas.",
+      "Darslardagi qadamlar, yechilgan CTF masalalari va XP avtomatik saqlanadi.",
+      "Reytingda faqat foydalanuvchi nomi ko‘rinadi — pochta va shaxsiy ma'lumotlar sir saqlanadi."
+    ],
     "continueAsGuest": "Mehmon sifatida davom etish",
     "noAccountLink": "Ro‘yxatdan o‘tish",
     "haveAccountLink": "Kirish",
@@ -644,6 +651,7 @@
   "footer": {
     "learn": "O‘rganish",
     "practise": "Mashq qilish",
+    "platform": "Platforma",
     "privacy": "Maxfiylik",
     "commands": "Buyruqlar",
     "rule": "Bu yerda o‘rganganlaringizni faqat o‘zingizning yoki ruxsat berilgan tizimlarda qo‘llang. Birovning hisobi yoki saytiga ruxsatsiz kirish qonunga zid."

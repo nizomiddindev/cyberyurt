@@ -61,7 +61,7 @@ export function ToolPanel({
   children: ReactNode;
 }) {
   return (
-    <section className="animate-rise flex flex-col gap-5 rounded-lg border border-line bg-card p-4 sm:p-6">
+    <section className="animate-rise flex flex-col gap-5 rounded-lg border border-line bg-card p-5 shadow-card sm:p-6">
       <div className="flex flex-col gap-2">
         <h2 className="font-display text-xl font-bold tracking-tight text-ink">{title}</h2>
         <p className="max-w-[68ch] text-[15px] leading-7 text-ink-muted">{info}</p>

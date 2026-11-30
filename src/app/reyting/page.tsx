@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  Caption,
   EmptyState,
   LeaderboardBanner,
+  LeaderboardHeaderCard,
   LinkButton,
   ListSkeleton,
   Notice,
   PageContainer,
-  PageTitle,
   Stack,
   Tabs,
 } from "@/components/ui";
@@ -139,10 +138,10 @@ export default function LeaderboardPage() {
   return (
     <PageContainer>
       <Stack gap="lg">
-        <Stack gap="sm">
-          <PageTitle>{messages.leaderboard.title}</PageTitle>
-          <Caption>{messages.leaderboard.intro}</Caption>
-        </Stack>
+        <LeaderboardHeaderCard
+          title={messages.leaderboard.title}
+          intro={messages.leaderboard.intro}
+        />
         <Suspense fallback={<ListSkeleton label={messages.auth.loading} rows={6} />}>
           <LeaderboardContent />
         </Suspense>

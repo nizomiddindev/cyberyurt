@@ -1,3 +1,4 @@
+export { AuthOrDivider, AuthSplitCard } from "./AuthLayout";
 export { Avatar } from "./Avatar";
 export {
   BannerArt,
@@ -126,6 +127,7 @@ export type {
 } from "./LessonRoomLayout";
 export {
   LeaderboardBanner,
+  LeaderboardHeaderCard,
   LeaderboardList,
   MiniLeaderboard,
   Podium,

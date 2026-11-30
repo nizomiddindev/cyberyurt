@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 import { getMessages } from "@/locales";
 
 export function SiteFooter() {
-  const { nav, footer } = getMessages();
+  const { nav, footer, home } = getMessages();
 
   return (
     <Footer
@@ -14,9 +14,9 @@ export function SiteFooter() {
           title: footer.learn,
           links: [
             { href: "/darslar", label: nav.lessons },
+            { href: "/boshlash", label: home.heroUnsure },
             { href: "/lugat", label: nav.glossary },
             { href: "/qopqon", label: nav.qopqon },
-            { href: "/maxfiylik", label: footer.privacy },
           ],
         },
         {
@@ -26,7 +26,15 @@ export function SiteFooter() {
             { href: "/terminal", label: nav.terminal },
             { href: "/buyruqlar", label: footer.commands },
             { href: "/asboblar", label: nav.tools },
-            { href: "/reyting", label: nav.leaderboard },
+          ],
+        },
+        {
+          title: footer.platform,
+          links: [
+            { href: "/reyting", label: nav.compete },
+            { href: "/maxfiylik", label: footer.privacy },
+            { href: "/kirish", label: nav.login },
+            { href: "/royxat", label: nav.joinFree },
           ],
         },
       ]}

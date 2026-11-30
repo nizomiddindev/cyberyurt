@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caption, PageContainer, PageTitle, Stack } from "@/components/ui";
+import { AuthSplitCard, PageContainer } from "@/components/ui";
 import { RegisterForm } from "@/components/auth/RegisterForm";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
@@ -14,14 +14,15 @@ export default function RegisterPage() {
   const messages = getMessages();
 
   return (
-    <PageContainer narrow>
-      <Stack gap="md">
-        <Stack gap="sm">
-          <PageTitle>{messages.auth.registerTitle}</PageTitle>
-          <Caption>{messages.auth.registerIntro}</Caption>
-        </Stack>
+    <PageContainer>
+      <AuthSplitCard
+        title={messages.auth.registerTitle}
+        intro={messages.auth.registerIntro}
+        sideTitle={messages.auth.sideTitle}
+        sidePoints={messages.auth.sidePoints}
+      >
         <RegisterForm />
-      </Stack>
+      </AuthSplitCard>
     </PageContainer>
   );
 }

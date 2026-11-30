@@ -8,7 +8,7 @@ export interface CommandRowListProps {
 /** Divided-row panel of terminal commands with their example and real output. */
 export function CommandRowList({ items, emptyOutputLabel }: CommandRowListProps) {
   return (
-    <div className="divide-y divide-line rounded-lg border border-line bg-card">
+    <div className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-card shadow-card">
       {items.map((item) => (
         <div
           key={item.name}

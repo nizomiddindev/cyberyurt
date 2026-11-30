@@ -36,7 +36,7 @@ function ProfileSetupBannerInner({
       aria-label={actionLabel}
       className="border-b border-accent/40 bg-accent-soft"
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <p className="flex min-w-0 items-center gap-2 text-sm text-ink">
           <AlertCircle size={16} aria-hidden="true" className="shrink-0 text-accent" />
           <span>{text}</span>

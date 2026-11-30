@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caption, PageContainer, PageTitle, Stack } from "@/components/ui";
+import { AuthSplitCard, PageContainer } from "@/components/ui";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
@@ -14,14 +14,15 @@ export default function LoginPage() {
   const messages = getMessages();
 
   return (
-    <PageContainer narrow>
-      <Stack gap="md">
-        <Stack gap="sm">
-          <PageTitle>{messages.auth.loginTitle}</PageTitle>
-          <Caption>{messages.auth.loginIntro}</Caption>
-        </Stack>
+    <PageContainer>
+      <AuthSplitCard
+        title={messages.auth.loginTitle}
+        intro={messages.auth.loginIntro}
+        sideTitle={messages.auth.sideTitle}
+        sidePoints={messages.auth.sidePoints}
+      >
         <LoginForm />
-      </Stack>
+      </AuthSplitCard>
     </PageContainer>
   );
 }
