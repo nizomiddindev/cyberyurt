@@ -26,9 +26,9 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0C0F0E",
+          backgroundColor: "#141B2A",
           padding: "72px 84px",
-          border: "2px solid #222B27",
+          border: "2px solid #2B3750",
         }}
       >
         <div
@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
             height="76"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#C6F432"
+            stroke="#A3E635"
             strokeWidth="2.1"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -59,11 +59,11 @@ export default function OpenGraphImage() {
               fontSize: 76,
               fontWeight: 700,
               letterSpacing: "-0.03em",
-              color: "#EEF2EF",
+              color: "#F9F9FB",
             }}
           >
             <span>{prefix}</span>
-            {accent ? <span style={{ color: "#C6F432" }}>{accent}</span> : null}
+            {accent ? <span style={{ color: "#A3E635" }}>{accent}</span> : null}
           </div>
         </div>
 
@@ -78,14 +78,14 @@ export default function OpenGraphImage() {
             style={{
               width: "96px",
               height: "6px",
-              backgroundColor: "#C6F432",
+              backgroundColor: "#A3E635",
             }}
           />
           <div
             style={{
               fontSize: 38,
               lineHeight: 1.35,
-              color: "#B4BEB8",
+              color: "#B8C0D0",
               maxWidth: "960px",
             }}
           >

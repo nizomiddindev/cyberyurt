@@ -74,7 +74,7 @@ export function Popover({ trigger, closeLabel, children }: PopoverProps) {
         <span
           id={contentId}
           role="dialog"
-          className="animate-rise absolute left-0 top-full z-20 mt-1 block w-72 max-w-[85vw] rounded-md border border-line-strong bg-card-hover p-3 text-left text-sm text-ink shadow-lg shadow-black/30"
+          className="animate-rise absolute left-0 top-full z-30 mt-1 block w-72 max-w-[85vw] rounded-lg border border-line-strong bg-card-hover p-3.5 text-left text-sm text-ink shadow-card"
         >
           <span className="flex items-start justify-between gap-2">
             <span className="block flex-1 leading-6">{children}</span>

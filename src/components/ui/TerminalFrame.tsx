@@ -7,26 +7,26 @@ import { Button } from "@/components/ui/Button";
 
 /** Colors used by xterm.js. Kept here so the whole look lives in src/components/ui/. */
 export const terminalTheme = {
-  background: "#090b0a",
-  foreground: "#e6ece8",
-  cursor: "#c6f432",
-  cursorAccent: "#090b0a",
-  selectionBackground: "rgba(198, 244, 50, 0.3)",
-  black: "#121615",
-  red: "#ff5d5d",
-  green: "#c6f432",
-  yellow: "#facc15",
+  background: "#090d14",
+  foreground: "#eef2f8",
+  cursor: "#a3e635",
+  cursorAccent: "#090d14",
+  selectionBackground: "rgba(163, 230, 53, 0.28)",
+  black: "#141b2a",
+  red: "#ff5d6c",
+  green: "#a3e635",
+  yellow: "#f5b83d",
   blue: "#60a5fa",
   magenta: "#c084fc",
-  cyan: "#22d3ee",
-  white: "#e6ece8",
-  brightBlack: "#6f7a74",
-  brightRed: "#fca5a5",
-  brightGreen: "#86efac",
-  brightYellow: "#fde047",
+  cyan: "#38bdf8",
+  white: "#eef2f8",
+  brightBlack: "#7b879e",
+  brightRed: "#ff8c96",
+  brightGreen: "#bef264",
+  brightYellow: "#fcd34d",
   brightBlue: "#93c5fd",
   brightMagenta: "#d8b4fe",
-  brightCyan: "#67e8f9",
+  brightCyan: "#7dd3fc",
   brightWhite: "#ffffff",
 } as const;
 
@@ -98,8 +98,8 @@ export function TerminalFrame({
   hiddenInputs,
 }: TerminalFrameProps) {
   return (
-    <section className="theme-ink overflow-hidden rounded-lg border border-line bg-deep">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-card px-3 py-2">
+    <section className="overflow-hidden rounded-lg border border-line bg-terminal shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-header px-3 py-2">
         <div className="flex flex-wrap items-center gap-2">
           <span aria-hidden="true" className="flex gap-1.5 pr-1">
             <span className="h-2.5 w-2.5 rounded-full bg-accent" />
@@ -208,7 +208,7 @@ export function TerminalFrame({
 
       <div
         ref={terminalContainerRef}
-        className="h-[60vh] min-h-[340px] max-h-[640px] w-full bg-deep p-3"
+        className="h-[60vh] min-h-[340px] max-h-[640px] w-full bg-terminal p-3"
       />
 
       {hiddenInputs}

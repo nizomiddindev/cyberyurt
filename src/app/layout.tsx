@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { JetBrains_Mono, Onest, Unbounded } from "next/font/google";
+import { JetBrains_Mono, Source_Sans_3, Ubuntu } from "next/font/google";
 import { SiteHeader, SiteHeaderFallback } from "@/components/auth/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteProfileBanner } from "@/components/SiteProfileBanner";
@@ -9,15 +9,16 @@ import { getMetadataBase } from "@/lib/metadata";
 import { getMessages } from "@/locales";
 import "./globals.css";
 
-// Fonts (design v2): Onest for text (clean, good with Uzbek Latin o‘/g‘),
-// Unbounded for display headings, JetBrains Mono for the terminal and code.
-const onest = Onest({
-  variable: "--font-onest",
+// Fonts (design v3): Ubuntu for headings, Source Sans 3 for body text,
+// JetBrains Mono for terminal and code.
+const sourceSans3 = Source_Sans_3({
+  variable: "--font-source-sans-3",
   subsets: ["latin", "latin-ext"],
+  weight: ["400", "600"],
 });
 
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+const ubuntu = Ubuntu({
+  variable: "--font-ubuntu",
   subsets: ["latin", "latin-ext"],
   weight: ["500", "700"],
 });
@@ -56,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="uz"
-      className={`${onest.variable} ${unbounded.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${sourceSans3.variable} ${ubuntu.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans flex flex-col">
         <Suspense fallback={<SiteHeaderFallback />}>

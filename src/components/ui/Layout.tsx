@@ -10,8 +10,8 @@ export function PageContainer({
 }) {
   return (
     <main
-      className={`mx-auto w-full flex-1 px-4 py-6 sm:py-8 ${
-        narrow ? "max-w-md" : "max-w-6xl"
+      className={`mx-auto w-full flex-1 px-4 py-6 sm:px-6 sm:py-8 ${
+        narrow ? "max-w-md" : "max-w-[1280px]"
       }`}
     >
       {children}
@@ -40,7 +40,7 @@ export function Stack({
 
 export function PageTitle({ children }: { children: ReactNode }) {
   return (
-    <h1 className="animate-rise font-display text-2xl font-bold leading-tight tracking-tight text-ink sm:text-[32px]">
+    <h1 className="animate-rise font-display text-[32px] font-bold leading-tight tracking-tight text-ink sm:text-[36px]">
       {children}
     </h1>
   );
@@ -48,14 +48,15 @@ export function PageTitle({ children }: { children: ReactNode }) {
 
 /** One quiet line under a title or inside a card. */
 export function Caption({ children }: { children: ReactNode }) {
-  return <p className="max-w-[68ch] text-sm leading-6 text-ink-muted">{children}</p>;
+  return <p className="max-w-[70ch] text-base leading-relaxed text-ink-muted">{children}</p>;
 }
 
-/** Small section label above a group (e.g. category tiles). */
+/** Section label above a group. */
 export function SectionHeading({ children }: { children: ReactNode }) {
   return (
-    <h2 className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-subtle after:h-px after:flex-1 after:bg-line">
-      {children}
+    <h2 className="flex items-center gap-3 font-display text-xl font-bold tracking-tight text-ink sm:text-[22px]">
+      <span>{children}</span>
+      <span aria-hidden="true" className="h-px flex-1 bg-line" />
     </h2>
   );
 }
@@ -63,15 +64,15 @@ export function SectionHeading({ children }: { children: ReactNode }) {
 export type NoticeTone = "info" | "success" | "error";
 
 const noticeClasses: Record<NoticeTone, string> = {
-  info: "animate-rise border-line bg-deep/60 text-ink-muted",
+  info: "animate-rise border-line bg-deep/75 text-ink-muted",
   success: "animate-pop border-ok/40 bg-ok-soft text-ink",
   error: "animate-shake border-bad/40 bg-bad-soft text-ink",
 };
 
 const noticeIcons: Record<NoticeTone, ReactNode> = {
-  info: <Info size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-ink-subtle" />,
-  success: <CheckCircle2 size={18} aria-hidden="true" className="mt-px shrink-0 text-ok" />,
-  error: <XCircle size={18} aria-hidden="true" className="mt-px shrink-0 text-bad" />,
+  info: <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-ink-subtle" />,
+  success: <CheckCircle2 size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-ok" />,
+  error: <XCircle size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-bad" />,
 };
 
 export function Notice({
@@ -84,7 +85,7 @@ export function Notice({
   return (
     <div
       role="status"
-      className={`flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm leading-6 ${noticeClasses[tone]}`}
+      className={`flex items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm sm:text-[15px] leading-6 ${noticeClasses[tone]}`}
     >
       {noticeIcons[tone]}
       <div className="min-w-0 flex-1">{children}</div>
@@ -96,12 +97,12 @@ export function Divider() {
   return <hr className="border-line" />;
 }
 
-/** Big gaps between the sections of the home page. */
+/** Generous vertical rhythm between major page bands. */
 export function HomeStack({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-10 sm:gap-14">{children}</div>;
 }
 
-/** Centered column for things that are read or played one at a time. */
+/** Centered column for reading-focused pages. */
 export function ReadingColumn({ children }: { children: ReactNode }) {
   return <div className="mx-auto w-full max-w-3xl">{children}</div>;
 }
@@ -114,12 +115,11 @@ export function TwoColumns({
 }: {
   left: ReactNode;
   right: ReactNode;
-  /** Same height for both panels. */
   stretch?: boolean;
 }) {
   return (
     <div
-      className={`grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2 ${
+      className={`grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2 ${
         stretch ? "items-stretch" : "items-start"
       }`}
     >

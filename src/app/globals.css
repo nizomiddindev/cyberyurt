@@ -2,6 +2,6 @@
 @import "../components/ui/theme.css";
 
 @theme inline {
-  --font-sans: var(--font-onest);
+  --font-sans: var(--font-source-sans-3);
   --font-mono: var(--font-jetbrains-mono);
 }

@@ -2,6 +2,7 @@ export { Avatar } from "./Avatar";
 export { Badge } from "./Badge";
 export type { BadgeTone } from "./Badge";
 export { Button, LinkButton } from "./Button";
+export type { ButtonSize, ButtonVariant } from "./Button";
 export { Card } from "./Card";
 export {
   ChallengeFileLink,
@@ -145,7 +146,6 @@ export {
 export { SearchInput } from "./SearchInput";
 export { StartQuizCard, StartResultCard } from "./StartQuizLayout";
 export type { StartOptionItem } from "./StartQuizLayout";
-export { StudyTheme } from "./StudyTheme";
 export { Tabs } from "./Tabs";
 export type { TabItem, TabsProps } from "./Tabs";
 export {
