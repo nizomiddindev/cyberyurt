@@ -73,6 +73,10 @@ phones, live site before deploy.
 
 **2026-11-30, design v3** (branch `drafts/redesign-v3`): unified dark navy (`#141B2A`) + lime (`#A3E635`) + cobalt (`#2563EB`) theme with Ubuntu / Source Sans 3 / JetBrains Mono (light study theme removed); own character-free flat SVG art library (`src/components/ui/art/`); 68px `bg-header` with icon-above-label nav, 2-col `Yordamchi` dropdown, `Ctrl+K` safe search dialog (no hints/flags/answers), round avatar menu; Guest Home split hero + 4 real stats + 3 art cards + path cards + FAQ accordion + CTA; 62/38 signed-in Dashboard (`O‘qishim` Joriy/Yaqinda tabs, 3 challenge cards, weekly mission `"3 ta masala yeching"` from own solves, daily challenge, Bellashuv mini list); Learn banners + expandable numbered modules; Lesson room page with numbered accordions, inline `"Savollarga javob bering"`, resizable split terminal (`localStorage`); Mashq banner, `ForYouCard`, keyboard-scrollable shelves, card grid, Challenge room with accordion hints; restyled Bellashuv (zebra table), Profile (banner + tiles), split Auth (Google first), 4-col Footer; unused components/strings removed; `docs/DESIGN.md` rewritten as v3. See `REPORT.md` for full verification details.
 
+**Design v3 review (Claude, 2026-11-30):** 152 browser checks (guest and signed in, 390-1440 px: lesson, terminal,
+drag-resize, flag, search, friends, profile banner) and 225 tests passed; search index has no hints, flags or
+hashes. Not verified: real phones, live site before deploy. README screenshots still show the old design.
+
 ## Earlier status (2026-11-27)
 - **Milestone 1 completed** (`4ff9cf9`, `c75389b`).
 - **Milestone 2 completed** (`2f4394d`).
