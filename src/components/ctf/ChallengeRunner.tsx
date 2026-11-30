@@ -310,6 +310,7 @@ export function ChallengeRunner({
                 unlocked={hint.unlocked}
                 text={hint.text}
                 loading={unlockingHintId === hint.id}
+                commandLabels={{ copy: messages.tools.copy, copied: messages.tools.copied }}
                 onUnlock={() => {
                   void handleUnlockHint(hint.id);
                 }}

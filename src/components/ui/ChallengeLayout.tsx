@@ -10,6 +10,8 @@ import {
   Lightbulb,
   Lock,
 } from "lucide-react";
+import { CommandBlock } from "@/components/ui/CommandBlock";
+import { isCommandHint } from "@/lib/ctf/hint-command";
 import { Badge } from "@/components/ui/Badge";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
@@ -210,6 +212,7 @@ export function HintRow({
   text,
   loading,
   onUnlock,
+  commandLabels,
 }: {
   costLabel: string;
   unlockLabel: string;
@@ -217,13 +220,24 @@ export function HintRow({
   text: string | null;
   loading: boolean;
   onUnlock: () => void;
+  commandLabels?: { copy: string; copied: string };
 }) {
   return (
     <div className="rounded-md border border-line bg-deep/70 p-3">
       {unlocked && text ? (
         <div className="animate-rise flex items-start gap-2 text-sm leading-6 text-ink">
           <Lightbulb size={16} aria-hidden="true" className="mt-1 shrink-0 text-accent" />
-          <p>{text}</p>
+          {commandLabels && isCommandHint(text) ? (
+            <div className="min-w-0 flex-1">
+              <CommandBlock
+                command={text}
+                copyLabel={commandLabels.copy}
+                copiedLabel={commandLabels.copied}
+              />
+            </div>
+          ) : (
+            <p>{text}</p>
+          )}
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-2">

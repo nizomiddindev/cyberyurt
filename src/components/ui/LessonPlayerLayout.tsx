@@ -133,7 +133,9 @@ export function LessonPlayerShell({
                       step.index + 1
                     )}
                   </span>
-                  <span className="min-w-0 flex-1 truncate">{step.title}</span>
+                  <span className="min-w-0 flex-1 text-left leading-5">
+                    {step.title.replace(/^Vazifa \d+:\s*/, "")}
+                  </span>
                 </button>
               </li>
             ))}
