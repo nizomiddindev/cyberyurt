@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  ContinueCard,
-  DashboardGreeting,
+  DashboardChallengeRow,
+  DashboardColumns,
+  DashboardGreetingBanner,
+  DashboardLearningCard,
   FaqAccordion,
   GuestFinalCta,
   GuestHowCards,
@@ -14,13 +16,13 @@ import {
   HomeStack,
   LessonScene,
   LinkButton,
+  MiniLeaderboard,
   PageContainer,
-  PathProgressCard,
-  RecommendedChallengesCard,
-  Stack,
-  TwoColumns,
-  WeekStreakCard,
+  Panel,
+  WeeklyMissionCard,
   type BannerArtVariant,
+  type DashboardChallengeCardItem,
+  type DashboardLessonRowItem,
   type GuestPathCardItem,
 } from "@/components/ui";
 import { DailyChallenge } from "@/components/ctf/DailyChallenge";
@@ -30,8 +32,18 @@ import { getAllServerChallenges } from "@/lib/ctf/loader";
 import { getUserCtfState } from "@/lib/ctf/progress";
 import { getChallengeSummaries } from "@/lib/ctf/summaries";
 import { CTF_CATEGORIES } from "@/lib/ctf/types";
-import { buildCurrentWeek, computeStreak } from "@/lib/gamification/activity";
-import { getOwnActivityDays } from "@/lib/gamification/queries";
+import {
+  buildCurrentWeek,
+  computeStreak,
+  countSolvesInCurrentWeek,
+} from "@/lib/gamification/activity";
+import {
+  getLeaderboardOverall,
+  getLeaderboardWeekly,
+  getOwnActivityDays,
+  getOwnSolveDays,
+} from "@/lib/gamification/queries";
+import { toLeaderboardRows } from "@/lib/gamification/view";
 import {
   getCurrentPathProgress,
   getDashboardContinueTarget,
@@ -169,15 +181,21 @@ async function HomeContent() {
 
   const messages = getMessages();
   const t = messages.home;
+  const lt = messages.lessons;
   const today = await getToday();
-  const [ctfState, progressMap, activityDays] = await Promise.all([
-    getUserCtfState(viewer.userId),
-    getUserLessonProgress(viewer.userId),
-    getOwnActivityDays(viewer.userId),
-  ]);
+  const [ctfState, progressMap, activityDays, solveDays, weeklyTop, overallTop] =
+    await Promise.all([
+      getUserCtfState(viewer.userId),
+      getUserLessonProgress(viewer.userId),
+      getOwnActivityDays(viewer.userId),
+      getOwnSolveDays(viewer.userId),
+      getLeaderboardWeekly(5),
+      getLeaderboardOverall(5),
+    ]);
 
   const lessons = getAllLessons();
   const paths = getLessonHierarchy();
+  const pathsConfig = loadPathsConfig();
   const challenges = getChallengeSummaries(ctfState.solves, null);
   const dailySlug = getDailySlug(
     challenges.map((item) => item.slug),
@@ -186,6 +204,62 @@ async function HomeContent() {
   const daily = challenges.find((c) => c.slug === dailySlug) ?? null;
 
   const continueTarget = getDashboardContinueTarget(lessons, progressMap, challenges);
+  const currentPath = getCurrentPathProgress(paths, progressMap);
+  const activePathGroup =
+    paths.find((p) => p.id === currentPath?.id) ?? paths[0];
+  const activePathLessons = activePathGroup
+    ? activePathGroup.modules.flatMap((m) => m.lessons)
+    : [];
+
+  const toRowItem = (lesson: (typeof lessons)[number]): DashboardLessonRowItem => {
+    const doneCount = progressMap[lesson.id]?.length ?? 0;
+    const total = lesson.tasks.length;
+    const percent = total > 0 ? Math.min(100, Math.round((doneCount / total) * 100)) : 0;
+    const done = total > 0 && doneCount >= total;
+    return {
+      id: lesson.id,
+      title: lesson.title,
+      summary: pathsConfig.lessons[lesson.id]?.summary ?? lesson.moduleTitle,
+      href: `/darslar/${lesson.id}`,
+      percent,
+      done,
+      progressLabel: done ? lt.done : `${doneCount}/${total} ${lt.tasksUnit}`,
+    };
+  };
+
+  // Next 4 lessons in the active path: start from the first unfinished lesson, or last 4 if all done.
+  const firstUnfinishedIdx = activePathLessons.findIndex(
+    (l) => l.tasks.length === 0 || (progressMap[l.id]?.length ?? 0) < l.tasks.length,
+  );
+  const sliceStart =
+    firstUnfinishedIdx >= 0
+      ? firstUnfinishedIdx
+      : Math.max(0, activePathLessons.length - 4);
+  const nextFourLessons = activePathLessons
+    .slice(sliceStart, sliceStart + 4)
+    .map(toRowItem);
+
+  // Recent tab: lessons with progress (in-progress first, then completed), max 4.
+  const touchedLessons = lessons
+    .filter((l) => (progressMap[l.id]?.length ?? 0) > 0)
+    .sort((a, b) => {
+      const aDone = (progressMap[a.id]?.length ?? 0) >= a.tasks.length ? 1 : 0;
+      const bDone = (progressMap[b.id]?.length ?? 0) >= b.tasks.length ? 1 : 0;
+      return aDone - bDone;
+    })
+    .slice(0, 4)
+    .map(toRowItem);
+
+  const pathPercent =
+    currentPath && currentPath.totalLessons > 0
+      ? Math.round((currentPath.doneLessons / currentPath.totalLessons) * 100)
+      : 0;
+
+  const continueHref =
+    continueTarget?.href ??
+    nextFourLessons[0]?.href ??
+    "/darslar";
+
   const weekDays = buildCurrentWeek(activityDays, today).map((slot) => ({
     day: slot.day,
     label: t.weekdaysShort[slot.weekdayIndex],
@@ -198,91 +272,99 @@ async function HomeContent() {
         : t.weekDayEmpty,
   }));
   const streak = computeStreak(activityDays, today).current;
-  const currentPath = getCurrentPathProgress(paths, progressMap);
-  const recommended = getRecommendedChallenges(challenges, dailySlug, 3).map(
-    (c) => ({
-      slug: c.slug,
-      title: c.title,
-      meta: `${c.category} · ${messages.ctf.difficulty[c.difficulty]} · ${c.points} ${messages.ctf.pointsUnit}`,
-      href: `/mashq/${c.slug}`,
-    }),
-  );
+  const weeklySolves = countSolvesInCurrentWeek(solveDays, today);
 
+  const recommended: DashboardChallengeCardItem[] = getRecommendedChallenges(
+    challenges,
+    dailySlug,
+    3,
+  ).map((c) => ({
+    slug: c.slug,
+    title: c.title,
+    category: c.category,
+    difficulty: c.difficulty,
+    difficultyLabel: messages.ctf.difficulty[c.difficulty],
+    pointsLabel: `${c.points} ${messages.ctf.pointsUnit}`,
+    href: `/mashq/${c.slug}`,
+  }));
+
+  const miniLeaderboardRows = toLeaderboardRows(
+    weeklyTop.length > 0 ? weeklyTop : overallTop,
+  );
+  const selfUsername = viewer.needsProfileSetup ? undefined : viewer.username;
   const greetingName = viewer.needsProfileSetup ? "" : `, ${viewer.username}`;
 
   return (
-    <Stack gap="lg">
-      <DashboardGreeting
-        greeting={`${t.greeting}${greetingName}`}
-        subtitle={t.dashboardSubtitle}
-      />
+    <DashboardColumns
+      main={
+        <>
+          <DashboardGreetingBanner
+            greeting={`${t.greeting}${greetingName}`}
+            subtitle={t.dashboardSubtitle}
+          />
 
-      {continueTarget?.kind === "lesson" ? (
-        <ContinueCard
-          sectionTitle={t.continuePanelTitle}
-          lessonTitle={continueTarget.title}
-          subtitle={
-            continueTarget.nextTaskTitle
-              ? `${t.nextTaskPrefix} ${continueTarget.nextTaskTitle}`
-              : null
-          }
-          completedTasks={continueTarget.completedTasks}
-          totalTasks={continueTarget.totalTasks}
-          buttonLabel={t.continuePanelTitle}
-          href={continueTarget.href}
-        />
-      ) : continueTarget?.kind === "challenge" ? (
-        <ContinueCard
-          sectionTitle={t.continuePanelTitle}
-          lessonTitle={continueTarget.title}
-          subtitle={`${t.allLessonsDone} ${continueTarget.category} · ${messages.ctf.difficulty[continueTarget.difficulty]} · ${continueTarget.points} ${messages.ctf.pointsUnit}`}
-          buttonLabel={t.solveNextChallenge}
-          href={continueTarget.href}
-        />
-      ) : (
-        <ContinueCard
-          sectionTitle={t.continuePanelTitle}
-          lessonTitle={t.allDoneTitle}
-          buttonLabel={t.allDoneAction}
-          href="/mashq"
-        />
-      )}
+          {currentPath ? (
+            <DashboardLearningCard
+              title={t.myLearningTitle}
+              tabCurrentLabel={t.tabCurrent}
+              tabRecentLabel={t.tabRecent}
+              pathTitle={currentPath.title}
+              pathHref={currentPath.href}
+              pathPercent={pathPercent}
+              pathCountText={`${currentPath.doneLessons}/${currentPath.totalLessons} ${t.lessonsDoneUnit}`}
+              currentLessons={nextFourLessons}
+              recentLessons={touchedLessons}
+              recentEmptyText={t.recentEmpty}
+              viewPathLabel={t.openPath}
+              continueLabel={t.continueButton}
+              continueHref={continueHref}
+              doneLabel={lt.done}
+            />
+          ) : null}
 
-      <TwoColumns
-        stretch
-        left={
-          <WeekStreakCard
+          <DashboardChallengeRow
+            title={t.forYouChallengesTitle}
+            allHref="/mashq"
+            allLabel={messages.ctf.backToList}
+            items={recommended}
+            emptyText={t.recommendedEmpty}
+            emptyHref="/reyting"
+            emptyActionLabel={t.recommendedEmptyAction}
+          />
+        </>
+      }
+      side={
+        <>
+          <WeeklyMissionCard
             title={t.thisWeekTitle}
             streak={streak}
             streakLabel={t.streakLabel}
             days={weekDays}
+            missionTitle={t.weeklyMissionTitle}
+            missionSolved={weeklySolves}
+            missionTarget={3}
+            missionDoneLabel={t.weeklyMissionDone}
           />
-        }
-        right={daily ? <DailyChallenge challenge={daily} today={today} compact /> : null}
-      />
 
-      {currentPath ? (
-        <PathProgressCard
-          eyebrow={t.currentPathTitle}
-          title={currentPath.title}
-          countText={`${currentPath.doneLessons}/${currentPath.totalLessons} ${t.lessonsDoneUnit}`}
-          done={currentPath.doneLessons}
-          total={currentPath.totalLessons}
-          href={currentPath.href}
-          linkLabel={t.openPath}
-        />
-      ) : null}
+          {daily ? <DailyChallenge challenge={daily} today={today} compact /> : null}
 
-      <RecommendedChallengesCard
-        title={t.recommendedTitle}
-        allHref="/mashq"
-        allLabel={messages.ctf.backToList}
-        items={recommended}
-        emptyText={t.recommendedEmpty}
-        emptyHref="/reyting"
-        emptyActionLabel={t.recommendedEmptyAction}
-      />
-    </Stack>
+          <Panel
+            title={messages.leaderboard.title}
+            link={{ href: "/reyting", label: t.topAll }}
+          >
+            {miniLeaderboardRows.length > 0 ? (
+              <MiniLeaderboard
+                rows={miniLeaderboardRows}
+                selfUsername={selfUsername}
+                xpUnit={messages.leaderboard.colXp}
+              />
+            ) : (
+              <p className="py-4 text-sm text-ink-muted">{t.topEmpty}</p>
+            )}
+          </Panel>
+        </>
+      }
+    />
   );
 }
 

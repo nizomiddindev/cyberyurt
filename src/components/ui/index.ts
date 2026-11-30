@@ -35,6 +35,17 @@ export {
 export type { PracticeShelfItem } from "./ChallengeLayout";
 export { DailyCard } from "./DailyCard";
 export {
+  DashboardChallengeRow,
+  DashboardColumns,
+  DashboardGreetingBanner,
+  DashboardLearningCard,
+  WeeklyMissionCard,
+} from "./DashboardLayout";
+export type {
+  DashboardChallengeCardItem,
+  DashboardLessonRowItem,
+} from "./DashboardLayout";
+export {
   CompareDiagram,
   DiagramFlow,
   DiagramTree,

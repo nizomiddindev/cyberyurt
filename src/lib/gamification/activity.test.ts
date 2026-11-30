@@ -4,6 +4,7 @@ import {
   buildCurrentWeek,
   buildHeatmap,
   computeStreak,
+  countSolvesInCurrentWeek,
   dayFromNumber,
   dayNumber,
   tashkentDay,
@@ -85,6 +86,17 @@ describe("current week", () => {
       isToday: false,
       future: true,
     });
+  });
+
+  it("counts solves inside the current Monday-Sunday week only", () => {
+    const solveDays = [
+      "2026-11-22", // previous Sunday
+      "2026-11-23", // this Monday
+      "2026-11-25", // this Wednesday (2 solves)
+      "2026-11-25",
+      "2026-11-30", // next Monday
+    ];
+    expect(countSolvesInCurrentWeek(solveDays, "2026-11-25")).toBe(3);
   });
 });
 

@@ -33,7 +33,7 @@ export function DailyCard({
     return (
       <Link
         href={href}
-        className="animate-rise group flex h-full flex-col justify-between gap-3 rounded-lg border border-line bg-card p-4 transition-colors hover:border-line-strong hover:bg-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5"
+        className="animate-rise group flex flex-col justify-between gap-3 rounded-lg border border-line bg-card p-5 shadow-card transition-colors hover:border-line-strong hover:bg-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <span className="flex items-center justify-between gap-3 font-mono text-xs">
           <span className="rounded-sm bg-accent-soft px-2 py-0.5 font-medium text-accent">
