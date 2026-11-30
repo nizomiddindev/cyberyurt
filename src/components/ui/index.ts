@@ -19,17 +19,19 @@ export { Button, LinkButton } from "./Button";
 export type { ButtonSize, ButtonVariant } from "./Button";
 export { Card } from "./Card";
 export {
+  ChallengeCardGrid,
   ChallengeFileLink,
-  ChallengeRow,
+  ChallengeGridCard,
+  ChallengeRoomBanner,
   DifficultyMeter,
   FilterButton,
   ForYouCard,
   HelpingLessonBanner,
   HintRow,
+  PracticePageBanner,
   PracticeProgress,
   PracticeShelf,
   QopqonShelfCard,
-  RowList,
   TakeawayCard,
 } from "./ChallengeLayout";
 export type { PracticeShelfItem } from "./ChallengeLayout";

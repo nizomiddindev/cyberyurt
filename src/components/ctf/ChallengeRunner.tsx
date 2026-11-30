@@ -1,20 +1,18 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, FolderDown, Terminal as TerminalIcon } from "lucide-react";
+import { ArrowRight, CheckCircle2, FolderDown } from "lucide-react";
 import {
-  Badge,
   Button,
   Card,
   ChallengeFileLink,
-  DifficultyMeter,
+  ChallengeRoomBanner,
   HelpingLessonBanner,
   HintRow,
   Input,
   LessonSplitLayout,
   LinkButton,
   Notice,
-  PageTitle,
   ProseParagraph,
   Stack,
   TakeawayCard,
@@ -84,9 +82,7 @@ export function ChallengeRunner({
     null,
   );
 
-  // Put the challenge files into ~/challenges/<slug>/ as soon as the page opens,
-  // so the folder is never mysteriously empty (guest files live only in memory and
-  // vanish on reload). Existing files are kept, so a student's work is not overwritten.
+  // Put the challenge files into ~/challenges/<slug>/ as soon as the page opens.
   useEffect(() => {
     let cancelled = false;
     void (async () => {
@@ -217,46 +213,34 @@ export function ChallengeRunner({
     }
   }
 
+  const statsLabel =
+    challenge.solvesCount !== null
+      ? challenge.solvesCount > 0
+        ? `${challenge.solvesCount} ${t.solvedBy}`
+        : t.solvedByNobody
+      : null;
+
+  const firstSolverLabel = challenge.firstSolver
+    ? `${t.firstSolver}: ${challenge.firstSolver}`
+    : null;
+
   const leftColumn = (
     <Stack gap="md">
-      <Stack direction="row" gap="sm">
-        <LinkButton href="/mashq" variant="secondary">
-          {t.backToList}
-        </LinkButton>
-        <Button
-          variant="secondary"
-          onClick={() => setShowTerminal((prev) => !prev)}
-        >
-          <TerminalIcon size={16} aria-hidden="true" />
-          <span>{showTerminal ? lt.hideTerminal : lt.showTerminal}</span>
-        </Button>
-      </Stack>
-
-      <PageTitle>{challenge.title}</PageTitle>
-
-      <Stack direction="row" gap="sm">
-        <Badge>{challenge.category}</Badge>
-        <DifficultyMeter
-          difficulty={challenge.difficulty}
-          label={t.difficulty[challenge.difficulty]}
-        />
-        <Badge tone="accent">
-          {challenge.points} {t.pointsUnit}
-        </Badge>
-        {solved ? <Badge tone="success">{t.solved}</Badge> : null}
-        {challenge.solvesCount !== null ? (
-          <Badge>
-            {challenge.solvesCount > 0
-              ? `${challenge.solvesCount} ${t.solvedBy}`
-              : t.solvedByNobody}
-          </Badge>
-        ) : null}
-        {challenge.firstSolver ? (
-          <Badge>
-            {t.firstSolver}: {challenge.firstSolver}
-          </Badge>
-        ) : null}
-      </Stack>
+      <ChallengeRoomBanner
+        practiceLabel={t.title}
+        category={challenge.category}
+        title={challenge.title}
+        difficulty={challenge.difficulty}
+        difficultyLabel={t.difficulty[challenge.difficulty]}
+        pointsLabel={`${challenge.points} ${t.pointsUnit}`}
+        solved={solved}
+        solvedLabel={t.solved}
+        statsLabel={statsLabel}
+        firstSolverLabel={firstSolverLabel}
+        terminalOpen={showTerminal}
+        terminalLabel={showTerminal ? lt.hideTerminal : lt.showTerminal}
+        onToggleTerminal={() => setShowTerminal((prev) => !prev)}
+      />
 
       {isGuest ? <Notice>{t.guestNotSaved}</Notice> : null}
 
@@ -268,16 +252,16 @@ export function ChallengeRunner({
         />
       ) : null}
 
-      <Card>
+      <Card raised>
         <ProseParagraph>{challenge.description}</ProseParagraph>
       </Card>
 
       {challenge.files.length > 0 ? (
-        <Card title={t.filesTitle}>
+        <Card title={t.filesTitle} raised>
           <Stack gap="md">
             <Stack direction="row" gap="sm">
               <Button
-                variant="secondary"
+                variant="info"
                 onClick={() => {
                   void handleLoadIntoTerminal();
                 }}
@@ -299,12 +283,52 @@ export function ChallengeRunner({
         </Card>
       ) : null}
 
+      <Card title={t.flagTitle} raised>
+        <form onSubmit={(event) => void handleSubmitFlag(event)}>
+          <Stack gap="md">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end">
+              <div className="min-w-0 flex-1">
+                <Input
+                  id="ctf-flag-input"
+                  label={t.flagLabel}
+                  placeholder={t.flagPlaceholder}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  value={flagInput}
+                  onChange={(event) => setFlagInput(event.target.value)}
+                  disabled={submitting}
+                />
+              </div>
+              <div className="shrink-0">
+                <Button
+                  type="submit"
+                  variant={solved ? "secondary" : "primary"}
+                  disabled={submitting}
+                >
+                  {solved ? (
+                    <>
+                      <CheckCircle2 size={16} aria-hidden="true" />
+                      <span>{t.solved}</span>
+                    </>
+                  ) : (
+                    t.submitFlag
+                  )}
+                </Button>
+              </div>
+            </div>
+            {feedback ? <Notice tone={feedbackTone}>{feedback}</Notice> : null}
+          </Stack>
+        </form>
+      </Card>
+
       {hints.length > 0 ? (
-        <Card title={t.hintsTitle}>
+        <Card title={t.hintsTitle} raised>
           <Stack gap="sm">
-            {hints.map((hint) => (
+            {hints.map((hint, idx) => (
               <HintRow
                 key={hint.id}
+                title={`${t.hintItemPrefix} ${idx + 1}`}
                 costLabel={`-${hint.cost} ${t.hintCostSuffix}`}
                 unlockLabel={t.unlockHint}
                 unlocked={hint.unlocked}
@@ -320,33 +344,6 @@ export function ChallengeRunner({
           </Stack>
         </Card>
       ) : null}
-
-      <Card title={t.flagTitle}>
-        <form onSubmit={(event) => void handleSubmitFlag(event)}>
-          <Stack gap="md">
-            <Input
-              id="ctf-flag-input"
-              label={t.flagLabel}
-              placeholder={t.flagPlaceholder}
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="none"
-              value={flagInput}
-              onChange={(event) => setFlagInput(event.target.value)}
-              disabled={submitting}
-            />
-            <Button
-              type="submit"
-              variant={solved ? "secondary" : "primary"}
-              fullWidth
-              disabled={submitting}
-            >
-              {t.submitFlag}
-            </Button>
-            {feedback ? <Notice tone={feedbackTone}>{feedback}</Notice> : null}
-          </Stack>
-        </form>
-      </Card>
 
       {solved && takeaway ? (
         <TakeawayCard
@@ -389,6 +386,7 @@ export function ChallengeRunner({
       left={leftColumn}
       right={rightColumn}
       showRight={showTerminal}
+      resizeLabel={lt.resizeTerminal}
     />
   );
 }

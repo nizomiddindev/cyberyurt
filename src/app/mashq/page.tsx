@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  Caption,
   ForYouCard,
   ListSkeleton,
   PageContainer,
-  PageTitle,
+  PracticePageBanner,
   PracticeShelf,
   QopqonShelfCard,
   SectionHeading,
@@ -15,6 +14,7 @@ import {
 import { ChallengeList } from "@/components/ctf/ChallengeList";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getDailySlug } from "@/lib/ctf/daily";
+import { getAllServerChallenges } from "@/lib/ctf/loader";
 import {
   getGuidedChallenges,
   getTestYourselfChallenges,
@@ -103,6 +103,7 @@ async function PracticeCatalog({
   ).map(({ challenge, lessonId, lessonTitle }) => ({
     slug: challenge.slug,
     title: challenge.title,
+    summary: t.categoryInfo[challenge.category],
     category: challenge.category,
     difficulty: challenge.difficulty,
     difficultyLabel: t.difficulty[challenge.difficulty],
@@ -123,6 +124,7 @@ async function PracticeCatalog({
   ).map((challenge) => ({
     slug: challenge.slug,
     title: challenge.title,
+    summary: t.categoryInfo[challenge.category],
     category: challenge.category,
     difficulty: challenge.difficulty,
     difficultyLabel: t.difficulty[challenge.difficulty],
@@ -135,6 +137,10 @@ async function PracticeCatalog({
   const forYouLesson = forYou
     ? helpingLessonBySlug.get(forYou.challenge.slug) ?? null
     : null;
+  const forYouStats =
+    forYou && forYou.challenge.solvesCount !== null && forYou.challenge.solvesCount > 0
+      ? `${forYou.challenge.solvesCount} ${t.solvedBy}`
+      : null;
   const qopqonCount = getQopqonCases().length;
 
   return (
@@ -148,10 +154,12 @@ async function PracticeCatalog({
               : `${t.forYouDaily} · ${formatDay(today)}`
           }
           title={forYou.challenge.title}
+          summary={t.categoryInfo[forYou.challenge.category]}
           category={forYou.challenge.category}
           difficulty={forYou.challenge.difficulty}
           difficultyLabel={t.difficulty[forYou.challenge.difficulty]}
           pointsLabel={`${forYou.challenge.points} ${t.pointsUnit}`}
+          statsLabel={forYouStats}
           helpingLesson={
             forYouLesson
               ? {
@@ -202,14 +210,19 @@ async function PracticeCatalog({
 
 export default function PracticePage(props: PageProps<"/mashq">) {
   const messages = getMessages();
+  const totalChallenges = getAllServerChallenges().length;
 
   return (
     <PageContainer>
       <Stack gap="lg">
-        <Stack gap="sm">
-          <PageTitle>{messages.ctf.title}</PageTitle>
-          <Caption>{messages.ctf.intro}</Caption>
-        </Stack>
+        <PracticePageBanner
+          title={messages.ctf.title}
+          intro={messages.ctf.intro}
+          stats={[
+            { value: String(totalChallenges), label: messages.home.statChallenges },
+            { value: String(CTF_CATEGORIES.length), label: messages.home.statCategories },
+          ]}
+        />
         <Suspense fallback={<ListSkeleton label={messages.auth.loading} rows={6} />}>
           <PracticeCatalog searchParams={props.searchParams} />
         </Suspense>
