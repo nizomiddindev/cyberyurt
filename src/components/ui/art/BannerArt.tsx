@@ -311,7 +311,7 @@ export function BannerArt({ variant, className = "h-full w-full" }: BannerArtPro
   return (
     <svg
       viewBox={viewBox}
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={variant === "greeting" ? "xMaxYMid slice" : "xMidYMid slice"}
       fill="none"
       aria-hidden="true"
       className={className}

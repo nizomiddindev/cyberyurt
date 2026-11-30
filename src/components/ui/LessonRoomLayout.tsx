@@ -35,7 +35,7 @@ export interface UnfinishedPrereqLink {
   href: string;
 }
 
-/** TryHackMe-style top room banner for /darslar/[slug]. */
+/** Top room banner for /darslar/[slug]. */
 export function LessonRoomBanner({
   lessonId,
   learnLabel,

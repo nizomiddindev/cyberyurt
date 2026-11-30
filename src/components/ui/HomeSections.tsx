@@ -35,14 +35,7 @@ export function HomeHero({
         <div className="flex flex-wrap items-center gap-3 pt-1">{actions}</div>
       </div>
 
-      <div className="relative min-w-0 overflow-hidden rounded-lg border border-line-strong bg-card p-3 shadow-card sm:p-4">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40">
-          <BannerArt variant="hero" />
-        </div>
-        <div className="relative z-10 rounded-lg border border-line-strong bg-page/90 p-2.5 shadow-card sm:p-3">
-          {visual}
-        </div>
-      </div>
+      <div className="min-w-0">{visual}</div>
     </section>
   );
 }
