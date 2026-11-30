@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageContainer } from "@/components/ui";
+import { Caption, PageContainer, PageTitle, Stack } from "@/components/ui";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
@@ -11,9 +11,17 @@ export const metadata: Metadata = createPageMetadata(
 );
 
 export default function LoginPage() {
+  const messages = getMessages();
+
   return (
     <PageContainer narrow>
-      <LoginForm />
+      <Stack gap="md">
+        <Stack gap="sm">
+          <PageTitle>{messages.auth.loginTitle}</PageTitle>
+          <Caption>{messages.auth.loginIntro}</Caption>
+        </Stack>
+        <LoginForm />
+      </Stack>
     </PageContainer>
   );
 }

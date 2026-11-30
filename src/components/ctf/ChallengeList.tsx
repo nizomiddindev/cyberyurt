@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import {
+  Button,
   ChallengeRow,
+  EmptyState,
   FilterButton,
-  Notice,
   RowList,
   SearchInput,
   Stack,
@@ -103,7 +104,22 @@ export function ChallengeList({
       </Stack>
 
       {filtered.length === 0 ? (
-        <Notice>{t.empty}</Notice>
+        <EmptyState
+          message={t.empty}
+          action={
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setCategory("all");
+                setDifficulty("all");
+                setHideSolved(false);
+                setQuery("");
+              }}
+            >
+              {t.resetFilters}
+            </Button>
+          }
+        />
       ) : (
         <RowList>
           {filtered.map((challenge) => (

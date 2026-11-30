@@ -150,7 +150,7 @@ export function RegisterForm() {
   }
 
   return (
-    <Card title={messages.auth.registerTitle}>
+    <Card>
       <Stack gap="md">
         {!configured ? (
           <Notice>{messages.auth.supabaseNotConfigured}</Notice>

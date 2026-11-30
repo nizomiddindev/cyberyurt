@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Badge, Card, PageContainer } from "@/components/ui";
+import { PageContainer, SplitSkeleton } from "@/components/ui";
 import { ChallengeRunner } from "@/components/ctf/ChallengeRunner";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import {
@@ -12,6 +12,7 @@ import {
 import { getNextChallenge } from "@/lib/ctf/next";
 import { getUserCtfState } from "@/lib/ctf/progress";
 import { getChallengeStats } from "@/lib/ctf/stats";
+import { getHelpingLessonForChallenge } from "@/lib/lessons/paths";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
 
@@ -67,6 +68,10 @@ async function ChallengeView({
     challenge.slug,
     new Set(Object.keys(ctfState.solves)),
   );
+  const helping = getHelpingLessonForChallenge(challenge.slug);
+  const helpingLesson = helping
+    ? { id: helping.id, title: helping.title }
+    : null;
 
   return (
     <ChallengeRunner
@@ -75,6 +80,7 @@ async function ChallengeView({
       userId={viewer.userId}
       isGuest={viewer.isGuest}
       next={next}
+      helpingLesson={helpingLesson}
     />
   );
 }
@@ -86,13 +92,7 @@ export default function ChallengeDetailPage(
 
   return (
     <PageContainer>
-      <Suspense
-        fallback={
-          <Card>
-            <Badge>{messages.auth.loading}</Badge>
-          </Card>
-        }
-      >
+      <Suspense fallback={<SplitSkeleton label={messages.auth.loading} />}>
         <ChallengeView params={props.params} />
       </Suspense>
     </PageContainer>

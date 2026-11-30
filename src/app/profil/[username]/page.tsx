@@ -26,6 +26,7 @@ import {
   DifficultyBars,
   PageContainer,
   ProfileHero,
+  ProfileSkeleton,
   Stack,
   StatGrid,
   TwoColumns,
@@ -242,13 +243,7 @@ export default function PublicProfilePage(
 
   return (
     <PageContainer>
-      <Suspense
-        fallback={
-          <Card>
-            <Badge>{messages.auth.loading}</Badge>
-          </Card>
-        }
-      >
+      <Suspense fallback={<ProfileSkeleton label={messages.auth.loading} />}>
         <PublicProfileView params={props.params} />
       </Suspense>
     </PageContainer>

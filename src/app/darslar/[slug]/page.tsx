@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Badge, Card, PageContainer } from "@/components/ui";
+import { PageContainer, SplitSkeleton } from "@/components/ui";
 import { LessonRunner } from "@/components/lessons/LessonRunner";
 import { getCurrentViewer } from "@/lib/auth/viewer";
+import { getUserCtfState } from "@/lib/ctf/progress";
+import { getChallengeSummaries } from "@/lib/ctf/summaries";
 import {
   getAllLessons,
   getGlossaryMap,
   getLessonById,
 } from "@/lib/lessons/loader";
+import { getLessonMeta } from "@/lib/lessons/paths";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
+import { getNextLesson } from "@/lib/lessons/steps";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
 
@@ -24,7 +28,10 @@ export async function generateMetadata({
   const messages = getMessages();
   const lesson = getLessonById(slug);
   if (!lesson) {
-    return createPageMetadata(messages.lessons.notFound, messages.meta.pages.lessons);
+    return createPageMetadata(
+      messages.lessons.notFound,
+      messages.meta.pages.lessons,
+    );
   }
   const description = `${lesson.pathTitle} — ${lesson.moduleTitle}: ${lesson.title} ${messages.meta.pages.lessonDetailSuffix}`;
   return createPageMetadata(lesson.title, description);
@@ -41,10 +48,34 @@ async function LessonView({
     notFound();
   }
 
+  const messages = getMessages();
   const viewer = await getCurrentViewer();
+  const [progressMap, ctfState] = await Promise.all([
+    getUserLessonProgress(viewer.userId),
+    getUserCtfState(viewer.userId),
+  ]);
+
   const glossary = getGlossaryMap();
-  const progressMap = await getUserLessonProgress(viewer.userId);
   const allLessons = getAllLessons();
+  const lessonMeta = getLessonMeta(lesson.id);
+  const allChallenges = getChallengeSummaries(ctfState.solves, null);
+  const challengeBySlug = new Map(allChallenges.map((c) => [c.slug, c]));
+
+  const relatedChallenges = (lessonMeta?.challenges ?? [])
+    .map((chSlug) => challengeBySlug.get(chSlug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c))
+    .map((ch) => ({
+      slug: ch.slug,
+      title: ch.title,
+      meta: `${ch.category} · ${messages.ctf.difficulty[ch.difficulty]} · ${ch.points} ${messages.ctf.pointsUnit}`,
+      solved: ch.solved,
+      href: `/mashq/${ch.slug}`,
+    }));
+
+  const next = getNextLesson(allLessons, lesson.id);
+  const nextLesson = next
+    ? { id: next.id, title: next.title, href: `/darslar/${next.id}` }
+    : null;
 
   const prerequisites = lesson.prerequisites
     .map((prereqId) => {
@@ -64,6 +95,9 @@ async function LessonView({
       glossary={glossary}
       prerequisites={prerequisites}
       initialCompletedTaskIds={progressMap[lesson.id] ?? []}
+      relatedChallenges={relatedChallenges}
+      nextLesson={nextLesson}
+      pathHref={`/darslar/yol/${lesson.pathId}`}
       username={viewer.username}
       userId={viewer.userId}
       isGuest={viewer.isGuest}
@@ -76,13 +110,7 @@ export default function LessonDetailPage(props: PageProps<"/darslar/[slug]">) {
 
   return (
     <PageContainer>
-      <Suspense
-        fallback={
-          <Card>
-            <Badge>{messages.auth.loading}</Badge>
-          </Card>
-        }
-      >
+      <Suspense fallback={<SplitSkeleton label={messages.auth.loading} />}>
         <LessonView params={props.params} />
       </Suspense>
     </PageContainer>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getDailySlug } from "@/lib/ctf/daily";
 import {
+  buildCurrentWeek,
   buildHeatmap,
   computeStreak,
   dayFromNumber,
@@ -55,6 +56,35 @@ describe("heatmap", () => {
   it("marks days after today as future", () => {
     const map = buildHeatmap([], "2026-11-25", 2); // Wednesday
     expect(map[1].map((d) => d.future)).toEqual([false, false, false, true, true, true, true]);
+  });
+});
+
+describe("current week", () => {
+  it("returns 7 Monday-Sunday slots with done, today, and future flags", () => {
+    // 2026-11-25 is Wednesday (index 2). Monday = 2026-11-23, Sunday = 2026-11-29.
+    const week = buildCurrentWeek(["2026-11-23", "2026-11-25"], "2026-11-25");
+    expect(week).toHaveLength(7);
+    expect(week[0]).toEqual({
+      day: "2026-11-23",
+      weekdayIndex: 0,
+      done: true,
+      isToday: false,
+      future: false,
+    });
+    expect(week[2]).toEqual({
+      day: "2026-11-25",
+      weekdayIndex: 2,
+      done: true,
+      isToday: true,
+      future: false,
+    });
+    expect(week[6]).toEqual({
+      day: "2026-11-29",
+      weekdayIndex: 6,
+      done: false,
+      isToday: false,
+      future: true,
+    });
   });
 });
 

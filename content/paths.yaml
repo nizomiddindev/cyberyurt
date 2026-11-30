@@ -1,0 +1,130 @@
+paths:
+  - id: 0-daraja
+    outcome: "Bu yo‘ldan keyin siz fayl va terminalni tushunasiz, xavfli havolani ajratasiz va hisoblaringizni himoyalaysiz."
+    modules:
+      - id: kompyuter-asoslari
+        summary: "Fayllar qanday tuzilishi va brauzerdagi Linux terminalida ishlash asoslari."
+      - id: internet-asoslari
+        summary: "Brauzer, server, domen va havola qismlari qanday ishlashi."
+      - id: shaxsiy-xavfsizlik
+        summary: "Parollar, fishing, ikki bosqichli himoya, maxfiylik va zaxira nusxa qoidalari."
+  - id: kiberxavfsizlik-asoslari
+    outcome: "Bu yo‘ldan keyin siz loglarni o‘qiysiz, kodlash va xeshni farqlaysiz, Linux va fayl tahlili vositalaridan foydalanasiz."
+    modules:
+      - id: mudofaa-asoslari
+        summary: "Xavfsizlik markazi (SOC) qanday ishlashi va tizim loglaridan iz topish."
+      - id: kripto-asoslari
+        summary: "Kodlash, shifrlash va xesh o‘rtasidagi farq hamda ularning amaliy qo‘llanilishi."
+      - id: linux-asoslari
+        summary: "Tizim ichidan fayl qidirish va buyruqlarni quvur orqali bog‘lash."
+      - id: forensika-asoslari
+        summary: "Faylning haqiqiy turini aniqlash va metama'lumotlarda qolgan izlarni o‘qish."
+
+lessons:
+  fayl-nima:
+    summary: "Fayl, papka va kengaytma nima ekanini haqiqiy misolda ko‘ring."
+    minutes: 5
+    challenges:
+      - soxta-pdf
+      - sirli-rasm
+  terminal-bilan-tanishuv:
+    summary: "ls, cd, pwd va cat buyruqlari bilan brauzer terminalida ilk qadamingizni tashlang."
+    minutes: 10
+    challenges:
+      - yashirin-fayl
+      - yashirin-nuqta
+  internet-qanday-ishlaydi:
+    summary: "Brauzerdan servergacha so‘rov va javob yo‘lini qadamma-qadam tushuning."
+    minutes: 10
+    challenges:
+      - robots-yoli
+      - manba-kodi
+      - http-trafik
+  havolani-oqish:
+    summary: "URL ichidagi protokol, asosiy domen va aldovchi subdomenlarni ajrating."
+    minutes: 10
+    challenges:
+      - subdomen-xaritasi
+      - aldovchi-havola
+  kuchli-parol:
+    summary: "Parol uzunligi, iboralar va parol menejeri hisobni qanday saqlashini bilib oling."
+    minutes: 10
+    challenges:
+      - parol-qayerda
+      - parol-xesh
+  fishingni-tanish:
+    summary: "Soxta xat, shoshirish va aldov havolalarining asosiy belgilarini toping."
+    minutes: 10
+    challenges:
+      - soxta-xat
+      - soxta-pochta-sarlavha
+      - aldovchi-havola
+  ikki-bosqichli-himoya:
+    summary: "Parol sizib chiqqanda ham hisobni saqlab qoladigan 2FA va zaxira kodlar."
+    minutes: 10
+    challenges: []
+  ijtimoiy-tarmoq-maxfiyligi:
+    summary: "Raqamli iz, suratdagi tafsilotlar va ochiq profil sozlamalarini boshqaring."
+    minutes: 10
+    challenges:
+      - foto-manzil
+      - exif-izquvar
+  yangilanish-va-zaxira:
+    summary: "Zaifliklarni yopish va tovlamachi dasturdan keyin fayllarni tiklash usullari."
+    minutes: 10
+    challenges:
+      - git-izlari
+  soc-nima:
+    summary: "Xavfsizlik operatsiyalari markazi jamoasi hujumlarni qanday payqaydi va to‘xtatadi."
+    minutes: 5
+    challenges:
+      - port-skaner
+      - log-ichida
+  log-oqish:
+    summary: "Server jurnallaridan shubhali urinish va IP manzillarni grep bilan toping."
+    minutes: 10
+    challenges:
+      - log-ichida
+      - noyob-tashrif
+      - sqli-izlari
+  kodlash-va-shifrlash:
+    summary: "Base64, hex va Sezar shifri o‘rtasidagi farqni terminalda sinab ko‘ring."
+    minutes: 10
+    challenges:
+      - salom-base64
+      - sezar-shifri
+      - atbash-xat
+  xesh-nima:
+    summary: "Bir tomonlama barmoq izi, SHA-256, tuz va fayl butunligini tekshirish."
+    minutes: 10
+    challenges:
+      - parol-xesh
+      - butunlik-tekshiruvi
+  fayllarni-qidirish:
+    summary: "find va grep yordamida chuqur papkalardan kerakli fayl va matnni toping."
+    minutes: 10
+    challenges:
+      - yashirin-fayl
+      - qavatli-papka
+      - satr-sanash
+  quvurlar:
+    summary: "Buyruqlarni | va > bilan zanjirlab, katta natijalardan kerakli satrni ajrating."
+    minutes: 10
+    challenges:
+      - satr-sanash
+      - satr-kaliti
+      - konveyer-tekshiruv
+  fayl-turi:
+    summary: "Kengaytma aldaganda file va xxd yordamida sehrli baytlarni tekshiring."
+    minutes: 10
+    challenges:
+      - soxta-pdf
+      - buzuq-sarlavha
+      - sirli-rasm
+  metamalumot:
+    summary: "Rasm va hujjat ichida saqlanadigan yashirin muallif, sana va joylashuv ma'lumotlari."
+    minutes: 10
+    challenges:
+      - exif-izquvar
+      - foto-manzil
+      - ochirilgan-iz

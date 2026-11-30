@@ -73,6 +73,7 @@ export function TileGrid({ children }: { children: ReactNode }) {
 export function ContinueCard({
   sectionTitle,
   lessonTitle,
+  subtitle,
   completedTasks,
   totalTasks,
   buttonLabel,
@@ -80,40 +81,58 @@ export function ContinueCard({
 }: {
   sectionTitle: string;
   lessonTitle: string;
-  completedTasks: number;
-  totalTasks: number;
+  subtitle?: string | null;
+  completedTasks?: number;
+  totalTasks?: number;
   buttonLabel: string;
   href: string;
 }) {
-  const percent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+  const hasProgress =
+    typeof completedTasks === "number" &&
+    typeof totalTasks === "number" &&
+    totalTasks > 0;
+  const percent = hasProgress ? Math.round((completedTasks / totalTasks) * 100) : null;
 
   return (
     <section
       aria-label={sectionTitle}
-      className="animate-rise relative overflow-hidden rounded-lg border border-line bg-card"
+      className="animate-rise relative overflow-hidden rounded-lg border border-line-strong bg-card"
     >
-      <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:p-6">
+      <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:p-7">
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <span className="flex items-center gap-2 font-mono text-xs text-ink-subtle">
             <PlayCircle size={14} aria-hidden="true" className="text-accent" />
-            {sectionTitle}
-            <span aria-hidden="true">·</span>
-            {completedTasks}/{totalTasks}
+            <span className="uppercase tracking-[0.12em] text-accent">{sectionTitle}</span>
+            {hasProgress ? (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">
+                  {completedTasks}/{totalTasks}
+                </span>
+              </>
+            ) : null}
           </span>
-          <span className="font-display text-xl font-bold leading-tight text-ink sm:text-2xl">
+          <h2 className="font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
             {lessonTitle}
-          </span>
-          <ProgressBar
-            value={completedTasks}
-            max={totalTasks || 1}
-            label={lessonTitle}
-          />
+          </h2>
+          {subtitle ? (
+            <p className="text-sm leading-6 text-ink-muted">{subtitle}</p>
+          ) : null}
+          {hasProgress ? (
+            <ProgressBar
+              value={completedTasks}
+              max={totalTasks}
+              label={lessonTitle}
+            />
+          ) : null}
         </div>
         <div className="flex shrink-0 items-end justify-between gap-5 sm:flex-col sm:items-end">
-          <span className="font-mono text-3xl font-semibold leading-none text-ink tabular-nums">
-            {percent}
-            <span className="text-lg text-ink-subtle">%</span>
-          </span>
+          {percent !== null ? (
+            <span className="font-mono text-3xl font-semibold leading-none text-ink tabular-nums">
+              {percent}
+              <span className="text-lg text-ink-subtle">%</span>
+            </span>
+          ) : null}
           <LinkButton href={href} variant="primary">
             {buttonLabel}
           </LinkButton>

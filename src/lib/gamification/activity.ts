@@ -80,3 +80,35 @@ export function buildHeatmap(
     }),
   );
 }
+
+export interface WeekDayStatus {
+  day: string;
+  /** 0 = Monday .. 6 = Sunday */
+  weekdayIndex: number;
+  done: boolean;
+  isToday: boolean;
+  future: boolean;
+}
+
+/** Current Monday-Sunday week containing `today` in Tashkent time. */
+export function buildCurrentWeek(
+  activeDays: readonly string[],
+  today: string,
+): WeekDayStatus[] {
+  const activeSet = new Set(activeDays);
+  const todayN = dayNumber(today);
+  const weekday = (((todayN + 3) % 7) + 7) % 7;
+  const mondayN = todayN - weekday;
+
+  return Array.from({ length: 7 }, (_, i) => {
+    const n = mondayN + i;
+    const day = dayFromNumber(n);
+    return {
+      day,
+      weekdayIndex: i,
+      done: activeSet.has(day),
+      isToday: n === todayN,
+      future: n > todayN,
+    };
+  });
+}

@@ -84,7 +84,7 @@ export function LoginForm() {
   }
 
   return (
-    <Card title={messages.auth.loginTitle}>
+    <Card>
       <Stack gap="md">
         {!configured ? (
           <Notice>{messages.auth.supabaseNotConfigured}</Notice>

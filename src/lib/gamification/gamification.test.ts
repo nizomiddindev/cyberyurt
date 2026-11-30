@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { getSelfRankSummary } from "@/lib/gamification/view";
 import { describe, expect, it } from "vitest";
 import { getAllServerChallenges } from "@/lib/ctf/loader";
 import {
@@ -114,5 +115,21 @@ describe("005: class_name locked for the pilot (no classes)", () => {
       "revoke all on function public.get_leaderboard_class(integer) from public, anon, authenticated;",
     );
     expect(sql.toLowerCase()).not.toContain("grant execute");
+  });
+});
+
+describe("getSelfRankSummary", () => {
+  const rows = [
+    { rank: 1, username: "ali", xp: 500 },
+    { rank: 2, username: "vali", xp: 350 },
+    { rank: 3, username: "gani", xp: 350 },
+  ];
+
+  it("reports rank #1 with null gap, exact XP gap to rank above, and null when absent", () => {
+    expect(getSelfRankSummary(rows, "ali")).toEqual({ rank: 1, xpToNext: null });
+    expect(getSelfRankSummary(rows, "vali")).toEqual({ rank: 2, xpToNext: 150 });
+    expect(getSelfRankSummary(rows, "gani")).toEqual({ rank: 3, xpToNext: 1 });
+    expect(getSelfRankSummary(rows, "kimdir")).toBeNull();
+    expect(getSelfRankSummary(rows, undefined)).toBeNull();
   });
 });

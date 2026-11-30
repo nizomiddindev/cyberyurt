@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Crown } from "lucide-react";
+import type { ReactNode } from "react";
+import { Crown, Trophy } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 
 export interface LeaderboardRowView {
@@ -166,6 +167,25 @@ export function LeaderboardList({
           })}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/** Compact status bar shown above the leaderboard (student rank or guest CTA). */
+export function LeaderboardBanner({
+  text,
+  action,
+}: {
+  text: string;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="animate-rise flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line-strong bg-card px-4 py-3.5 sm:px-5">
+      <div className="flex min-w-0 items-center gap-3">
+        <Trophy size={18} aria-hidden="true" className="shrink-0 text-accent" />
+        <p className="text-sm font-medium text-ink sm:text-base">{text}</p>
+      </div>
+      {action ? <div className="shrink-0">{action}</div> : null}
     </div>
   );
 }

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  Badge,
-  Card,
+  Caption,
+  ListSkeleton,
   PageContainer,
   PageTitle,
-  PathRoadmap,
+  PathOverviewList,
   Stack,
-  type RoadmapPath,
+  type PathOverviewCardItem,
 } from "@/components/ui";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getLessonHierarchy } from "@/lib/lessons/loader";
+import { estimateLessonMinutes, loadPathsConfig } from "@/lib/lessons/paths";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
@@ -26,56 +27,64 @@ async function LessonsCatalog() {
   const t = messages.lessons;
   const viewer = await getCurrentViewer();
   const hierarchy = getLessonHierarchy();
+  const pathsConfig = loadPathsConfig();
   const progressMap = await getUserLessonProgress(viewer.userId);
 
   const isLessonDone = (lessonId: string, totalTasks: number) =>
     totalTasks > 0 && (progressMap[lessonId]?.length ?? 0) >= totalTasks;
 
-  // The first lesson (in path order) that is not finished is the student's "next" stop.
-  const nextLessonId = hierarchy
-    .flatMap((p) => p.modules.flatMap((m) => m.lessons))
-    .find((lesson) => !isLessonDone(lesson.id, lesson.tasks.length))?.id;
+  const computed = hierarchy.map((pathGroup) => {
+    const lessons = pathGroup.modules.flatMap((m) => m.lessons);
+    const doneLessons = lessons.filter((l) =>
+      isLessonDone(l.id, l.tasks.length),
+    ).length;
+    const totalMinutes = lessons.reduce(
+      (sum, l) =>
+        sum +
+        (pathsConfig.lessons[l.id]?.minutes ??
+          estimateLessonMinutes(l.tasks.length)),
+      0,
+    );
+    const pathMeta = pathsConfig.paths.find((p) => p.id === pathGroup.id);
+    return {
+      pathGroup,
+      lessons,
+      doneLessons,
+      totalLessons: lessons.length,
+      totalMinutes,
+      outcome: pathMeta?.outcome ?? "",
+      isComplete: lessons.length > 0 && doneLessons >= lessons.length,
+    };
+  });
 
-  const paths: RoadmapPath[] = hierarchy.map((pathGroup) => ({
-    id: pathGroup.id,
-    title: pathGroup.title,
-    modules: pathGroup.modules.map((mod) => ({
-      id: mod.id,
-      title: mod.title,
-      lessons: mod.lessons.map((lesson) => {
-        const completedTasks = progressMap[lesson.id]?.length ?? 0;
-        const totalTasks = lesson.tasks.length;
-        const status = isLessonDone(lesson.id, totalTasks)
-          ? ("done" as const)
-          : lesson.id === nextLessonId
-            ? ("next" as const)
-            : ("todo" as const);
-        return {
-          id: lesson.id,
-          href: `/darslar/${lesson.id}`,
-          title: lesson.title,
-          completedTasks,
-          totalTasks,
-          status,
-        };
-      }),
-    })),
-  }));
+  const currentPathId =
+    computed.find((p) => !p.isComplete)?.pathGroup.id ??
+    computed[0]?.pathGroup.id;
 
-  return (
-    <Stack gap="lg">
-      {paths.map((path, index) => (
-        <PathRoadmap
-          key={path.id}
-          path={path}
-          index={index}
-          tasksUnit={t.tasksUnit}
-          startLabel={t.startLesson}
-          doneLabel={t.done}
-        />
-      ))}
-    </Stack>
-  );
+  const items: PathOverviewCardItem[] = computed.map((item) => {
+    const actionLabel = item.isComplete
+      ? t.viewPath
+      : item.doneLessons > 0
+        ? t.continueLesson
+        : t.startLesson;
+
+    return {
+      id: item.pathGroup.id,
+      title: item.pathGroup.title,
+      outcome: item.outcome,
+      lessonCountLabel: `${item.totalLessons} ${t.lessonsUnit}`,
+      minutesLabel: `~${item.totalMinutes} ${t.minutesUnit}`,
+      doneLessons: item.doneLessons,
+      totalLessons: item.totalLessons,
+      progressText: `${item.doneLessons}/${item.totalLessons} ${t.lessonsUnit}`,
+      href: `/darslar/yol/${item.pathGroup.id}`,
+      actionLabel,
+      isCurrent: item.pathGroup.id === currentPathId,
+      isComplete: item.isComplete,
+    };
+  });
+
+  return <PathOverviewList paths={items} doneLabel={t.done} />;
 }
 
 export default function LessonsPage() {
@@ -84,14 +93,11 @@ export default function LessonsPage() {
   return (
     <PageContainer>
       <Stack gap="lg">
-        <PageTitle>{messages.lessons.title}</PageTitle>
-        <Suspense
-          fallback={
-            <Card>
-              <Badge>{messages.auth.loading}</Badge>
-            </Card>
-          }
-        >
+        <Stack gap="sm">
+          <PageTitle>{messages.lessons.title}</PageTitle>
+          <Caption>{messages.lessons.intro}</Caption>
+        </Stack>
+        <Suspense fallback={<ListSkeleton label={messages.auth.loading} rows={3} />}>
           <LessonsCatalog />
         </Suspense>
       </Stack>

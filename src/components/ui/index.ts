@@ -8,11 +8,16 @@ export {
   ChallengeRow,
   DifficultyMeter,
   FilterButton,
+  ForYouCard,
+  HelpingLessonBanner,
   HintRow,
   PracticeProgress,
+  PracticeShelf,
+  QopqonShelfCard,
   RowList,
   TakeawayCard,
 } from "./ChallengeLayout";
+export type { PracticeShelfItem } from "./ChallengeLayout";
 export { DailyCard } from "./DailyCard";
 export {
   CompareDiagram,
@@ -23,25 +28,33 @@ export {
 export { StatGrid } from "./GamificationLayout";
 export { FactList, Footer } from "./Footer";
 export type { FooterGroup } from "./Footer";
-export { Header } from "./Header";
-export type { HeaderNavItem, HeaderProps } from "./Header";
+export { Header, HeaderStreakXp, HeaderUserMenu } from "./Header";
+export type {
+  HeaderDropdown,
+  HeaderDropdownItem,
+  HeaderNavItem,
+  HeaderProps,
+} from "./Header";
 export { CommandRowList } from "./CommandCheatsheet";
 export type { CommandRowListProps } from "./CommandCheatsheet";
 export { CommandBar, ContinueCard, TileGrid } from "./HomeLayout";
 export {
-  CategoryBoard,
-  ConvertExample,
-  EmptyRanks,
+  DashboardGreeting,
   FaqList,
-  FeatureLink,
+  GuestFlowList,
   HomeHero,
   HomeSection,
-  LessonIsland,
-  MessageExample,
   Panel,
-  StatusStrip,
+  PathProgressCard,
+  QuietLink,
+  RecommendedChallengesCard,
+  WeekStreakCard,
 } from "./HomeSections";
-export type { CategoryBoardItem, IslandPath } from "./HomeSections";
+export type {
+  GuestStepItem,
+  RecommendedChallengeItem,
+  WeekCircleItem,
+} from "./HomeSections";
 export type { CommandBarProps } from "./HomeLayout";
 export { Input } from "./Input";
 export {
@@ -61,14 +74,27 @@ export {
   ChoiceList,
   GlossaryCard,
   InlineCode,
-  LessonHeader,
-  LessonLinkRow,
   LessonSplitLayout,
-  PrereqLink,
   ProseParagraph,
   QuestionBox,
 } from "./LessonLayout";
-export { LeaderboardList, MiniLeaderboard, Podium } from "./Leaderboard";
+export {
+  LessonBottomBar,
+  LessonPlayerShell,
+  LessonResultStep,
+  LessonStepBody,
+} from "./LessonPlayerLayout";
+export type {
+  LessonRelatedChallenge,
+  LessonStepNavItem,
+  UnfinishedPrereqLink,
+} from "./LessonPlayerLayout";
+export {
+  LeaderboardBanner,
+  LeaderboardList,
+  MiniLeaderboard,
+  Podium,
+} from "./Leaderboard";
 export { MidnightCountdown } from "./MidnightCountdown";
 export type { LeaderboardLabels, LeaderboardRowView } from "./Leaderboard";
 export { Popover } from "./Popover";
@@ -88,13 +114,16 @@ export type {
 export { ProgressBar } from "./ProgressBar";
 export { LessonScene } from "./scenes/LessonScene";
 export type { SceneLabels } from "./scenes/shared";
-export { PathRoadmap } from "./PathRoadmap";
+export { PathOverviewList, PathRoadmap } from "./PathRoadmap";
 export type {
+  PathOverviewCardItem,
   RoadmapLesson,
   RoadmapLessonStatus,
   RoadmapModule,
   RoadmapPath,
 } from "./PathRoadmap";
+export { RecapQuestionCard, RecapResultCard } from "./RecapLayout";
+export type { RecapReviewLesson } from "./RecapLayout";
 export {
   ClueList,
   QopqonAnswers,
@@ -103,11 +132,22 @@ export {
   RoundDots,
 } from "./QopqonLayout";
 export type { QopqonStagePart, QopqonStageView } from "./QopqonLayout";
+export { ProfileSetupBanner, shouldShowProfileSetupBanner } from "./ProfileBanner";
+export {
+  EmptyState,
+  FormSkeleton,
+  HomeSkeleton,
+  ListSkeleton,
+  ProfileSkeleton,
+  SplitSkeleton,
+  TerminalSkeleton,
+} from "./Skeleton";
 export { SearchInput } from "./SearchInput";
+export { StartQuizCard, StartResultCard } from "./StartQuizLayout";
+export type { StartOptionItem } from "./StartQuizLayout";
 export { StudyTheme } from "./StudyTheme";
 export { Tabs } from "./Tabs";
 export type { TabItem, TabsProps } from "./Tabs";
-export { TaskAccordion } from "./TaskAccordion";
 export {
   getTerminalFontFamily,
   TerminalFrame,

@@ -1,55 +1,99 @@
 import {
   BookOpen,
   BookText,
-  Fish,
   Flag,
+  Home,
   Terminal as TerminalIcon,
+  TerminalSquare,
   Trophy,
+  User,
   Wrench,
 } from "lucide-react";
-import { Badge, Header, LinkButton, Stack } from "@/components/ui";
+import {
+  Header,
+  HeaderStreakXp,
+  LinkButton,
+  Stack,
+  type HeaderDropdown,
+  type HeaderNavItem,
+} from "@/components/ui";
 import { LogoutButton } from "@/components/auth/LogoutButton";
+import { UserMenu } from "@/components/auth/UserMenu";
 import { siteConfig } from "@/config/site";
 import { getCurrentViewer } from "@/lib/auth/viewer";
+import { computeStreak } from "@/lib/gamification/activity";
+import { getOwnActivityDays } from "@/lib/gamification/queries";
+import { getToday } from "@/lib/time/today";
 import { getMessages } from "@/locales";
 
-function getNavItems() {
+function getNavItems(isSignedIn: boolean): HeaderNavItem[] {
+  const messages = getMessages();
+  const core: HeaderNavItem[] = [
+    { href: "/darslar", label: messages.nav.learn },
+    { href: "/mashq", label: messages.nav.practice },
+    { href: "/reyting", label: messages.nav.compete },
+  ];
+  if (isSignedIn) {
+    return [{ href: "/", label: messages.nav.home }, ...core];
+  }
+  return core;
+}
+
+function getHelperMenu(): HeaderDropdown {
+  const messages = getMessages();
+  return {
+    label: messages.nav.helpers,
+    items: [
+      {
+        href: "/terminal",
+        label: messages.nav.terminal,
+        description: messages.nav.helperDesc.terminal,
+        icon: <TerminalIcon size={16} aria-hidden="true" />,
+      },
+      {
+        href: "/buyruqlar",
+        label: messages.nav.commands,
+        description: messages.nav.helperDesc.commands,
+        icon: <TerminalSquare size={16} aria-hidden="true" />,
+      },
+      {
+        href: "/asboblar",
+        label: messages.nav.tools,
+        description: messages.nav.helperDesc.tools,
+        icon: <Wrench size={16} aria-hidden="true" />,
+      },
+      {
+        href: "/lugat",
+        label: messages.nav.glossary,
+        description: messages.nav.helperDesc.glossary,
+        icon: <BookText size={16} aria-hidden="true" />,
+      },
+    ],
+  };
+}
+
+function getMobileTabs(): HeaderNavItem[] {
   const messages = getMessages();
   return [
     {
+      href: "/",
+      label: messages.nav.home,
+      icon: <Home size={18} aria-hidden="true" />,
+    },
+    {
       href: "/darslar",
-      label: messages.nav.lessons,
-      icon: <BookOpen size={16} aria-hidden="true" />,
+      label: messages.nav.learn,
+      icon: <BookOpen size={18} aria-hidden="true" />,
     },
     {
       href: "/mashq",
       label: messages.nav.practice,
-      icon: <Flag size={16} aria-hidden="true" />,
-    },
-    {
-      href: "/qopqon",
-      label: messages.nav.qopqon,
-      icon: <Fish size={16} aria-hidden="true" />,
-    },
-    {
-      href: "/asboblar",
-      label: messages.nav.tools,
-      icon: <Wrench size={16} aria-hidden="true" />,
+      icon: <Flag size={18} aria-hidden="true" />,
     },
     {
       href: "/reyting",
-      label: messages.nav.leaderboard,
-      icon: <Trophy size={16} aria-hidden="true" />,
-    },
-    {
-      href: "/lugat",
-      label: messages.nav.glossary,
-      icon: <BookText size={16} aria-hidden="true" />,
-    },
-    {
-      href: "/terminal",
-      label: messages.nav.terminal,
-      icon: <TerminalIcon size={16} aria-hidden="true" />,
+      label: messages.nav.compete,
+      icon: <Trophy size={18} aria-hidden="true" />,
     },
   ];
 }
@@ -59,7 +103,9 @@ export function SiteHeaderFallback() {
   return (
     <Header
       brandName={siteConfig.siteName}
-      navItems={getNavItems()}
+      navItems={getNavItems(false)}
+      helperMenu={getHelperMenu()}
+      mobileTabs={getMobileTabs()}
       menuLabel={messages.nav.menu}
       closeLabel={messages.ui.close}
     />
@@ -69,10 +115,23 @@ export function SiteHeaderFallback() {
 export async function SiteHeader() {
   const messages = getMessages();
   const viewer = await getCurrentViewer();
+  const signedIn = !viewer.isGuest;
 
-  const actions = viewer.isGuest ? (
+  let streak = 0;
+  if (signedIn && viewer.userId) {
+    const [days, today] = await Promise.all([
+      getOwnActivityDays(viewer.userId),
+      getToday(),
+    ]);
+    streak = computeStreak(days, today).current;
+  }
+
+  const profileHref = viewer.needsProfileSetup
+    ? "/profil-sozlash"
+    : `/profil/${encodeURIComponent(viewer.username)}`;
+
+  const desktopActions = viewer.isGuest ? (
     <Stack direction="row" gap="sm">
-      <Badge>{viewer.username}</Badge>
       <LinkButton href="/kirish" variant="secondary">
         {messages.nav.login}
       </LinkButton>
@@ -82,32 +141,51 @@ export async function SiteHeader() {
     </Stack>
   ) : (
     <Stack direction="row" gap="sm">
-      {viewer.needsProfileSetup ? (
-        <Badge>{viewer.username}</Badge>
-      ) : (
-        <LinkButton
-          href={`/profil/${encodeURIComponent(viewer.username)}`}
-          variant="ghost"
-        >
-          {viewer.username}
+      <HeaderStreakXp
+        streak={streak}
+        streakLabel={messages.home.streakLabel}
+        xp={viewer.xp}
+      />
+      <UserMenu username={viewer.username} profileHref={profileHref} />
+    </Stack>
+  );
+
+  const mobileActions = viewer.isGuest ? (
+    <Stack direction="row" gap="sm">
+      <LinkButton href="/kirish" variant="secondary">
+        {messages.nav.login}
+      </LinkButton>
+      <LinkButton href="/royxat" variant="primary">
+        {messages.nav.register}
+      </LinkButton>
+    </Stack>
+  ) : (
+    <Stack gap="sm">
+      <HeaderStreakXp
+        streak={streak}
+        streakLabel={messages.home.streakLabel}
+        xp={viewer.xp}
+      />
+      <Stack direction="row" gap="sm">
+        <LinkButton href={profileHref} variant="secondary">
+          <User size={16} aria-hidden="true" />
+          <span>{messages.nav.profile}</span>
         </LinkButton>
-      )}
-      <Badge>
-        {messages.profile.levelShort} {viewer.level}
-      </Badge>
-      <Badge tone="accent">{viewer.xp} XP</Badge>
-      <Badge>{messages.roles[viewer.role]}</Badge>
-      <LogoutButton />
+        <LogoutButton />
+      </Stack>
     </Stack>
   );
 
   return (
     <Header
       brandName={siteConfig.siteName}
-      navItems={getNavItems()}
+      navItems={getNavItems(signedIn)}
+      helperMenu={getHelperMenu()}
+      mobileTabs={getMobileTabs()}
       menuLabel={messages.nav.menu}
       closeLabel={messages.ui.close}
-      actions={actions}
+      actions={desktopActions}
+      mobileActions={mobileActions}
     />
   );
 }

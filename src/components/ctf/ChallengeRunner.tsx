@@ -8,6 +8,7 @@ import {
   Card,
   ChallengeFileLink,
   DifficultyMeter,
+  HelpingLessonBanner,
   HintRow,
   Input,
   LessonSplitLayout,
@@ -51,6 +52,8 @@ export interface ChallengeRunnerProps {
   isGuest: boolean;
   /** Next challenge the student has not solved yet. */
   next: { slug: string; title: string } | null;
+  /** Related lesson from content/paths.yaml that helps solve this challenge. */
+  helpingLesson?: { id: string; title: string } | null;
 }
 
 export function ChallengeRunner({
@@ -59,6 +62,7 @@ export function ChallengeRunner({
   userId,
   isGuest,
   next,
+  helpingLesson,
 }: ChallengeRunnerProps) {
   const messages = getMessages();
   const t = messages.ctf;
@@ -256,6 +260,14 @@ export function ChallengeRunner({
 
       {isGuest ? <Notice>{t.guestNotSaved}</Notice> : null}
 
+      {helpingLesson ? (
+        <HelpingLessonBanner
+          label={t.helpingLessonLabel}
+          lessonTitle={helpingLesson.title}
+          href={`/darslar/${helpingLesson.id}`}
+        />
+      ) : null}
+
       <Card>
         <ProseParagraph>{challenge.description}</ProseParagraph>
       </Card>
@@ -298,6 +310,7 @@ export function ChallengeRunner({
                 unlocked={hint.unlocked}
                 text={hint.text}
                 loading={unlockingHintId === hint.id}
+                commandLabels={{ copy: messages.tools.copy, copied: messages.tools.copied }}
                 onUnlock={() => {
                   void handleUnlockHint(hint.id);
                 }}

@@ -2,17 +2,21 @@
 
 import { useState } from "react";
 import {
+  Button,
+  EmptyState,
+  LeaderboardBanner,
   LeaderboardList,
-  Notice,
+  LinkButton,
   Podium,
   SearchInput,
   Stack,
   type LeaderboardLabels,
   type LeaderboardRowView,
 } from "@/components/ui";
+import { getSelfRankSummary } from "@/lib/gamification/view";
 import { getMessages } from "@/locales";
 
-/** Podium + list, with a username search. Rows come ready from the server. */
+/** Podium + list, with self rank summary and username search. Rows come ready from the server. */
 export function LeaderboardBoard({
   rows,
   selfUsername,
@@ -34,16 +38,35 @@ export function LeaderboardBoard({
   };
 
   if (rows.length === 0) {
-    return <Notice>{t.empty}</Notice>;
+    return (
+      <EmptyState
+        message={t.empty}
+        action={
+          <LinkButton href="/mashq" variant="secondary">
+            {t.emptyAction}
+          </LinkButton>
+        }
+      />
+    );
   }
 
+  const selfSummary = getSelfRankSummary(rows, selfUsername);
+  const selfText = selfSummary
+    ? selfSummary.xpToNext === null
+      ? t.selfRankFirst
+      : `${t.selfRankPrefix}${selfSummary.rank}${t.selfRankNextPrefix}${selfSummary.xpToNext} ${t.colXp}`
+    : null;
+
   const needle = query.trim().toLowerCase();
-  const matches = needle ? rows.filter((row) => row.username.includes(needle)) : rows;
+  const matches = needle
+    ? rows.filter((row) => row.username.includes(needle))
+    : rows;
   const showPodium = !needle && rows.length >= 3;
   const listRows = showPodium ? matches.slice(3) : matches;
 
   return (
     <Stack gap="md">
+      {selfText ? <LeaderboardBanner text={selfText} /> : null}
       <SearchInput
         label={t.searchLabel}
         placeholder={t.searchPlaceholder}
@@ -54,9 +77,22 @@ export function LeaderboardBoard({
       {showPodium ? (
         <Podium rows={rows} selfUsername={selfUsername} labels={labels} />
       ) : null}
-      {matches.length === 0 ? <Notice>{t.searchEmpty}</Notice> : null}
+      {matches.length === 0 ? (
+        <EmptyState
+          message={t.searchEmpty}
+          action={
+            <Button variant="secondary" onClick={() => setQuery("")}>
+              {t.clearSearch}
+            </Button>
+          }
+        />
+      ) : null}
       {listRows.length > 0 ? (
-        <LeaderboardList rows={listRows} selfUsername={selfUsername} labels={labels} />
+        <LeaderboardList
+          rows={listRows}
+          selfUsername={selfUsername}
+          labels={labels}
+        />
       ) : null}
     </Stack>
   );

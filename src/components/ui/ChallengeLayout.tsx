@@ -1,8 +1,19 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CheckCircle2, Download, Flag, Lightbulb, Lock } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Download,
+  Fish,
+  Flag,
+  Lightbulb,
+  Lock,
+} from "lucide-react";
+import { CommandBlock } from "@/components/ui/CommandBlock";
+import { isCommandHint } from "@/lib/ctf/hint-command";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, LinkButton } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 
 type Difficulty = "easy" | "medium" | "hard";
@@ -201,6 +212,7 @@ export function HintRow({
   text,
   loading,
   onUnlock,
+  commandLabels,
 }: {
   costLabel: string;
   unlockLabel: string;
@@ -208,13 +220,24 @@ export function HintRow({
   text: string | null;
   loading: boolean;
   onUnlock: () => void;
+  commandLabels?: { copy: string; copied: string };
 }) {
   return (
     <div className="rounded-md border border-line bg-deep/70 p-3">
       {unlocked && text ? (
         <div className="animate-rise flex items-start gap-2 text-sm leading-6 text-ink">
           <Lightbulb size={16} aria-hidden="true" className="mt-1 shrink-0 text-accent" />
-          <p>{text}</p>
+          {commandLabels && isCommandHint(text) ? (
+            <div className="min-w-0 flex-1">
+              <CommandBlock
+                command={text}
+                copyLabel={commandLabels.copy}
+                copiedLabel={commandLabels.copied}
+              />
+            </div>
+          ) : (
+            <p>{text}</p>
+          )}
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -253,5 +276,263 @@ export function FilterButton({
     >
       {label}
     </button>
+  );
+}
+
+/** Big "Siz uchun" hero card on /mashq with the single primary button. */
+export function ForYouCard({
+  eyebrow,
+  reasonLabel,
+  title,
+  category,
+  difficulty,
+  difficultyLabel,
+  pointsLabel,
+  helpingLesson,
+  href,
+  actionLabel,
+  solved,
+  solvedLabel,
+}: {
+  eyebrow: string;
+  reasonLabel: string;
+  title: string;
+  category: string;
+  difficulty: Difficulty;
+  difficultyLabel: string;
+  pointsLabel: string;
+  helpingLesson?: { label: string; title: string; href: string } | null;
+  href: string;
+  actionLabel: string;
+  solved: boolean;
+  solvedLabel: string;
+}) {
+  return (
+    <section
+      aria-label={eyebrow}
+      className="animate-rise rounded-lg border border-line-strong bg-card p-5 sm:p-7"
+    >
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span className="rounded-sm bg-accent-soft px-2 py-0.5 font-medium uppercase tracking-[0.1em] text-accent">
+              {eyebrow}
+            </span>
+            <span className="text-ink-subtle">{reasonLabel}</span>
+          </div>
+
+          <h2 className="font-display text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
+            {title}
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge>{category}</Badge>
+            <DifficultyMeter difficulty={difficulty} label={difficultyLabel} />
+            <Badge tone="accent">{pointsLabel}</Badge>
+            {solved ? <Badge tone="success">{solvedLabel}</Badge> : null}
+          </div>
+
+          {helpingLesson ? (
+            <p className="text-sm text-ink-muted">
+              {helpingLesson.label}:{" "}
+              <Link
+                href={helpingLesson.href}
+                className="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {helpingLesson.title}
+              </Link>
+            </p>
+          ) : null}
+        </div>
+
+        <div className="shrink-0">
+          <LinkButton href={href} variant="primary">
+            <span>{actionLabel}</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </LinkButton>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export interface PracticeShelfItem {
+  slug: string;
+  title: string;
+  category: string;
+  difficulty: Difficulty;
+  difficultyLabel: string;
+  pointsLabel: string;
+  solved: boolean;
+  solvedLabel: string;
+  href: string;
+  lessonNote?: { prefix: string; title: string; href: string };
+}
+
+/** Shelf on /mashq ("Yordam bilan" or "O‘zingni sina"). */
+export function PracticeShelf({
+  title,
+  intro,
+  items,
+}: {
+  title: string;
+  intro: string;
+  items: PracticeShelfItem[];
+}) {
+  if (items.length === 0) return null;
+
+  return (
+    <section className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1">
+        <h2 className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
+          {title}
+        </h2>
+        <p className="text-sm text-ink-muted">{intro}</p>
+      </div>
+
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => (
+          <li
+            key={item.slug}
+            className="flex flex-col justify-between gap-3 rounded-lg border border-line bg-card p-4 transition-colors hover:border-line-strong"
+          >
+            <Link
+              href={item.href}
+              className="group flex flex-col gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span className="flex items-start justify-between gap-2">
+                <span className="text-base font-semibold leading-snug text-ink group-hover:text-accent">
+                  {item.title}
+                </span>
+                {item.solved ? (
+                  <CheckCircle2
+                    size={17}
+                    aria-label={item.solvedLabel}
+                    className="mt-0.5 shrink-0 text-accent"
+                  />
+                ) : (
+                  <ArrowRight
+                    size={16}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-ink-subtle transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-accent"
+                  />
+                )}
+              </span>
+
+              <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-subtle">
+                <span>{item.category}</span>
+                <DifficultyMeter
+                  difficulty={item.difficulty}
+                  label={item.difficultyLabel}
+                />
+                <span className="font-mono font-medium text-ink tabular-nums">
+                  {item.pointsLabel}
+                </span>
+              </span>
+            </Link>
+
+            {item.lessonNote ? (
+              <div className="border-t border-line pt-2.5 text-xs text-ink-muted">
+                <Link
+                  href={item.lessonNote.href}
+                  className="inline-flex min-h-9 items-center gap-1.5 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <BookOpen size={14} aria-hidden="true" className="shrink-0 text-ink-subtle" />
+                  <span className="truncate">
+                    {item.lessonNote.prefix}: <strong className="font-medium text-ink">{item.lessonNote.title}</strong>
+                  </span>
+                </Link>
+              </div>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Game card for Qopqon inside /mashq (moved out of main header menu). */
+export function QopqonShelfCard({
+  title,
+  text,
+  countLabel,
+  href,
+  actionLabel,
+}: {
+  title: string;
+  text: string;
+  countLabel: string;
+  href: string;
+  actionLabel: string;
+}) {
+  return (
+    <section
+      aria-label={title}
+      className="flex flex-col justify-between gap-4 rounded-lg border border-line bg-card p-5 sm:flex-row sm:items-center sm:p-6"
+    >
+      <div className="flex items-start gap-4">
+        <span
+          aria-hidden="true"
+          className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-deep text-accent"
+        >
+          <Fish size={20} />
+        </span>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <h2 className="font-display text-lg font-bold tracking-tight text-ink">
+              {title}
+            </h2>
+            <span className="font-mono text-xs text-ink-subtle">{countLabel}</span>
+          </div>
+          <p className="mt-1 max-w-[60ch] text-sm leading-6 text-ink-muted">
+            {text}
+          </p>
+        </div>
+      </div>
+
+      <div className="shrink-0">
+        <LinkButton href={href} variant="secondary">
+          <span>{actionLabel}</span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </LinkButton>
+      </div>
+    </section>
+  );
+}
+
+/** Link on /mashq/[slug] pointing to the related lesson from content/paths.yaml. */
+export function HelpingLessonBanner({
+  label,
+  lessonTitle,
+  href,
+}: {
+  label: string;
+  lessonTitle: string;
+  href: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group flex min-h-12 items-center justify-between gap-3 rounded-lg border border-line bg-card px-4 py-3 transition-colors hover:border-line-strong hover:bg-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      <span className="flex min-w-0 items-center gap-3">
+        <BookOpen
+          size={18}
+          aria-hidden="true"
+          className="shrink-0 text-accent"
+        />
+        <span className="min-w-0">
+          <span className="block font-mono text-xs text-ink-subtle">{label}</span>
+          <span className="block truncate text-sm font-semibold text-ink group-hover:text-accent">
+            {lessonTitle}
+          </span>
+        </span>
+      </span>
+      <ArrowRight
+        size={16}
+        aria-hidden="true"
+        className="shrink-0 text-ink-subtle transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-accent"
+      />
+    </Link>
   );
 }

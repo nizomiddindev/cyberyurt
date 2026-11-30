@@ -21,22 +21,34 @@
       "privacy": "Qaysi ma'lumotlar saqlanishi va nimalar hech qachon yig‘ilmasligi haqida oddiy izoh.",
       "login": "Hisobingizga kiring yoki mehmon rejimida davom eting.",
       "register": "Yangi o‘quvchi hisobini oching va yutuqlaringizni saqlab boring.",
-      "setup": "Foydalanuvchi nomi va ko‘rinadigan ismingizni tanlang."
+      "setup": "Foydalanuvchi nomi va ko‘rinadigan ismingizni tanlang.",
+      "start": "5 ta qisqa savol orqali qaysi yo‘l va darsdan boshlash kerakligini aniqlang."
     }
   },
   "nav": {
     "home": "Bosh sahifa",
+    "learn": "O‘rganish",
     "lessons": "Darslar",
     "practice": "Mashq",
+    "compete": "Bellashuv",
     "leaderboard": "Reyting",
+    "helpers": "Yordamchi",
+    "commands": "Buyruqlar",
     "glossary": "Lug‘at",
     "terminal": "Terminal",
+    "profile": "Profil",
     "login": "Kirish",
     "register": "Ro‘yxatdan o‘tish",
     "logout": "Chiqish",
     "menu": "Menyu",
     "tools": "Asboblar",
-    "qopqon": "Qopqon"
+    "qopqon": "Qopqon",
+    "helperDesc": {
+      "terminal": "Brauzerda ishlaydigan Linux terminali",
+      "commands": "Barcha buyruqlar va haqiqiy misollar",
+      "tools": "Kodlash, shifr va tahlil vositalari",
+      "glossary": "Atamalarning oddiy o‘zbekcha izohi"
+    }
   },
   "roles": {
     "student": "O‘quvchi",
@@ -54,9 +66,49 @@
     "commandRun": "O‘tish",
     "commandUnknown": "Topilmadi",
     "heroTitle": "Kiberxavfsizlikni o‘zbek tilida",
-    "heroText": "13–17 yoshlilar uchun bepul platforma. Har bir atama oddiy tilda izohlanadi, voqealar jonli sahnalarda ko‘rsatiladi, Linux terminali brauzerning o‘zida ishlaydi.",
+    "heroText": "Har bir atama oddiy tilda izohlanadi, Linux terminali brauzerda ishlaydi.",
+    "heroFirstLesson": "Birinchi darsni boshlash",
+    "heroUnsure": "Qayerdan boshlashni bilmayman",
     "heroStart": "Darslarni boshlash",
     "heroPractice": "Masala yechish",
+    "guestSteps": [
+      {
+        "title": "O‘rgan",
+        "text": "0-darajadan boshlab qisqa darslar, jonli sahnalar va har atamaning izohi.",
+        "linkLabel": "Darslarga o‘tish",
+        "href": "/darslar"
+      },
+      {
+        "title": "Mashq qil",
+        "text": "Haqiqiy fayllar bilan CTF masalalari va soxta xabarlarni ajratish o‘yini.",
+        "linkLabel": "Mashqlarga o‘tish",
+        "href": "/mashq"
+      },
+      {
+        "title": "Bellash",
+        "text": "Masalalardan XP to‘plang va haftalik reytingda do‘stlaringiz bilan sinashing.",
+        "linkLabel": "Bellashuvga o‘tish",
+        "href": "/reyting"
+      }
+    ],
+    "dashboardSubtitle": "Keyingi qadamingiz tayyor.",
+    "continuePanelTitle": "Davom et",
+    "nextTaskPrefix": "Keyingi vazifa:",
+    "allLessonsDone": "Barcha darslar tugadi. Keyingi masala:",
+    "solveNextChallenge": "Masalani yechish",
+    "allDoneTitle": "Barcha dars va masalalar bajarildi",
+    "allDoneAction": "Mashqlarga o‘tish",
+    "thisWeekTitle": "Bu hafta",
+    "weekdaysShort": ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"],
+    "weekDayDone": "Bajarildi",
+    "weekDayToday": "Bugun",
+    "weekDayEmpty": "Bo‘sh",
+    "currentPathTitle": "Joriy yo‘l",
+    "openPath": "Yo‘lni ko‘rish",
+    "lessonsDoneUnit": "dars",
+    "recommendedTitle": "Tavsiya etilgan masalalar",
+    "recommendedEmpty": "Barcha masalalar yechildi.",
+    "recommendedEmptyAction": "Bellashuvni ko‘rish",
     "statChallenges": "masala",
     "statCategories": "yo‘nalish",
     "statLessons": "dars",
@@ -106,14 +158,22 @@
     "exampleNote": "Bankning manzili emas"
   },
   "lessons": {
-    "title": "Darslar",
+    "title": "O‘rganish",
+    "intro": "0-darajadan kiberxavfsizlik asoslarigacha bosqichma-bosqich yo‘llar.",
     "scenarioTitle": "Senariy",
-    "prerequisitesTitle": "Oldingi darslar",
+    "resultTitle": "Natija",
+    "prereqQuietPrefix": "Avval o‘qish tavsiya etiladi:",
     "done": "Bajarildi",
-    "notDone": "Bajarilmagan",
     "simplerButton": "Tushunmadim",
     "normalButton": "Asosiy matn",
     "checkAnswer": "Tekshirish",
+    "continueStep": "Davom etish",
+    "backStep": "Orqaga",
+    "skipStep": "O‘tkazib yuborish",
+    "terminalWaitHint": "Terminalda topshiriqni bajaring",
+    "learnedTitle": "Nimalarni o‘rgandingiz",
+    "practiceNowTitle": "Endi mashq qil",
+    "nextLessonPrefix": "Keyingi dars",
     "answerPlaceholder": "Javobingiz",
     "correctFeedback": "To‘g‘ri!",
     "wrongTitle": "Nega xato?",
@@ -123,10 +183,27 @@
     "terminalAutoDone": "Topshiriq bajarildi!",
     "nextStep": "Keyingi",
     "prevStep": "Oldingi",
-    "progressLabel": "Dars jarayoni",
-    "backToLessons": "Barcha darslar",
+    "backToLessons": "Barcha yo‘llar",
+    "backToPath": "Yo‘lga qaytish",
+    "stepLabel": "Qadam",
     "tasksUnit": "vazifa",
+    "lessonsUnit": "dars",
+    "minutesUnit": "daqiqa",
+    "minutesShort": "daq",
     "startLesson": "Boshlash",
+    "continueLesson": "Davom et",
+    "viewPath": "Ko‘rish",
+    "recapTitle": "Takrorlash",
+    "recapRowSummary": "ta savoldan iborat tezkor tekshiruv",
+    "recapIntro": "Bu modulning darslaridan olingan qisqa savollar. Natija saqlanmaydi.",
+    "recapNext": "Keyingi savol",
+    "recapFinish": "Natijani ko‘rish",
+    "recapScoreLabel": "Natija",
+    "recapAllRight": "Barcha savollarga to‘g‘ri javob berdingiz.",
+    "recapReviewTitle": "Qayta o‘qish",
+    "recapReviewHint": "Xato qilingan savollar shu darslardan olingan:",
+    "recapRetry": "Qayta urinish",
+    "recapEmpty": "Bu modulda takrorlash uchun savollar hali qo‘shilmagan.",
     "guestNotSaved": "Mehmon rejimida natija saqlanmaydi.",
     "notFound": "Dars topilmadi."
   },
@@ -146,7 +223,24 @@
     "statusSafe": "Xavfsiz"
   },
   "ctf": {
-    "title": "Mashq (CTF)",
+    "title": "Mashq",
+    "intro": "Haqiqiy fayllar bilan amaliy CTF masalalari va soxta xabarlarni ajratish o‘yini.",
+    "forYouTitle": "Siz uchun",
+    "forYouFromLessons": "Tugallagan darslaringizga mos masala",
+    "forYouDaily": "Bugungi kun masalasi",
+    "forYouAction": "Masalani yechish",
+    "forYouSolvedAction": "Masalani ko‘rish",
+    "shelfGuidedTitle": "Yordam bilan",
+    "shelfGuidedIntro": "Oson masalalar — yonida qaysi dars yordam berishi ko‘rsatilgan.",
+    "shelfTestTitle": "O‘zingni sina",
+    "shelfTestIntro": "O‘rta va qiyin darajadagi masalalar.",
+    "shelfQopqonTitle": "Qopqon",
+    "shelfQopqonText": "Soxta xabar, xat va aldov havolalarini ajratishni mashq qiling.",
+    "shelfQopqonAction": "O‘ynash",
+    "allChallengesTitle": "Barcha masalalar",
+    "helpingLessonLabel": "Bu masalaga yordam beradigan dars",
+    "helpingLessonShort": "Yordamchi dars",
+    "resetFilters": "Filtrlarni tozalash",
     "allCategories": "Barchasi",
     "difficulty": {
       "all": "Barchasi",
@@ -207,10 +301,12 @@
     "searchLabel": "Qidirish",
     "searchPlaceholder": "Atama yozing...",
     "analogyLabel": "O‘xshatish",
-    "empty": "Hech narsa topilmadi."
+    "empty": "Hech narsa topilmadi.",
+    "clearSearch": "Qidiruvni tozalash"
   },
   "leaderboard": {
-    "title": "Reyting",
+    "title": "Bellashuv",
+    "intro": "Masalalardan XP to‘plang va haftalik, umumiy hamda do‘stlar reytingida sinashing.",
     "tabOverall": "Umumiy",
     "tabWeekly": "Haftalik",
     "tabClass": "Sinfim",
@@ -219,7 +315,13 @@
     "colLevel": "Daraja",
     "colXp": "XP",
     "colSolves": "Masalalar",
-    "empty": "Hozircha ma'lumot yo‘q.",
+    "empty": "Hozircha reytingda hech kim yo‘q. Birinchi masalani yechib peshqadam bo‘ling.",
+    "emptyAction": "Masalalarga o‘tish",
+    "clearSearch": "Qidiruvni tozalash",
+    "selfRankPrefix": "Siz #",
+    "selfRankNextPrefix": ", keyingi o‘ringa ",
+    "selfRankFirst": "Siz #1 o‘rindasiz",
+    "guestBannerText": "Hisob oching va haftalik bellashuvda o‘rningizni egallang.",
     "classLoginRequired": "Sinf reytingi uchun hisobga kiring.",
     "classNotAssigned": "Sinf belgilanmagan.",
     "tabFriends": "Do‘stlar",
@@ -336,7 +438,10 @@
     "haveAccountLink": "Kirish",
     "loading": "Yuklanmoqda...",
     "checkEmail": "Tasdiqlash xati elektron pochtangizga yuborildi.",
-    "supabaseNotConfigured": "Supabase sozlanmagan (.env.local).",
+    "supabaseNotConfigured": "Kirish hozircha ishlamayapti",
+    "loginIntro": "Hisobingizga kiring yoki mehmon rejimida davom eting.",
+    "registerIntro": "Natija va XP saqlanishi uchun o‘quvchi hisobini oching.",
+    "profileBannerText": "Ballar va dars natijalari saqlanishi uchun foydalanuvchi nomini tanlang.",
     "errors": {
       "generic": "Xatolik yuz berdi. Qayta urinib ko‘ring.",
       "invalidCredentials": "Elektron pochta yoki parol noto‘g‘ri.",
@@ -510,6 +615,7 @@
     "searchLabel": "Buyruq qidirish",
     "searchPlaceholder": "Masalan: grep, base64...",
     "empty": "Bunday buyruq topilmadi.",
+    "clearSearch": "Qidiruvni tozalash",
     "emptyOutput": "Ekran tozalanadi",
     "groups": {
       "fayllar": "Fayllar va papkalar",
@@ -591,5 +697,69 @@
     "description": "Bu manzilda sahifa yo‘q yoki u boshqa joyga ko‘chirilgan.",
     "home": "Bosh sahifa",
     "practice": "Mashqlarga o‘tish"
+  },
+  "start": {
+    "title": "Qayerdan boshlash kerak?",
+    "intro": "5 ta qisqa savolga javob bering, sizga mos yo‘l va birinchi darsni tanlab beramiz.",
+    "backButton": "Orqaga",
+    "resultEyebrow": "Sizga mos boshlang‘ich dars",
+    "pathLabel": "Yo‘l",
+    "startButton": "Darsni boshlash",
+    "restartButton": "Qaytadan javob berish",
+    "questions": {
+      "files": {
+        "prompt": "Fayl kengaytmasi (masalan, .pdf yoki .exe) nimaligini bilasizmi?",
+        "options": {
+          "none": "Yo‘q, hali uchratmaganman",
+          "some": "Eshitganman, lekin farqini aniq bilmayman",
+          "yes": "Ha, yaxshi bilaman"
+        }
+      },
+      "terminal": {
+        "prompt": "Linux terminalida ls, cd, cat kabi buyruqlarni ishlatganmisiz?",
+        "options": {
+          "none": "Yo‘q, birinchi marta ko‘ryapman",
+          "some": "Biroz sinab ko‘rganman",
+          "yes": "Ha, erkin ishlayman"
+        }
+      },
+      "internet": {
+        "prompt": "Havoladagi domen va subdomenni ajrata olasizmi?",
+        "options": {
+          "none": "Yo‘q, ularning farqini bilmayman",
+          "some": "Taxminan tushunaman",
+          "yes": "Ha, oson ajrataman"
+        }
+      },
+      "safety": {
+        "prompt": "Fishing xabarlari va kuchli parol qoidalarini qanchalik bilasiz?",
+        "options": {
+          "none": "Endi o‘rganmoqchiman",
+          "some": "Asosiy qoidalarni bilaman",
+          "yes": "Ikki bosqichli himoya va fishingni yaxshi bilaman"
+        }
+      },
+      "goal": {
+        "prompt": "Hozir nimadan boshlash sizga qiziqroq?",
+        "options": {
+          "basics": "Hammasini eng boshidan tartib bilan o‘rganish",
+          "safety": "Shaxsiy hisob va xabarlarni himoya qilish",
+          "crypto": "Kodlash, shifrlar va kriptografiya",
+          "defense": "Tizim himoyasi, loglar va Linux",
+          "forensics": "Fayllar ichidan yashirin dalil topish"
+        }
+      }
+    },
+    "reasons": {
+      "startZero": "Eng boshidan boshlash eng to‘g‘ri yo‘l: fayllar qanday tuzilishini tushunsangiz, keyingi barcha mavzular osonlashadi.",
+      "personalSafety": "Shaxsiy hisobingizni himoya qilish kuchli paroldan boshlanadi — keyin fishing va ikki bosqichli himoyaga o‘tasiz.",
+      "internetBasics": "Havolalar va tarmoq xavfsizligini tushunish uchun avval internet qanday ishlashini ko‘rib chiqish foydali.",
+      "terminalFirst": "Fayllarni bilasiz, endi brauzerdagi Linux terminalini o‘zlashtiring — barcha amaliy mashqlar shunga tayanadi.",
+      "phishingSafety": "Asoslarni bilasiz, endi soxta xabarlar va aldov havolalarni ajratishni mashq qiling.",
+      "cryptoStart": "Terminalda ishlashni bilganingiz uchun to‘g‘ridan-to‘g‘ri kodlash va shifrlash farqidan boshlashingiz mumkin.",
+      "forensicsStart": "Terminal ko‘nikmangiz bor — faylning haqiqiy turini sehrli baytlar orqali aniqlashdan boshlang.",
+      "defenseStart": "Asosiy ko‘nikmalaringiz yetarli — xavfsizlik markazi (SOC) qanday ishlashi va loglarni o‘qishdan boshlang.",
+      "readyForSecurity": "0-daraja ko‘nikmalari sizda bor, shuning uchun kiberxavfsizlik asoslari yo‘lini boshlashingiz mumkin."
+    }
   }
 }

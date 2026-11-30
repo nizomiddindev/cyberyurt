@@ -1,17 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Badge, Card } from "@/components/ui";
+import { TerminalSkeleton } from "@/components/ui";
 import { getMessages } from "@/locales";
 import type { TerminalProps } from "@/components/terminal/Terminal";
 
 function TerminalLoadingFallback() {
   const messages = getMessages();
-  return (
-    <Card>
-      <Badge>{messages.terminal.loading}</Badge>
-    </Card>
-  );
+  return <TerminalSkeleton label={messages.terminal.loading} />;
 }
 
 const DynamicTerminal = dynamic(

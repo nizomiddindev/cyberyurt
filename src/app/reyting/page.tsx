@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  Badge,
-  Card,
+  Caption,
+  EmptyState,
+  LeaderboardBanner,
   LinkButton,
+  ListSkeleton,
   Notice,
   PageContainer,
   PageTitle,
@@ -36,20 +38,29 @@ async function FriendsTab({ selfUsername }: { selfUsername?: string }) {
 
   if (!selfUsername) {
     return (
-      <Stack gap="md">
-        <Notice>{t.friendsLogin}</Notice>
-        <Stack direction="row" gap="sm">
-          <LinkButton href="/kirish" variant="primary">
+      <EmptyState
+        message={t.friendsLogin}
+        action={
+          <LinkButton href="/kirish" variant="secondary">
             {messages.nav.login}
           </LinkButton>
-        </Stack>
-      </Stack>
+        }
+      />
     );
   }
 
   const friends = await getLeaderboardFriends(LIMIT);
   if (friends.status === "unavailable") {
-    return <Notice>{t.friendsUnavailable}</Notice>;
+    return (
+      <EmptyState
+        message={t.friendsUnavailable}
+        action={
+          <LinkButton href="/mashq" variant="secondary">
+            {t.emptyAction}
+          </LinkButton>
+        }
+      />
+    );
   }
 
   return (
@@ -64,41 +75,61 @@ async function FriendsTab({ selfUsername }: { selfUsername?: string }) {
 }
 
 async function LeaderboardContent() {
-  const t = getMessages().leaderboard;
+  const messages = getMessages();
+  const t = messages.leaderboard;
   const viewer = await getCurrentViewer();
   const selfUsername =
     viewer.isGuest || viewer.needsProfileSetup ? undefined : viewer.username;
 
-  const [overall, weekly] = await Promise.all([
-    getLeaderboardOverall(LIMIT),
+  const [weekly, overall] = await Promise.all([
     getLeaderboardWeekly(LIMIT),
+    getLeaderboardOverall(LIMIT),
   ]);
 
   return (
-    <Tabs
-      defaultTabId="umumiy"
-      items={[
-        {
-          id: "umumiy",
-          label: t.tabOverall,
-          content: (
-            <LeaderboardBoard rows={toLeaderboardRows(overall)} selfUsername={selfUsername} />
-          ),
-        },
-        {
-          id: "haftalik",
-          label: t.tabWeekly,
-          content: (
-            <LeaderboardBoard rows={toLeaderboardRows(weekly)} selfUsername={selfUsername} />
-          ),
-        },
-        {
-          id: "dostlar",
-          label: t.tabFriends,
-          content: <FriendsTab selfUsername={selfUsername} />,
-        },
-      ]}
-    />
+    <Stack gap="md">
+      {viewer.isGuest ? (
+        <LeaderboardBanner
+          text={t.guestBannerText}
+          action={
+            <LinkButton href="/royxat" variant="primary">
+              {messages.nav.register}
+            </LinkButton>
+          }
+        />
+      ) : null}
+
+      <Tabs
+        defaultTabId="haftalik"
+        items={[
+          {
+            id: "haftalik",
+            label: t.tabWeekly,
+            content: (
+              <LeaderboardBoard
+                rows={toLeaderboardRows(weekly)}
+                selfUsername={selfUsername}
+              />
+            ),
+          },
+          {
+            id: "umumiy",
+            label: t.tabOverall,
+            content: (
+              <LeaderboardBoard
+                rows={toLeaderboardRows(overall)}
+                selfUsername={selfUsername}
+              />
+            ),
+          },
+          {
+            id: "dostlar",
+            label: t.tabFriends,
+            content: <FriendsTab selfUsername={selfUsername} />,
+          },
+        ]}
+      />
+    </Stack>
   );
 }
 
@@ -107,15 +138,12 @@ export default function LeaderboardPage() {
 
   return (
     <PageContainer>
-      <Stack gap="md">
-        <PageTitle>{messages.leaderboard.title}</PageTitle>
-        <Suspense
-          fallback={
-            <Card>
-              <Badge>{messages.auth.loading}</Badge>
-            </Card>
-          }
-        >
+      <Stack gap="lg">
+        <Stack gap="sm">
+          <PageTitle>{messages.leaderboard.title}</PageTitle>
+          <Caption>{messages.leaderboard.intro}</Caption>
+        </Stack>
+        <Suspense fallback={<ListSkeleton label={messages.auth.loading} rows={6} />}>
           <LeaderboardContent />
         </Suspense>
       </Stack>
