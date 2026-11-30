@@ -65,6 +65,12 @@ once count once. Bug found and fixed: a Google student without a profile could s
 lose the XP; the submit route now answers `no_profile`. Still to do: the same guard inside
 `submit_ctf_flag` (SQL 012, needs the owner's OK); e-mail sign-up needs SMTP.
 
+**2026-11-30, new structure** (Antigravity in drafts/restructure, reviewed by Claude): 4-item menu + Yordamchi, phone tab bar,
+guest home with one action, student dashboard, /boshlash, paths and recaps (content/paths.yaml), step-by-step lesson
+player (?qadam=), practice shelves, Bellashuv. Review added: copyable command hints, full step names. Verified: 221
+tests, build, guest and signed-in walk-through at 390-1280 px with the local Supabase stand-in. Not verified: real
+phones, live site before deploy.
+
 ## Earlier status (2026-11-27)
 - **Milestone 1 completed** (`4ff9cf9`, `c75389b`).
 - **Milestone 2 completed** (`2f4394d`).

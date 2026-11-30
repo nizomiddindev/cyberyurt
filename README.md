@@ -70,7 +70,7 @@ docs/           specification, decisions, design rules, hand-off notes
 
 ## Quality checks
 
-- `npm test` runs 197 tests. They include the real shell solving challenges with only the
+- `npm test` runs 221 tests. They include the real shell solving challenges with only the
   commands a student can type, and a check that the SQL matches the challenge files.
 - `npm run build` first validates every lesson and runs every challenge's solver.
 

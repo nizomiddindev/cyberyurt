@@ -41,6 +41,9 @@ Pages and logic never write their own Tailwind color/spacing classes; they compo
 - Drawn with HTML/SVG/CSS only (no image files, no animation libraries, no gradients).
 
 ## Patterns
+- Structure rule (2026-11-30): every page has ONE primary action and one sentence saying what it is for.
+  Lessons are one step per screen; the terminal appears only in terminal steps. Where older lines below
+  disagree (home sections, accordions, daily lime card on home), this rule wins.
 - Lessons hub: `PathRoadmap` — big "01/02" path header with progress, lessons as stops on one
   vertical line (done = filled check, next = lime-highlighted row + "Boshlash", todo = number).
 - Lists are one bordered panel with divided rows (CTF list, lessons in a path), not separate cards.
