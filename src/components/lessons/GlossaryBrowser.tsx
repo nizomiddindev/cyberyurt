@@ -49,13 +49,14 @@ export function GlossaryBrowser({ entries }: { entries: GlossaryEntry[] }) {
       ) : (
         <Stack gap="sm">
           {filtered.map((entry) => (
-            <GlossaryCard
-              key={entry.slug}
-              term={entry.term}
-              definition={entry.definition}
-              analogy={entry.analogy}
-              analogyLabel={t.analogyLabel}
-            />
+            <div key={entry.slug} id={entry.slug} className="scroll-mt-24">
+              <GlossaryCard
+                term={entry.term}
+                definition={entry.definition}
+                analogy={entry.analogy}
+                analogyLabel={t.analogyLabel}
+              />
+            </div>
           ))}
         </Stack>
       )}

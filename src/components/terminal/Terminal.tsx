@@ -144,7 +144,15 @@ export function Terminal({
     const fitAddon = new FitAddon();
     term.loadAddon(fitAddon);
     term.open(container);
-    fitAddon.fit();
+    const safeFit = () => {
+      if (container.clientWidth < 80 || container.clientHeight < 80) return;
+      try {
+        fitAddon.fit();
+      } catch {
+        // Ignore fit errors during unmount or hidden state
+      }
+    };
+    safeFit();
     xtermRef.current = term;
 
     // Copy / paste like a normal terminal:
@@ -366,10 +374,12 @@ export function Terminal({
     });
 
     resizeObserver = new ResizeObserver(() => {
+      if (container.clientWidth < 80 || container.clientHeight < 80) return;
       try {
+        const prevCols = term.cols;
         fitAddon.fit();
         const session = sessionRef.current;
-        if (session && !busy) {
+        if (session && !busy && term.cols !== prevCols) {
           const seq = editor.handleResize(session.getPrompt(), term.cols);
           if (seq) {
             term.write(seq);
@@ -413,6 +423,7 @@ export function Terminal({
       setIsPersistent(fs.isPersistent);
       setReady(true);
       await refreshFiles();
+      safeFit();
       writeFreshPrompt();
       term.focus();
     }

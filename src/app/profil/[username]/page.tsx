@@ -100,7 +100,7 @@ async function OwnActivity({ userId }: { userId: string }) {
   const activeDays = weeks.flat().filter((cell) => cell.level > 0).length;
 
   return (
-    <Card title={t.activityTitle}>
+    <Card title={t.activityTitle} raised>
       <Stack gap="md">
         <ActivityHeatmap
           weeks={weeks}
@@ -189,23 +189,23 @@ async function PublicProfileView({
       {isOwn && viewer.userId ? (
         <TwoColumns
           left={
-            <Card title={t.difficultyTitle}>
+            <Card title={t.difficultyTitle} raised>
               <DifficultyBars items={difficultyItems(challenges, solved)} />
             </Card>
           }
           right={<OwnActivity userId={viewer.userId} />}
         />
       ) : (
-        <Card title={t.difficultyTitle}>
+        <Card title={t.difficultyTitle} raised>
           <DifficultyBars items={difficultyItems(challenges, solved)} />
         </Card>
       )}
 
-      <Card title={t.mapTitle}>
+      <Card title={t.mapTitle} raised>
         <ChallengeMap groups={groups} solvedLabel={t.mapSolved} unsolvedLabel={t.mapUnsolved} />
       </Card>
 
-      <Card title={t.badgesTitle}>
+      <Card title={t.badgesTitle} raised>
         <BadgeWall
           badges={BADGE_IDS.map((id) => ({
             id,

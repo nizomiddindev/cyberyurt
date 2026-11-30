@@ -264,7 +264,7 @@ export function QopqonResult({
 }) {
   return (
     <section className="flex flex-col gap-5">
-      <div className="animate-pop flex flex-col gap-2 rounded-lg border border-line bg-card p-6">
+      <div className="animate-pop flex flex-col gap-2 rounded-lg border border-line bg-card p-6 shadow-card">
         <span className="font-display text-5xl font-bold leading-none text-ink tabular-nums sm:text-6xl">
           {score}
           <span className="text-2xl text-ink-subtle">/{total}</span>

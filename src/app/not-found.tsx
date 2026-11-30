@@ -23,7 +23,7 @@ export default function NotFound() {
   return (
     <PageContainer>
       <ReadingColumn>
-        <Card>
+        <Card raised>
           <Stack gap="md">
             <Stack direction="row" gap="sm">
               <Badge tone="accent">{t.code}</Badge>

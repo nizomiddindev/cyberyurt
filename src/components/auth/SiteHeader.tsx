@@ -3,6 +3,7 @@ import {
   BookText,
   Flag,
   Home,
+  LayoutGrid,
   Terminal as TerminalIcon,
   TerminalSquare,
   Trophy,
@@ -16,6 +17,7 @@ import {
   Stack,
   type HeaderDropdown,
   type HeaderNavItem,
+  type SearchDialogLabels,
 } from "@/components/ui";
 import { LogoutButton } from "@/components/auth/LogoutButton";
 import { UserMenu } from "@/components/auth/UserMenu";
@@ -23,18 +25,38 @@ import { siteConfig } from "@/config/site";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { computeStreak } from "@/lib/gamification/activity";
 import { getOwnActivityDays } from "@/lib/gamification/queries";
+import { buildPublicSearchIndex } from "@/lib/search";
 import { getToday } from "@/lib/time/today";
 import { getMessages } from "@/locales";
 
 function getNavItems(isSignedIn: boolean): HeaderNavItem[] {
   const messages = getMessages();
   const core: HeaderNavItem[] = [
-    { href: "/darslar", label: messages.nav.learn },
-    { href: "/mashq", label: messages.nav.practice },
-    { href: "/reyting", label: messages.nav.compete },
+    {
+      href: "/darslar",
+      label: messages.nav.learn,
+      icon: <BookOpen size={18} aria-hidden="true" />,
+    },
+    {
+      href: "/mashq",
+      label: messages.nav.practice,
+      icon: <Flag size={18} aria-hidden="true" />,
+    },
+    {
+      href: "/reyting",
+      label: messages.nav.compete,
+      icon: <Trophy size={18} aria-hidden="true" />,
+    },
   ];
   if (isSignedIn) {
-    return [{ href: "/", label: messages.nav.home }, ...core];
+    return [
+      {
+        href: "/",
+        label: messages.nav.home,
+        icon: <Home size={18} aria-hidden="true" />,
+      },
+      ...core,
+    ];
   }
   return core;
 }
@@ -43,6 +65,7 @@ function getHelperMenu(): HeaderDropdown {
   const messages = getMessages();
   return {
     label: messages.nav.helpers,
+    icon: <LayoutGrid size={18} aria-hidden="true" />,
     items: [
       {
         href: "/terminal",
@@ -78,24 +101,36 @@ function getMobileTabs(): HeaderNavItem[] {
     {
       href: "/",
       label: messages.nav.home,
-      icon: <Home size={18} aria-hidden="true" />,
+      icon: <Home size={19} aria-hidden="true" />,
     },
     {
       href: "/darslar",
       label: messages.nav.learn,
-      icon: <BookOpen size={18} aria-hidden="true" />,
+      icon: <BookOpen size={19} aria-hidden="true" />,
     },
     {
       href: "/mashq",
       label: messages.nav.practice,
-      icon: <Flag size={18} aria-hidden="true" />,
+      icon: <Flag size={19} aria-hidden="true" />,
     },
     {
       href: "/reyting",
       label: messages.nav.compete,
-      icon: <Trophy size={18} aria-hidden="true" />,
+      icon: <Trophy size={19} aria-hidden="true" />,
     },
   ];
+}
+
+function getSearchLabels(): SearchDialogLabels {
+  const messages = getMessages();
+  return {
+    buttonLabel: messages.nav.search,
+    title: messages.nav.search,
+    placeholder: messages.nav.searchPlaceholder,
+    empty: messages.nav.searchEmpty,
+    close: messages.ui.close,
+    kinds: messages.nav.searchKinds,
+  };
 }
 
 export function SiteHeaderFallback() {
@@ -116,6 +151,7 @@ export async function SiteHeader() {
   const messages = getMessages();
   const viewer = await getCurrentViewer();
   const signedIn = !viewer.isGuest;
+  const searchItems = buildPublicSearchIndex();
 
   let streak = 0;
   if (signedIn && viewer.userId) {
@@ -136,7 +172,7 @@ export async function SiteHeader() {
         {messages.nav.login}
       </LinkButton>
       <LinkButton href="/royxat" variant="primary">
-        {messages.nav.register}
+        {messages.nav.joinFree}
       </LinkButton>
     </Stack>
   ) : (
@@ -156,7 +192,7 @@ export async function SiteHeader() {
         {messages.nav.login}
       </LinkButton>
       <LinkButton href="/royxat" variant="primary">
-        {messages.nav.register}
+        {messages.nav.joinFree}
       </LinkButton>
     </Stack>
   ) : (
@@ -184,6 +220,8 @@ export async function SiteHeader() {
       mobileTabs={getMobileTabs()}
       menuLabel={messages.nav.menu}
       closeLabel={messages.ui.close}
+      searchItems={searchItems}
+      searchLabels={getSearchLabels()}
       actions={desktopActions}
       mobileActions={mobileActions}
     />

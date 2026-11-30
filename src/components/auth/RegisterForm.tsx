@@ -3,9 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
+  AuthOrDivider,
   Button,
-  Card,
-  Divider,
   Input,
   LinkButton,
   Notice,
@@ -150,87 +149,88 @@ export function RegisterForm() {
   }
 
   return (
-    <Card>
-      <Stack gap="md">
-        {!configured ? (
-          <Notice>{messages.auth.supabaseNotConfigured}</Notice>
-        ) : null}
+    <Stack gap="md">
+      {!configured ? (
+        <Notice>{messages.auth.supabaseNotConfigured}</Notice>
+      ) : null}
 
-        {formError ? <Notice>{formError}</Notice> : null}
-        {infoMessage ? <Notice>{infoMessage}</Notice> : null}
+      {formError ? <Notice tone="error">{formError}</Notice> : null}
+      {infoMessage ? <Notice tone="success">{infoMessage}</Notice> : null}
 
-        <form onSubmit={handleSubmit} noValidate>
-          <Stack gap="md">
-            <Input
-              id="register-username"
-              label={messages.auth.usernameLabel}
-              type="text"
-              autoComplete="username"
-              autoCapitalize="none"
-              autoCorrect="off"
-              value={username}
-              error={usernameError}
-              onChange={(event) => setUsername(event.target.value)}
-              disabled={!configured || loading}
-            />
-            <Input
-              id="register-display-name"
-              label={messages.auth.displayNameLabel}
-              type="text"
-              autoComplete="name"
-              value={displayName}
-              error={displayNameError}
-              onChange={(event) => setDisplayName(event.target.value)}
-              disabled={!configured || loading}
-            />
-            <Input
-              id="register-email"
-              label={messages.auth.emailLabel}
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              disabled={!configured || loading}
-            />
-            <Input
-              id="register-password"
-              label={messages.auth.passwordLabel}
-              type="password"
-              autoComplete="new-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              disabled={!configured || loading}
-            />
-            <Button
-              type="submit"
-              variant="primary"
-              fullWidth
-              disabled={!configured || loading}
-            >
-              {loading ? messages.auth.loading : messages.auth.registerButton}
-            </Button>
-          </Stack>
-        </form>
+      <Button
+        variant="info"
+        size="lg"
+        fullWidth
+        onClick={handleGoogleLogin}
+        disabled={!configured || loading}
+      >
+        {messages.auth.googleButton}
+      </Button>
 
-        <Divider />
+      <AuthOrDivider label={messages.auth.orDivider} />
 
-        <Stack gap="sm">
+      <form onSubmit={handleSubmit} noValidate>
+        <Stack gap="md">
+          <Input
+            id="register-username"
+            label={messages.auth.usernameLabel}
+            type="text"
+            autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            value={username}
+            error={usernameError}
+            onChange={(event) => setUsername(event.target.value)}
+            disabled={!configured || loading}
+          />
+          <Input
+            id="register-display-name"
+            label={messages.auth.displayNameLabel}
+            type="text"
+            autoComplete="name"
+            value={displayName}
+            error={displayNameError}
+            onChange={(event) => setDisplayName(event.target.value)}
+            disabled={!configured || loading}
+          />
+          <Input
+            id="register-email"
+            label={messages.auth.emailLabel}
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            disabled={!configured || loading}
+          />
+          <Input
+            id="register-password"
+            label={messages.auth.passwordLabel}
+            type="password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            disabled={!configured || loading}
+          />
           <Button
-            variant="secondary"
+            type="submit"
+            variant="primary"
+            size="lg"
             fullWidth
-            onClick={handleGoogleLogin}
             disabled={!configured || loading}
           >
-            {messages.auth.googleButton}
+            {loading ? messages.auth.loading : messages.auth.registerButton}
           </Button>
-          <LinkButton href="/kirish" variant="ghost" fullWidth>
-            {messages.auth.haveAccountLink}
-          </LinkButton>
-          <LinkButton href="/" variant="ghost" fullWidth>
-            {messages.auth.continueAsGuest}
-          </LinkButton>
         </Stack>
+      </form>
+
+      <Stack gap="sm">
+        <LinkButton href="/kirish" variant="secondary" fullWidth>
+          {messages.auth.haveAccountLink}
+        </LinkButton>
+        <LinkButton href="/" variant="ghost" fullWidth>
+          {messages.auth.continueAsGuest}
+        </LinkButton>
       </Stack>
-    </Card>
+    </Stack>
   );
 }

@@ -17,7 +17,7 @@ export function SearchInput({
   onChange: (value: string) => void;
 }) {
   return (
-    <div className="flex min-h-11 w-full items-center gap-2 rounded-md border border-line bg-deep px-3 transition-colors focus-within:border-accent/60 sm:max-w-xs">
+    <div className="flex min-h-11 sm:min-h-9 w-full items-center gap-2 rounded-[5px] border border-line bg-deep px-3 transition-colors focus-within:border-accent/70 sm:max-w-xs">
       <Search size={16} aria-hidden="true" className="shrink-0 text-ink-subtle" />
       <input
         type="text"
@@ -29,7 +29,7 @@ export function SearchInput({
         autoCapitalize="none"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="min-w-0 flex-1 bg-transparent py-2 text-sm text-ink caret-accent placeholder:text-ink-subtle focus-visible:outline-none"
+        className="min-w-0 flex-1 bg-transparent py-1.5 text-base sm:text-sm text-ink caret-accent placeholder:text-ink-subtle focus-visible:outline-none"
       />
       {value ? (
         <button

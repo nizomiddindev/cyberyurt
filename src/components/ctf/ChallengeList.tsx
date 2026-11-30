@@ -3,10 +3,10 @@
 import { useState } from "react";
 import {
   Button,
-  ChallengeRow,
+  ChallengeCardGrid,
+  ChallengeGridCard,
   EmptyState,
   FilterButton,
-  RowList,
   SearchInput,
   Stack,
 } from "@/components/ui";
@@ -48,16 +48,14 @@ export function ChallengeList({
       (category === "all" || c.category === category) &&
       (difficulty === "all" || c.difficulty === difficulty) &&
       (!hideSolved || !c.solved) &&
-      (!needle || normalize(c.title).includes(needle)),
+      (!needle ||
+        normalize(c.title).includes(needle) ||
+        normalize(c.category).includes(needle)),
   );
 
   function statsLabel(challenge: PublicChallengeSummary): string | undefined {
-    if (challenge.solvesCount === null) return undefined;
-    if (challenge.solvesCount === 0) return t.solvedByNobody;
-    const count = `${challenge.solvesCount} ${t.solvedBy}`;
-    return challenge.firstSolver
-      ? `${count}, ${t.firstSolver.toLowerCase()} ${challenge.firstSolver}`
-      : count;
+    if (challenge.solvesCount === null || challenge.solvesCount === 0) return undefined;
+    return `${challenge.solvesCount} ${t.solvedBy}`;
   }
 
   return (
@@ -121,13 +119,14 @@ export function ChallengeList({
           }
         />
       ) : (
-        <RowList>
+        <ChallengeCardGrid>
           {filtered.map((challenge) => (
-            <ChallengeRow
+            <ChallengeGridCard
               key={challenge.slug}
               href={`/mashq/${challenge.slug}`}
               title={challenge.title}
               category={challenge.category}
+              summary={t.categoryInfo[challenge.category]}
               difficulty={challenge.difficulty}
               difficultyLabel={t.difficulty[challenge.difficulty]}
               pointsLabel={`${challenge.points} ${t.pointsUnit}`}
@@ -138,7 +137,7 @@ export function ChallengeList({
               dailyLabel={messages.home.dailyTitle}
             />
           ))}
-        </RowList>
+        </ChallengeCardGrid>
       )}
     </Stack>
   );

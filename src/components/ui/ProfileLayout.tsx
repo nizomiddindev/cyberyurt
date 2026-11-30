@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Check } from "lucide-react";
+import { BannerArt } from "@/components/ui/art";
 import { Avatar } from "@/components/ui/Avatar";
+import { Badge } from "@/components/ui/Badge";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 
-/** Top of a profile: ornament, username, rank title, level progress, actions. */
+/** Top of a profile: banner art strip, round ornament avatar, username, rank badge, level progress, actions. */
 export function ProfileHero({
   username,
   title,
@@ -29,27 +31,38 @@ export function ProfileHero({
   actions?: ReactNode;
 }) {
   return (
-    <section className="animate-rise flex flex-col gap-5 rounded-lg border border-line bg-card p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
-      <Avatar username={username} size={96} />
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <div className="flex flex-col gap-1">
-          <span className="font-mono text-xs text-accent">{title}</span>
-          <h1 className="break-words font-display text-2xl font-bold leading-tight tracking-tight text-ink sm:text-[32px]">
-            {username}
-          </h1>
-          {meta ? <span className="text-xs text-ink-subtle">{meta}</span> : null}
-        </div>
-        <div className="flex flex-col gap-2">
-          <div className="flex items-baseline justify-between gap-3 text-sm">
-            <span className="font-medium text-ink">
-              {levelLabel} {level}
-            </span>
-            <span className="font-mono text-xs tabular-nums text-ink-muted">{xpText}</span>
-          </div>
-          <ProgressBar value={xpIntoLevel} max={xpForNextLevel} label={progressLabel} />
-        </div>
+    <section className="animate-rise overflow-hidden rounded-lg border border-line-strong bg-card shadow-card">
+      <div className="h-24 w-full overflow-hidden border-b border-line bg-deep sm:h-28">
+        <BannerArt variant="greeting" />
       </div>
-      {actions ? <div className="shrink-0 sm:self-start">{actions}</div> : null}
+      <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
+        <div className="-mt-12 shrink-0 sm:-mt-14">
+          <div className="inline-flex rounded-full border-4 border-card bg-deep shadow-card">
+            <Avatar username={username} size={88} round />
+          </div>
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <div className="flex flex-col gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone="accent">{title}</Badge>
+              {meta ? <span className="text-xs text-ink-subtle">{meta}</span> : null}
+            </div>
+            <h1 className="break-words font-display text-2xl font-bold leading-tight tracking-tight text-ink sm:text-[32px]">
+              {username}
+            </h1>
+          </div>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-baseline justify-between gap-3 text-sm">
+              <span className="font-semibold text-ink">
+                {levelLabel} {level}
+              </span>
+              <span className="font-mono text-xs tabular-nums text-ink-muted">{xpText}</span>
+            </div>
+            <ProgressBar value={xpIntoLevel} max={xpForNextLevel} label={progressLabel} />
+          </div>
+        </div>
+        {actions ? <div className="shrink-0 sm:self-start">{actions}</div> : null}
+      </div>
     </section>
   );
 }
@@ -73,7 +86,7 @@ export function DifficultyBars({
       {items.map((item) => (
         <li key={item.tone} className="flex flex-col gap-1.5">
           <span className="flex items-baseline justify-between text-sm">
-            <span className="font-medium text-ink">{item.label}</span>
+            <span className="font-semibold text-ink">{item.label}</span>
             <span className="font-mono text-xs tabular-nums text-ink-muted">
               {item.solved}/{item.total}
             </span>
@@ -110,11 +123,11 @@ export function ChallengeMap({
       {groups.map((group) => (
         <div
           key={group.category}
-          className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:gap-4"
+          className="flex flex-col gap-2 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:gap-4"
         >
-          <span className="flex w-40 shrink-0 items-baseline justify-between gap-2 text-sm text-ink-muted sm:block">
+          <span className="flex w-40 shrink-0 items-baseline justify-between gap-2 text-sm font-semibold text-ink-muted sm:block">
             <span className="block">{group.category}</span>
-            <span className="font-mono text-xs tabular-nums text-ink-subtle">
+            <span className="font-mono text-xs font-normal tabular-nums text-ink-subtle">
               {group.items.filter((item) => item.solved).length}/{group.items.length}
             </span>
           </span>
@@ -125,9 +138,9 @@ export function ChallengeMap({
                   href={`/mashq/${item.slug}`}
                   title={item.title}
                   aria-label={`${item.title}: ${item.solved ? solvedLabel : unsolvedLabel}`}
-                  className={`inline-flex h-11 w-11 items-center justify-center rounded-md border font-mono text-xs tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`inline-flex h-11 w-11 items-center justify-center rounded-[5px] border font-mono text-xs tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     item.solved
-                      ? "border-accent bg-accent font-semibold text-on-accent hover:bg-accent-hover"
+                      ? "border-accent bg-accent font-bold text-on-accent hover:bg-accent-hover"
                       : "border-line bg-deep text-ink-subtle hover:border-line-strong hover:text-ink"
                   }`}
                 >
@@ -204,25 +217,6 @@ export function ActivityHeatmap({
   );
 }
 
-/** Eight-point star, the shape of the tile patterns; filled when earned. */
-function StarShape({ earned }: { earned: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      aria-hidden="true"
-      className={`absolute inset-0 h-full w-full ${earned ? "text-accent" : "text-line-strong"}`}
-    >
-      <path
-        d="M24 3 L30.15 9.15 L38.85 9.15 L38.85 17.85 L45 24 L38.85 30.15 L38.85 38.85 L30.15 38.85 L24 45 L17.85 38.85 L9.15 38.85 L9.15 30.15 L3 24 L9.15 17.85 L9.15 9.15 L17.85 9.15 Z"
-        fill={earned ? "currentColor" : "none"}
-        stroke="currentColor"
-        strokeWidth={1.5}
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export interface BadgeView {
   id: string;
   name: string;
@@ -232,30 +226,33 @@ export interface BadgeView {
   icon: ReactNode;
 }
 
-/** All badges: earned ones are filled stars, the rest show what to do. */
+/** Badges rendered as crisp tiles: earned tiles get accent icon tiles and raised borders. */
 export function BadgeWall({ badges }: { badges: BadgeView[] }) {
   return (
-    <ul className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {badges.map((badge, index) => (
         <li
           key={badge.id}
-          style={{ animationDelay: `${Math.min(index, 12) * 40}ms` }}
-          className={`flex items-center gap-3 ${badge.earned ? "animate-pop" : ""}`}
+          style={{ animationDelay: `${Math.min(index, 12) * 35}ms` }}
+          className={`flex items-center gap-3.5 rounded-lg border p-3.5 transition-colors ${
+            badge.earned
+              ? "animate-pop border-accent/45 bg-card-hover/65 shadow-card"
+              : "border-line bg-deep/55"
+          }`}
         >
-          <span className="relative inline-flex h-12 w-12 shrink-0 items-center justify-center">
-            <StarShape earned={badge.earned} />
-            <span
-              className={`relative [&_svg]:h-[18px] [&_svg]:w-[18px] ${
-                badge.earned ? "text-on-accent" : "text-ink-subtle"
-              }`}
-              aria-hidden="true"
-            >
-              {badge.icon}
-            </span>
+          <span
+            aria-hidden="true"
+            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border [&_svg]:h-5 [&_svg]:w-5 ${
+              badge.earned
+                ? "border-accent bg-accent text-on-accent"
+                : "border-line bg-card text-ink-subtle"
+            }`}
+          >
+            {badge.icon}
           </span>
           <span className="flex min-w-0 flex-col">
             <span
-              className={`text-sm font-medium ${badge.earned ? "text-ink" : "text-ink-muted"}`}
+              className={`text-sm font-semibold ${badge.earned ? "text-ink" : "text-ink-muted"}`}
             >
               {badge.name}
             </span>

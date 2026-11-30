@@ -12,9 +12,23 @@ import {
 } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Flame, LogOut, Menu, Tent, User, X } from "lucide-react";
+import {
+  ChevronDown,
+  Flame,
+  LogOut,
+  Menu,
+  Search,
+  Tent,
+  User,
+  X,
+} from "lucide-react";
 import { Avatar } from "./Avatar";
 import { Badge } from "./Badge";
+import {
+  SearchDialog,
+  type SearchDialogItem,
+  type SearchDialogLabels,
+} from "./SearchDialog";
 
 export interface HeaderNavItem {
   href: string;
@@ -31,6 +45,7 @@ export interface HeaderDropdownItem {
 
 export interface HeaderDropdown {
   label: string;
+  icon?: ReactNode;
   items: HeaderDropdownItem[];
 }
 
@@ -41,6 +56,8 @@ export interface HeaderProps {
   mobileTabs: HeaderNavItem[];
   menuLabel: string;
   closeLabel: string;
+  searchItems?: SearchDialogItem[];
+  searchLabels?: SearchDialogLabels;
   actions?: ReactNode;
   mobileActions?: ReactNode;
 }
@@ -48,13 +65,23 @@ export interface HeaderProps {
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-function Wordmark({ name }: { name: string }) {
+function StackedWordmark({ name }: { name: string }) {
   const match = name.match(/^(.*?)([A-Z][a-z]+)$/);
-  if (!match || !match[1]) return <span>{name}</span>;
+  if (!match || !match[1]) {
+    return (
+      <span className="font-display text-base font-bold leading-none tracking-tight text-ink">
+        {name}
+      </span>
+    );
+  }
   return (
-    <span aria-hidden="true">
-      {match[1]}
-      <span className="text-accent">{match[2]}</span>
+    <span aria-hidden="true" className="flex flex-col leading-none">
+      <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-ink">
+        {match[1]}
+      </span>
+      <span className="font-display text-[14px] font-bold uppercase tracking-[0.06em] text-accent">
+        {match[2]}
+      </span>
     </span>
   );
 }
@@ -184,7 +211,7 @@ function DropdownMenu({
           role="menu"
           aria-label={label}
           onKeyDown={onMenuKeyDown}
-          className={`animate-rise absolute top-full z-40 mt-2 rounded-lg border border-line bg-card p-1.5 shadow-lg ${panelWidthClass} ${
+          className={`animate-rise absolute top-full z-40 mt-2 rounded-lg border border-line-strong bg-card p-2 shadow-card ${panelWidthClass} ${
             align === "right" ? "right-0" : "left-0"
           }`}
         >
@@ -217,12 +244,20 @@ function DesktopNavContent({
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors ${focusRing} ${
+            className={`relative flex h-[68px] flex-col items-center justify-center gap-1 whitespace-nowrap px-3.5 text-xs font-semibold tracking-wide transition-opacity ${focusRing} ${
               active
-                ? "text-ink after:absolute after:inset-x-3 after:-bottom-2 after:h-0.5 after:rounded-full after:bg-accent"
-                : "text-ink-muted hover:bg-card hover:text-ink"
+                ? "text-ink opacity-100 after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded-t-full after:bg-accent"
+                : "text-ink opacity-50 hover:opacity-95"
             }`}
           >
+            {item.icon ? (
+              <span
+                aria-hidden="true"
+                className={active ? "text-accent" : "text-ink"}
+              >
+                {item.icon}
+              </span>
+            ) : null}
             <span>{item.label}</span>
           </Link>
         );
@@ -232,65 +267,75 @@ function DesktopNavContent({
         <DropdownMenu
           label={helperMenu.label}
           align="left"
-          panelWidthClass="w-72"
+          panelWidthClass="w-[460px]"
           triggerClassName={(open) =>
-            `relative inline-flex min-h-11 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors ${focusRing} ${
+            `relative flex h-[68px] cursor-pointer flex-col items-center justify-center gap-1 whitespace-nowrap px-3.5 text-xs font-semibold tracking-wide transition-opacity ${focusRing} ${
               helperActive || open
-                ? "text-ink"
-                : "text-ink-muted hover:bg-card hover:text-ink"
+                ? "text-ink opacity-100"
+                : "text-ink opacity-50 hover:opacity-95"
             } ${
               helperActive
-                ? "after:absolute after:inset-x-3 after:-bottom-2 after:h-0.5 after:rounded-full after:bg-accent"
+                ? "after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded-t-full after:bg-accent"
                 : ""
             }`
           }
           renderTriggerContent={(open) => (
             <>
-              <span>{helperMenu.label}</span>
-              <ChevronDown
-                size={15}
+              <span
                 aria-hidden="true"
-                className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}
-              />
+                className={helperActive || open ? "text-accent" : "text-ink"}
+              >
+                {helperMenu.icon}
+              </span>
+              <span className="inline-flex items-center gap-0.5">
+                <span>{helperMenu.label}</span>
+                <ChevronDown
+                  size={12}
+                  aria-hidden="true"
+                  className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+                />
+              </span>
             </>
           )}
-          renderItems={(close) =>
-            helperMenu.items.map((item) => {
-              const active = isActivePath(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  role="menuitem"
-                  aria-current={active ? "page" : undefined}
-                  onClick={close}
-                  className={`flex min-h-11 items-start gap-3 rounded-md px-3 py-2.5 transition-colors ${focusRing} ${
-                    active
-                      ? "bg-accent-soft text-accent"
-                      : "text-ink hover:bg-card-hover"
-                  }`}
-                >
-                  {item.icon ? (
-                    <span
-                      className={`mt-0.5 shrink-0 ${
-                        active ? "text-accent" : "text-ink-muted"
-                      }`}
-                    >
-                      {item.icon}
+          renderItems={(close) => (
+            <div className="grid grid-cols-2 gap-1.5">
+              {helperMenu.items.map((item) => {
+                const active = isActivePath(pathname, item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    role="menuitem"
+                    aria-current={active ? "page" : undefined}
+                    onClick={close}
+                    className={`flex min-h-14 items-start gap-3 rounded-[6px] p-2.5 transition-colors ${focusRing} ${
+                      active
+                        ? "bg-accent-soft text-accent"
+                        : "text-ink hover:bg-card-hover"
+                    }`}
+                  >
+                    {item.icon ? (
+                      <span
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] border border-line bg-deep ${
+                          active ? "text-accent border-accent/40" : "text-accent"
+                        }`}
+                      >
+                        {item.icon}
+                      </span>
+                    ) : null}
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold leading-5 text-ink">
+                        {item.label}
+                      </span>
+                      <span className="mt-0.5 block text-xs leading-4 text-ink-muted">
+                        {item.description}
+                      </span>
                     </span>
-                  ) : null}
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium leading-5">
-                      {item.label}
-                    </span>
-                    <span className="mt-0.5 block text-xs leading-4 text-ink-muted">
-                      {item.description}
-                    </span>
-                  </span>
-                </Link>
-              );
-            })
-          }
+                  </Link>
+                );
+              })}
+            </div>
+          )}
         />
       ) : null}
     </>
@@ -321,13 +366,15 @@ function MobileBottomTabsContent({
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative flex min-h-14 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-medium leading-none transition-colors ${focusRing} ${
+            className={`relative flex min-h-14 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold leading-none transition-opacity ${focusRing} ${
               active
-                ? "text-accent before:absolute before:inset-x-4 before:top-0 before:h-0.5 before:rounded-b-full before:bg-accent"
-                : "text-ink-muted hover:text-ink"
+                ? "text-ink opacity-100 before:absolute before:inset-x-4 before:top-0 before:h-[3px] before:rounded-b-full before:bg-accent"
+                : "text-ink opacity-55 hover:opacity-95"
             }`}
           >
-            <span aria-hidden="true">{item.icon}</span>
+            <span aria-hidden="true" className={active ? "text-accent" : "text-ink"}>
+              {item.icon}
+            </span>
             <span className="truncate">{item.label}</span>
           </Link>
         );
@@ -351,8 +398,8 @@ function MobileDrawerHelperLinks({
   onNavigate: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-1">
-      <span className="px-3 pb-1 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
+    <div className="flex flex-col gap-1.5">
+      <span className="px-2 pb-1 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
         {helperMenu.label}
       </span>
       {helperMenu.items.map((item) => {
@@ -363,21 +410,21 @@ function MobileDrawerHelperLinks({
             href={item.href}
             aria-current={active ? "page" : undefined}
             onClick={onNavigate}
-            className={`flex min-h-11 items-start gap-3 rounded-md px-3 py-2.5 transition-colors ${focusRing} ${
+            className={`flex min-h-12 items-start gap-3 rounded-[6px] px-3 py-2.5 transition-colors ${focusRing} ${
               active ? "bg-accent-soft text-accent" : "text-ink hover:bg-card"
             }`}
           >
             {item.icon ? (
               <span
-                className={`mt-0.5 shrink-0 ${
-                  active ? "text-accent" : "text-ink-muted"
+                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] border border-line bg-deep ${
+                  active ? "text-accent border-accent/40" : "text-accent"
                 }`}
               >
                 {item.icon}
               </span>
             ) : null}
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-medium leading-5">
+              <span className="block text-sm font-semibold leading-5 text-ink">
                 {item.label}
               </span>
               <span className="mt-0.5 block text-xs leading-4 text-ink-muted">
@@ -414,12 +461,12 @@ export function HeaderStreakXp({
       <span
         aria-label={`${streak} ${streakLabel}`}
         title={`${streak} ${streakLabel}`}
-        className="inline-flex min-h-8 items-center gap-1 rounded-sm border border-line bg-card px-2 py-0.5 font-mono text-xs font-medium text-ink"
+        className="inline-flex min-h-8 items-center gap-1 rounded-[4px] border border-line bg-deep/80 px-2 py-0.5 font-mono text-xs font-semibold text-ink"
       >
         <Flame
           size={14}
           aria-hidden="true"
-          className={streak > 0 ? "text-accent" : "text-ink-subtle"}
+          className={streak > 0 ? "text-warn" : "text-ink-subtle"}
         />
         <span className="tabular-nums">{streak}</span>
       </span>
@@ -428,7 +475,7 @@ export function HeaderStreakXp({
   );
 }
 
-/** Avatar button with accessible dropdown menu (Profil, Chiqish). */
+/** Round avatar button with accessible dropdown menu (Profil, Chiqish). */
 export function HeaderUserMenu({
   username,
   profileHref,
@@ -448,33 +495,22 @@ export function HeaderUserMenu({
     <DropdownMenu
       label={username}
       align="right"
-      panelWidthClass="w-48"
+      panelWidthClass="w-52"
       triggerAriaLabel={username}
       triggerClassName={() =>
-        `inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-card px-2 py-1 text-ink transition-colors hover:border-line-strong hover:bg-card-hover ${focusRing}`
+        `inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-line-strong bg-deep text-ink transition-colors hover:border-accent ${focusRing}`
       }
-      renderTriggerContent={(open) => (
-        <>
-          <Avatar username={username} size={28} />
-          <ChevronDown
-            size={14}
-            aria-hidden="true"
-            className={`text-ink-muted transition-transform duration-150 ${
-              open ? "rotate-180" : ""
-            }`}
-          />
-        </>
-      )}
+      renderTriggerContent={() => <Avatar username={username} size={32} round />}
       renderItems={(close) => (
         <>
-          <div className="truncate border-b border-line px-3 py-2 font-mono text-xs text-ink-muted">
+          <div className="truncate border-b border-line px-3 py-2 font-mono text-xs font-semibold text-ink-muted">
             {username}
           </div>
           <Link
             href={profileHref}
             role="menuitem"
             onClick={close}
-            className={`mt-1 flex min-h-11 items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-card-hover ${focusRing}`}
+            className={`mt-1 flex min-h-10 items-center gap-2.5 rounded-[5px] px-3 py-2 text-sm font-semibold text-ink transition-colors hover:bg-card-hover ${focusRing}`}
           >
             <User size={16} aria-hidden="true" className="text-ink-muted" />
             <span>{profileLabel}</span>
@@ -487,7 +523,7 @@ export function HeaderUserMenu({
               close();
               onLogout();
             }}
-            className={`flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium text-ink transition-colors hover:bg-card-hover disabled:opacity-50 ${focusRing}`}
+            className={`flex min-h-10 w-full cursor-pointer items-center gap-2.5 rounded-[5px] px-3 py-2 text-left text-sm font-semibold text-ink transition-colors hover:bg-card-hover disabled:opacity-50 ${focusRing}`}
           >
             <LogOut size={16} aria-hidden="true" className="text-ink-muted" />
             <span>{logoutLabel}</span>
@@ -505,10 +541,14 @@ export function Header({
   mobileTabs,
   menuLabel,
   closeLabel,
+  searchItems = [],
+  searchLabels,
   actions,
   mobileActions,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const hasSearch = Boolean(searchLabels && searchItems.length > 0);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -521,26 +561,36 @@ export function Header({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!hasSearch) return;
+    function onKeyDown(event: globalThis.KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setMenuOpen(false);
+        setSearchOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [hasSearch]);
+
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line bg-page">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
-          <div className="flex min-w-0 items-center gap-4">
+      <header className="sticky top-0 z-30 border-b border-line bg-header">
+        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-5">
             <Link
               href="/"
               aria-label={brandName}
-              className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md font-display text-[15px] font-bold tracking-tight text-ink ${focusRing}`}
+              className={`inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-[5px] px-1 ${focusRing}`}
             >
-              <Tent
-                size={20}
-                strokeWidth={2.25}
-                aria-hidden="true"
-                className="text-accent"
-              />
-              <Wordmark name={brandName} />
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-line-strong bg-deep text-accent">
+                <Tent size={20} strokeWidth={2.2} aria-hidden="true" />
+              </span>
+              <StackedWordmark name={brandName} />
             </Link>
 
-            <nav aria-label="Asosiy" className="hidden items-center gap-1 lg:flex">
+            <nav aria-label="Asosiy" className="hidden items-center gap-0.5 lg:flex">
               <Suspense
                 fallback={
                   <DesktopNavContent
@@ -555,25 +605,58 @@ export function Header({
             </nav>
           </div>
 
-          <div className="hidden shrink-0 items-center gap-2 lg:flex">{actions}</div>
+          {/* Desktop right controls: search + user/guest actions */}
+          <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+            {hasSearch && searchLabels ? (
+              <button
+                type="button"
+                aria-label={searchLabels.buttonLabel}
+                onClick={() => setSearchOpen(true)}
+                className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-[5px] border border-line-strong bg-deep/75 px-3 text-sm text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink ${focusRing}`}
+              >
+                <Search size={16} aria-hidden="true" />
+                <kbd className="hidden rounded-[3px] border border-line bg-card px-1.5 py-0.5 font-mono text-[11px] text-ink-subtle xl:inline-block">
+                  Ctrl K
+                </kbd>
+              </button>
+            ) : null}
+            {actions}
+          </div>
 
-          <button
-            type="button"
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? closeLabel : menuLabel}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-line text-ink hover:bg-card lg:hidden ${focusRing}`}
-          >
-            {menuOpen ? (
-              <X size={20} aria-hidden="true" />
-            ) : (
-              <Menu size={20} aria-hidden="true" />
-            )}
-          </button>
+          {/* Phone right controls: search + menu */}
+          <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+            {hasSearch && searchLabels ? (
+              <button
+                type="button"
+                aria-label={searchLabels.buttonLabel}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+                className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[5px] border border-line-strong bg-deep/60 text-ink hover:bg-card ${focusRing}`}
+              >
+                <Search size={19} aria-hidden="true" />
+              </button>
+            ) : null}
+
+            <button
+              type="button"
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? closeLabel : menuLabel}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[5px] border border-line-strong bg-deep/60 text-ink hover:bg-card ${focusRing}`}
+            >
+              {menuOpen ? (
+                <X size={20} aria-hidden="true" />
+              ) : (
+                <Menu size={20} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
 
         {menuOpen ? (
-          <div className="animate-rise max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-page px-4 pb-24 pt-3 lg:hidden">
+          <div className="animate-rise max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-header px-4 pb-24 pt-3 lg:hidden">
             {helperMenu ? (
               <nav aria-label={helperMenu.label}>
                 <Suspense
@@ -607,7 +690,7 @@ export function Header({
 
       <nav
         aria-label="Mobil navigatsiya"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-page pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-header pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <Suspense
           fallback={<MobileBottomTabsContent items={mobileTabs} pathname={null} />}
@@ -615,6 +698,15 @@ export function Header({
           <ActiveMobileBottomTabs items={mobileTabs} />
         </Suspense>
       </nav>
+
+      {hasSearch && searchLabels ? (
+        <SearchDialog
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          items={searchItems}
+          labels={searchLabels}
+        />
+      ) : null}
     </>
   );
 }

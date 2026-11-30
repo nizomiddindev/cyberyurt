@@ -112,3 +112,21 @@ export function buildCurrentWeek(
     };
   });
 }
+
+/** Count how many solve dates fall inside the current Monday–Sunday week containing `today`. */
+export function countSolvesInCurrentWeek(
+  solveDays: readonly string[],
+  today: string,
+): number {
+  const todayN = dayNumber(today);
+  const weekday = (((todayN + 3) % 7) + 7) % 7;
+  const mondayN = todayN - weekday;
+  const sundayN = mondayN + 6;
+
+  let count = 0;
+  for (const day of solveDays) {
+    const n = dayNumber(day);
+    if (n >= mondayN && n <= sundayN) count += 1;
+  }
+  return count;
+}

@@ -127,7 +127,7 @@ export function LessonScene({ scene, labels }: { scene: SceneSpec; labels: Scene
       <div
         aria-hidden="true"
         onClick={skipAhead}
-        className={`theme-ink grid overflow-hidden rounded-lg border border-line-strong bg-deep ${
+        className={`grid overflow-hidden rounded-lg border border-line-strong bg-terminal ${
           !reduced && step < beats ? "cursor-pointer" : ""
         }`}
       >

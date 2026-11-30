@@ -1,24 +1,52 @@
+export { AuthOrDivider, AuthSplitCard } from "./AuthLayout";
 export { Avatar } from "./Avatar";
+export {
+  BannerArt,
+  CategoryBadge,
+  CategoryCardArt,
+  LessonBadge,
+  TopicBadge,
+} from "./art";
+export type {
+  BadgeGlyphKind,
+  BadgeRingTone,
+  BannerArtProps,
+  BannerArtVariant,
+  TopicBadgeProps,
+} from "./art";
 export { Badge } from "./Badge";
 export type { BadgeTone } from "./Badge";
 export { Button, LinkButton } from "./Button";
+export type { ButtonSize, ButtonVariant } from "./Button";
 export { Card } from "./Card";
 export {
+  ChallengeCardGrid,
   ChallengeFileLink,
-  ChallengeRow,
+  ChallengeGridCard,
+  ChallengeRoomBanner,
   DifficultyMeter,
   FilterButton,
   ForYouCard,
   HelpingLessonBanner,
   HintRow,
-  PracticeProgress,
+  PracticePageBanner,
   PracticeShelf,
   QopqonShelfCard,
-  RowList,
   TakeawayCard,
 } from "./ChallengeLayout";
 export type { PracticeShelfItem } from "./ChallengeLayout";
 export { DailyCard } from "./DailyCard";
+export {
+  DashboardChallengeRow,
+  DashboardColumns,
+  DashboardGreetingBanner,
+  DashboardLearningCard,
+  WeeklyMissionCard,
+} from "./DashboardLayout";
+export type {
+  DashboardChallengeCardItem,
+  DashboardLessonRowItem,
+} from "./DashboardLayout";
 export {
   CompareDiagram,
   DiagramFlow,
@@ -26,6 +54,8 @@ export {
   StepsDiagram,
 } from "./Diagrams";
 export { StatGrid } from "./GamificationLayout";
+export { FaqAccordion } from "./FaqAccordion";
+export type { FaqItem } from "./FaqAccordion";
 export { FactList, Footer } from "./Footer";
 export type { FooterGroup } from "./Footer";
 export { Header, HeaderStreakXp, HeaderUserMenu } from "./Header";
@@ -37,29 +67,26 @@ export type {
 } from "./Header";
 export { CommandRowList } from "./CommandCheatsheet";
 export type { CommandRowListProps } from "./CommandCheatsheet";
-export { CommandBar, ContinueCard, TileGrid } from "./HomeLayout";
+export { CommandBar } from "./HomeLayout";
 export {
-  DashboardGreeting,
-  FaqList,
-  GuestFlowList,
+  GuestFinalCta,
+  GuestHowCards,
+  GuestPathsList,
+  GuestStatsStrip,
   HomeHero,
   HomeSection,
   Panel,
-  PathProgressCard,
-  QuietLink,
-  RecommendedChallengesCard,
-  WeekStreakCard,
 } from "./HomeSections";
 export type {
+  GuestPathCardItem,
+  GuestStatItem,
   GuestStepItem,
-  RecommendedChallengeItem,
   WeekCircleItem,
 } from "./HomeSections";
 export type { CommandBarProps } from "./HomeLayout";
 export { Input } from "./Input";
 export {
   Caption,
-  Divider,
   HomeStack,
   Notice,
   PageContainer,
@@ -79,18 +106,20 @@ export {
   QuestionBox,
 } from "./LessonLayout";
 export {
-  LessonBottomBar,
-  LessonPlayerShell,
-  LessonResultStep,
-  LessonStepBody,
-} from "./LessonPlayerLayout";
+  LessonAnswerBlock,
+  LessonCompletionCard,
+  LessonPrereqRow,
+  LessonRoomBanner,
+  LessonTaskAccordion,
+  SimplerToggleRow,
+} from "./LessonRoomLayout";
 export type {
   LessonRelatedChallenge,
-  LessonStepNavItem,
   UnfinishedPrereqLink,
-} from "./LessonPlayerLayout";
+} from "./LessonRoomLayout";
 export {
   LeaderboardBanner,
+  LeaderboardHeaderCard,
   LeaderboardList,
   MiniLeaderboard,
   Podium,
@@ -114,8 +143,10 @@ export type {
 export { ProgressBar } from "./ProgressBar";
 export { LessonScene } from "./scenes/LessonScene";
 export type { SceneLabels } from "./scenes/shared";
-export { PathOverviewList, PathRoadmap } from "./PathRoadmap";
+export { LearnPageBanner, PathOverviewList, PathRoadmap } from "./PathRoadmap";
 export type {
+  LearnBannerStat,
+  PathDetailLabels,
   PathOverviewCardItem,
   RoadmapLesson,
   RoadmapLessonStatus,
@@ -142,10 +173,15 @@ export {
   SplitSkeleton,
   TerminalSkeleton,
 } from "./Skeleton";
+export { SearchDialog } from "./SearchDialog";
+export type {
+  SearchDialogItem,
+  SearchDialogItemKind,
+  SearchDialogLabels,
+} from "./SearchDialog";
 export { SearchInput } from "./SearchInput";
 export { StartQuizCard, StartResultCard } from "./StartQuizLayout";
 export type { StartOptionItem } from "./StartQuizLayout";
-export { StudyTheme } from "./StudyTheme";
 export { Tabs } from "./Tabs";
 export type { TabItem, TabsProps } from "./Tabs";
 export {
@@ -154,7 +190,6 @@ export {
   terminalTheme,
 } from "./TerminalFrame";
 export type { TerminalFileItem, TerminalFrameProps } from "./TerminalFrame";
-export { Tile } from "./Tile";
 export {
   BarList,
   OutputBox,

@@ -144,6 +144,26 @@ export async function getOwnActivityDays(userId: string | null): Promise<string[
     .map((iso) => tashkentDay(iso));
 }
 
+/**
+ * Tashkent calendar days for the current student's own CTF solves (RLS-scoped).
+ * Used to compute the dashboard's weekly "3 ta masala yeching" mission.
+ */
+export async function getOwnSolveDays(userId: string | null): Promise<string[]> {
+  if (!userId) return [];
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) return [];
+
+  const { data } = await supabase
+    .from("challenge_solves")
+    .select("solved_at")
+    .eq("user_id", userId);
+
+  return (data ?? [])
+    .map((row) => String(row.solved_at))
+    .filter((iso) => !Number.isNaN(Date.parse(iso)))
+    .map((iso) => tashkentDay(iso));
+}
+
 export async function getPublicProfileData(
   rawUsername: string,
 ): Promise<PublicProfileData | null> {

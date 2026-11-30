@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  Caption,
+  LearnPageBanner,
   ListSkeleton,
   PageContainer,
-  PageTitle,
   PathOverviewList,
   Stack,
+  type BannerArtVariant,
   type PathOverviewCardItem,
 } from "@/components/ui";
 import { getCurrentViewer } from "@/lib/auth/viewer";
@@ -25,6 +25,7 @@ export const metadata: Metadata = createPageMetadata(
 async function LessonsCatalog() {
   const messages = getMessages();
   const t = messages.lessons;
+  const levelMap = t.pathLevels as Record<string, string>;
   const viewer = await getCurrentViewer();
   const hierarchy = getLessonHierarchy();
   const pathsConfig = loadPathsConfig();
@@ -67,11 +68,15 @@ async function LessonsCatalog() {
       : item.doneLessons > 0
         ? t.continueLesson
         : t.startLesson;
+    const artVariant: BannerArtVariant =
+      item.pathGroup.id === "0-daraja" ? "0-daraja" : "kiberxavfsizlik-asoslari";
 
     return {
       id: item.pathGroup.id,
       title: item.pathGroup.title,
+      levelLabel: levelMap[item.pathGroup.id] ?? t.title,
       outcome: item.outcome,
+      moduleCountLabel: `${item.pathGroup.modules.length} ${t.modulesUnit}`,
       lessonCountLabel: `${item.totalLessons} ${t.lessonsUnit}`,
       minutesLabel: `~${item.totalMinutes} ${t.minutesUnit}`,
       doneLessons: item.doneLessons,
@@ -81,6 +86,7 @@ async function LessonsCatalog() {
       actionLabel,
       isCurrent: item.pathGroup.id === currentPathId,
       isComplete: item.isComplete,
+      artVariant,
     };
   });
 
@@ -89,14 +95,32 @@ async function LessonsCatalog() {
 
 export default function LessonsPage() {
   const messages = getMessages();
+  const t = messages.lessons;
+  const hierarchy = getLessonHierarchy();
+  const pathsConfig = loadPathsConfig();
+  const totalModules = hierarchy.reduce((sum, p) => sum + p.modules.length, 0);
+  const allLessons = hierarchy.flatMap((p) => p.modules.flatMap((m) => m.lessons));
+  const totalMinutes = allLessons.reduce(
+    (sum, l) =>
+      sum +
+      (pathsConfig.lessons[l.id]?.minutes ??
+        estimateLessonMinutes(l.tasks.length)),
+    0,
+  );
 
   return (
     <PageContainer>
       <Stack gap="lg">
-        <Stack gap="sm">
-          <PageTitle>{messages.lessons.title}</PageTitle>
-          <Caption>{messages.lessons.intro}</Caption>
-        </Stack>
+        <LearnPageBanner
+          title={t.title}
+          intro={t.intro}
+          stats={[
+            { value: String(hierarchy.length), label: t.pathsUnit },
+            { value: String(totalModules), label: t.modulesUnit },
+            { value: String(allLessons.length), label: t.lessonsUnit },
+            { value: `~${totalMinutes}`, label: t.minutesUnit },
+          ]}
+        />
         <Suspense fallback={<ListSkeleton label={messages.auth.loading} rows={3} />}>
           <LessonsCatalog />
         </Suspense>
