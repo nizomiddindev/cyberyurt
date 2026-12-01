@@ -26,6 +26,13 @@ paths:
         summary: "HTTP so‘rov va javoblar, holat kodlari, cookie, sessiya va brauzer ishlab chiquvchi vositalari."
       - id: veb-himoya
         summary: "Kiritish tekshiruvi, parametrli so‘rovlar, XSS ekranlash va server tomonidagi ruxsat nazorati."
+  - id: tarmoq-asoslari
+    outcome: "Bu yo‘ldan keyin siz IP, port, DNS va TCP/UDP ishlashini tushunasiz, Wi-Fi va mahalliy tarmoqni himoyalaysiz hamda matnli trafik jurnallarini tahlil qilasiz."
+    modules:
+      - id: tarmoq-tili
+        summary: "IPv4/IPv6 manzillari, portlar, DNS yozuvlari, TCP/UDP protokollari va paket tuzilishi."
+      - id: tarmoq-himoya
+        summary: "Xavfsiz Wi-Fi, ARP soxtalashtirishni aniqlash, VPN va matnli trafik jurnallarini tahlil qilish."
 
 lessons:
   fayl-nima:
@@ -166,3 +173,35 @@ lessons:
     challenges:
       - cookie-siri
       - robots-yoli
+  ip-va-port:
+    summary: "Shaxsiy va ommaviy IP manzillar, IPv4/IPv6, asosiy portlar va port skanerlash izlari."
+    minutes: 25
+    challenges:
+      - port-skaner
+      - log-ichida
+  dns-qanday-ishlaydi:
+    summary: "DNS qidiruv zanjiri, A/AAAA/CNAME/MX/TXT yozuvlari, kesh/TTL va DNS tunelini payqash."
+    minutes: 25
+    challenges:
+      - dns-tunel
+      - domen-tarixi
+      - subdomen-xaritasi
+  tcp-va-paketlar:
+    summary: "Tarmoq paketi tuzilishi, TCP uch bosqichli ulanishi, UDP bilan farqi va TTL hisoblagichi."
+    minutes: 25
+    challenges:
+      - port-skaner
+      - http-trafik
+  xavfsiz-wifi:
+    summary: "Ochiq Wi-Fi va Evil Twin xavflari, WPA3, ARP soxtalashtirishni aniqlash, HTTPS va VPN."
+    minutes: 25
+    challenges:
+      - arp-soxtakor
+      - http-trafik
+  trafik-tahlili:
+    summary: "Matnli trafik yozuvlarini head, grep, cut, sort va uniq quvurlari bilan tahlil qilish."
+    minutes: 25
+    challenges:
+      - port-skaner
+      - noyob-tashrif
+      - dns-tunel
