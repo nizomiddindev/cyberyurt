@@ -1,0 +1,18 @@
+slug: ikki-qismli-kalit
+title: Ikki qismli kalit
+category: Reverse
+difficulty: easy
+points: 150
+description: "O‘quv markazi kutubxonasi uchun yozilgan kirish.sh skripti 24 belgili kalitni ikki teng qismga ajratib tekshiradi: birinchi qism hex ko‘rinishda qism_a.conf da, ikkinchi qism esa teskari o‘girilib Base64 shaklida qism_b.conf da saqlangan. Skriptni o‘qib, ikkala qismni tiklang va birlashtiring."
+flag_sha256: 1cecd5cfc13cffb28d21ef93a2fc0293dcfd29bd26c9e78a0ed2c736bde64f53
+hints:
+  - id: h1
+    cost: 20
+    text: "kirish.sh ni o‘qing: 1-qism uchun grep '^A_HEX=' qism_a.conf | cut -d = -f 2 | xxd -r -p, 2-qism uchun qism_b.conf dan base64 -d | rev kerak."
+  - id: h2
+    cost: 35
+    text: "grep '^B_B64=' qism_b.conf | cut -d = -f 2 | base64 -d | rev"
+takeaway:
+  what: "Skript kalitni ikki alohida faylga bo‘lib, har birini boshqacha usulda (hex va rev+Base64) tekshirgan edi. Skript mantiqini o‘qib ikkala qism tiklandi va birlashtirildi."
+  life: "Ba'zi dasturlar litsenziya kalitini bir nechta fayl va funksiyaga bo‘lib tekshiradi; kodni o‘qigan tahlilchi barcha bo‘laklarni osongina birlashtiradi."
+  defend: "Sirli kalitni bir nechta faylga bo‘lish xavfsizlik yaratmaydi. Maxfiy tekshiruvlarni foydalanuvchidan yopiq serverda bajaring."

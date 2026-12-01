@@ -1,0 +1,3 @@
+ASCII siljish eslatmasi:
+  '!' (33) .. 'z' (122) oralig‘iga +3 qo‘shilsa '$' (36) .. '}' (125) chiqadi.
+  tr buyrug‘i ASCII oraliqlarini bevosita almashtira oladi: tr '!-z' '$-}'

@@ -1,0 +1,18 @@
+slug: holat-mashinasi
+title: Holat mashinasi
+category: Reverse
+difficulty: hard
+points: 400
+description: "Laboratoriya eshigi nazoratchisi mashina.js dagi holat mashinasi orqali 24 belgili kalitni tekshiradi: avval '_' belgilari '-' ga almashtiriladi, so‘ng S0 holatidan boshlab 4 ta 6 belgili bo‘lak ketma-ket tekshiriladi. Kodda chalg‘ituvchi (hech qachon OK ga o‘tmaydigan) S3 va S5 holatlari ham bor. S0 dan OK gacha haqiqiy o‘tish yo‘lini topib, holatlar.dat dan to‘rtala bo‘lakni tiklang."
+flag_sha256: ec1eb8adb34e67913c8cbf7786441a88ad9673fe5bcc40e7bb5fa9696759c6fa
+hints:
+  - id: h1
+    cost: 50
+    text: "mashina.js dagi haqiqiy yo‘l: S0 (s0 Base64 -> f0.txt) -> S2 (s2 rev+ROT13 -> f1.txt) -> S4 (s4 hex -> f2.txt) -> S1 (s1 Atbash -> f3.txt) -> OK; S3 va S5 tuzoq holatlardir."
+  - id: h2
+    cost: 80
+    text: "cat f0.txt f1.txt f2.txt f3.txt | tr - _"
+takeaway:
+  what: "Holat mashinasidagi (FSM) o‘tishlarni kuzatib haqiqiy yo‘l (S0 -> S2 -> S4 -> S1 -> OK) aniqlandi, chalg‘ituvchi S3/S5 tarmoqlari chiqarib tashlandi va har bir holatning sharti teskari yechildi."
+  life: "Himoyalangan dasturlar va zararli kodlar tahlilni qiyinlashtirish uchun boshqaruv oqimini holat mashinasi (control-flow flattening) va soxta tarmoqlarga bo‘ladi."
+  defend: "Kod oqimini murakkablashtirish (obfuskatsiya) faqat tahlil vaqtini uzaytiradi, lekin sirni saqlay olmaydi. Maxfiy tekshiruvlarni doim serverda saqlang."
