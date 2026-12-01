@@ -6,11 +6,11 @@ import {
   PageContainer,
   PathOverviewList,
   Stack,
-  type BannerArtVariant,
   type PathOverviewCardItem,
 } from "@/components/ui";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getLessonHierarchy } from "@/lib/lessons/loader";
+import { getPathBannerArt } from "@/lib/lessons/path-art";
 import { estimateLessonMinutes, loadPathsConfig } from "@/lib/lessons/paths";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { createPageMetadata } from "@/lib/metadata";
@@ -68,8 +68,7 @@ async function LessonsCatalog() {
       : item.doneLessons > 0
         ? t.continueLesson
         : t.startLesson;
-    const artVariant: BannerArtVariant =
-      item.pathGroup.id === "0-daraja" ? "0-daraja" : "kiberxavfsizlik-asoslari";
+    const artVariant = getPathBannerArt(item.pathGroup.id);
 
     return {
       id: item.pathGroup.id,
@@ -90,7 +89,11 @@ async function LessonsCatalog() {
     };
   });
 
-  return <PathOverviewList paths={items} doneLabel={t.done} />;
+  return (
+    <div className="lg:[&>ol]:grid lg:[&>ol]:grid-cols-2 lg:[&>ol]:gap-5 lg:[&>ol>li]:flex lg:[&>ol>li>article]:w-full lg:[&>ol>li>article]:grid-cols-1 lg:[&>ol>li>article]:grid-rows-[176px_minmax(0,1fr)] lg:[&>ol>li>article>div:first-child]:h-44 lg:[&>ol>li>article>div:first-child]:border-b lg:[&>ol>li>article>div:first-child]:border-r-0">
+      <PathOverviewList paths={items} doneLabel={t.done} />
+    </div>
+  );
 }
 
 export default function LessonsPage() {
