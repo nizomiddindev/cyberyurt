@@ -1,0 +1,18 @@
+slug: ochiq-ftp
+title: Ochiq FTP paroli
+category: Tarmoq
+difficulty: easy
+points: 150
+description: "Fotostudiya mahalliy tarmog‘ida fayllar shifrlanmagan FTP protokoli orqali yuborilgan va paketlar paketlar.txt fayliga yozib olingan. Uchta noto‘g‘ri urinish (530 Login incorrect) orasida faqat bitta FTP oqimi muvaffaqiyatli (230 Login successful) tugagan. O‘sha oqim raqamini topib, uning FTP-DATA paketidagi Base64 kalitini oching."
+flag_sha256: 293ea72f70068808804b78b88ab3d0d1363755ef41f4267c24cca79b8307cae0
+hints:
+  - id: h1
+    cost: 20
+    text: "grep '230 Login' paketlar.txt buyrug‘i muvaffaqiyatli kirgan oqim raqamini (Stream 14) ko‘rsatadi."
+  - id: h2
+    cost: 35
+    text: "grep 'Stream 14' paketlar.txt | grep 'FTP-DATA' | cut -d '|' -f 5 | tr -d ' ' | base64 -d"
+takeaway:
+  what: "Shifrlanmagan FTP trafikida foydalanuvchi nomi, parol (USER/PASS) va uzatilgan ma'lumot ochiq matnda ko‘rinib turdi."
+  life: "Tarmoqda tinglovchi (sniffer) bo‘lsa, FTP, Telnet yoki HTTP orqali yuborilgan barcha parollar bir zumda o‘qib olinadi."
+  defend: "Fayl almashish uchun oddiy FTP o‘rniga shifrlangan SFTP (SSH orqali) yoki FTPS (TLS bilan) protokollaridan foydalaning."

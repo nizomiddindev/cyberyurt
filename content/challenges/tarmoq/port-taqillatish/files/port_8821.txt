@@ -1,0 +1,3 @@
+# Port knocking bo‘lagi
+PORT=8821
+HEX=5f6b65746d615f

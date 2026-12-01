@@ -1,0 +1,8 @@
+IP TTL (Time-To-Live) standart qiymatlari
+=========================================
+- Linux / macOS qurilmalari : 64
+- Windows qurilmalari       : 128
+- Tarmoq marshrutizatorlari : 255
+
+Eslatma: yashirin kanal paketlari tartibsiz kelgan va ayrimlari ikki marta takrorlangan.
+Data qismi hex bilan kodlangan Atbash (oyna alifbo) matnini saqlaydi.

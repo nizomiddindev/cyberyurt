@@ -1,0 +1,18 @@
+slug: yol-buzilishi
+title: Yo‘l buzilishi
+category: Veb
+difficulty: hard
+points: 300
+description: "Onlayn kutubxona serveriga (kutubxona.example) hujumchi ../ va URL-kodlangan %2e%2e%2f orqali papkadan tashqaridagi fayllarni o‘qishga uringan. Oddiy ../ so‘rovlar 403 bilan to‘silgan, ammo %2e%2e%2f orqali 6 ta so‘rovga 200 javobi qaytgan. veb_kirish.log dan o‘sha 6 ta REQ raqamini aniqlang, javob_tanasi.log dan ularning hex qismlarini tartib bilan yig‘ib oching va teskari matnni to‘g‘rilang."
+flag_sha256: 3d2d2ed4aeed81db826a7c649f930a88e1e182dccc85c7707a2b006e65833fa3
+hints:
+  - id: h1
+    cost: 40
+    text: "grep '%2e%2e%2f' veb_kirish.log | grep ' 200 ' buyrug‘i muvaffaqiyatli 6 ta REQ identifikatorini (req-412 dan req-458 gacha) beradi."
+  - id: h2
+    cost: 65
+    text: "grep 'req-412|req-419|req-425|req-431|req-444|req-458' javob_tanasi.log | sort | cut -d '|' -f 3 | tr -d ' \\n' | xxd -r -p | rev"
+takeaway:
+  what: "Oddiy ../ filtri URL-kodlangan %2e%2e%2f so‘rovlarni o‘tkazib yuborgan; siz 200 javobli kirish so‘rovlarini ajratib, o‘g‘irlangan fayl bo‘laklarini tikladingiz."
+  life: "Yo‘l buzilishi (Path Traversal) orqali hujumchilar veb-sayt papkasidan chiqib, server sozlamalari yoki zaxira fayllarini o‘qishga urinadi."
+  defend: "Fayl nomini qabul qilishda yo‘lni avval to‘liq normallashtiring (resolve/realpath), ruxsat etilgan papka ichida ekanini tekshiring va faqat ruxsat etilgan ro‘yxatdagi fayllarni bering."

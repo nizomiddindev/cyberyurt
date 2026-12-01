@@ -1,0 +1,18 @@
+slug: jadval-va-surat
+title: Jadval va surat izi
+category: OSINT
+difficulty: hard
+points: 400
+description: "O‘ylab topilgan “Navro‘z texno-festivali” arxivida tadbirlar jadvali (jadval.txt), 12 ta suratning dala qaydlari (surat_qaydlar.txt) va pavilyon kameralari ro‘yxati (pavilyonlar.tsv) jamlangan. Jadvalda “Robotlar poygasi” vaqtini toping, o‘sha vaqtda hamda sharqiy_kirish nuqtasida olingan suratning CAM_ID raqamini aniqlang. Uchala fayldagi mos yozuvlar oxiridagi KOD: bo‘laklarini tartib bilan birlashtirib, Base64 va ROT13 dan oching."
+flag_sha256: 2a20220b9870f63f0f88fa959d6fb744335e9d071f01f7c3b89251103f26dfe4
+hints:
+  - id: h1
+    cost: 50
+    text: "Avval grep 'Robotlar poygasi' jadval.txt bilan vaqtni (14:30), keyin grep 'TIME=14:30' surat_qaydlar.txt | grep 'sharqiy_kirish' bilan kamerani (CAM-407) aniqlang."
+  - id: h2
+    cost: 80
+    text: "cat jadval.txt surat_qaydlar.txt pavilyonlar.tsv | grep 'Robotlar poygasi|CAM-407' | sed 's/.*KOD://' | tr -d '\\n' | base64 -d | tr A-Za-z N-ZA-Mn-za-m"
+takeaway:
+  what: "Tadbir jadvali, surat qaydlari (vaqt + joy) va pavilyon kamerasi ro‘yxati kesishmasidan yagona mos yozuv topilib, uchga bo‘lingan kod tiklandi."
+  life: "Xronolokatsiya (vaqt va joyni birlashtirish) OSINT da surat yoki voqea qachon va qayerda bo‘lganini isbotlashning asosiy usulidir."
+  defend: "Ochiq tarmoqlarga surat va jadval joylaganda, bir-birini to‘ldirib aniq joylashuvingizni ochib qo‘yadigan mayda belgilarga e'tibor bering."

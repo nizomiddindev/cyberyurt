@@ -1,0 +1,4 @@
+# Kutubxona bo‘lak fayli
+USER=bobur
+LAVOZIM=yordamchi
+KOD=v_6}

@@ -1,0 +1,16 @@
+# Ochiq kod omborlari mualliflari (HANDLE | REPO | EMAIL)
+qaldirgoch_88 | repo=chess-tool-01 | email=qaldirgoch88@shaxmat-klub.example
+shohruh_34 | repo=chess-tool-02 | email=shohruh34@klub-d.example
+tog_39 | repo=chess-tool-03 | email=tog39@klub-n.example
+bulut_19 | repo=chess-tool-04 | email=bulut19@klub-l.example
+piyoda_52 | repo=chess-tool-05 | email=piyoda52@klub-f.example
+quyosh_95 | repo=chess-tool-06 | email=quyosh95@klub-k.example
+yulduz_91 | repo=chess-tool-07 | email=yulduz91@klub-j.example
+dengiz_28 | repo=chess-tool-08 | email=dengiz28@klub-m.example
+ruh_63 | repo=chess-tool-09 | email=ruh63@klub-g.example
+burgut_07 | repo=chess-tool-10 | email=burgut07@klub-a.example
+fil_71 | repo=chess-tool-11 | email=fil71@klub-h.example
+farzin_45 | repo=chess-tool-12 | email=farzin45@klub-e.example
+tulpor_21 | repo=chess-tool-13 | email=tulpor21@klub-c.example
+lochin_12 | repo=chess-tool-14 | email=lochin12@klub-b.example
+ot_79 | repo=chess-tool-15 | email=ot79@klub-i.example

@@ -1,0 +1,4 @@
+# Kutubxona bo‘lak fayli
+USER=rustam
+LAVOZIM=amaliyotchi
+KOD=negvo

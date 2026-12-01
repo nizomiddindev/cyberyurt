@@ -1,0 +1,18 @@
+slug: dkim-va-spf
+title: DKIM va SPF tahlili
+category: Fishing
+difficulty: medium
+points: 200
+description: "Maktab pochta qutisiga kelgan 5 ta xat (xat_1.eml dan xat_5.eml gacha) xavfsizlik tekshiruviga tushdi. Ulardan birida oddiy qayta yo‘naltirish sababli faqat SPF softfail chiqqan, ammo DKIM imzosi to‘g‘ri; haqiqiy soxta fishing xatida esa spf=fail, dkim=fail va dmarc=fail birga qayd etilgan. Aynan shu fishing xatini toping hamda uning X-Trace-Hex sarlavhasini teskari o‘girib oching."
+flag_sha256: 6f2c420babdace5c5901c614f07ae99276e64ea16be5db6adf68e8415b4c0c4e
+hints:
+  - id: h1
+    cost: 25
+    text: "grep -r 'dmarc=fail' . buyrug‘i SPF, DKIM va DMARC tekshiruvidan o‘ta olmagan haqiqiy fishing faylini (xat_4.eml) ko‘rsatadi."
+  - id: h2
+    cost: 45
+    text: "grep '^X-Trace-Hex:' xat_4.eml | cut -d ' ' -f 2 | rev | xxd -r -p"
+takeaway:
+  what: "Besh xat orasidan faqat qayta yo‘naltirilgan qonuniy xat (DKIM pass) va to‘liq soxtalashtirilgan fishing xati (SPF, DKIM, DMARC fail) farqlandi."
+  life: "Zamonaviy pochta himoyasi SPF, DKIM va DMARC uchligiga tayanadi: oddiy qayta yo‘naltirishda SPF buzilishi mumkin, lekin DKIM imzosi xat asl ekanini isbotlaydi."
+  defend: "Tashkilot domenida SPF, DKIM va qat'iy DMARC (p=reject) yozuvlarini sozlang; xatda From va Reply-To mos kelmasa shoshilinch talabga ishonmang."

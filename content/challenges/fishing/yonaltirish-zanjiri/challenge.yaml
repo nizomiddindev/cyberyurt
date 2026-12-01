@@ -1,0 +1,18 @@
+slug: yonaltirish-zanjiri
+title: Yo‘naltirish zanjiri
+category: Fishing
+difficulty: hard
+points: 350
+description: "Shubhali SMS xabardagi qisqa havola (boshlangich_sms.txt) foydalanuvchini darhol soxta sahifaga emas, 4 bosqichli HTTP 302 yo‘naltirish zanjiri orqali olib o‘tadi. zanjir_log.http faylidan o‘sha boshlang‘ich qisqa yo‘l (/r/k82) ga tegishli zanjir identifikatorini (cid=) toping. So‘ng shu zanjirdagi 4 ta Location sarlavhasining d= bo‘laklarini tartib bilan birlashtirib, URL belgilari (%2B, %2F, %3D), Base64 va Atbash qatlamlarini oching."
+flag_sha256: 58d79bb4521e07b05a48477d7f3e7743efec6003a9d31bfa46b719b615a9c575
+hints:
+  - id: h1
+    cost: 45
+    text: "Avval cat boshlangich_sms.txt ni o‘qing va zanjir_log.http dan /r/k82 yo‘naltirgan cid= qiymatini (cid=ph79) toping."
+  - id: h2
+    cost: 70
+    text: "grep '^Location:' zanjir_log.http | grep 'cid=ph79' | cut -d '?' -f 2 | sort | cut -d '=' -f 4 | tr -d '\\n' | sed -e 's#%2B#+#g' -e 's#%2F#/#g' -e 's#%3D#=#g' | base64 -d | tr A-Za-z ZYXWVUTSRQPONMLKJIHGFEDCBAzyxwvutsrqponmlkjihgfedcba"
+takeaway:
+  what: "Qisqa havoladan boshlangan 4 bosqichli HTTP 302 yo‘naltirish zanjiri havolani ochmasdan kuzatildi, bo‘laklar URL-dekodlash, Base64 va Atbash orqali tiklandi."
+  life: "Fishing hujumchilari yakuniy soxta domenni yashirish uchun qisqartiruvchi saytlar va bir nechta oraliq 302 yo‘naltirishlardan foydalanadi."
+  defend: "SMS yoki messenjerdagi qisqa havolalarni to‘g‘ridan-to‘g‘ri ochmang; rasmiy yetkazib berish xizmatini ilova yoki rasmiy saytdan o‘zingiz tekshiring."

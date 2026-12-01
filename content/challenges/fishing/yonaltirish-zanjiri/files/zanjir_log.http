@@ -1,0 +1,80 @@
+GET /next?hop=2&cid=ok33 HTTP/1.1
+Host: router-m.example
+HTTP/1.1 302 Found
+Location: https://edge-k.example/out?hop=3&cid=ok33&d=bHRpcmlz
+
+GET /out?hop=3&cid=ok22 HTTP/1.1
+Host: edge-k.example
+HTTP/1.1 302 Found
+Location: https://sport-klub.example/bosh?hop=4&cid=ok22&d=aF9vazIy
+
+GET /out?hop=3&cid=ok33 HTTP/1.1
+Host: edge-k.example
+HTTP/1.1 302 Found
+Location: https://dars-jadval.example/bosh?hop=4&cid=ok33&d=aF9vazMz
+
+GET /v?step=3 HTTP/1.1
+Host: gate-c.example
+HTTP/1.1 302 Found
+Location: https://pochta-tekshir.example/login?hop=4&cid=ph79&d=10Xzc5fQ%3D%3D
+
+GET /r/k82 HTTP/1.1
+Host: qisqa.example
+HTTP/1.1 302 Found
+Location: https://trk-a.example/go?hop=1&cid=ph79&d=UFJZVkl7Z2
+
+GET /out?hop=3&cid=ok11 HTTP/1.1
+Host: edge-k.example
+HTTP/1.1 302 Found
+Location: https://kutubxona.example/bosh?hop=4&cid=ok11&d=aF9vazEx
+
+GET /step?hop=1&cid=ok33 HTTP/1.1
+Host: cdn-go.example
+HTTP/1.1 302 Found
+Location: https://router-m.example/next?hop=2&cid=ok33&d=eV95b25h
+
+GET /step?hop=1&cid=ok11 HTTP/1.1
+Host: cdn-go.example
+HTTP/1.1 302 Found
+Location: https://router-m.example/next?hop=2&cid=ok11&d=eV95b25h
+
+GET /r/m25 HTTP/1.1
+Host: qisqa.example
+HTTP/1.1 302 Found
+Location: https://cdn-go.example/step?hop=1&cid=ok22&d=cW9udW5p
+
+GET /step?hop=1&cid=ok22 HTTP/1.1
+Host: cdn-go.example
+HTTP/1.1 302 Found
+Location: https://router-m.example/next?hop=2&cid=ok22&d=eV95b25h
+
+GET /r/m48 HTTP/1.1
+Host: qisqa.example
+HTTP/1.1 302 Found
+Location: https://cdn-go.example/step?hop=1&cid=ok33&d=cW9udW5p
+
+GET /c?step=2 HTTP/1.1
+Host: redir-b.example
+HTTP/1.1 302 Found
+Location: https://gate-c.example/v?hop=3&cid=ph79&d=bl91cmhzcm
+
+GET /r/m10 HTTP/1.1
+Host: qisqa.example
+HTTP/1.1 302 Found
+Location: https://cdn-go.example/step?hop=1&cid=ok11&d=cW9udW5p
+
+GET /go?step=1 HTTP/1.1
+Host: trk-a.example
+HTTP/1.1 302 Found
+Location: https://redir-b.example/c?hop=2&cid=ph79&d=xpZ19qend6
+
+GET /next?hop=2&cid=ok22 HTTP/1.1
+Host: router-m.example
+HTTP/1.1 302 Found
+Location: https://edge-k.example/out?hop=3&cid=ok22&d=bHRpcmlz
+
+GET /next?hop=2&cid=ok11 HTTP/1.1
+Host: router-m.example
+HTTP/1.1 302 Found
+Location: https://edge-k.example/out?hop=3&cid=ok11&d=bHRpcmlz
+

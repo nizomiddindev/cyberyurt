@@ -1,0 +1,5 @@
+Yo‘naltirish zanjiri tahlili eslatmasi
+======================================
+1. boshlangich_sms.txt dagi /r/k82 yo‘lini zanjir_log.http dan topib, cid= qiymatini aniqlang.
+2. O‘sha cid= ga tegishli 4 ta Location sarlavhasini hop=1..4 tartibida yig‘ing.
+3. d= qiymatlarida URL-kodlangan Base64 (%2B=+, %2F=/, %3D==) va ichida Atbash matni bor.

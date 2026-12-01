@@ -1,0 +1,13 @@
+Return-Path: <jadval@maktab.example>
+Received: from smtp.maktab.example ([192.0.2.10]) by mail.maktab.example with ESMTPS
+Authentication-Results: mail.maktab.example; spf=pass smtp.mailfrom=maktab.example; dkim=pass header.d=maktab.example; dmarc=pass
+Date: Mon, 23 Nov 2026 11:05:00 +0500
+From: jadval@maktab.example
+To: oquvchi@maktab.example
+Reply-To: jadval@maktab.example
+Subject: Chorshanba dars jadvali o‘zgarishi
+X-Trace-Hex: c616674616a6f53303f5471687f59796e657e6f617
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Chorshanba kuni 3-soat informatika 205-xonada o‘tkaziladi.

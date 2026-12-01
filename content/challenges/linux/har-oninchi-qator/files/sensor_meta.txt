@@ -1,0 +1,10 @@
+Maktab ob-havo stansiyasi telemetriya qo‘llanmasi
+=================================================
+Fayl: oqim.txt
+Ustunlar (| bilan ajratilgan): ID | VAQT | HARORAT | HEX_BAYT | HOLAT
+
+Muhim qoidalar:
+1. Jurnal yangisidan eskisiga qarab (teskari) yozilgan.
+2. Datchik har 10 ta paketlik blok yuboradi: 1..9-qatorlar oddiy o‘lchov,
+   faqat har o‘ninchi qator (10, 20, 30, ...) xizmat ma'lumotini tashiydi.
+3. Har o‘ninchi qatordagi 4-ustun hex baytlari birlashtirilganda Base64 matn hosil bo‘ladi.

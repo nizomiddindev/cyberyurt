@@ -1,0 +1,5 @@
+WAF tekshiruv eslatmasi (kutubxona.example)
+===========================================
+Eski filtr faqat ochiq '../' matnini 403 bilan to‘sgan.
+URL-kodlangan '%2e%2e%2f' esa filtrdan o‘tib ketib, zaxira faylini 6 bo‘lakda
+teskari tartibda hex ko‘rinishida qaytarib yuborgan.

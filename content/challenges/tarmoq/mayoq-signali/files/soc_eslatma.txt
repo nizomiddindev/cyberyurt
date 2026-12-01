@@ -1,0 +1,6 @@
+SOC tarmoq kuzatuvi eslatmasi
+=============================
+Oddiy foydalanuvchi brauzerlari tasodifiy vaqtlarda so‘rov yuboradi.
+Mayoq (beacon) dasturlari esa aniq vaqt oralig‘ida (masalan, har 60 soniyada)
+va odatda noodatiy User-Agent bilan ulanadi.
+X-Beat maydonidagi hex bo‘laklari teskari matnni tashiydi.

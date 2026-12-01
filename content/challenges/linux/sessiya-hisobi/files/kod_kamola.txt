@@ -1,0 +1,4 @@
+# Kutubxona bo‘lak fayli
+USER=kamola
+LAVOZIM=kutubxonachi
+KOD=XVORE

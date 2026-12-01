@@ -1,0 +1,3 @@
+# Port knocking bo‘lagi
+PORT=7104
+HEX=4b494245527b746f

@@ -1,0 +1,3 @@
+# Port knocking bo‘lagi
+PORT=5260
+HEX=6b65745f33377d

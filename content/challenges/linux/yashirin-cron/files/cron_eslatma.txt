@@ -1,0 +1,9 @@
+Crontab vaqt maydonlari qo‘llanmasi
+-----------------------------------
+Har bir qator 5 ta vaqt maydonidan boshlanadi:
+  daqiqa (0-59) | soat (0-23) | kun (1-31) | oy (1-12) | hafta kuni (0-7)
+
+Masalan:
+  0 2 * * *  -> har kuni soat 02:00 da
+  * * * * *  -> har daqiqada (shubhali bo‘lishi mumkin)
+Tizim vazifalari /usr/local/bin yoki /usr/sbin ichida turadi, /tmp ichida emas.

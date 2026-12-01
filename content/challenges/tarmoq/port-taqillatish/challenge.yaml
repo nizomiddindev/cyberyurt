@@ -1,0 +1,18 @@
+slug: port-taqillatish
+title: Port taqillatish
+category: Tarmoq
+difficulty: medium
+points: 200
+description: "Maktab serverida “port knocking” (portlarni ketma-ket taqillatish) yoqilgan: faqat to‘g‘ri tartibda 4 ta yopiq portga SYN yuborgan xost uchun 2222-port ochiladi. trafik_tshark.txt dan 2222-portga SYN, ACK javobini olgan IP manzilni toping va u oldin taqillatgan 4 ta port ketma-ketligini aniqlang. So‘ng mos port_<raqam>.txt fayllaridagi HEX bo‘laklarni o‘sha tartibda ulab oching."
+flag_sha256: eefaadcb343e19de435e8f91008f072f46de449f7369210f0e704f7e7b2f1e81
+hints:
+  - id: h1
+    cost: 25
+    text: "Avval grep '2222' trafik_tshark.txt | grep 'SYN, ACK' bilan to‘g‘ri IP ni (198.51.100.37), keyin grep '198.51.100.37 ->' trafik_tshark.txt bilan 4 ta port tartibini ko‘ring."
+  - id: h2
+    cost: 45
+    text: "cat port_7104.txt port_3409.txt port_8821.txt port_5260.txt | grep '^HEX=' | cut -d '=' -f 2 | tr -d '\\n' | xxd -r -p"
+takeaway:
+  what: "Trafik jurnalida 2222-port ochilishidan oldin aynan qaysi IP qaysi 4 ta portga ketma-ket SYN yuborgani aniqlandi."
+  life: "Port knocking yopiq portlarni tasodifiy skanerlardan yashiradi, lekin tarmoqni kuzatuvchi shaxs ketma-ketlikni ko‘rib qolishi mumkin."
+  defend: "Yashirish (obscurity) o‘z-o‘zidan himoya emas: ma'muriy portlarni SSH kalitlari, VPN va IP cheklovlari bilan mustahkamlang."

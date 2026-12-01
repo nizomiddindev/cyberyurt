@@ -1,0 +1,18 @@
+slug: zanjir-izlari
+title: Zanjir izlari
+category: Linux
+difficulty: medium
+points: 200
+description: "Robototexnika to‘garagining serverida sozlama fayllari bir-biriga bog‘langan zanjir ko‘rinishida saqlangan. boshlash.cfg faylidan boshlab har bir fayldagi KEYINGI= ko‘rsatmasiga ergashing va yo‘l davomida BOLAK= hex qismlarini yig‘ing. Chalg‘ituvchi fayllarni chetlab o‘tib, zanjirdagi 5 ta bo‘lakni to‘g‘ri tartibda ulab oching."
+flag_sha256: 182a4e74b085b73a65c21298b4acba83cb86b82fd1f9f0fcb1ef8e6dfd7f2d4b
+hints:
+  - id: h1
+    cost: 25
+    text: "cat boshlash.cfg dan boshlab har bir KEYINGI= faylini ketma-ket o‘qing: zanjirda jami 5 ta fayl bor va oxirgisida KEYINGI=TUGADI yozilgan."
+  - id: h2
+    cost: 45
+    text: "cat boshlash.cfg qism_k4.cfg qism_m9.cfg qism_b2.cfg qism_t7.cfg | grep '^BOLAK=' | cut -d '=' -f 2 | tr -d '\\n' | xxd -r -p"
+takeaway:
+  what: "Boshlang‘ich fayldagi ko‘rsatma orqali keyingi faylga o‘tib, chalg‘ituvchi fayllarni chetlab o‘tgan holda zanjirni to‘g‘ri tartibda tikladingiz."
+  life: "Real tizimlarda konfiguratsiya fayllari ko‘pincha bir-biriga havola (include) qiladi; xatoni topish uchun aynan faol zanjirni kuzatish kerak."
+  defend: "Ishlatilmaydigan eski sozlama fayllarini serverda qoldirmang — ular auditni qiyinlashtiradi va tasodifan yuklanib qolishi mumkin."

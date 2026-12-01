@@ -1,0 +1,4 @@
+# Kutubxona bo‘lak fayli
+USER=anvar
+LAVOZIM=muharrir
+KOD=_frff
