@@ -81,6 +81,7 @@
     "heroText": "Har bir atama oddiy tilda izohlanadi, Linux terminali brauzerda ishlaydi.",
     "heroFirstLesson": "Birinchi darsni boshlash",
     "heroUnsure": "Qayerdan boshlay?",
+    "heroEnglishOverview": "English overview",
     "howYouLearnTitle": "Qanday o‘rganasiz",
     "finalCtaTitle": "Birinchi darsdan boshlang",
     "finalCtaText": "Brauzerning o‘zida sinab ko‘ring — dastur o‘rnatish shart emas.",
@@ -642,6 +643,7 @@
     "platform": "Platforma",
     "privacy": "Maxfiylik",
     "commands": "Buyruqlar",
+    "english": "English",
     "rule": "Bu yerda o‘rganganlaringizni faqat o‘zingizning yoki ruxsat berilgan tizimlarda qo‘llang. Birovning hisobi yoki saytiga ruxsatsiz kirish qonunga zid."
   },
   "commands": {

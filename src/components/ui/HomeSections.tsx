@@ -15,12 +15,14 @@ export function HomeHero({
   titleAccent,
   text,
   actions,
+  secondaryLink,
   visual,
 }: {
   titleStart: string;
   titleAccent: string;
   text: string;
   actions: ReactNode;
+  secondaryLink?: { href: string; label: string; lang?: string };
   visual: ReactNode;
 }) {
   return (
@@ -34,6 +36,22 @@ export function HomeHero({
           {text}
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-1">{actions}</div>
+        {secondaryLink ? (
+          <div>
+            <Link
+              href={secondaryLink.href}
+              lang={secondaryLink.lang}
+              className={`group inline-flex min-h-11 sm:min-h-8 items-center gap-1.5 text-sm font-semibold text-ink-muted transition-colors hover:text-accent ${focusRing}`}
+            >
+              <span>{secondaryLink.label}</span>
+              <ArrowRight
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-x-0.5"
+              />
+            </Link>
+          </div>
+        ) : null}
       </div>
 
       <div className="min-w-0">{visual}</div>
