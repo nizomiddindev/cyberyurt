@@ -31,13 +31,15 @@ messages:
     text: Base64 shifrlash emas, oddiy kodlash! Uni istalgan odam kalitsiz ochadi. Parolni tezda almashtiring.
 ::end
 
-Base64 matnni tushunarsiz harflarga aylantirsa ham, sirni saqlay olmaydi. Bu darsda kodlash va shifrlash farqini terminalda amalda ko‘rasiz.
+Base64 matnni bir qarashda tushunarsiz harflarga aylantirsa ham, u hech qanday sirni himoya qila olmaydi. Hatto ko‘plab tajribasiz dasturchilar ham kodlash va shifrlashni adashtirib jiddiy xavfsizlik xatolariga yo‘l qo‘yishadi. Bu darsda Base64, o‘n oltilik (hex) kodlash, Sezar shifri, simmetrik va asimmetrik zamonaviy shifrlash o‘rtasidagi farqni terminalda amalda o‘rganasiz.
 
 ## Vazifa 1: Kodlash nima va Base64 qanday ishlaydi?
 
-[[kodlash|Kodlash]] ma'lumotni tarmoq yoki faylda qulay uzatish uchun boshqa formatga o‘tkazadi. Eng ko‘p uchraydigan usullardan biri [[base64]] hisoblanadi.
+[[kodlash|Kodlash]] (encoding) — bu ma'lumotni bir ko‘rinishdan boshqa standart ko‘rinishga o‘tkazish jarayonidir. Uning maqsadi **sirni yashirish emas**, balki ma'lumotni tarmoq, elektron pochta yoki matnli fayllar orqali buzilmasdan, xatosiz uzatishdir.
 
-Kodlashda hech qanday maxfiy kalit bo‘lmaydi. [[terminal|Terminalda]] `base64` buyrug‘i matnni qanday o‘zgartirishini ko‘ring:
+Eng keng tarqalgan kodlash usullaridan biri — [[base64]]. Masalan, rasm yoki ikkilik fayl ichida faqat matn qabul qiladigan tizimlar buzib qo‘yadigan maxsus baytlar bo‘ladi. Base64 istalgan baytlarni atigi 64 ta xavfsiz ASCII belgisiga (`A–Z`, `a–z`, `0–9`, `+`, `/`, oxirida esa to‘ldiruvchi `=`) aylantirib beradi. Masalan, `salom` (oxiridagi yangi qator belgisi bilan) `c2Fsb20K` ga aylanadi.
+
+Bu yerda eng muhim qoida: kodlashda **hech qanday maxfiy kalit yo‘q**. Algoritm butun dunyoga ochiq. Yangi o‘rganuvchilar ko‘pincha `=` bilan tugagan g‘alati harflarni ko‘rib «bu kuchli shifr ekan» deb o‘ylashadi — aslida bu Base64 kodlashning odatiy ko‘rinishi xolos. [[terminal|Terminalda]] `base64` buyrug‘i matnni qanday o‘zgartirishini ko‘ring:
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -51,7 +53,7 @@ lines:
 ::end
 
 :::simpler
-Kodlash matnni Morze alifbosiga o‘girishga o‘xshaydi. Qoidani hamma biladi, shuning uchun kodlash sirni yashirish uchun emas, qulay uzatish uchun ishlatiladi.
+Kodlash matnni Morze alifbosiga yoki Brayl yozuviga o‘girishga o‘xshaydi. Qoidani hamma biladi, shuning uchun kodlash sirni saqlash uchun emas, qulay uzatish uchun ishlatiladi.
 :::
 
 :::terminal-task
@@ -62,9 +64,11 @@ checkFile: ~/xat.txt
 
 ## Vazifa 2: Base64 matnini kalitsiz ochish
 
-Rustam yuborgan `c2Fsb20K` matni xavfsiz emas edi. Istalgan odam `base64 -d` buyrug‘ini ishga tushirib, hech qanday kalitsiz asl so‘zni darhol o‘qib oladi.
+Senariyda Rustam `c2Fsb20K` yozuvini guruhga tashlab, «parolni shifrladim» deb o‘yladi. Lekin Malika uni bir soniyada ochib oldi. Qanday qilib? Chunki Base64 ni ochish uchun parol ham, kalit ham kerak emas — faqat `base64 -d` (`--decode` — dekodlash) buyrug‘i kifoya!
 
-Shuning uchun [[parol]] yoki shaxsiy ma'lumotlarni hech qachon Base64 bilan yashirishga urinmang:
+CTF musobaqalari va haqiqiy kiberxavfsizlik tahlilida ham Base64 juda ko‘p uchraydi: ba'zi dasturlar sozlamalarni, veb-cookie larni yoki zararli skriptlar ichidagi buyruqlarni ko‘zdan pana qilish uchun Base64 ga o‘tkazib qo‘yadi. Tahlilchi `=` bilan tugaydigan yoki faqat harf-raqamlardan iborat bunday qatorni ko‘rgan zahoti uni `base64 -d` bilan ochib tekshiradi.
+
+Himoya xulosasi aniq: hech qachon [[parol]], shaxsiy ma'lumot yoki maxfiy kalitlarni Base64 ga o‘tkazib chatda, kodda yoki ochiq saytda qoldirmang — bu ularni ochiq matnda yozish bilan deyarli teng!
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -78,7 +82,7 @@ lines:
 ::end
 
 :::simpler
-Base64 qulfsiz qutiga o‘xshaydi. Istalgan odam `base64 -d` deb yozib, qutini ochadi va ichidagi so‘zni o‘qiydi.
+Base64 — shaffof bo‘lmagan, lekin qulfsiz oddiy qog‘oz quti. Istalgan odam `base64 -d` yozib qopqog‘ini ko‘taradi va ichidagi so‘zni o‘qiydi.
 :::
 
 :::terminal-task
@@ -89,9 +93,11 @@ checkFile: ~/kod.txt
 
 ## Vazifa 3: Shifrlash va maxfiy kalit
 
-[[shifrlash|Shifrlash]] esa [[ochiq-matn|ochiq matnni]] maxfiy [[kalit|kalit]] yordamida [[shifrmatn|shifrmatnga]] aylantiradi. Kalitni bilmagan odam matnni ocha olmaydi.
+[[shifrlash|Shifrlash]] (encryption) esa mutlaqo boshqa maqsadga xizmat qiladi: u **sirni begonalardan himoya qilish** uchun yaratilgan. Shifrlashda [[ochiq-matn]] maxsus matematik algoritm va **maxfiy [[kalit]]** yordamida [[shifrmatn|shifrmatnga]] aylantiriladi. Algoritm hammaga ma'lum bo‘lsa ham, maxfiy kalitsiz shifrmatnni ochib bo‘lmaydi.
 
-Tushunish uchun qadimgi Sezar usulini `tr` buyrug‘i bilan ko‘ramiz: har bir harf 3 qadam oldinga suriladi (kalit = 3). Haqiqiy himoyada bunday oddiy siljitish emas, zamonaviy kuchli algoritmlar ishlatiladi.
+G‘oyani oson tushunish uchun qadimgi **Sezar shifrini** terminalda `tr` (translate — harflarni almashtirish) buyrug‘i bilan ko‘ramiz. Sezar usulida alifbodagi har bir harf ma'lum qadam (masalan, kalit = 3) oldinga suriladi: `a -> d`, `b -> e`, `s -> v`. Natijada `salom` so‘zi `vdorp` ga aylanadi. O‘sha kalit bilan teskari surilganda `salom` qaytib chiqadi.
+
+Diqqat! Sezar shifri va uning 13 qadamli ko‘rinishi (ROT13) faqat **o‘quv va tarixiy misol**dir! Nega? Chunki lotin alifbosida bor-yo‘g‘i 25 ta mumkin bo‘lgan siljitish bor — kompyuter ularning hammasini bir millisoniyada tekshirib topadi. Haqiqiy zamonaviy himoyada (masalan, [[https]] yoki disk shifrlashda) Sezar emas, AES kabi kuchli algoritmlar va juda uzun kalitlar ishlatiladi.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -106,51 +112,189 @@ lines:
 ::end
 
 :::simpler
-Shifrlash xatni temir qulf bilan yopishga o‘xshaydi. Qutini faqat maxfiy kalitni bilgan odam ocha oladi.
+Shifrlash xatni temir qulfli sandiqqa solishga o‘xshaydi. Qutini qanday yasalganini hamma bilsa ham, maxfiy kalitingiz bo‘lmasa uni ocha olmaydi.
 :::
 
 :::question
-prompt: Kodlash va shifrlash o‘rtasidagi eng asosiy farq nima?
+prompt: Kodlash (encoding) va shifrlash (encryption) o‘rtasidagi eng asosiy farq nima?
 options:
   - Kodlash faqat rasmlar uchun, shifrlash esa faqat sonlar uchun ishlaydi
-  - Shifrlash maxfiy kalit talab qiladi, kodlash esa ochiq qoida
-  - Kodlangan matnni hech qachon qayta o‘qib bo‘lmaydi
-answer: Shifrlash maxfiy kalit talab qiladi, kodlash esa ochiq qoida
-explanation: Kodlash ham, shifrlash ham har qanday ma'lumotda ishlaydi va kodlangan matnni istalgan odam oson qayta ochadi. Asosiy farq shifrlashda maxfiy kalit ishlatilishidadir.
+  - Shifrlash sirni yashirish uchun maxfiy kalit talab qiladi, kodlash esa kalitsiz ochiq format o‘zgartirishdir
+  - Kodlangan matnni hech qachon qayta asl holiga qaytarib bo‘lmaydi
+  - Shifrlash faqat matnni 3 harf oldinga surishdan iborat
+answer: Shifrlash sirni yashirish uchun maxfiy kalit talab qiladi, kodlash esa kalitsiz ochiq format o‘zgartirishdir
+explanation: Kodlash ham, shifrlash ham har qanday ma'lumotda ishlaydi; kodlangan matnni istalgan odam kalitsiz qaytarib ochadi; zamonaviy shifrlash esa Sezar siljitishidan ancha kuchli matematik algoritmlardir. Asosiy farq — shifrlashda maxfiy kalit bo‘lishidadir.
 :::
 
 ## Vazifa 4: Qaysi birini qachon ishlatish kerak?
 
-Ikkala usulning vazifasi butunlay boshqa. Ma'lumotni buzilmasdan uzatish uchun kodlash, sirni begonalardan asrash uchun esa [[https]] kabi kuchli shifrlash ishlatiladi.
+Ikkala usul ham kiberxavfsizlik va dasturlashda har kuni ishlatiladi, lekin ularning vazifasi butunlay boshqa. Agar siz rasmni veb-sahifa ichiga joylashtirmoqchi yoki ma'lumotni matnli protokol orqali buzilmasdan uzatmoqchi bo‘lsangiz — [[kodlash]] (Base64 yoki hex) ishlatasiz. Agar parol, shaxsiy yozishma yoki bank ma'lumotini begonalardan yashirmoqchi bo‘lsangiz — faqat zamonaviy [[shifrlash]] (masalan, [[https]]) ishlatiladi.
+
+Yana bir keng tarqalgan xato — «o‘zimning shaxsiy maxfiy shifrlash usulimni o‘ylab topaman» deyishdir. Kriptografiyada muhim qoida bor: **o‘zingiz yangi shifr ixtiro qilmang!** Hatto kuchli matematiklar yaratgan algoritmlar ham yillar davomida butun dunyo mutaxassislari tomonidan sinovdan o‘tkaziladi. Amaliyotda faqat ochiq, tekshirilgan zamonaviy standartlardan foydalanish xavfsizdir.
 
 ::compare
-leftTitle: Kodlash (Base64)
-rightTitle: Zamonaviy shifrlash
+leftTitle: Kodlash (Base64 / Hex)
+rightTitle: Zamonaviy shifrlash (AES / TLS)
 rows:
   - label: Asosiy maqsad
-    left: Qulay formatda uzatish
-    right: Sirni begonalardan yashirish
+    left: Qulay va xatosiz formatda uzatish
+    right: Sirni begonalardan maxfiy saqlash
     diff: true
   - label: Maxfiy kalit
-    left: Kerak emas
-    right: Albatta kerak
+    left: Kerak emas (ochiq qoida)
+    right: Albatta kerak (kalitsiz ochilmaydi)
     diff: true
-  - label: Maxfiy xabar uchun
+  - label: Parol va sirlar uchun
     left: Mutlaqo yaroqsiz
-    right: Kalitsiz o‘qib bo‘lmaydi
+    right: Ishonchli himoya beradi
     diff: true
 ::end
 
 :::simpler
-Kodlash ma'lumotni qulay qutiga solish, shifrlash esa o‘sha qutini qulflashdir. Maxfiy narsalarni hech qachon qulfsiz qutida saqlamang.
+Kodlash — narsani qulay qutiga joylash. Shifrlash — o‘sha qutini mustahkam qulf bilan yopish. Maxfiy sirlarni hech qachon qulfsiz qutida yubormang.
 :::
 
 :::question
-prompt: Nima uchun foydalanuvchi parolini faqat Base64 ga o‘tkazib saqlash xavfli?
+prompt: Nima uchun foydalanuvchi parolini faqat Base64 ga o‘tkazib saqlash yoki chatda yuborish xavfli?
 options:
-  - Uni istalgan odam kalitsiz bir soniyada ochadi
-  - Base64 paroldagi barcha raqamlarni avtomatik o‘chirib yuboradi
-  - Base64 faqat bitta harfli qisqa so‘zlarni o‘zgartira oladi
-answer: Uni istalgan odam kalitsiz bir soniyada ochadi
-explanation: Base64 raqamlarni o‘chirmaydi va istalgan uzunlikdagi matn bilan ishlaydi. Xavf shundaki, Base64 qoidasi hammaga ochiq bo‘lgani uchun parolni hamma kalitsiz o‘qiy oladi.
+  - Chunki Base64 qoidasi hammaga ochiq va uni istalgan odam kalitsiz bir soniyada ochadi
+  - Chunki Base64 paroldagi barcha raqamlarni avtomatik o‘chirib yuboradi
+  - Chunki Base64 faqat bitta harfli qisqa so‘zlarni o‘zgartira oladi
+  - Chunki Base64 faqat Windows kompyuterlarida ishlaydi
+answer: Chunki Base64 qoidasi hammaga ochiq va uni istalgan odam kalitsiz bir soniyada ochadi
+explanation: Base64 raqamlarni o‘chirmaydi, istalgan uzunlikdagi ma'lumotda va barcha tizimlarda ishlaydi. Xavf shundaki, Base64 kodlash bo‘lib, maxfiy kalitsiz darhol dekodlanadi.
+:::
+
+## Vazifa 5: O‘n oltilik (Hex) kodlash va `xxd -p`
+
+Base64 dan tashqari kiberxavfsizlik va [[forensika]] ishlarida eng ko‘p uchraydigan ikkinchi kodlash turi — **o‘n oltilik (hexadecimal)**, qisqacha [[hex-korinish|hex]] kodlashdir. Hex tizimi 16 ta belgidan iborat: `0–9` raqamlari va `a–f` harflari.
+
+Kompyuter xotirasidagi har bir bayt (0 dan 255 gacha) aynan **ikkita hex belgi** bilan ifodalanadi! Masalan, ASCII jadvalida kichik `y` harfi `79`, `u` harfi `75`, `r` harfi `72`, `t` harfi `74`, yangi qator (`\n`) esa `0a`. Demak `yurt` so‘zi hex ko‘rinishida `797572740a` bo‘ladi.
+
+Terminalda oddiy matnni toza hex qatoriga aylantirish uchun `xxd -p` (plain hex), hex qatorini qayta matnga aylantirish uchun esa `xxd -r -p` (reverse plain) ishlatiladi. Xuddi Base64 kabi, **hex ham shifrlash emas** — unda kalit yo‘q! Agar biror joyda faqat `0–9` va `a–f` harflaridan iborat juft uzunlikdagi qator ko‘rsangiz, uni `xxd -r -p` bilan darhol tekshirib ko‘rishingiz mumkin.
+
+::scene terminal
+prompt: ali@yurt:~$
+title: yurt
+lines:
+  - cmd: echo yurt | xxd -p
+    out: 797572740a
+    note: har bir harf 2 ta hex belgisiga aylandi
+  - cmd: echo 797572740a | xxd -r -p
+    out: yurt
+    note: -r -p bayroqlari hex ni kalitsiz matnga qaytardi
+::end
+
+:::simpler
+Hex kodlash har bir harfni uning 16 lik sanoq tizimidagi ikki xonali raqamiga yozib chiqishga o‘xshaydi. Qoidani hamma biladi, shuning uchun `xxd -r -p` bilan darhol o‘qiladi.
+:::
+
+:::terminal-task
+instruction: Terminalda `echo yurt | xxd -p` buyrug‘ini bajarib, so‘zning hex kodini ko‘ring.
+matchCommand: (?:^|\|\s*)xxd\s+-p\b
+:::
+
+## Vazifa 6: Simmetrik va asimmetrik shifrlash qanday ishlaydi?
+
+Zamonaviy kriptografiyada haqiqiy [[shifrlash]] ikki katta oilaga bo‘linadi: **simmetrik** va **asimmetrik** shifrlash.
+
+**Simmetrik shifrlashda** (masalan, AES) xabarni yopish uchun ham, ochish uchun ham **bitta umumiy maxfiy [[kalit]]** ishlatiladi. U juda tez ishlaydi, shuning uchun katta fayllarni, disklarni va tarmoq oqimlarini shifrlashda qo‘llaniladi. Ammo bitta savol tug‘iladi: agar siz Toshkentda, server esa boshqa shaharda bo‘lsa, o‘sha bitta maxfiy kalitni ochiq internet orqali begonalarga ko‘rsatmasdan qanday yetkazasiz?
+
+Aynan shu muammoni **asimmetrik (ochiq kalitli) shifrlash** hal qiladi! Unda har bir tomonning **ikki xil bog‘langan kaliti** bo‘ladi: **ochiq kalit** (uni hamma ko‘rishi mumkin — u faqat qulflash uchun) va **maxfiy kalit** (faqat egasida qoladi — u faqat ochish uchun). Siz serverning ochiq kaliti bilan xabarni qulflaysiz; endi uni hatto o‘zingiz ham ocholmaysiz, faqat maxfiy kalitga ega bo‘lgan server ochadi! Haqiqiy [[https]] ulanishida ikkalasi birga ishlaydi: avval asimmetrik shifrlash orqali maxfiy simmetrik kalit xavfsiz kelishib olinadi, so‘ng butun sahifa tez simmetrik shifrlash bilan uzatiladi.
+
+::compare
+leftTitle: Simmetrik shifrlash (AES)
+rightTitle: Asimmetrik shifrlash (ochiq kalit)
+rows:
+  - label: Kalitlar soni
+    left: Bitta umumiy maxfiy kalit
+    right: Juftlik — ochiq kalit + maxfiy kalit
+    diff: true
+  - label: Tezligi
+    left: Juda tez (katta fayl va trafik uchun)
+    right: Sekinroq (kalit almashish va imzo uchun)
+    diff: true
+  - label: Kalitni uzatish
+    left: Kalitni xavfsiz yetkazish qiyin
+    right: Ochiq kalitni hammaga bemalol berish mumkin
+    diff: true
+::end
+
+:::simpler
+Simmetrik shifrlash — ikkala odamda bir xil kaliti bor uy eshigi. Asimmetrik shifrlash esa ochiq pochta qutisi kabi: hamma tirqishdan xat tashlay oladi (ochiq kalit), lekin qutini faqat egasining maxfiy kaliti ochadi.
+:::
+
+:::question
+prompt: Asimmetrik (ochiq kalitli) shifrlashda siz do‘stingizning **ochiq kaliti** bilan shifrlagan xabarni kim ocha oladi?
+options:
+  - Faqat do‘stingizning o‘zidagi mos **maxfiy kalit** egasi
+  - Ochiq kalitga ega bo‘lgan istalgan begona odam
+  - Faqat `base64 -d` buyrug‘ini biladigan har qanday foydalanuvchi
+  - Hech kim, hatto do‘stingiz ham ocha olmaydi
+answer: Faqat do‘stingizning o‘zidagi mos **maxfiy kalit** egasi
+explanation: Ochiq kalit faqat qulflash (shifrlash) uchun xizmat qiladi, u bilan qayta ochib bo‘lmaydi; Base64 esa shifrlash emas. Ochiq kalit bilan qulflangan xabarni faqat unga juft bo‘lgan maxfiy kalit egasi ocha oladi.
+:::
+
+## Vazifa 7: Kichik ish: Chatda qoldirilgan kodlangan xabarni tekshirish
+
+Tasavvur qiling, maktab dasturlash klubi loyihasining sozlama faylida kimdir `eXVydAo=` degan qatorni «shifrlangan maxfiy so‘z» deb yozib qoldirgan. Siz xavfsizlik tekshiruvi o‘tkazyapsiz.
+
+Qator oxiridagi `=` belgisiga va faqat lotin harflaridan iborat tuzilishiga qarab, siz darhol bu [[shifrlash]] emas, balki [[base64]] kodlash ekanini sezasiz! Keling, buni terminalda amalda isbotlaymiz: `eXVydAo=` matnini `sirli.txt` fayliga saqlang va `base64 -d sirli.txt` bilan hech qanday kalitsiz ochib ko‘ring.
+
+Ekranda `yurt` so‘zi darhol ko‘ringach, dalil aniq bo‘ladi: bu matn umuman himoyalanmagan edi. Real loyihada bunday holat topilganda, kodlash o‘rniga maxfiy ma'lumotni koddan chiqarib xavfsiz muhitda saqlash va haqiqiy shifrlash qo‘llash tavsiya etiladi.
+
+::steps
+- title: 1. Belgilarga qarab turini toping
+  body: "Faqat `A–Z`, `a–z`, `0–9` va oxiridagi `=` belgisi — Base64 kodlashning aniq alomati."
+- title: 2. Faylga yozib dekodlang
+  body: "`echo eXVydAo= > sirli.txt` va `base64 -d sirli.txt` bilan kalitsiz ochib ko‘ring."
+- title: 3. Xavfsizlik xulosasini bering
+  body: Agar sir kalitsiz ochilsa, u himoyalanmagan — parolni almashtirib haqiqiy shifrlash ishlatish kerak.
+::end
+
+:::simpler
+Oxiri `=` bilan tugagan g‘alati harflarni «shifr» deb o‘ylamang — terminalda `base64 -d` bilan sinab ko‘rsangiz, asl matn bir soniyada ochiladi.
+:::
+
+:::terminal-task
+instruction: Terminalda `echo eXVydAo= > sirli.txt` yozing, so‘ng `base64 -d sirli.txt` buyrug‘i bilan uning ichidagi asl so‘zni oching.
+matchCommand: ^base64\s+(?:-d|--decode)\s+['"]?sirli\.txt['"]?$
+checkFile: ~/sirli.txt
+:::
+
+## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
+
+Bu darsda kriptografiyaning eng muhim chegarasini chizib oldingiz: **[[kodlash]]** (`base64`, `xxd -p` hex) ma'lumotni qulay uzatish uchun xizmat qiladi va maxfiy kalitsiz hamma ochadi; **[[shifrlash]]** esa sirni begonalardan yashirish uchun maxfiy [[kalit]] talab qiladi.
+
+Tarixiy Sezar shifri (`tr`) g‘oyani tushunish uchun foydali, ammo real himoyaga yaramaydi. Zamonaviy internet ([[https]]) esa asimmetrik (ochiq + maxfiy kalit) va simmetrik (tez umumiy kalit) shifrlashni birgalikda qo‘llab ma'lumotlaringizni himoya qiladi. Keyingi darsda uchinchi muhim tushuncha — bir tomonlama **[[xesh]]** (SHA-256) bilan tanishasiz!
+
+::diagram tree
+id: kripto-xulosa
+title: Ma'lumotni o‘zgartirish turlari
+description: Har bir usulning o‘z aniq vazifasi bor — ularni hech qachon aralashtirmang.
+children:
+  - id: kodlash-guruh
+    title: Kodlash (Base64, Hex)
+    description: Kalit yo‘q, hamma ochadi. Faqat format va qulay uzatish uchun (base64, xxd -p).
+  - id: tarixiy-shifr
+    title: Tarixiy shifr (Sezar, ROT13)
+    description: O‘rganish va CTF mashqlari uchun; 25 ta variant bo‘lgani uchun himoyaga yaramaydi.
+  - id: zamonaviy-shifr
+    title: Zamonaviy shifrlash (AES, HTTPS)
+    description: Simmetrik va asimmetrik kuchli algoritmlar — haqiqiy sir va aloqa himoyasi uchun.
+::end
+
+:::simpler
+Base64 va Hex — qulfsiz konvert. Sezar — o‘yinchoq qulf. Zamonaviy simmetrik va asimmetrik shifrlash — haqiqiy temir seyf.
+:::
+
+:::question
+prompt: Quyidagi vaziyatlardan qaysi birida **kodlash (Base64)** o‘rniga albatta **zamonaviy shifrlash** ishlatilishi SHART?
+options:
+  - Foydalanuvchi paroli va bank karta ma'lumotlarini tarmoq orqali serverga yuborishda
+  - Kichik piktogramma rasmini HTML sahifa matni ichida ko‘rsatishda
+  - Ochiq o‘quv misolida baytlarni hex ko‘rinishda ekranga chiqarishda
+  - Barcha foydalanuvchilarga ochiq bo‘lgan darslik nomini ko‘rsatishda
+answer: Foydalanuvchi paroli va bank karta ma'lumotlarini tarmoq orqali serverga yuborishda
+explanation: Ochiq rasmni HTML ga joylash, ochiq baytlarni ko‘rsatish yoki darslik nomi sir emas — bunda kodlash yetarli. Parol va karta ma'lumotlari esa maxfiy bo‘lgani uchun ularni begonalardan yashirishda faqat zamonaviy shifrlash (HTTPS/TLS) ishlatilishi shart.
 :::
