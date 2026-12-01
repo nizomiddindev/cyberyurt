@@ -95,7 +95,7 @@
   },
   "inside": {
     "heading": "What is inside",
-    "intro": "Every part of the platform runs without installing software and can be tried as a guest without creating an account.",
+    "intro": "Every part of the platform runs without installing software and can be tried as a guest without an account (guests do not appear in the ranking).",
     "items": {
       "lessons": {
         "title": "Structured lessons and glossary",
@@ -105,7 +105,7 @@
       },
       "challenges": {
         "title": "CTF challenges and browser terminal",
-        "description": "{challenges} practical challenges across {categories} categories, all solvable inside the built-in {commands}-command TypeScript terminal with local OPFS storage and post-solve defense notes.",
+        "description": "{challenges} practical challenges across {categories} categories, designed to be solved inside the built-in {commands}-command TypeScript terminal with local OPFS storage and post-solve defense notes.",
         "linkLabel": "Open challenges",
         "href": "/mashq"
       },
@@ -211,19 +211,19 @@
         "title": "Flags stored only as SHA-256 hashes and hashed by the database",
         "threat": "Plaintext flags in a public repository or client bundle would give away answers, and an RPC accepting a pre-computed hash would let a student submit the public hash from the browser console.",
         "action": "Only SHA-256 hashes live in challenge YAML files and the ctf_challenges table. The API sends the submitted flag over HTTPS to submit_ctf_flag, where PostgreSQL hashes it with extensions.digest(..., 'sha256').",
-        "why": "Even though migrations and challenge metadata are public on GitHub, reading a hash cannot unlock a solve."
+        "why": "Migrations and challenge metadata are public on GitHub, and submitting a hash read from them does not count as a solve."
       },
       {
         "title": "Server-side XP with rate limit, trigger lock, and per-user lock",
         "threat": "A student could edit their own XP from the browser, brute-force flags, or fire parallel requests to earn XP twice for one solve (a race condition caught in our own security review).",
         "action": "A PostgreSQL trigger blocks client roles from changing xp, level, role, or class_name. Only the SECURITY DEFINER function submit_ctf_flag updates XP and level, enforcing 5 attempts per minute, holding pg_advisory_xact_lock per user, and adding XP only when a new solve row is inserted.",
-        "why": "Leaderboard scores remain accurate even if a user calls Supabase or API endpoints directly."
+        "why": "The browser cannot award itself points, even when someone calls Supabase or the API routes directly."
       },
       {
         "title": "Row-level security on every database table",
         "threat": "Broad read policies could expose minors' display_name, email, class_name, or private activity to other students or anonymous visitors.",
         "action": "Row-level security is enabled on profiles, lesson_progress, ctf_challenges, challenge_attempts, challenge_solves, challenge_hint_unlocks, and follows. Public leaderboards and profile stats use narrow SECURITY DEFINER functions that return only username, level, XP, and solved challenge slugs.",
-        "why": "Privacy is enforced by the database itself, so a bug in a page component cannot leak private student columns."
+        "why": "Privacy is enforced in the database as well, so it does not depend only on page code being correct."
       },
       {
         "title": "Minor-safe social features: no chat, private follows, generated avatars",
@@ -258,7 +258,7 @@
     "testingLabel": "Verification",
     "testingLine": "Automated tests include the real TypeScript shell solving CTF challenges using only commands a student can type, lesson terminal scenes executing against the shell, and checks verifying that SQL migration hashes match challenge files. Prebuild validators check every lesson, glossary reference, and challenge solver.",
     "aiLabel": "AI assistance",
-    "aiStatement": "The author makes the product, architecture, and security decisions and works with AI coding agents (Claude Code and Antigravity). Agent work happens on separate git branches and is tested and reviewed before merging."
+    "aiStatement": "The author makes the product, architecture, and security decisions and works with AI coding agents (Claude Code and Antigravity). Agent work happens on separate git branches and is tested and reviewed before merging; a second AI agent helps with that review and the author approves each release."
   },
   "limits": {
     "heading": "Limits and next steps",
