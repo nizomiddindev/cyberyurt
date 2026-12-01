@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
+import { cachedList } from "@/lib/content-cache";
 import {
   COMMAND_GROUPS,
   type CommandCheatsheetItem,
@@ -49,6 +50,6 @@ export function parseBuyruqlar(yamlText: string): CommandCheatsheetItem[] {
   });
 }
 
-export function getBuyruqlar(): CommandCheatsheetItem[] {
+export const getBuyruqlar = cachedList((): CommandCheatsheetItem[] => {
   return parseBuyruqlar(fs.readFileSync(FILE, "utf-8"));
-}
+});

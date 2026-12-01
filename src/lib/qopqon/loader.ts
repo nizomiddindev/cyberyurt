@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
+import { cachedList } from "@/lib/content-cache";
 import {
   QOPQON_KINDS,
   type QopqonCase,
@@ -67,6 +68,6 @@ export function parseQopqonCases(yamlText: string): QopqonCase[] {
   });
 }
 
-export function getQopqonCases(): QopqonCase[] {
+export const getQopqonCases = cachedList((): QopqonCase[] => {
   return parseQopqonCases(fs.readFileSync(FILE, "utf-8"));
-}
+});

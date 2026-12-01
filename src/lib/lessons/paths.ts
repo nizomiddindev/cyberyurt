@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
+import { cachedContent } from "@/lib/content-cache";
 import { getAllServerChallenges } from "@/lib/ctf/loader";
 import { getAllLessons, getLessonHierarchy } from "@/lib/lessons/loader";
 import type { Lesson } from "@/lib/lessons/types";
@@ -35,7 +36,7 @@ export function estimateLessonMinutes(taskCount: number): number {
   return Math.max(5, Math.round(raw / 5) * 5);
 }
 
-export function loadPathsConfig(): PathsConfig {
+export const loadPathsConfig = cachedContent((): PathsConfig => {
   const raw = fs.readFileSync(PATHS_YAML_FILE, "utf-8");
   const parsed = YAML.parse(raw) as Partial<PathsConfig> | null;
   if (!parsed || !Array.isArray(parsed.paths) || !parsed.lessons) {
@@ -65,7 +66,7 @@ export function loadPathsConfig(): PathsConfig {
       ]),
     ),
   };
-}
+});
 
 export function getPathMeta(pathId: string): PathMeta | null {
   return loadPathsConfig().paths.find((p) => p.id === pathId) ?? null;

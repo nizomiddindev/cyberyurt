@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
+import { cachedList } from "@/lib/content-cache";
 import type { ChallengeStats } from "@/lib/ctf/stats";
 import type {
   ChallengeHint,
@@ -42,7 +43,7 @@ function parseTakeaway(raw: unknown): ChallengeTakeaway | null {
   return takeaway.what && takeaway.life && takeaway.defend ? takeaway : null;
 }
 
-export function getAllServerChallenges(): ServerChallenge[] {
+export const getAllServerChallenges = cachedList((): ServerChallenge[] => {
   if (!fs.existsSync(CHALLENGES_ROOT)) return [];
 
   const challenges: ServerChallenge[] = [];
@@ -105,7 +106,7 @@ export function getAllServerChallenges(): ServerChallenge[] {
   );
 
   return challenges;
-}
+});
 
 export function getServerChallengeBySlug(slug: string): ServerChallenge | null {
   return getAllServerChallenges().find((c) => c.slug === slug) ?? null;

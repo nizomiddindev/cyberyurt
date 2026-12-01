@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { cachedList } from "@/lib/content-cache";
 import {
   parseGlossaryMarkdown,
   parseLessonMarkdown,
@@ -15,7 +16,7 @@ const CONTENT_ROOT = path.join(process.cwd(), "content");
 const LESSONS_DIR = path.join(CONTENT_ROOT, "lessons");
 const GLOSSARY_DIR = path.join(CONTENT_ROOT, "glossary");
 
-export function getAllGlossaryEntries(): GlossaryEntry[] {
+export const getAllGlossaryEntries = cachedList((): GlossaryEntry[] => {
   if (!fs.existsSync(GLOSSARY_DIR)) return [];
   const files = fs
     .readdirSync(GLOSSARY_DIR)
@@ -29,7 +30,7 @@ export function getAllGlossaryEntries(): GlossaryEntry[] {
 
   entries.sort((a, b) => a.term.localeCompare(b.term, "uz"));
   return entries;
-}
+});
 
 export function getGlossaryMap(): Record<string, GlossaryEntry> {
   const map: Record<string, GlossaryEntry> = {};
@@ -39,7 +40,7 @@ export function getGlossaryMap(): Record<string, GlossaryEntry> {
   return map;
 }
 
-export function getAllLessons(): Lesson[] {
+export const getAllLessons = cachedList((): Lesson[] => {
   if (!fs.existsSync(LESSONS_DIR)) return [];
   const files = fs
     .readdirSync(LESSONS_DIR)
@@ -59,7 +60,7 @@ export function getAllLessons(): Lesson[] {
   );
 
   return lessons;
-}
+});
 
 export function getLessonById(id: string): Lesson | null {
   return getAllLessons().find((lesson) => lesson.id === id) ?? null;

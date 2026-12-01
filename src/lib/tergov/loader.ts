@@ -520,7 +520,7 @@ function listYamlSlugs(dir: string): string[] {
     .sort();
 }
 
-export function getAllShifts(): NavbatShift[] {
+export const getAllShifts = cachedList((): NavbatShift[] => {
   const shifts = listYamlSlugs(SHIFTS_DIR).map((slug) => {
     const fullPath = path.join(SHIFTS_DIR, `${slug}.yaml`);
     return parseNavbatShift(fs.readFileSync(fullPath, "utf-8"), slug);
@@ -530,7 +530,7 @@ export function getAllShifts(): NavbatShift[] {
       DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty] ||
       a.alerts.length - b.alerts.length,
   );
-}
+});
 
 export function getShiftBySlug(slug: string): NavbatShift | null {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
@@ -539,7 +539,7 @@ export function getShiftBySlug(slug: string): NavbatShift | null {
   return parseNavbatShift(fs.readFileSync(fullPath, "utf-8"), slug);
 }
 
-export function getAllCases(): TergovCase[] {
+export const getAllCases = cachedList((): TergovCase[] => {
   const CASE_ORDER = [
     "yoqolgan-baholar",
     "soxta-hisob-faktura",
@@ -560,7 +560,7 @@ export function getAllCases(): TergovCase[] {
     if (bi !== -1) return 1;
     return DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty];
   });
-}
+});
 
 export function getCaseBySlug(slug: string): TergovCase | null {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
@@ -583,4 +583,5 @@ export function getTergovCounts(): {
     cases: cases.length,
     questions: cases.reduce((sum, c) => sum + c.questions.length, 0),
   };
-}
+}import { cachedList } from "@/lib/content-cache";
+
