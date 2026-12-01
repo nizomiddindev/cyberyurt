@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getAllServerChallenges } from "@/lib/ctf/loader";
 import { getAllLessons } from "@/lib/lessons/loader";
+import { getAllCases, getAllShifts } from "@/lib/tergov/loader";
 import { buildPublicSearchIndex, filterSearchItems } from "./index";
 
 describe("Public search index", () => {
@@ -30,6 +31,26 @@ describe("Public search index", () => {
       for (const task of lesson.tasks) {
         if (task.question?.explanation && task.question.explanation.length > 25) {
           expect(serialized).not.toContain(task.question.explanation);
+        }
+      }
+    }
+
+    for (const shift of getAllShifts()) {
+      expect(index.some((i) => i.href === `/tergov/navbat/${shift.slug}`)).toBe(true);
+      for (const alert of shift.alerts) {
+        expect(serialized).not.toContain(alert.explanation);
+        expect(serialized).not.toContain(alert.timelineNote);
+      }
+    }
+
+    for (const item of getAllCases()) {
+      expect(index.some((i) => i.href === `/tergov/ish/${item.slug}`)).toBe(true);
+      expect(serialized).not.toContain(item.report.summary);
+      for (const q of item.questions) {
+        expect(serialized).not.toContain(q.nudge);
+        expect(serialized).not.toContain(q.explain);
+        for (const hint of q.hints) {
+          expect(serialized).not.toContain(hint);
         }
       }
     }

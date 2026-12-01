@@ -2,8 +2,9 @@
 
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, CheckCircle2, Flame, Target } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Flame, ShieldAlert, Target } from "lucide-react";
 import { BannerArt, CategoryCardArt, LessonBadge } from "@/components/ui/art";
+import { TergovBannerArt } from "@/components/ui/art/TergovArt";
 import { Badge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
 import { DifficultyMeter } from "@/components/ui/ChallengeLayout";
@@ -421,6 +422,59 @@ export function WeeklyMissionCard({
           max={missionTarget}
           label={missionTitle}
         />
+      </div>
+    </section>
+  );
+}
+
+/** Wide Tergov SOC simulator spotlight card shown on the signed-in dashboard. */
+export function DashboardTergovCard({
+  eyebrow,
+  title,
+  text,
+  shiftsLabel,
+  casesLabel,
+  actionLabel,
+  href = "/tergov",
+}: {
+  eyebrow: string;
+  title: string;
+  text: string;
+  shiftsLabel: string;
+  casesLabel: string;
+  actionLabel: string;
+  href?: string;
+}) {
+  return (
+    <section
+      aria-label={title}
+      className="animate-rise grid grid-cols-1 overflow-hidden rounded-lg border border-accent/40 bg-card shadow-card transition-colors hover:border-accent sm:grid-cols-[minmax(0,1fr)_220px]"
+    >
+      <div className="flex flex-col justify-between gap-3.5 p-5">
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="accent">
+              <ShieldAlert size={13} aria-hidden="true" />
+              <span>{eyebrow}</span>
+            </Badge>
+            <span className="font-mono text-xs text-ink-subtle tabular-nums">
+              {shiftsLabel} · {casesLabel}
+            </span>
+          </div>
+          <h2 className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
+            {title}
+          </h2>
+          <p className="text-sm leading-6 text-ink-muted">{text}</p>
+        </div>
+        <div className="pt-1">
+          <LinkButton href={href} variant="primary" size="sm">
+            <span>{actionLabel}</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </LinkButton>
+        </div>
+      </div>
+      <div className="hidden overflow-hidden border-l border-line bg-deep sm:block">
+        <TergovBannerArt />
       </div>
     </section>
   );

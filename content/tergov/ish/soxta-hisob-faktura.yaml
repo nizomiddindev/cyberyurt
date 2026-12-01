@@ -1,0 +1,212 @@
+slug: soxta-hisob-faktura
+title: "Soxta hisob-faktura"
+organisation: "Buxoro Tekstil savdo uyi (buxorotekstil.example)"
+difficulty: easy
+estimatedMinutes: 14
+summary: "Buxgalterga hamkor kompaniya nomidan shoshilinch hisob-faktura kelgan. Pochta sarlavhalari, shlyuz logi va proksi trafiki orqali aldovni fosh qiling."
+briefing: "Buxgalteriya bo‘limiga logistika hamkori nomidan «15 daqiqada to‘lov qilinmasa yuk to‘xtatiladi» mazmunidagi xat keldi. Xodim havolani ochgan, lekin shubhalanib parolini kiritmasdan sizga murojaat qildi. Pochta sarlavhalari (.eml), pochta serveri logi, veb-proksi jurnali va ichki chatni tekshiring."
+skills:
+  - "Pochta sarlavhalarini (From, Return-Path, SPF) o‘qish"
+  - "O‘xshash aldov domenlarini topish"
+  - "Proksi logida havola yo‘lini kuzatish"
+files:
+  - id: xat-sarlavha
+    name: "xat-sarlavha.eml"
+    kind: mail
+    summary: "Buxgalterga kelgan shubhali xatning to‘liq texnik sarlavhalari va matni."
+    lines:
+      - "Delivered-To: m.karimova@buxorotekstil.example"
+      - "Received: from mail.hamk0r-logistika.example (203.0.113.84) by mx.buxorotekstil.example"
+      - "  with ESMTPS id 4Xf91kLm; Mon, 30 Nov 2026 09:14:22 +0500"
+      - "Authentication-Results: mx.buxorotekstil.example;"
+      - "  spf=fail (sender IP 203.0.113.84 not authorized for hamkor-logistika.example);"
+      - "  dkim=none; dmarc=fail"
+      - "Return-Path: <billing@hamk0r-logistika.example>"
+      - "From: \"Hamkor Logistika Hisob\" <hisob@hamkor-logistika.example>"
+      - "Reply-To: <tolov-qabul@hamk0r-logistika.example>"
+      - "To: m.karimova@buxorotekstil.example"
+      - "Date: Mon, 30 Nov 2026 09:14:19 +0500"
+      - "Subject: SHOSHILINCH: #4821 hisob-faktura bugun 09:30 gacha to‘lansin"
+      - "Message-ID: <991248.fake@hamk0r-logistika.example>"
+      - "Content-Type: text/plain; charset=UTF-8"
+      - "---"
+      - "Assalomu alaykum,"
+      - "Sizning #4821-sonli yukingiz bojxona omborida to‘xtatildi."
+      - "Hisob-fakturani tasdiqlash uchun 15 daqiqa ichida quyidagi havolaga kiring:"
+      - "http://hamkor-logistika.example.hujjat-tasdiq.example/faktura-4821"
+      - "Hurmat bilan, Hamkor Logistika buxgalteriyasi"
+
+  - id: pochta-log
+    name: "pochta-shlyuz.log"
+    kind: log
+    summary: "Korxonaning ertalabki kiruvchi pochta yozuvlari."
+    lines:
+      - "08:40:11 mx postfix: from=<info@soliq-xabar.example> to=<m.karimova@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+      - "08:44:05 mx postfix: from=<hr@buxorotekstil.example> to=<all@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+      - "08:51:19 mx postfix: from=<orders@paxta-ta'minot.example> to=<sotuv@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+      - "08:58:42 mx postfix: from=<hisob@hamkor-logistika.example> to=<m.karimova@buxorotekstil.example> ip=192.0.2.40 spf=pass dkim=pass subj='Oylik yuk jadvali'"
+      - "09:02:10 mx postfix: from=<support@kassa-app.example> to=<it@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+      - "09:07:33 mx postfix: from=<news@toqimachilik.example> to=<marketing@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+      - "09:11:18 mx postfix: from=<delivery@kuryer.example> to=<ombor@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+      - "09:14:22 mx postfix: from=<billing@hamk0r-logistika.example> to=<m.karimova@buxorotekstil.example> ip=203.0.113.84 spf=fail dkim=none subj='SHOSHILINCH: #4821 hisob-faktura'"
+      - "09:16:04 mx postfix: from=<noreply@bank-xabar.example> to=<m.karimova@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+      - "09:19:50 mx postfix: from=<sales@ip-tolalar.example> to=<sotuv@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+      - "09:23:11 mx postfix: from=<it@buxorotekstil.example> to=<m.karimova@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+      - "09:27:45 mx postfix: from=<hisob@hamkor-logistika.example> to=<ombor@buxorotekstil.example> ip=192.0.2.40 spf=pass dkim=pass subj='Yuk xati #4819'"
+      - "09:31:02 mx postfix: from=<docs@logistika-servis.example> to=<ombor@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+      - "09:35:19 mx postfix: from=<billing@hamk0r-logistika.example> to=<direktor@buxorotekstil.example> ip=203.0.113.84 spf=fail dkim=none action=quarantined"
+      - "09:38:40 mx postfix: from=<admin@buxorotekstil.example> to=<all@buxorotekstil.example> spf=pass dkim=pass status=delivered"
+
+  - id: proxy-trafik
+    name: "proxy-trafik.log"
+    kind: network
+    summary: "Ofis xodimlarining veb-brauzer so‘rovlari jurnali."
+    lines:
+      - "09:01:12 10.30.2.15 m.karimova GET https://buxorotekstil.example/hisobot 200"
+      - "09:04:40 10.30.2.18 s.olimova GET https://soliq-xabar.example/yangiliklar 200"
+      - "09:08:15 10.30.2.21 r.toshov GET https://kuryer.example/track/991 200"
+      - "09:12:03 10.30.2.15 m.karimova GET https://hamkor-logistika.example/jadval 200"
+      - "09:15:10 10.30.2.15 m.karimova GET http://hamkor-logistika.example.hujjat-tasdiq.example/faktura-4821 200"
+      - "09:15:11 10.30.2.15 m.karimova GET http://hamkor-logistika.example.hujjat-tasdiq.example/static/fake-login.js 200"
+      - "09:15:48 10.30.2.15 m.karimova CLOSE_TAB url=http://hamkor-logistika.example.hujjat-tasdiq.example/faktura-4821 post_sent=false"
+      - "09:18:22 10.30.2.24 a.nurmatov GET https://ip-tolalar.example/katalog 200"
+      - "09:20:09 10.30.2.18 s.olimova GET https://buxorotekstil.example/kadrlar 200"
+      - "09:22:31 10.30.2.30 ombor_pc GET https://hamkor-logistika.example/yuk-4819 200"
+      - "09:25:14 10.30.2.15 m.karimova GET https://buxorotekstil.example/yordam 200"
+      - "09:29:44 10.30.2.21 r.toshov GET https://kuryer.example/tarif 200"
+      - "09:33:12 10.30.2.18 s.olimova GET https://buxorotekstil.example/kalendar 200"
+      - "09:36:05 10.30.2.24 a.nurmatov GET https://toqimachilik.example/narxlar 200"
+
+  - id: buxgalter-chat
+    name: "buxgalter-chat.txt"
+    kind: chat
+    summary: "Buxgalter va IT xavfsizlik xodimining qisqa suhbati."
+    lines:
+      - "[09:16] m.karimova: Salom! Hamkor Logistikadan shoshilinch hisob-faktura xati keldi."
+      - "[09:16] m.karimova: Havolani bosdim, lekin pochta parolimni so‘ragan oyna chiqdi. G‘alati tuyulib darhol yopdim."
+      - "[09:17] it_soc: Juda to‘g‘ri qildingiz! Hech narsa kiritmadingizmi?"
+      - "[09:17] m.karimova: Yo‘q, hech narsa yozmadim. Ular bilan telefonda ham bog‘landim — #4821 raqamli faktura yo‘q ekan."
+      - "[09:18] it_soc: Rahmat, xatni o‘chirmang, sarlavhasini tekshiramiz va domenni bloklaymiz."
+      - "[09:21] ombor_boshi: Bizga 09:27 da keladigan #4819 yuk xati haqiqiy, kutib turibmiz."
+      - "[09:24] it_soc: Ha, haqiqiy hamkor 192.0.2.40 serveridan yuboradi, farqini logda ko‘rdik."
+
+questions:
+  - id: q1
+    prompt: "Haqiqiy logistika hamkorining rasmiy pochta serveri qaysi IP manzildan xat yuboradi?"
+    kind: text
+    placeholder: "Masalan: 192.0.2.1"
+    answers: ["192.0.2.40"]
+    evidenceBacked: true
+    sourceFileId: pochta-log
+    nudge: "pochta-shlyuz.log da spf=pass bo‘lgan haqiqiy hamkor-logistika.example xatining ip= qiymatini toping."
+    hints:
+      - "08:58:42 va 09:27:45 qatorlariga qarang."
+      - "Haqiqiy hamkor IP manzili 192.0.2. bilan boshlanadi."
+    explain: "To‘g‘ri! Rasmiy hamkor doimo 192.0.2.40 dan SPF va DKIM tasdig‘i bilan yuboradi."
+
+  - id: q2
+    prompt: "Soxta xat aslida qaysi tashqi IP manzildan kelgan?"
+    kind: text
+    placeholder: "Masalan: 203.0.113.1"
+    answers: ["203.0.113.84"]
+    evidenceBacked: true
+    sourceFileId: xat-sarlavha
+    nudge: "xat-sarlavha.eml faylidagi Received yoki Authentication-Results qatoriga qarang."
+    hints:
+      - "xat-sarlavha.eml ning 2-qatorida qavs ichida IP yozilgan."
+      - "Shuningdek pochta-shlyuz.log da 09:14:22 qatorida ham bor."
+    explain: "To‘g‘ri! 203.0.113.84 manzili hamkor-logistika.example nomidan xat yuborishga haqli emas (spf=fail)."
+
+  - id: q3
+    prompt: "Return-Path va Reply-To qatorlarida ishlatilgan soxta o‘xshash domen nomini yozing."
+    kind: text
+    placeholder: "Masalan: domen.example"
+    answers: ["hamk0r-logistika.example"]
+    evidenceBacked: true
+    sourceFileId: xat-sarlavha
+    nudge: "Return-Path qatoridagi @ belgisidan keyingi domenni harfma-harf tekshiring: «o» harfi o‘rnida nima bor?"
+    hints:
+      - "hamkor so‘zidagi «o» harfi o‘rniga «0» raqami qo‘yilgan."
+      - "hamk0r-logistika.example deb yozing."
+    explain: "To‘g‘ri! Hujumchi «o» harfini «0» raqamiga almashtirib (typosquatting) ko‘zni aldashga uringan."
+
+  - id: q4
+    prompt: "Xat ichidagi havolaning haqiqiy asosiy domeni qaysi?"
+    kind: text
+    placeholder: "Masalan: sayt.example"
+    answers: ["hujjat-tasdiq.example"]
+    evidenceBacked: true
+    sourceFileId: xat-sarlavha
+    nudge: "http://hamkor-logistika.example.hujjat-tasdiq.example/faktura-4821 manzilida / belgisidan oldingi eng oxirgi ikki qismga qarang."
+    hints:
+      - "hamkor-logistika.example bu yerda shunchaki subdomen qilib qo‘yilgan."
+      - "Haqiqiy asosiy domen — hujjat-tasdiq.example."
+    explain: "To‘g‘ri! Brauzer / belgisidan oldingi oxirgi ikki bo‘lakka ulanadi, demak sahifa hujjat-tasdiq.example ga tegishli."
+
+  - id: q5
+    prompt: "Buxgalter soxta havolani ochganda parolini yuborib qo‘yganmi?"
+    kind: choice
+    options:
+      - "Yo‘q — sahifani ochgan, lekin hech narsa yubormasdan yopgan"
+      - "Ha — POST so‘rovi bilan parolini yuborgan"
+      - "Yo‘q — havolani umuman bosmagan"
+      - "Ha — zararli PDF fayl yuklab olgan"
+    answers: ["Yo‘q — sahifani ochgan, lekin hech narsa yubormasdan yopgan"]
+    evidenceBacked: false
+    sourceFileId: proxy-trafik
+    nudge: "proxy-trafik.log faylida 09:15:10 va 09:15:48 qatorlarini o‘qing."
+    hints:
+      - "09:15:48 qatorida CLOSE_TAB va post_sent=false yozilgan."
+      - "Buxgalter chatda ham parol kiritmasdan yopganini aytgan."
+    explain: "To‘g‘ri! Proksi logi ham, chat ham parol yuborilmaganini (post_sent=false) tasdiqlaydi."
+
+  - id: q6
+    prompt: "Hujumchi 09:35 da yana kimga xuddi shunday soxta xat yuborishga uringan?"
+    kind: text
+    placeholder: "Masalan: info@buxorotekstil.example"
+    answers: ["direktor@buxorotekstil.example", "direktor"]
+    evidenceBacked: true
+    sourceFileId: pochta-log
+    nudge: "pochta-shlyuz.log da 09:35:19 qatoridagi to=<...> manzilini toping."
+    hints:
+      - "pochta-shlyuz.log ichida 203.0.113.84 ni qidiring — ikkita qator chiqadi."
+      - "Ikkinchi xat direktor@buxorotekstil.example ga ketgan va karantinga olingan."
+    explain: "To‘g‘ri! Ikkinchi urinish direktor@buxorotekstil.example ga qaratilgan va pochta filtri uni karantinga olgan."
+
+timeline:
+  - id: shf-1
+    order: 1
+    time: "08:58"
+    title: "Haqiqiy hamkordan odatiy xat keldi"
+    detail: "hamkor-logistika.example (192.0.2.40) SPF/DKIM tasdig‘i bilan oylik jadval yubordi."
+  - id: shf-2
+    order: 2
+    time: "09:14"
+    title: "Soxta hisob-faktura xati tushdi"
+    detail: "203.0.113.84 manzilidan hamk0r-logistika.example orqali shoshilinch fishing xati keldi."
+  - id: shf-3
+    order: 3
+    time: "09:15"
+    title: "Buxgalter havolani ochdi va darhol yopdi"
+    detail: "Soxta kirish oynasini ko‘rib shubhalandi va parol kiritmasdan (post_sent=false) oynani yopdi."
+  - id: shf-4
+    order: 4
+    time: "09:16"
+    title: "Xodim IT xavfsizlikka xabar berdi"
+    detail: "Hamkor bilan telefonda tekshirib, faktura soxta ekanini tasdiqladi va jamoani ogohlantirdi."
+  - id: shf-5
+    order: 5
+    time: "09:35"
+    title: "Direktorga ikkinchi urinish karantinga olindi"
+    detail: "Xuddi shu 203.0.113.84 dan direktorga yuborilgan xat pochta shlyuzida to‘xtatildi."
+
+report:
+  summary: "Hujumchi kompaniyaning haqiqiy logistika hamkoriga o‘xshash hamk0r-logistika.example domenini ro‘yxatdan o‘tkazib, 203.0.113.84 serveridan buxgalterga shoshilinch fishing xati yuborgan. Xatda SPF va DMARC tekshiruvi muvaffaqiyatsiz bo‘lgan, havola esa hujjat-tasdiq.example saytiga olib borgan. Buxgalterning hushyorligi tufayli parol kiritilmagan va ikkinchi hujum karantinga olingan."
+  defenses:
+    - "Pochta shlyuzida DMARC=fail xatlarni avtomatik karantinga yuborish qoidasini yoqing."
+    - "Shoshilinch to‘lov so‘rovlarini har doim boshqa aloqa kanali (masalan, rasmiy telefon) orqali tasdiqlang."
+    - "Havolani bosishdan oldin asosiy domen (oxirgi ikki bo‘lak) va harflar imlosiga diqqat qiling."
+    - "Xodimlar shubhali xat haqida tez xabar berishi uchun aniq ichki aloqa kanalini saqlang."
+  lessonIds:
+    - fishingni-tanish
+    - havolani-oqish

@@ -1,0 +1,473 @@
+slug: onlayn-dokon
+title: "«Chorsu Bozor» onlayn do‘konida kunlik navbatchilik"
+organisation: "Chorsu Bozor onlayn do‘koni (chorsubozor.example)"
+roleTitle: "1-darajali SOC tahlilchi"
+difficulty: medium
+estimatedMinutes: 14
+summary: "Buyurtmalar sayti, API serveri va ombor tarmog‘idagi 10 ta signal orasidan veb hujumlar, sessiya o‘g‘irligi va jim ma'lumot chiqib ketishini aniqlang."
+briefing: "Siz «Chorsu Bozor» onlayn do‘konining xavfsizlik markazida navbatchisiz. Saytda minglab buyurtmalar aylanmoqda. Shuning uchun ham ichki jamoaning rejali ishlari ko‘p, ham tashqi hujumchilar doimiy ravishda zaiflik qidiradi. Har bir logni kontekst bilan solishtirib qaror qiling."
+skills:
+  - "Veb va SQLi loglarini o‘qish"
+  - "Ichki skanerni hujumdan ajratish"
+  - "Sekin ma'lumot chiqib ketishini topish"
+  - "Sessiya xavfsizligi"
+shiftStart: "14:00"
+network:
+  nodes:
+    - id: edge-fw
+      label: "Edge-FW"
+      ip: "192.168.10.1"
+      kind: firewall
+      x: 62
+      y: 100
+    - id: web-shop
+      label: "Web-Shop"
+      ip: "192.168.10.20"
+      kind: server
+      x: 185
+      y: 44
+    - id: api-srv
+      label: "API-SRV"
+      ip: "192.168.10.25"
+      kind: server
+      x: 185
+      y: 156
+    - id: db-orders
+      label: "DB-Orders"
+      ip: "192.168.20.10"
+      kind: database
+      x: 325
+      y: 44
+    - id: mail-gw
+      label: "Mail-GW"
+      ip: "192.168.20.15"
+      kind: mail
+      x: 325
+      y: 156
+    - id: dev-ws
+      label: "Dev-Station"
+      ip: "192.168.30.14"
+      kind: workstation
+      x: 428
+      y: 44
+    - id: ombor-pc
+      label: "Ombor-PC"
+      ip: "192.168.30.42"
+      kind: terminal
+      x: 428
+      y: 156
+  links:
+    - from: edge-fw
+      to: web-shop
+    - from: edge-fw
+      to: api-srv
+    - from: web-shop
+      to: db-orders
+    - from: api-srv
+      to: db-orders
+    - from: api-srv
+      to: mail-gw
+    - from: dev-ws
+      to: web-shop
+    - from: ombor-pc
+      to: api-srv
+
+alerts:
+  - id: dok-01
+    title: "Web-Shop serverida ko‘plab zaiflik tekshiruvi so‘rovlari"
+    severity: yuqori
+    time: "14:03"
+    source: "WAF-Sensor"
+    asset: "Web-Shop (192.168.10.20)"
+    assetNodeId: web-shop
+    description: "192.168.30.14 manzilidan 3 daqiqa ichida 180 ta katalog va sarlavha tekshiruv so‘rovi keldi."
+    logs:
+      - "2026-11-30 14:00:12 Web-Shop waf: SRC=192.168.30.14 GET /.env status=404 ua=InternalAuditScanner/2.4"
+      - "2026-11-30 14:00:13 Web-Shop waf: SRC=192.168.30.14 GET /admin.bak status=404 ua=InternalAuditScanner/2.4"
+      - "2026-11-30 14:00:14 Web-Shop waf: SRC=192.168.30.14 GET /robots.txt status=200 ua=InternalAuditScanner/2.4"
+      - "2026-11-30 14:01:55 Web-Shop waf: HEADER X-Audit-Ticket=CHG-2026-118"
+      - "2026-11-30 14:02:40 Web-Shop waf: summary src=192.168.30.14 requests=180 blocked=0"
+    contextTabs:
+      - id: ticket
+        title: "Ichki reja"
+        items:
+          - label: "Chipta raqami"
+            value: "CHG-2026-118 — 14:00–14:30 ichki xavfsizlik skaneri"
+            tone: ok
+          - label: "Mas'ul jamoa"
+            value: "Chorsu Bozor QA va xavfsizlik jamoasi"
+            tone: ok
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Manba"
+            value: "192.168.30.14 (Dev-Station — tasdiqlangan skaner xosti)"
+            tone: ok
+          - label: "User-Agent"
+            value: "InternalAuditScanner/2.4"
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [1, 4]
+    explanation: "Tashqaridan qaraganda bu hujumga o‘xshab ko‘rinadi, lekin so‘rovlar ruxsat etilgan ichki Dev-Station xostidan, CHG-2026-118 chiptasi va tasdiqlangan vaqt oralig‘ida yuborilgan. Bu o‘z jamoamizning rejali tekshiruvi."
+    timelineNote: "14:00 dagi WAF ogohlantirishi ichki CHG-2026-118 xavfsizlik tekshiruvi ekani tasdiqlandi."
+    lessonId: soc-nima
+
+  - id: dok-02
+    title: "Qidiruv API nuqtasida SQL belgili so‘rov va katta javob"
+    severity: kritik
+    time: "14:08"
+    source: "WAF-Sensor"
+    asset: "API-SRV (192.168.10.25)"
+    assetNodeId: api-srv
+    description: "Tashqi IP /api/search parametriga UNION SELECT qo‘shib yubordi va server 200 OK bilan katta javob qaytardi."
+    logs:
+      - "2026-11-30 14:06:11 API-SRV nginx: 203.0.113.52 GET /api/search?q=telefon' 500 412"
+      - "2026-11-30 14:06:24 API-SRV nginx: 203.0.113.52 GET /api/search?q=telefon'+ORDER+BY+4-- 200 1820"
+      - "2026-11-30 14:06:39 API-SRV nginx: 203.0.113.52 GET /api/search?q=x'+UNION+SELECT+id,email,role,hash+FROM+users-- 200 94812"
+      - "2026-11-30 14:06:40 API-SRV app: WARN sql_query_rows=1420 endpoint=/api/search"
+      - "2026-11-30 14:06:45 API-SRV nginx: 203.0.113.52 GET /api/search?q=x'+UNION+SELECT+id,phone,address,total+FROM+orders-- 200 188410"
+    contextTabs:
+      - id: ip
+        title: "IP haqida"
+        items:
+          - label: "Manba IP"
+            value: "203.0.113.52 (tashqi noma'lum manzil)"
+            tone: bad
+          - label: "Odatiy javob hajmi"
+            value: "/api/search uchun ~2 KB, bu yerda 188 KB qaytdi"
+            tone: bad
+      - id: app
+        title: "Ilova holati"
+        items:
+          - label: "Ta'sirlangan jadval"
+            value: "users va orders jadvallari o‘qilgan"
+            tone: bad
+          - label: "Chipta"
+            value: "Hech qanday test chiptasi yo‘q"
+    verdict: hujum
+    attackType: web_attack
+    bestAction: block_ip
+    acceptedActions: [block_ip, escalate_l2]
+    clueLines: [1, 3, 5]
+    explanation: "Tashqi foydalanuvchi avval bitta tirnoq (') bilan SQL xatosini (500) keltirib chiqargan, keyin UNION SELECT orqali users va orders jadvallaridan ma'lumot tortib olgan. Bu aniq SQL inyeksiyasi: IP manzilni zudlik bilan bloklash va 2-darajali jamoaga uzatish kerak."
+    timelineNote: "203.0.113.52 manzili /api/search zaifligi orqali foydalanuvchi va buyurtma jadvallarini oldi."
+    lessonId: log-oqish
+
+  - id: dok-03
+    title: "Pochta shlyuzida chiquvchi xatlar soni keskin oshdi"
+    severity: orta
+    time: "14:13"
+    source: "Mail-Monitor"
+    asset: "Mail-GW (192.168.20.15)"
+    assetNodeId: mail-gw
+    description: "5 daqiqada Mail-GW orqali 2400 ta xat chiqib ketgani qayd etildi."
+    logs:
+      - "2026-11-30 14:10:00 Mail-GW mailer: CAMPAIGN_START id=qishki-chegirma-2026 approved_by=marketing_lead"
+      - "2026-11-30 14:10:05 Mail-GW postfix: from=yangiliklar@chorsubozor.example dkim=pass spf=pass"
+      - "2026-11-30 14:11:30 Mail-GW postfix: sent=1200 bounce_rate=0.4%"
+      - "2026-11-30 14:12:55 Mail-GW postfix: sent=2400 status=campaign_complete"
+    contextTabs:
+      - id: mail
+        title: "Xat tafsilotlari"
+        items:
+          - label: "Yuboruvchi"
+            value: "yangiliklar@chorsubozor.example (rasmiy axborotnoma)"
+            tone: ok
+          - label: "Tasdiq"
+            value: "Marketing rejasi: 14:10 qishki chegirma xabarnomasi"
+            tone: ok
+      - id: stats
+        title: "Ko‘rsatkichlar"
+        items:
+          - label: "DKIM / SPF"
+            value: "Ikkalasi ham pass"
+            tone: ok
+          - label: "Qaytish (bounce)"
+            value: "0.4% (odatiy obunachilar bazasi)"
+            tone: ok
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [1, 2]
+    explanation: "Pochta hajmining oshishi spam hujumini eslatishi mumkin, lekin loglarda tasdiqlangan «qishki-chegirma-2026» marketing xabarnomasi ko‘rinmoqda. Rasmiy manzildan, to‘g‘ri DKIM/SPF imzosi bilan yuborilgan."
+    timelineNote: "14:10 dagi 2400 ta xat tasdiqlangan marketing xabarnomasi ekani tekshirildi."
+    lessonId: fishingni-tanish
+
+  - id: dok-04
+    title: "Bitta admin sessiyasi bir vaqtda ikki xil davlatdan ishlatildi"
+    severity: yuqori
+    time: "14:19"
+    source: "Session-Guard"
+    asset: "Web-Shop (192.168.10.20)"
+    assetNodeId: web-shop
+    description: "s.murodov admin sessiya tokeni 12 soniya ichida Toshkent va tashqi boshqa IP dan so‘rov yubordi."
+    logs:
+      - "2026-11-30 14:17:01 Web-Shop auth: SESSION_USE sid=tok_88a41 user=s.murodov src=192.168.30.14 ua=Firefox/132"
+      - "2026-11-30 14:17:13 Web-Shop auth: SESSION_USE sid=tok_88a41 user=s.murodov src=198.51.100.77 ua=curl/8.7"
+      - "2026-11-30 14:17:15 Web-Shop admin: POST /admin/export-coupons sid=tok_88a41 src=198.51.100.77 status=200"
+      - "2026-11-30 14:17:20 Web-Shop auth: SESSION_USE sid=tok_88a41 user=s.murodov src=192.168.30.14 ua=Firefox/132"
+      - "2026-11-30 14:17:28 Web-Shop admin: POST /admin/users/create sid=tok_88a41 src=198.51.100.77 status=201"
+    contextTabs:
+      - id: user
+        title: "Foydalanuvchi"
+        items:
+          - label: "Hisob"
+            value: "s.murodov (do‘kon boshqaruvchisi)"
+          - label: "Brauzer farqi"
+            value: "Ichki tarmoqda Firefox, tashqarida curl/8.7"
+            tone: bad
+      - id: ip
+        title: "IP haqida"
+        items:
+          - label: "Ichki IP"
+            value: "192.168.30.14 (ofis kompyuteri)"
+            tone: ok
+          - label: "Tashqi IP"
+            value: "198.51.100.77 (noma'lum tashqi server)"
+            tone: bad
+    verdict: hujum
+    attackType: session_hijack
+    bestAction: kill_session
+    acceptedActions: [kill_session, reset_password, block_ip]
+    clueLines: [2, 3, 5]
+    explanation: "Ayni bir tok_88a41 sessiya cookie qiymati bir soniya ichida ham ofisdagi Firefox dan, ham tashqi 198.51.100.77 manzilidan curl orqali ishlatilib, yangi foydalanuvchi yaratilgan. Bu sessiyani egallash (session hijacking): darhol sessiyani tugatish va yaratilgan hisobni tekshirish zarur."
+    timelineNote: "s.murodovning o‘g‘irlangan sessiya tokeni orqali tashqi IP admin panelda hisob ochdi."
+    lessonId: internet-qanday-ishlaydi
+
+  - id: dok-05
+    title: "Yuklamalar papkasiga rasm niqobidagi PHP skript tushdi"
+    severity: kritik
+    time: "14:25"
+    source: "File-Integrity"
+    asset: "Web-Shop (192.168.10.20)"
+    assetNodeId: web-shop
+    description: "/var/www/uploads/ ichida logo.png.php fayli yaratildi va unga GET so‘rovlari kelmoqda."
+    logs:
+      - "2026-11-30 14:23:10 Web-Shop nginx: 198.51.100.77 POST /admin/upload file=logo.png.php status=200"
+      - "2026-11-30 14:23:12 Web-Shop fim: CREATED /var/www/uploads/logo.png.php bytes=418 content_head='<?php system($_GET'"
+      - "2026-11-30 14:23:31 Web-Shop nginx: 198.51.100.77 GET /uploads/logo.png.php?c=id 200 64"
+      - "2026-11-30 14:23:44 Web-Shop nginx: 198.51.100.77 GET /uploads/logo.png.php?c=cat+/etc/passwd 200 1842"
+      - "2026-11-30 14:23:45 Web-Shop edr: PROC_START parent=php-fpm child=/bin/sh cmd='cat /etc/passwd'"
+    contextTabs:
+      - id: proc
+        title: "Jarayonlar"
+        items:
+          - label: "Ota jarayon"
+            value: "php-fpm -> /bin/sh"
+            tone: bad
+          - label: "Fayl mazmuni"
+            value: "Rasm emas, PHP buyruq bajaruvchi skript"
+            tone: bad
+      - id: prev
+        title: "Oldingi ogohlantirishlar"
+        items:
+          - label: "14:19 signali"
+            value: "Xuddi shu 198.51.100.77 IP admin sessiyasini egallagan edi"
+            tone: bad
+    verdict: hujum
+    attackType: web_attack
+    bestAction: isolate_host
+    acceptedActions: [isolate_host, block_ip, escalate_l2]
+    clueLines: [2, 3, 5]
+    explanation: "Hujumchi rasm yuklash oynasi orqali logo.png.php web-shell yuklab, serverda to‘g‘ridan-to‘g‘ri Linux buyruqlarini bajarmoqda (id, cat /etc/passwd). Serverni ajratish va hodisani zudlik bilan 2-darajaga uzatish kerak."
+    timelineNote: "Web-Shop yuklamalar papkasiga logo.png.php web-shell yuklanib buyruqlar bajarildi."
+    lessonId: fayl-turi
+
+  - id: dok-06
+    title: "Dasturchi staging API da ko‘plab 404 xatolar oldi"
+    severity: past
+    time: "14:30"
+    source: "API-Monitor"
+    asset: "Dev-Station (192.168.30.14)"
+    assetNodeId: dev-ws
+    description: "Dev-Station kompyuteridan /api/v2/test-cart manziliga 65 ta 404 xatoli so‘rov yuborildi."
+    logs:
+      - "2026-11-30 14:28:02 API-SRV nginx: 192.168.30.14 GET /api/v2/test-cart 404 92 ua=PostmanRuntime/7.40"
+      - "2026-11-30 14:28:09 API-SRV nginx: 192.168.30.14 POST /api/v2/test-cart 404 92 ua=PostmanRuntime/7.40"
+      - "2026-11-30 14:28:44 API-SRV git-deploy: branch=feature/cart-v2 deployed_to=staging author=dev_jasur"
+      - "2026-11-30 14:29:10 API-SRV nginx: 192.168.30.14 GET /api/v2/cart 200 310 ua=PostmanRuntime/7.40"
+    contextTabs:
+      - id: user
+        title: "Foydalanuvchi"
+        items:
+          - label: "Dasturchi"
+            value: "dev_jasur (backend dasturchi)"
+            tone: ok
+          - label: "Xato sababi"
+            value: "Yangi /api/v2/cart yo‘lini test qilayotganda manzilni adashtirgan"
+            tone: ok
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Manba"
+            value: "192.168.30.14 (ichki dasturchi kompyuteri)"
+            tone: ok
+          - label: "Hujum belgilari"
+            value: "SQLi yoki maxfiy fayl qidirish belgilari yo‘q"
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [3, 4]
+    explanation: "404 xatolar ko‘payishi skanerlashga o‘xshashi mumkin, lekin bu yerda ichki dasturchi yangi savatcha API yo‘lini Postman orqali sinayotgani va tezda to‘g‘ri /api/v2/cart manziliga o‘tgani aniq ko‘rinib turibdi."
+    timelineNote: "dev_jasur yangi /api/v2/cart funksiyasini test qilayotganda 404 xatolar chiqdi."
+    lessonId: internet-qanday-ishlaydi
+
+  - id: dok-07
+    title: "Ma'lumotlar bazasidan tashqariga sokin va muntazam yuklash"
+    severity: past
+    time: "14:36"
+    source: "NetFlow-Watch"
+    asset: "DB-Orders (192.168.20.10)"
+    assetNodeId: db-orders
+    description: "DB-Orders serveri har 10 daqiqada tashqi 192.0.2.144 manziliga ~12 MB shifrlangan trafik yubormoqda."
+    logs:
+      - "2026-11-30 14:05:00 Edge-FW flow: src=192.168.20.10 dst=192.0.2.144:443 bytes_out=12480112 bytes_in=1420"
+      - "2026-11-30 14:15:00 Edge-FW flow: src=192.168.20.10 dst=192.0.2.144:443 bytes_out=12510440 bytes_in=1390"
+      - "2026-11-30 14:25:00 Edge-FW flow: src=192.168.20.10 dst=192.0.2.144:443 bytes_out=12495800 bytes_in=1410"
+      - "2026-11-30 14:35:00 Edge-FW flow: src=192.168.20.10 dst=192.0.2.144:443 bytes_out=12502310 bytes_in=1405"
+      - "2026-11-30 14:35:01 DB-Orders proc: pid=7721 cmd='python3 /tmp/.sync.py --chunk 12M'"
+    contextTabs:
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Tarmoq qoidasi"
+            value: "DB-Orders internetga to‘g‘ridan-to‘g‘ri chiqmasligi kerak"
+            tone: bad
+          - label: "Yashirin skript"
+            value: "/tmp/.sync.py (nuqta bilan yashirilgan fayl)"
+            tone: bad
+      - id: ip
+        title: "IP haqida"
+        items:
+          - label: "Manzil"
+            value: "192.0.2.144 (noma'lum tashqi server)"
+            tone: bad
+          - label: "Jami chiqish"
+            value: "50 MB (har 10 daqiqada bir xil bo‘lak)"
+            tone: warn
+    verdict: hujum
+    attackType: data_exfil
+    bestAction: isolate_host
+    acceptedActions: [isolate_host, block_ip, escalate_l2]
+    clueLines: [1, 4, 5]
+    explanation: "Trafik hajmi kichik va 443-port orqali ketgani uchun ogohlantirish «past» deb tushgan. Lekin ma'lumotlar bazasi serveridan /tmp/.sync.py skripti orqali har 10 daqiqada tashqi serverga 12 MB dan ma'lumot uzatilishi — sekin va sezdirmas ma'lumot o‘g‘irlash (exfiltration) hujumi."
+    timelineNote: "DB-Orders ichidagi yashirin /tmp/.sync.py skripti tashqi IP ga 12 MB bo‘laklarda ma'lumot yubordi."
+    lessonId: log-oqish
+
+  - id: dok-08
+    title: "Ombor plansheti DHCP manzilini tez-tez yangiladi"
+    severity: past
+    time: "14:41"
+    source: "DHCP-Server"
+    asset: "Ombor-PC (192.168.30.42)"
+    assetNodeId: ombor-pc
+    description: "Ombor-PC shtrix-kod terminali 20 daqiqada 4 marta Wi-Fi ga qayta ulandi."
+    logs:
+      - "2026-11-30 14:22:10 DHCP-SRV: DHCPREQUEST 192.168.30.42 mac=02:11:22:33:44:55 host=Ombor-PC"
+      - "2026-11-30 14:22:10 DHCP-SRV: DHCPACK 192.168.30.42 lease=3600s"
+      - "2026-11-30 14:31:04 WiFi-AP2: roam client=Ombor-PC rssi=-78dBm -> AP3 rssi=-54dBm"
+      - "2026-11-30 14:39:42 DHCP-SRV: DHCPACK 192.168.30.42 host=Ombor-PC"
+    contextTabs:
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Qurilma"
+            value: "Ombor-PC (ko‘chma shtrix-kod plansheti)"
+            tone: ok
+          - label: "MAC manzil"
+            value: "Ro‘yxatdagi rasmiy qurilma (02:11:22:33:44:55)"
+            tone: ok
+      - id: net
+        title: "Tarmoq holati"
+        items:
+          - label: "Sabab"
+            value: "Xodim ombor bo‘ylab yurganda AP2 dan AP3 ga o‘tgan"
+            tone: ok
+          - label: "Shubhali trafik"
+            value: "Aniqlanmadi"
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [3, 4]
+    explanation: "Omborda harakatlanuvchi planshet bir Wi-Fi nuqtasidan ikkinchisiga (roaming) o‘tganda DHCP manzilini tasdiqlashi mutlaqo tabiiy. MAC manzil rasmiy va begona trafik yo‘q."
+    timelineNote: "Ombor planshetining Wi-Fi nuqtalari orasida qayta ulanishi normal holat deb yopildi."
+    lessonId: internet-qanday-ishlaydi
+
+  - id: dok-09
+    title: "Buxgalterga «soliq qarzi» haqida aldov xati keldi"
+    severity: orta
+    time: "14:46"
+    source: "Mail-Filter"
+    asset: "Mail-GW (192.168.20.15)"
+    assetNodeId: mail-gw
+    description: "buxgalter@chorsubozor.example manziliga shoshilinch to‘lov havolasi bor tashqi xat tushdi."
+    logs:
+      - "2026-11-30 14:44:10 Mail-GW smtp: FROM=<hisob@chorsuboz0r-tolov.example> TO=<buxgalter@chorsubozor.example>"
+      - "2026-11-30 14:44:11 Mail-GW auth: SPF=fail DKIM=none DMARC=fail"
+      - "2026-11-30 14:44:11 Mail-GW subject: 'SHOSHILINCH: 1 soat ichida hisobni tasdiqlang'"
+      - "2026-11-30 14:44:11 Mail-GW link: http://chorsubozor.example.kirish-tekshir.example/login"
+      - "2026-11-30 14:44:12 Mail-GW action: delivered_to_inbox status=unopened"
+    contextTabs:
+      - id: mail
+        title: "Xat tahlili"
+        items:
+          - label: "Domen"
+            value: "chorsuboz0r-tolov.example (o o‘rniga 0 raqami)"
+            tone: bad
+          - label: "Havola domeni"
+            value: "Asosiy domen kirish-tekshir.example (begona)"
+            tone: bad
+          - label: "SPF / DMARC"
+            value: "Ikkalasi ham fail"
+            tone: bad
+      - id: user
+        title: "Qabul qiluvchi"
+        items:
+          - label: "Xat holati"
+            value: "Hali ochilmagan"
+            tone: warn
+          - label: "Xavf"
+            value: "Ochilmasidan oldin pochta qutisidan o‘chirish mumkin"
+    verdict: hujum
+    attackType: phishing
+    bestAction: delete_mail
+    acceptedActions: [delete_mail, block_ip, escalate_l2]
+    clueLines: [1, 2, 4]
+    explanation: "Xatda soxta o‘xshash domen (chorsuboz0r-tolov.example), muvaffaqiyatsiz SPF/DMARC tekshiruvi, shoshirish va aldov subdomenli havola bor. Xat hali ochilmagani uchun uni pochta qutisidan darhol o‘chirib tashlash eng to‘g‘ri chora."
+    timelineNote: "Buxgalterga kelgan soxta «shoshilinch to‘lov» fishing xati ochilmasidan aniqlandi."
+    lessonId: havolani-oqish
+
+  - id: dok-10
+    title: "Buyurtmalar bazasining rejali kechki zaxira nusxasi"
+    severity: orta
+    time: "14:52"
+    source: "DB-Audit"
+    asset: "DB-Orders (192.168.20.10)"
+    assetNodeId: db-orders
+    description: "DB-Orders serverida barcha jadvallarni o‘qish (SELECT *) operatsiyasi bajarildi."
+    logs:
+      - "2026-11-30 14:50:00 DB-Orders pg_audit: user=backup_bot app=pg_basebackup src=127.0.0.1"
+      - "2026-11-30 14:50:02 DB-Orders pg_audit: target=/mnt/readonly-backup/orders-1450.dump"
+      - "2026-11-30 14:51:10 DB-Orders pg_audit: checksum=sha256:99ab31f0... verified=true"
+      - "2026-11-30 14:51:12 DB-Orders pg_audit: status=done duration=72s"
+    contextTabs:
+      - id: schedule
+        title: "Jadval va ruxsat"
+        items:
+          - label: "Soatlik zaxira"
+            value: "Har soatning 50-daqiqasida mahalliy zaxira olinadi"
+            tone: ok
+          - label: "Foydalanuvchi"
+            value: "backup_bot (faqat o‘qish huquqli xizmat hisobi)"
+            tone: ok
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Manba"
+            value: "127.0.0.1 (mahalliy server ichida)"
+            tone: ok
+          - label: "Tashqi trafik"
+            value: "Yo‘q"
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [1, 2]
+    explanation: "Barcha jadvallarni o‘qish ba'zan ma'lumot o‘g‘irlash belgisi bo‘ladi, lekin bu yerda buyruq mahalliy 127.0.0.1 dan rasmiy backup_bot tomonidan har soatlik zaxira jadvali bo‘yicha bajarilgan va faqat /mnt/readonly-backup/ ga yozilgan."
+    timelineNote: "14:50 dagi ommaviy o‘qish rejali soatlik zaxira nusxa ekani tasdiqlandi."
+    lessonId: yangilanish-va-zaxira

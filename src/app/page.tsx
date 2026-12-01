@@ -24,6 +24,8 @@ import {
   type DashboardLessonRowItem,
   type GuestPathCardItem,
 } from "@/components/ui";
+import { DashboardTergovCard } from "@/components/ui/DashboardLayout";
+import { GuestTergovCard } from "@/components/ui/HomeSections";
 import { DailyChallenge } from "@/components/ctf/DailyChallenge";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getDailySlug } from "@/lib/ctf/daily";
@@ -57,6 +59,7 @@ import {
 import { getPathBannerArt } from "@/lib/lessons/path-art";
 import { estimateLessonMinutes, loadPathsConfig } from "@/lib/lessons/paths";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
+import { getTergovCounts } from "@/lib/tergov/loader";
 import { getToday } from "@/lib/time/today";
 import { siteConfig } from "@/config/site";
 import { getMessages } from "@/locales";
@@ -89,6 +92,7 @@ function GuestHome() {
   const glossary = getAllGlossaryEntries();
   const hierarchy = getLessonHierarchy();
   const pathsConfig = loadPathsConfig();
+  const tergovCounts = getTergovCounts();
 
   const stats = [
     { value: lessons.length, label: t.statLessons },
@@ -158,6 +162,15 @@ function GuestHome() {
         </div>
       </HomeSection>
 
+      <GuestTergovCard
+        eyebrow={t.tergovCardEyebrow}
+        title={t.tergovCardTitle}
+        text={t.tergovCardText}
+        shiftsLabel={`${tergovCounts.shifts} ${t.tergovCardShiftsUnit}`}
+        casesLabel={`${tergovCounts.cases} ${t.tergovCardCasesUnit}`}
+        actionLabel={t.tergovCardAction}
+      />
+
       <HomeSection title={t.whyTitle}>
         <FaqAccordion items={t.why} />
       </HomeSection>
@@ -197,6 +210,7 @@ async function HomeContent() {
   const lessons = getAllLessons();
   const paths = getLessonHierarchy();
   const pathsConfig = loadPathsConfig();
+  const tergovCounts = getTergovCounts();
   const challenges = getChallengeSummaries(ctfState.solves, null);
   const dailySlug = getDailySlug(
     challenges.map((item) => item.slug),
@@ -322,6 +336,15 @@ async function HomeContent() {
               doneLabel={lt.done}
             />
           ) : null}
+
+          <DashboardTergovCard
+            eyebrow={t.tergovCardEyebrow}
+            title={t.tergovCardTitle}
+            text={t.tergovCardText}
+            shiftsLabel={`${tergovCounts.shifts} ${t.tergovCardShiftsUnit}`}
+            casesLabel={`${tergovCounts.cases} ${t.tergovCardCasesUnit}`}
+            actionLabel={t.tergovCardAction}
+          />
 
           <DashboardChallengeRow
             title={t.forYouChallengesTitle}

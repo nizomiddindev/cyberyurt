@@ -1,0 +1,217 @@
+slug: jim-oqim
+title: "Jim oqim"
+organisation: "Toshkent Geodeziya laboratoriyasi (geolab.example)"
+difficulty: hard
+estimatedMinutes: 20
+summary: "Firewall tashqi fayl yuklashni bloklasa ham, laboratoriyaning maxfiy koordinatalar bazasi tashqariga chiqib ketgan. DNS so‘rovlari orqali xost, foydalanuvchi, vaqt va hajmni toping."
+briefing: "Laboratoriyada tashqi HTTPS yuklashlar qat'iy cheklangan, ammo hamkorlar maxfiy chizmalar bazasining bir qismi tashqarida paydo bo‘lganini ma'lum qilishdi. Sizga ichki DNS serveri jurnali, DHCP manzillar jadvali, xost kirish logi va jarayonlar ma'lumoti berildi. Yashirin DNS tunnelini topib, barcha ko‘rsatkichlarni hisoblang."
+skills:
+  - "DNS tunneli belgilarini aniqlash"
+  - "DHCP va login loglarini IP bilan bog‘lash"
+  - "Hex kodlangan ma'lumot hajmini hisoblash"
+files:
+  - id: dns-sorovlar
+    name: "dns-sorovlar.log"
+    kind: network
+    summary: "Ichki DNS serverining (10.70.0.53) ertalabki so‘rovlar jurnali."
+    lines:
+      - "08:02:11 client=10.70.2.11 type=A q=mail.geolab.example rcode=NOERROR"
+      - "08:05:44 client=10.70.2.15 type=A q=portal.geolab.example rcode=NOERROR"
+      - "08:09:18 client=10.70.2.21 type=A q=updates.os-mirror.example rcode=NOERROR"
+      - "08:11:02 client=10.70.2.37 type=A q=mail.geolab.example rcode=NOERROR"
+      - "08:14:00 client=10.70.2.37 type=TXT q=67656f5f6b617274615f3031.sync-dns.example rcode=NOERROR"
+      - "08:14:30 client=10.70.2.37 type=TXT q=6b6f6f72645f34312e323939.sync-dns.example rcode=NOERROR"
+      - "08:15:00 client=10.70.2.37 type=TXT q=6c6f796968615f323032365f.sync-dns.example rcode=NOERROR"
+      - "08:15:12 client=10.70.2.18 type=A q=wiki.geolab.example rcode=NOERROR"
+      - "08:15:30 client=10.70.2.37 type=TXT q=61727869765f7169736d5f34.sync-dns.example rcode=NOERROR"
+      - "08:16:00 client=10.70.2.37 type=TXT q=6d61786669795f6a61647661.sync-dns.example rcode=NOERROR"
+      - "08:16:30 client=10.70.2.37 type=TXT q=6c5f736f6e6767695f626f6c.sync-dns.example rcode=NOERROR"
+      - "08:17:04 client=10.70.2.11 type=A q=ntp.geolab.example rcode=NOERROR"
+      - "08:18:22 client=10.70.2.24 type=A q=cad-repo.geolab.example rcode=NOERROR"
+      - "08:20:40 client=10.70.2.15 type=A q=portal.geolab.example rcode=NOERROR"
+      - "08:22:15 client=10.70.2.21 type=A q=mail.geolab.example rcode=NOERROR"
+      - "08:24:01 client=10.70.2.18 type=A q=docs.geolab.example rcode=NOERROR"
+      - "08:25:10 dns-stats: domain=sync-dns.example total_txt_queries=6 chunk_bytes_each=12 total_exfil_bytes=72"
+      - "08:26:33 client=10.70.2.24 type=A q=mail.geolab.example rcode=NOERROR"
+      - "08:28:50 client=10.70.2.11 type=A q=portal.geolab.example rcode=NOERROR"
+      - "08:30:05 client=10.70.2.15 type=A q=ntp.geolab.example rcode=NOERROR"
+
+  - id: dhcp-jadval
+    name: "dhcp-jadval.txt"
+    kind: config
+    summary: "Ichki tarmoqda 2026-11-30 kuni berilgan IP va kompyuter nomlari."
+    lines:
+      - "# DHCP manzil taqsimoti (2026-11-30 07:30–12:00)"
+      - "ip=10.70.2.11 | host=GEO-WS-01 | mac=02:70:00:00:01:11 | xona=101"
+      - "ip=10.70.2.15 | host=GEO-WS-02 | mac=02:70:00:00:01:15 | xona=102"
+      - "ip=10.70.2.18 | host=GEO-WS-03 | mac=02:70:00:00:01:18 | xona=104"
+      - "ip=10.70.2.21 | host=GEO-WS-04 | mac=02:70:00:00:01:21 | xona=105"
+      - "ip=10.70.2.24 | host=GEO-WS-05 | mac=02:70:00:00:01:24 | xona=108"
+      - "ip=10.70.2.37 | host=GEO-CAD-07 | mac=02:70:00:00:01:37 | xona=203"
+      - "ip=10.70.2.40 | host=GEO-PRN-01 | mac=02:70:00:00:01:40 | xona=201"
+      - "# DNS server: 10.70.0.53 | Tashqi HTTP/HTTPS upload firewall tomonidan bloklangan."
+
+  - id: xost-login
+    name: "xost-login.log"
+    kind: log
+    summary: "Ish stansiyalariga foydalanuvchi kirishlari jurnali."
+    lines:
+      - "07:55:10 host=GEO-WS-01 user=a.rustamov event=LOGON type=interactive"
+      - "07:58:22 host=GEO-WS-02 user=m.qobilova event=LOGON type=interactive"
+      - "08:01:04 host=GEO-WS-03 user=s.nazarov event=LOGON type=interactive"
+      - "08:04:19 host=GEO-WS-04 user=d.karimov event=LOGON type=interactive"
+      - "08:07:31 host=GEO-CAD-07 user=f.yoldoshev event=LOGON type=interactive"
+      - "08:09:50 host=GEO-WS-05 user=l.azizova event=LOGON type=interactive"
+      - "08:12:40 host=GEO-CAD-07 user=f.yoldoshev event=USB_MOUNT label=CAD_PLUGINS"
+      - "08:13:18 host=GEO-CAD-07 user=f.yoldoshev event=FILE_RUN path=E:\\cad-helper.py"
+      - "08:17:45 host=GEO-CAD-07 user=f.yoldoshev event=USB_UNMOUNT label=CAD_PLUGINS"
+      - "08:25:00 host=GEO-WS-01 user=a.rustamov event=SCREEN_LOCK"
+      - "08:29:14 host=GEO-WS-02 user=m.qobilova event=LOGON type=unlock"
+
+  - id: jarayon-tarmoq
+    name: "jarayon-tarmoq.txt"
+    kind: process
+    summary: "GEO-CAD-07 kompyuteridan olingan jarayon va skript tahlili."
+    lines:
+      - "# GEO-CAD-07 (10.70.2.37) tezkor tekshiruv natijasi"
+      - "08:08:10 proc=autocad-viewer.exe user=f.yoldoshev status=normal"
+      - "08:13:18 proc=python3.exe user=f.yoldoshev cmd='python3 E:\\cad-helper.py --src D:\\Loyiha\\geo_karta.txt --dst sync-dns.example'"
+      - "08:13:20 note: skript faylni 12 baytlik bo‘laklarga bo‘lib, har birini 24 belgili hex satrga aylantirgan"
+      - "08:13:21 note: har 30 soniyada 1 ta TXT so‘rov yuborib, jami 6 ta bo‘lakni (72 bayt) tashqariga chiqargan"
+      - "08:16:32 proc=python3.exe user=f.yoldoshev exit_code=0"
+      - "# Birinchi subdomen namunasi: 67656f5f6b617274615f3031 (hex -> 'geo_karta_01')"
+
+questions:
+  - id: q1
+    prompt: "Yashirin DNS so‘rovlari qaysi ichki IP manzildan yuborilgan?"
+    kind: text
+    placeholder: "Masalan: 10.70.2.11"
+    answers: ["10.70.2.37"]
+    evidenceBacked: true
+    sourceFileId: dns-sorovlar
+    nudge: "dns-sorovlar.log da type=TXT va uzun hex subdomenli qatorlardagi client= qiymatiga qarang."
+    hints:
+      - "08:14:00 dan 08:16:30 gacha faqat bitta IP uzun TXT so‘rovlar yuborgan."
+      - "10.70.2.37 manzili."
+    explain: "To‘g‘ri! Barcha 6 ta shubhali TXT so‘rov 10.70.2.37 manzilidan chiqqan."
+
+  - id: q2
+    prompt: "Bu IP manzil DHCP jadvaliga ko‘ra qaysi kompyuterga (xost nomiga) tegishli?"
+    kind: text
+    placeholder: "Masalan: GEO-WS-01"
+    answers: ["GEO-CAD-07"]
+    evidenceBacked: true
+    sourceFileId: dhcp-jadval
+    nudge: "dhcp-jadval.txt faylida ip=10.70.2.37 qatoridagi host= nomini toping."
+    hints:
+      - "203-xonadagi kompyuter qatoriga qarang."
+      - "GEO-CAD-07 deb yozing."
+    explain: "To‘g‘ri! 10.70.2.37 manzili 203-xonadagi GEO-CAD-07 kompyuteriga biriktirilgan."
+
+  - id: q3
+    prompt: "O‘sha paytda GEO-CAD-07 kompyuterida qaysi foydalanuvchi tizimga kirgan edi?"
+    kind: text
+    placeholder: "Masalan: a.rustamov"
+    answers: ["f.yoldoshev"]
+    evidenceBacked: true
+    sourceFileId: xost-login
+    nudge: "xost-login.log da host=GEO-CAD-07 qatorlaridagi user= qiymatini ko‘ring."
+    hints:
+      - "08:07:31 da GEO-CAD-07 ga kirgan foydalanuvchi nomini yozing."
+      - "f.yoldoshev deb yozing."
+    explain: "To‘g‘ri! f.yoldoshev 08:07 da kirgan va 08:12 da CAD_PLUGINS USB diskini ulagan."
+
+  - id: q4
+    prompt: "Ma'lumotlarni qabul qilib olgan tashqi domen qaysi?"
+    kind: text
+    placeholder: "Masalan: domen.example"
+    answers: ["sync-dns.example"]
+    evidenceBacked: true
+    sourceFileId: dns-sorovlar
+    nudge: "dns-sorovlar.log da TXT so‘rovlar qaysi asosiy domenga ketayotganiga qarang."
+    hints:
+      - "Uzun hex qismidan keyingi ikki so‘zli domenni yozing."
+      - "sync-dns.example."
+    explain: "To‘g‘ri! Barcha hex bo‘laklar sync-dns.example domenining subdomenlari sifatida yuborilgan."
+
+  - id: q5
+    prompt: "DNS tunneli orqali birinchi ma'lumot bo‘lagi aniq qaysi vaqtda (soat:daqiqa) yuborilgan?"
+    kind: text
+    placeholder: "Masalan: 08:10"
+    answers: ["08:14", "08:14:00"]
+    evidenceBacked: true
+    sourceFileId: dns-sorovlar
+    nudge: "dns-sorovlar.log da sync-dns.example ga birinchi type=TXT so‘rov vaqtiga qarang."
+    hints:
+      - "08:14:00 qatorida birinchi hex subdomen yuborilgan."
+      - "08:14 deb yozing."
+    explain: "To‘g‘ri! 08:14:00 da boshlanib, har 30 soniyada 08:16:30 gacha davom etgan."
+
+  - id: q6
+    prompt: "DNS tunneli orqali tashqariga jami necha bayt ma'lumot chiqarilgan?"
+    kind: text
+    placeholder: "Raqam yozing (bayt)"
+    answers: ["72", "72 bayt", "72 bytes"]
+    evidenceBacked: true
+    sourceFileId: dns-sorovlar
+    nudge: "6 ta bo‘lak × har biri 12 bayt (dns-sorovlar.log 08:25:10 qatorida total_exfil_bytes= ham ko‘rsatilgan)."
+    hints:
+      - "Har 2 ta hex belgi = 1 bayt. 24 belgili subdomen = 12 bayt, jami 6 ta so‘rov."
+      - "6 × 12 = 72 bayt."
+    explain: "To‘g‘ri! Jami 6 ta so‘rov × 12 bayt = 72 bayt ma'lumot hex ko‘rinishida olib chiqilgan."
+
+  - id: q7
+    prompt: "Nega firewall tashqi HTTPS yuklashni bloklasa ham, bu ma'lumot tashqariga chiqib keta olgan?"
+    kind: choice
+    options:
+      - "DNS so‘rovlari odatda ruxsat etilgani uchun ma'lumot subdomen ichiga hex qilib yashirilgan"
+      - "Firewall butunlay o‘chirib qo‘yilgan edi"
+      - "Foydalanuvchi Wi-Fi orqali telefon internetiga ulangan"
+      - "Fayl printer orqali qog‘ozga chiqarilgan"
+    answers: ["DNS so‘rovlari odatda ruxsat etilgani uchun ma'lumot subdomen ichiga hex qilib yashirilgan"]
+    evidenceBacked: false
+    sourceFileId: jarayon-tarmoq
+    nudge: "DNS protokoli internetga chiqish uchun ochiq qoldirilgani hujumchilarga yashirin kanal beradi."
+    hints:
+      - "HTTP/HTTPS bloklangan, lekin ichki DNS server tashqi domenlarga so‘rov uzatavergan."
+      - "Subdomen ichiga hex kod joylab yuborish DNS tunneli deyiladi."
+    explain: "To‘g‘ri! DNS trafik nazorat qilinmasa, u firewallni aylanib o‘tuvchi jim ma'lumot chiqarish kanaliga aylanadi."
+
+timeline:
+  - id: jo-1
+    order: 1
+    time: "08:07"
+    title: "f.yoldoshev GEO-CAD-07 kompyuteriga kirdi"
+    detail: "10.70.2.37 manzilidagi ish stansiyasida interaktiv sessiya boshlandi."
+  - id: jo-2
+    order: 2
+    time: "08:12"
+    title: "CAD_PLUGINS USB xotirasi ulandi"
+    detail: "Kompyuterga tashqi USB disk ulanib, undagi cad-helper.py skripti ishga tushirildi."
+  - id: jo-3
+    order: 3
+    time: "08:13"
+    title: "geo_karta.txt fayli 12 baytlik hex bo‘laklarga bo‘lindi"
+    detail: "python3 skripti maxfiy faylni o‘qib 6 ta hex subdomenga tayyorladi."
+  - id: jo-4
+    order: 4
+    time: "08:14"
+    title: "sync-dns.example ga DNS tunneli boshlandi"
+    detail: "Har 30 soniyada 1 tadan, jami 6 ta TXT so‘rov orqali 72 bayt tashqariga chiqdi."
+  - id: jo-5
+    order: 5
+    time: "08:17"
+    title: "Skript tugadi va USB uzib olindi"
+    detail: "08:16:32 da python3 yopildi va 08:17:45 da CAD_PLUGINS USB xotirasi chiqarib olindi."
+
+report:
+  summary: "Tashqi HTTPS yuklashlar bloklangan muhitda ham, GEO-CAD-07 (10.70.2.37) kompyuterida f.yoldoshev tomonidan ulangan USB diskdagi cad-helper.py skripti D:\\Loyiha\\geo_karta.txt faylini 12 baytlik hex bo‘laklarga bo‘lib, 08:14–08:16:30 oralig‘ida sync-dns.example domeniga 6 ta DNS TXT so‘rovi orqali (jami 72 bayt) tashqariga chiqargan."
+  defenses:
+    - "DNS serverida uzun tasodifiy subdomenlar va noodatiy TXT so‘rovlar oqimini aniqlovchi qoidalar yoqing."
+    - "Ish stansiyalarida noma'lum USB qurilmalar va ulardan skript ishga tushirishni cheklang."
+    - "Ichki DNS faqat ruxsat etilgan domenlarni hal qilsin, yangi noma'lum domenlarni esa kuzatuvga olsin."
+    - "Maxfiy loyiha papkalarida fayl o‘qish va tashqi ko‘chirish bo‘yicha DLP nazoratini o‘rnating."
+  lessonIds:
+    - kodlash-va-shifrlash
+    - internet-qanday-ishlaydi
+    - log-oqish

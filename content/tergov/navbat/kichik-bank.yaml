@@ -1,0 +1,544 @@
+slug: kichik-bank
+title: "«Oltin Kassa» bankida tungi SOC navbatchiligi"
+organisation: "Oltin Kassa kichik banki (oltinkassa.example)"
+roleTitle: "1-darajali SOC tahlilchi"
+difficulty: hard
+estimatedMinutes: 18
+summary: "Bankning asosiy tizimi, DNS serveri, pochta va kassa terminallaridagi 12 ta murakkab ogohlantirishni tahlil qiling: DNS tunneli, tarmoqda siljish va niqoblangan hujumlar."
+briefing: "Siz «Oltin Kassa» bankining tungi 22:00 smenasidasiz. Bank tizimida tungi hisob-kitob jarayonlari va texnik xizmatlar odatiy hol, ammo aynan shu shovqin ichida hujumchilar DNS tunneli, yashirin pochta qoidasi va lateral siljishni yashirishga urinadi. Diqqat bilan tekshiring."
+skills:
+  - "DNS tunnelini aniqlash"
+  - "Lateral siljish va o‘rnashib qolish"
+  - "Sokin hujumlarni topish"
+  - "Bank chiptalarini solishtirish"
+shiftStart: "22:00"
+network:
+  nodes:
+    - id: perim-fw
+      label: "Perimetr-FW"
+      ip: "10.50.0.1"
+      kind: firewall
+      x: 56
+      y: 100
+    - id: dns-res
+      label: "DNS-SRV"
+      ip: "10.50.1.53"
+      kind: dns
+      x: 162
+      y: 36
+    - id: mail-relay
+      label: "Mail-Relay"
+      ip: "10.50.1.25"
+      kind: mail
+      x: 162
+      y: 164
+    - id: core-bank
+      label: "Core-Bank"
+      ip: "10.50.2.10"
+      kind: database
+      x: 295
+      y: 36
+    - id: file-srv
+      label: "File-SRV"
+      ip: "10.50.2.30"
+      kind: server
+      x: 295
+      y: 164
+    - id: admin-ws
+      label: "Admin-WS"
+      ip: "10.50.3.10"
+      kind: workstation
+      x: 422
+      y: 52
+    - id: kassa-02
+      label: "Kassa-02"
+      ip: "10.50.4.22"
+      kind: terminal
+      x: 422
+      y: 148
+  links:
+    - from: perim-fw
+      to: dns-res
+    - from: perim-fw
+      to: mail-relay
+    - from: dns-res
+      to: core-bank
+    - from: mail-relay
+      to: file-srv
+    - from: core-bank
+      to: file-srv
+    - from: admin-ws
+      to: core-bank
+    - from: admin-ws
+      to: file-srv
+    - from: kassa-02
+      to: file-srv
+    - from: kassa-02
+      to: dns-res
+
+alerts:
+  - id: bnk-01
+    title: "Core-Bank tungi kliring fayllarini ommaviy uzatdi"
+    severity: yuqori
+    time: "22:04"
+    source: "SIEM-Core"
+    asset: "Core-Bank (10.50.2.10)"
+    assetNodeId: core-bank
+    description: "Core-Bank serveridan tungi paketli o‘tkazmalar jadvali 10.50.2.90 kliring shlyuziga yuborildi."
+    logs:
+      - "2026-11-30 22:01:00 Core-Bank batch[204]: JOB=night_clearing_v3 user=svc_clearing"
+      - "2026-11-30 22:01:12 Core-Bank sftp: dst=10.50.2.90 file=clearing_20261130.enc bytes=48210400"
+      - "2026-11-30 22:01:28 Core-Bank batch[204]: hmac_sha256=ok ack_from=10.50.2.90"
+      - "2026-11-30 22:01:29 Core-Bank batch[204]: JOB=night_clearing_v3 status=completed"
+    contextTabs:
+      - id: schedule
+        title: "Bank jadvali"
+        items:
+          - label: "Tungi kliring"
+            value: "Har ish kuni 22:01 da avtomatik ishlaydi"
+            tone: ok
+          - label: "Manzil"
+            value: "10.50.2.90 — ichki tasdiqlangan kliring shlyuzi"
+            tone: ok
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Xizmat hisobi"
+            value: "svc_clearing (faqat ichki kalit bilan)"
+            tone: ok
+          - label: "Tashqi chiqish"
+            value: "Yo‘q"
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [1, 3]
+    explanation: "Bank bazasidan tunda katta fayl chiqishi xavfli eshitiladi, lekin bu har kuni 22:01 da ishlaydigan rasmiy night_clearing_v3 jarayoni. Fayl faqat ichki kliring shlyuziga yuborilgan va HMAC imzosi tasdiqlangan."
+    timelineNote: "22:01 dagi tungi kliring fayli odatiy ichki bank jarayoni ekani tasdiqlandi."
+    lessonId: soc-nima
+
+  - id: bnk-02
+    title: "DNS serverida uzun tasodifiy subdomenli so‘rovlar oqimi"
+    severity: past
+    time: "22:09"
+    source: "DNS-Monitor"
+    asset: "DNS-SRV (10.50.1.53)"
+    assetNodeId: dns-res
+    description: "Kassa-02 xostidan cdn-sync.example domeniga 60 ta uzun hex-kodlangan TXT so‘rov yuborildi."
+    logs:
+      - "2026-11-30 22:06:10 DNS-SRV query: client=10.50.4.22 type=TXT q=6b617373615f30325f64617461.cdn-sync.example"
+      - "2026-11-30 22:06:14 DNS-SRV query: client=10.50.4.22 type=TXT q=343931303238343130393232.cdn-sync.example"
+      - "2026-11-30 22:06:18 DNS-SRV query: client=10.50.4.22 type=TXT q=6d696a6f7a5f726f79786174.cdn-sync.example"
+      - "2026-11-30 22:07:02 DNS-SRV summary: client=10.50.4.22 domain=cdn-sync.example queries=60 unique_subdomains=60"
+      - "2026-11-30 22:07:03 DNS-SRV threat: domain=cdn-sync.example age_days=2 category=unknown"
+    contextTabs:
+      - id: dns
+        title: "DNS tahlili"
+        items:
+          - label: "Subdomen shakli"
+            value: "Har biri har xil uzun 16-lik (hex) satr"
+            tone: bad
+          - label: "Domen yoshi"
+            value: "Atigi 2 kun oldin ro‘yxatdan o‘tgan"
+            tone: bad
+          - label: "Kassa-02 vazifasi"
+            value: "Tashqi noma'lum domenga TXT so‘rov yubormasligi kerak"
+            tone: bad
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Manba"
+            value: "Kassa-02 (10.50.4.22)"
+          - label: "So‘rov soni"
+            value: "60 ta noyob subdomen 1 daqiqada"
+            tone: warn
+    verdict: hujum
+    attackType: dns_tunnel
+    bestAction: isolate_host
+    acceptedActions: [isolate_host, block_ip, escalate_l2]
+    clueLines: [1, 4, 5]
+    explanation: "DNS so‘rovlari odatda ruxsat etilgani uchun hujumchilar ma'lumotni hex ko‘rinishida subdomenga joylab tashqariga olib chiqishadi (DNS tunneli). 60 ta noyob hex subdomen va 2 kunlik noma'lum domen — aniq DNS tunneli; Kassa-02 ni tarmoqdan ajratish kerak."
+    timelineNote: "Kassa-02 xostidan cdn-sync.example orqali DNS tunneli yordamida ma'lumot uzatilayotgani aniqlandi."
+    lessonId: kodlash-va-shifrlash
+
+  - id: bnk-03
+    title: "Kassa-02 terminaliga noma'lum USB xotira ulandi"
+    severity: yuqori
+    time: "22:14"
+    source: "Endpoint-USB"
+    asset: "Kassa-02 (10.50.4.22)"
+    assetNodeId: kassa-02
+    description: "Kassa-02 kompyuteriga ro‘yxatda yo‘q USB qurilma ulanib, undan skript nusxalandi."
+    logs:
+      - "2026-11-30 22:04:01 Kassa-02 usb: INSERT vendor=GenericFlash serial=99F102A8 policy=UNREGISTERED"
+      - "2026-11-30 22:04:19 Kassa-02 file: COPY src=E:\\diag_tool.bat dst=C:\\Users\\Public\\diag_tool.bat"
+      - "2026-11-30 22:04:25 Kassa-02 edr: PROC_START cmd='cmd.exe /c C:\\Users\\Public\\diag_tool.bat'"
+      - "2026-11-30 22:05:10 Kassa-02 usb: REMOVE serial=99F102A8"
+    contextTabs:
+      - id: prev
+        title: "Oldingi ogohlantirishlar"
+        items:
+          - label: "22:09 signali"
+            value: "Aynan 2 daqiqadan keyin Kassa-02 da DNS tunneli boshlangan"
+            tone: bad
+          - label: "USB siyosati"
+            value: "Kassa terminallarida USB xotira qat'iyan taqiqlangan"
+            tone: bad
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Xost"
+            value: "Kassa-02 (10.50.4.22)"
+          - label: "Fayl"
+            value: "C:\\Users\\Public\\diag_tool.bat ishga tushirilgan"
+            tone: bad
+    verdict: hujum
+    attackType: removable_media
+    bestAction: isolate_host
+    acceptedActions: [isolate_host, escalate_l2]
+    clueLines: [1, 2, 3]
+    explanation: "Ro‘yxatdan o‘tmagan USB xotira kassa terminaliga ulanib, diag_tool.bat skriptini ishga tushirgan — va oradan 2 daqiqa o‘tib ayni kompyuterdan DNS tunneli boshlangan. Qurilmani ajratish va 2-darajali tergovga topshirish shart."
+    timelineNote: "Kassa-02 ga begona USB ulanib diag_tool.bat skripti ishga tushirilgani aniqlandi."
+    lessonId: fayl-nima
+
+  - id: bnk-04
+    title: "Ichki xavfsizlik jamoasining sinov ogohlantirishi"
+    severity: kritik
+    time: "22:19"
+    source: "EDR-Agent"
+    asset: "Admin-WS (10.50.3.10)"
+    assetNodeId: admin-ws
+    description: "Admin-WS kompyuterida EICAR antivirus sinov fayli yaratilgani aniqlandi."
+    logs:
+      - "2026-11-30 22:17:02 Admin-WS edr: FILE_CREATE user=soc_purple path=C:\\Temp\\eicar_test_chg442.com"
+      - "2026-11-30 22:17:02 Admin-WS av: DETECT signature=EICAR-Test-File action=quarantined"
+      - "2026-11-30 22:17:05 Admin-WS audit: note='Purple team alert test CHG-2026-442'"
+      - "2026-11-30 22:17:06 Admin-WS edr: network_activity=none child_procs=0"
+    contextTabs:
+      - id: ticket
+        title: "Chipta tekshiruvi"
+        items:
+          - label: "Chipta"
+            value: "CHG-2026-442 — 22:15–22:25 EDR sinovi (tasdiqlangan)"
+            tone: ok
+          - label: "Fayl turi"
+            value: "EICAR-Test-File (zararsiz standart sinov matni)"
+            tone: ok
+      - id: user
+        title: "Foydalanuvchi"
+        items:
+          - label: "Hisob"
+            value: "soc_purple (ichki xavfsizlik sinov hisobi)"
+            tone: ok
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [2, 3]
+    explanation: "EICAR fayli haqiqiy virus emas — u antivirus va EDR datchiklari to‘g‘ri ishlayotganini tekshirish uchun xalqaro standart sinov faylidir. Bundan tashqari, tasdiqlangan CHG-2026-442 chiptasi bor."
+    timelineNote: "Admin-WS dagi EICAR signali tasdiqlangan CHG-2026-442 EDR sinovi ekani tasdiqlandi."
+    lessonId: soc-nima
+
+  - id: bnk-05
+    title: "Pochta shlyuzida SWIFT xabarlarini nusxalovchi qoida"
+    severity: past
+    time: "22:25"
+    source: "Mail-Audit"
+    asset: "Mail-Relay (10.50.1.25)"
+    assetNodeId: mail-relay
+    description: "xalqaro@oltinkassa.example qutisida «SWIFT» so‘zli xatlarni tashqariga yuboruvchi qoida qo‘shildi."
+    logs:
+      - "2026-11-30 22:22:10 Mail-Relay webmail: LOGIN user=xalqaro@oltinkassa.example src=203.0.113.66"
+      - "2026-11-30 22:23:02 Mail-Relay rule: CREATE user=xalqaro@oltinkassa.example match_subject='SWIFT'"
+      - "2026-11-30 22:23:02 Mail-Relay rule: ACTION=bcc target=copy99@tashqi-xizmat.example"
+      - "2026-11-30 22:23:45 Mail-Relay smtp: BCC_SENT msg_id=9918 to=copy99@tashqi-xizmat.example"
+    contextTabs:
+      - id: mail
+        title: "Qoida tafsiloti"
+        items:
+          - label: "Shart"
+            value: "Mavzuda «SWIFT» bor xatlarni yashirin nusxalash (BCC)"
+            tone: bad
+          - label: "Tashqi manzil"
+            value: "copy99@tashqi-xizmat.example (ruxsatsiz)"
+            tone: bad
+      - id: ip
+        title: "IP haqida"
+        items:
+          - label: "Kirish manzili"
+            value: "203.0.113.66 (bank tarmog‘idan tashqarida)"
+            tone: bad
+          - label: "Ish vaqti"
+            value: "Xodim tungi 22:22 da ishlamaydi"
+            tone: warn
+    verdict: hujum
+    attackType: mail_forward
+    bestAction: remove_rule
+    acceptedActions: [remove_rule, reset_password, kill_session, escalate_l2]
+    clueLines: [2, 3]
+    explanation: "Tashqi IP dan tunda kirib, aynan bank o‘tkazmalari (SWIFT) haqidagi xatlarni yashirincha tashqi pochtaga nusxalash qoidasi qo‘yilgan. Qoidani darhol o‘chirish, parolni almashtirish va sessiyani tugatish kerak."
+    timelineNote: "xalqaro@oltinkassa.example qutisida SWIFT xatlarini tashqariga nusxalovchi yashirin qoida aniqlandi."
+    lessonId: fishingni-tanish
+
+  - id: bnk-06
+    title: "Bank tarmog‘ida sekin tarqatilgan parol tekshiruvi va bitta kirish"
+    severity: past
+    time: "22:31"
+    source: "VPN-Gateway"
+    asset: "Perimetr-FW (10.50.0.1)"
+    assetNodeId: perim-fw
+    description: "198.51.100.120 manzili 30 daqiqa ichida 180 ta har xil hisobga 1 martadan parol sinab, 1 tasiga kirdi."
+    logs:
+      - "2026-11-30 22:05:11 Perimetr-FW vpn: FAIL user=a.karimov src=198.51.100.120 reason=bad_pass"
+      - "2026-11-30 22:09:44 Perimetr-FW vpn: FAIL user=m.sodiqova src=198.51.100.120 reason=bad_pass"
+      - "2026-11-30 22:28:19 Perimetr-FW vpn: summary src=198.51.100.120 unique_users=180 fails=179"
+      - "2026-11-30 22:29:04 Perimetr-FW vpn: SUCCESS user=r.alimov src=198.51.100.120 mfa=bypassed_legacy_group"
+      - "2026-11-30 22:29:40 Perimetr-FW vpn: ASSIGNED_IP 10.50.9.14 user=r.alimov"
+    contextTabs:
+      - id: user
+        title: "Foydalanuvchi"
+        items:
+          - label: "Kirilgan hisob"
+            value: "r.alimov (eski 2FA siz guruhda qolib ketgan)"
+            tone: bad
+          - label: "Usul"
+            value: "Password spraying — ko‘p hisobga bittadan parol sinash"
+            tone: bad
+      - id: ip
+        title: "IP haqida"
+        items:
+          - label: "Manzil"
+            value: "198.51.100.120"
+            tone: bad
+          - label: "Urinishlar"
+            value: "180 ta turli xodim hisobiga qarshi"
+            tone: bad
+    verdict: hujum
+    attackType: brute_force
+    bestAction: kill_session
+    acceptedActions: [kill_session, reset_password, block_ip]
+    clueLines: [3, 4]
+    explanation: "Bitta hisobga ko‘p urinish qilmasdan 180 ta hisobga bittadan parol sinash (password spraying) oddiy qoidalarni aylanib o‘tadi va past darajada ko‘rinishi mumkin. r.alimov hisobi zaif parol va 2FA yo‘qligi sababli ochilgan — VPN sessiyasini darhol uzib, parolni almashtirish kerak."
+    timelineNote: "198.51.100.120 password spraying orqali r.alimov VPN hisobiga kirib oldi."
+    lessonId: ikki-bosqichli-himoya
+
+  - id: bnk-07
+    title: "IT ma'muri barcha ish stansiyalaridan inventar yig‘di"
+    severity: orta
+    time: "22:36"
+    source: "EDR-Agent"
+    asset: "Admin-WS (10.50.3.10)"
+    assetNodeId: admin-ws
+    description: "Admin-WS xostida PowerShell skripti ishlab, kompyuterlar dastur ro‘yxatini o‘qidi."
+    logs:
+      - "2026-11-30 22:34:00 Admin-WS ps: SCRIPT C:\\IT-Signed\\inventory-audit.ps1 user=it_admin"
+      - "2026-11-30 22:34:01 Admin-WS ps: SIGNATURE='OltinKassa Internal Root CA' status=VALID"
+      - "2026-11-30 22:34:18 Admin-WS ps: OUTPUT=\\\\File-SRV\\IT-Reports\\inv_20261130.csv"
+      - "2026-11-30 22:34:25 Admin-WS ps: encoded_command=false exit_code=0"
+    contextTabs:
+      - id: proc
+        title: "Skript tekshiruvi"
+        items:
+          - label: "Raqamli imzo"
+            value: "Bankning ichki Root CA sertifikati bilan imzolangan (VALID)"
+            tone: ok
+          - label: "Yashirin kodlash"
+            value: "Yo‘q (encoded_command=false)"
+            tone: ok
+      - id: ticket
+        title: "Jadval"
+        items:
+          - label: "Reja"
+            value: "Oylik dasturiy inventarizatsiya (har oy oxirgi kuni 22:34)"
+            tone: ok
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [1, 2]
+    explanation: "PowerShell skriptlari ko‘pincha shubhali sanaladi, ammo bu skript bankning o‘z CA sertifikati bilan imzolangan, ochiq matnda yozilgan va har oy oxirida o‘tkaziladigan rasmiy inventarizatsiya hisobotini ichki papkaga yozgan."
+    timelineNote: "Admin-WS dagi imzolangan PowerShell inventar skripti xavfsiz deb tasdiqlandi."
+    lessonId: xesh-nima
+
+  - id: bnk-08
+    title: "Xizmat hisobi bilan File-SRV va Core-Bank ga tungi SMB kirish"
+    severity: kritik
+    time: "22:42"
+    source: "SMB-Audit"
+    asset: "File-SRV (10.50.2.30)"
+    assetNodeId: file-srv
+    description: "VPN dan kirgan 10.50.9.14 manzili r.alimov hisobi bilan ADMIN$ ulushiga ulanib buyruq yubordi."
+    logs:
+      - "2026-11-30 22:39:11 File-SRV smb: CONNECT src=10.50.9.14 user=r.alimov share=\\\\File-SRV\\ADMIN$"
+      - "2026-11-30 22:39:22 File-SRV smb: FILE_WRITE path=C:\\Windows\\Temp\\svc_helper.exe"
+      - "2026-11-30 22:39:30 File-SRV scm: SERVICE_INSTALL name=WinNetSync bin=C:\\Windows\\Temp\\svc_helper.exe"
+      - "2026-11-30 22:39:45 Core-Bank smb: AUTH_FAIL src=10.50.2.30 user=r.alimov share=\\\\Core-Bank\\C$"
+    contextTabs:
+      - id: prev
+        title: "Oldingi ogohlantirishlar"
+        items:
+          - label: "22:31 VPN signali"
+            value: "10.50.9.14 — boya buzilgan r.alimov VPN sessiyasi"
+            tone: bad
+          - label: "Xodim huquqi"
+            value: "r.alimov kredit mutaxassisi, serverlarda xizmat o‘rnatish huquqi yo‘q"
+            tone: bad
+      - id: host
+        title: "Nishon serverlar"
+        items:
+          - label: "File-SRV"
+            value: "ADMIN$ orqali yangi xizmat o‘rnatildi"
+            tone: bad
+          - label: "Core-Bank"
+            value: "Keyingi qadamda Core-Bank ga o‘tishga urindi"
+            tone: bad
+    verdict: hujum
+    attackType: lateral_movement
+    bestAction: isolate_host
+    acceptedActions: [isolate_host, kill_session, escalate_l2]
+    clueLines: [1, 3, 4]
+    explanation: "Buzilgan VPN sessiyasi orqali hujumchi ichki tarmoqda siljib (lateral movement), File-SRV serverining ADMIN$ ulushiga fayl tashlab xizmat o‘rnatgan va Core-Bank ga o‘tishga uringan. File-SRV ni ajratish va 2-darajali hodisa ochish shart."
+    timelineNote: "Hujumchi 10.50.9.14 orqali File-SRV ga SMB bilan o‘tib xizmat o‘rnatdi va Core-Bank ni sinadi."
+    lessonId: soc-nima
+
+  - id: bnk-09
+    title: "Filial bankomatlari marshrutizator ta'miridan so‘ng qayta ulandi"
+    severity: orta
+    time: "22:47"
+    source: "Net-Monitor"
+    asset: "Perimetr-FW (10.50.0.1)"
+    assetNodeId: perim-fw
+    description: "6 ta bankomat bir soniya ichida Perimetr-FW ga yangi TLS ulanish o‘rnatdi."
+    logs:
+      - "2026-11-30 22:44:00 ISP-NOC: link_flap branch_router=Chilonzor-01 duration=18s"
+      - "2026-11-30 22:44:21 Perimetr-FW tls: RECONNECT count=6 clients=ATM-01..ATM-06 cert=VALID"
+      - "2026-11-30 22:44:24 Core-Bank atm: HEARTBEAT_OK count=6 errors=0"
+      - "2026-11-30 22:44:30 Net-Monitor: all_tunnels_stable=true"
+    contextTabs:
+      - id: net
+        title: "Tarmoq ma'lumoti"
+        items:
+          - label: "Sabab"
+            value: "Chilonzor filiali aloqa liniyasi 18 soniyaga uzilib qaytdi"
+            tone: ok
+          - label: "Sertifikatlar"
+            value: "Barcha 6 ta bankomatning mijoz sertifikati haqiqiy"
+            tone: ok
+      - id: host
+        title: "Holat"
+        items:
+          - label: "Xatolar"
+            value: "0 ta, oddiy heartbeat tiklandi"
+            tone: ok
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [1, 2]
+    explanation: "Bir necha qurilma bir vaqtda qayta ulanishi g‘alati ko‘rinishi mumkin, lekin sababi aniq: filial liniyasi 18 soniyaga uzilgan va hamma 6 bankomat haqiqiy TLS sertifikati bilan normal holatga qaytgan."
+    timelineNote: "Filial liniyasi qisqa uzilishidan so‘ng 6 ta bankomat normal qayta ulandi."
+    lessonId: internet-qanday-ishlaydi
+
+  - id: bnk-10
+    title: "File-SRV da kodlangan Base64 buyruqli rejalashtirilgan vazifa"
+    severity: yuqori
+    time: "22:52"
+    source: "EDR-Agent"
+    asset: "File-SRV (10.50.2.30)"
+    assetNodeId: file-srv
+    description: "File-SRV da har 15 daqiqada Base64 kodlangan buyruqni ishga tushiruvchi vazifa yaratildi."
+    logs:
+      - "2026-11-30 22:49:10 File-SRV schtasks: CREATE task='\\Microsoft\\Windows\\UpdateCheck' trigger=EVERY_15M"
+      - "2026-11-30 22:49:10 File-SRV schtasks: ACTION='powershell.exe -nop -w hidden -enc c2VydmVyX3N5bmM='"
+      - "2026-11-30 22:49:10 File-SRV audit: CREATOR_PROC=C:\\Windows\\Temp\\svc_helper.exe"
+      - "2026-11-30 22:49:15 File-SRV edr: ALERT suspicious_encoded_persistence"
+    contextTabs:
+      - id: proc
+        title: "Jarayonlar"
+        items:
+          - label: "Yaratuvchi fayl"
+            value: "C:\\Windows\\Temp\\svc_helper.exe (boya SMB orqali tashlangan)"
+            tone: bad
+          - label: "Bayroqlar"
+            value: "-w hidden -enc (yashirin oyna va Base64 kod)"
+            tone: bad
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Vazifa nomi"
+            value: "UpdateCheck (Windows yangilanishiga o‘xshatilgan)"
+            tone: warn
+    verdict: hujum
+    attackType: persistence
+    bestAction: isolate_host
+    acceptedActions: [isolate_host, escalate_l2]
+    clueLines: [2, 3]
+    explanation: "Zararli svc_helper.exe dasturi server qayta yoqilganda ham o‘chib ketmasligi uchun har 15 daqiqada yashirin (-w hidden) va Base64 kodlangan (-enc) PowerShell buyrug‘ini ishlatadigan vazifa yaratgan. Bu tizimda o‘rnashib qolish (persistence) usuli."
+    timelineNote: "File-SRV da zararli svc_helper.exe Base64 kodli rejalashtirilgan vazifa yaratdi."
+    lessonId: kodlash-va-shifrlash
+
+  - id: bnk-11
+    title: "Choraklik audit hisoboti eksporti"
+    severity: past
+    time: "22:56"
+    source: "DB-Audit"
+    asset: "Core-Bank (10.50.2.10)"
+    assetNodeId: core-bank
+    description: "ichki_auditor hisobi 4500 qatorli choraklik komissiya jadvalini CSV ga yukladi."
+    logs:
+      - "2026-11-30 22:54:01 Core-Bank audit: LOGIN user=ichki_auditor src=10.50.3.10 mfa=hardware_key"
+      - "2026-11-30 22:54:22 Core-Bank audit: EXPORT table=quarterly_fees rows=4500 pii=none"
+      - "2026-11-30 22:54:22 Core-Bank audit: TICKET=AUD-2026-Q4 approved=chief_auditor"
+      - "2026-11-30 22:54:40 Core-Bank audit: LOGOUT user=ichki_auditor"
+    contextTabs:
+      - id: ticket
+        title: "Audit chiptasi"
+        items:
+          - label: "Chipta"
+            value: "AUD-2026-Q4 (bosh auditor tasdiqlagan)"
+            tone: ok
+          - label: "Shaxsiy ma'lumot"
+            value: "Yo‘q (pii=none, faqat umumiy yig‘indilar)"
+            tone: ok
+      - id: user
+        title: "Foydalanuvchi"
+        items:
+          - label: "Kirish usuli"
+            value: "Ichki Admin-WS dan apparat kaliti (hardware_key) bilan"
+            tone: ok
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [1, 3]
+    explanation: "Auditor apparat kaliti bilan ichki ish stansiyasidan kirib, tasdiqlangan AUD-2026-Q4 chiptasi bo‘yicha shaxsiy ma'lumotsiz (pii=none) hisobotni olgan. Qonuniy ish jarayoni."
+    timelineNote: "AUD-2026-Q4 choraklik audit eksporti qonuniy deb tasdiqlandi."
+    lessonId: soc-nima
+
+  - id: bnk-12
+    title: "File-SRV dan tashqi IP ga siqilgan mijoz arxivi uzatilmoqda"
+    severity: kritik
+    time: "22:59"
+    source: "DLP-Edge"
+    asset: "File-SRV (10.50.2.30)"
+    assetNodeId: file-srv
+    description: "File-SRV serveridan 203.0.113.77 tashqi manziliga SFTP orqali 64 MB hajmli mijozlar.7z fayli ketmoqda."
+    logs:
+      - "2026-11-30 22:57:05 File-SRV edr: PROC_START cmd='7z a C:\\Windows\\Temp\\mijozlar.7z D:\\Docs\\Kredit\\'"
+      - "2026-11-30 22:57:40 Perimetr-FW flow: OUTBOUND src=10.50.2.30 dst=203.0.113.77:22 proto=sftp"
+      - "2026-11-30 22:58:15 Perimetr-FW flow: bytes_out=67108864 file_hint=mijozlar.7z"
+      - "2026-11-30 22:58:16 DLP-Edge alert: CRITICAL unauthorized_external_sftp_from_filesrv"
+    contextTabs:
+      - id: ip
+        title: "IP haqida"
+        items:
+          - label: "Tashqi IP"
+            value: "203.0.113.77 (hech qanday hamkor ro‘yxatida yo‘q)"
+            tone: bad
+          - label: "Siyosat"
+            value: "File-SRV tashqariga SFTP ochishi taqiqlangan"
+            tone: bad
+      - id: prev
+        title: "Oldingi ogohlantirishlar"
+        items:
+          - label: "22:42 va 22:52"
+            value: "File-SRV da lateral siljish va o‘rnashib qolish allaqachon qayd etilgan"
+            tone: bad
+    verdict: hujum
+    attackType: data_exfil
+    bestAction: block_ip
+    acceptedActions: [block_ip, isolate_host, escalate_l2]
+    clueLines: [1, 2, 3]
+    explanation: "Hujumchi File-SRV dagi kredit hujjatlarini mijozlar.7z arxiviga yig‘ib, SFTP orqali tashqi 203.0.113.77 serveriga olib chiqmoqda. Tashqi IP ni zudlik bilan bloklab, serverni tarmoqdan ajratish kerak."
+    timelineNote: "File-SRV dan kredit hujjatlari mijozlar.7z arxivi sifatida tashqi 203.0.113.77 ga chiqarila boshlandi."
+    lessonId: log-oqish
