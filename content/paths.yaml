@@ -101,29 +101,29 @@ lessons:
       - parol-xesh
       - butunlik-tekshiruvi
   fayllarni-qidirish:
-    summary: "find va grep yordamida chuqur papkalardan kerakli fayl va matnni toping."
-    minutes: 10
+    summary: "ls -a, find (-name, -iname, -type) va grep -rin bilan chuqur papkalardan yashirin fayl va matnlarni toping."
+    minutes: 25
     challenges:
       - yashirin-fayl
       - qavatli-papka
       - satr-sanash
   quvurlar:
-    summary: "Buyruqlarni | va > bilan zanjirlab, katta natijalardan kerakli satrni ajrating."
-    minutes: 10
+    summary: "Standart oqim, >, >>, |, &&, cut, sort -rn, uniq -c, tee va sed bilan tahlil konveyerlari quring."
+    minutes: 25
     challenges:
       - satr-sanash
       - satr-kaliti
       - konveyer-tekshiruv
   fayl-turi:
-    summary: "Kengaytma aldaganda file va xxd yordamida sehrli baytlarni tekshiring."
-    minutes: 10
+    summary: "file, xxd, hexdump -C va strings bilan sehrli baytlar, buzilgan sarlavha va yashirin matnlarni tekshiring."
+    minutes: 25
     challenges:
       - soxta-pdf
       - buzuq-sarlavha
       - sirli-rasm
   metamalumot:
-    summary: "Rasm va hujjat ichida saqlanadigan yashirin muallif, sana va joylashuv ma'lumotlari."
-    minutes: 10
+    summary: "Surat EXIF/GPS, ofis hujjati muallifi, metama'lumot soxtalashtirish va himoyalanish odatlarini o‘rganing."
+    minutes: 25
     challenges:
       - exif-izquvar
       - foto-manzil
