@@ -1,6 +1,30 @@
 # Handoff
 
-## Latest session (2026-11-29, Claude Code; Antigravity in parallel worktrees)
+## Latest session (2026-12-01, Claude Code; six Antigravity chats in parallel worktrees)
+Owner asked for much more content and a SOC simulator before a university interview (2026-12-02, 06:30).
+
+**New:** `/tergov` (3 SOC shifts with 30 alerts, 6 investigation cases with 41 questions, content in
+`content/tergov/`), 40 challenges (80 in total, SQL `013` and `014`), 21 lessons in 4 new paths (38 in
+total), the 17 old lessons extended to 8 tasks each (first tasks keep their order, so saved progress stays
+valid), 71 terms (142), 20 Qopqon messages (50), banner art per path (`src/lib/lessons/path-art.ts`).
+
+**Fixed in review:** a React hook after an early return in the shift console, three broken YAML values in
+Qopqon, and `/mashq` taking 11.5 s (every challenge re-read all lessons): content is now read once per
+server process (`src/lib/content-cache.ts`), 0.1 s.
+
+**Verified:** lint, types, 293 tests, build; every challenge solved by its solver and by the real shell; all
+80 hashes match the local flags; migrations in a local Postgres (new rows add up to 80); headless Edge
+played all 3 shifts (100% with the answer key) and all 6 cases at 1440 and 390 px without console errors;
+guest and signed-in pages checked. **Not verified:** lesson texts were not read line by line; 013/014 have
+to be run on the live database before the new challenges give points.
+
+**Antigravity hit its 5-hour limit** in four of six chats after writing everything; the remaining checks were
+done by Claude. Old branches/worktrees: `D:/AGY workspace/cyberyurt-*` (can be removed after the push).
+
+**Next:** run 013 and 014 (owner), push (owner's OK), optional English page for interviewers.
+
+
+## Earlier session (2026-11-29, Claude Code; Antigravity in parallel worktrees)
 Owner asked for: a robocontest-like ranking with a friends board, more CTFs, a better home page
 and good ideas from other sites, before an interview.
 

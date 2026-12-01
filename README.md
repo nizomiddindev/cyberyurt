@@ -15,13 +15,14 @@ terminal runs inside the browser, even on a phone.
 
 | | |
 |---|---|
-| **17 lessons** | Each one opens with an animated story (a suspicious file in a class chat, an attack on a monitor), then short tasks with a question. Wrong answers explain *why*. A "Tushunmadim" ("I don't get it") button swaps in a simpler explanation. |
-| **71 glossary terms** | Tap any underlined word in a lesson to see its definition and an everyday analogy. The build fails if a lesson uses a term that is not explained. |
-| **40 CTF challenges** | Cryptography, forensics, web, Linux, OSINT, networking, reverse engineering and phishing. All of them are solvable in the browser terminal. After solving, students see what they learned and how people defend against it. |
+| **38 lessons** | Each one opens with an animated story (a suspicious file in a class chat, an attack on a monitor), then short tasks with a question. Wrong answers explain *why*. A "Tushunmadim" ("I don't get it") button swaps in a simpler explanation. |
+| **142 glossary terms** | Tap any underlined word in a lesson to see its definition and an everyday analogy. The build fails if a lesson uses a term that is not explained. |
+| **80 CTF challenges** | Cryptography, forensics, web, Linux, OSINT, networking, reverse engineering and phishing. All of them are solvable in the browser terminal. After solving, students see what they learned and how people defend against it. |
 | **Browser terminal** | 37 commands (`grep`, `sed`, `cut`, `xxd`, `base64`, `sha256sum`…), pipes, redirection, `&&`/`\|\|`, Tab completion and history. Files stay in the student's own browser (OPFS). |
-| **Qopqon** ("Trap") | A spot-the-scam game with 30 messages: SMS, messenger, e-mail and web pages, with every clue marked and explained afterwards. |
+| **Tergov** ("Investigation") | A SOC simulator: three shifts where 30 alerts arrive and the student separates real attacks from false alarms using raw logs, plus six investigation cases with linked evidence files, 41 questions and a timeline to rebuild. Runs entirely in the browser. |
+| **Qopqon** ("Trap") | A spot-the-scam game with 50 messages: SMS, messenger, e-mail and web pages, with every clue marked and explained afterwards. |
 | **Tools** | 13 encoders, ciphers and analysers (Caesar, Vigenère, XOR, SHA-256, letter frequency, password strength). Nothing typed there leaves the browser. |
-| **Learning paths** | Two paths split into modules with time estimates and a recap quiz that sends students back to the lessons they got wrong. A 5-question finder suggests where to start, and every lesson points to challenges on the same topic. |
+| **Learning paths** | Six paths split into modules with time estimates and a recap quiz that sends students back to the lessons they got wrong. A 5-question finder suggests where to start, and every lesson points to challenges on the same topic. |
 | **Ranking** | Overall, weekly and friends-only, with levels, 13 badges, a challenge of the day, streaks and an activity calendar. |
 
 | Lesson | Challenge |
@@ -73,7 +74,7 @@ docs/           specification, decisions, design rules, hand-off notes
 
 ## Quality checks
 
-- `npm test` runs 225 tests. They include the real shell solving challenges with only the
+- `npm test` runs 293 tests. They include the real shell solving challenges with only the
   commands a student can type, and a check that the SQL matches the challenge files.
 - `npm run build` first validates every lesson and runs every challenge's solver.
 
