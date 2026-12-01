@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "title": "English Overview",
+    "description": "An English overview of CyberYurt: a free cybersecurity education platform in Uzbek for ages 13 to 17, with an in-browser Linux terminal, CTF challenges, and a SOC simulator.",
+    "ogAlt": "CyberYurt English overview: cybersecurity education platform in Uzbek for ages 13 to 17"
+  },
+  "hero": {
+    "eyebrow": "English overview for visitors and reviewers",
+    "title": "CyberYurt: cybersecurity education in Uzbek for ages 13 to 17",
+    "problemSentence": "Good beginner cybersecurity material is mostly in English and expects a Linux computer.",
+    "answerSentence": "CyberYurt explains every concept in plain Uzbek and runs a Linux-style terminal directly in the browser, including on phones.",
+    "etymology": "In Uzbek, \"Yurt\" means both home and homeland.",
+    "primaryCta": "Try a SOC alert",
+    "secondaryCta": "Source on GitHub",
+    "githubHref": "https://github.com/nizomiddindev/cyberyurt",
+    "artLabel": "Illustration of CyberYurt architecture: a yurt dome protected by a shield with browser terminal and SOC alert telemetry."
+  },
+  "stats": {
+    "ariaLabel": "Platform content counts computed at build time",
+    "items": {
+      "lessons": {
+        "label": "Lessons",
+        "detail": "across {paths} learning paths"
+      },
+      "challenges": {
+        "label": "CTF challenges",
+        "detail": "across {categories} categories"
+      },
+      "glossary": {
+        "label": "Glossary terms",
+        "detail": "inline definitions and analogies"
+      },
+      "socAlerts": {
+        "label": "SOC alerts",
+        "detail": "across {shifts} live-queue shifts"
+      },
+      "cases": {
+        "label": "Investigation cases",
+        "detail": "{questions} evidence-backed questions"
+      },
+      "qopqon": {
+        "label": "Scam messages",
+        "detail": "in the Qopqon phishing game"
+      },
+      "shell": {
+        "label": "Shell commands",
+        "detail": "in the TypeScript terminal"
+      },
+      "tools": {
+        "label": "Browser tools",
+        "detail": "local codecs and ciphers"
+      }
+    }
+  },
+  "soc": {
+    "heading": "Try it in English",
+    "intro": "Below are three alerts translated from the first Uzbek SOC shift in Tergov (maktab-tarmogi). Read the raw log lines, optionally click lines to pin evidence, and classify each alert as a real attack or a false alarm.",
+    "shiftTag": "Sample from Shift 1: School Network",
+    "progressLabel": "Reviewed",
+    "queueTitle": "Alert queue",
+    "queueKeyboardHint": "Use Up/Down arrows to switch alerts",
+    "logsTitle": "Raw log lines",
+    "logsPinHint": "Click any line to pin or unpin it as evidence before deciding",
+    "pinnedBadge": "pinned",
+    "evidenceTag": "Proving line",
+    "contextTitle": "Host and account context",
+    "decisionTitle": "Your verdict",
+    "decisionPrompt": "Classify this alert based on the logs and context.",
+    "realAttack": "Real attack",
+    "falseAlarm": "False alarm",
+    "severity": {
+      "past": "Low",
+      "orta": "Medium",
+      "yuqori": "High",
+      "kritik": "Critical"
+    },
+    "verdictLabel": {
+      "hujum": "Real attack",
+      "yolgon": "False alarm"
+    },
+    "feedbackCorrect": "Correct verdict",
+    "feedbackIncorrect": "Incorrect verdict",
+    "expectedPrefix": "Expected:",
+    "pinnedEvidenceSummary": "Pinned proving lines: {matched} of {total}",
+    "takeawayLabel": "Lesson",
+    "nextAlert": "Next alert",
+    "viewSummary": "View summary",
+    "summaryTitle": "Sample complete",
+    "summaryScore": "{correct} of {total} alerts classified correctly",
+    "summaryEvidence": "Proving log lines pinned: {matched} of {total}",
+    "summaryNote": "In the full Uzbek simulator, alerts arrive on a shift clock and real attacks also require choosing the attack type and response action.",
+    "openFullSimulator": "Open full Tergov simulator (Uzbek)",
+    "openThisShift": "Open this shift (maktab-tarmogi)",
+    "tryAgain": "Reset sample"
+  },
+  "inside": {
+    "heading": "What is inside",
+    "intro": "Every part of the platform runs without installing software and can be tried as a guest without creating an account.",
+    "items": {
+      "lessons": {
+        "title": "Structured lessons and glossary",
+        "description": "{lessons} lessons across {paths} learning paths with code-drawn animated scenes, {glossary} inline glossary terms, wrong-answer explanations, and a simpler-text toggle.",
+        "linkLabel": "Browse lessons",
+        "href": "/darslar"
+      },
+      "challenges": {
+        "title": "CTF challenges and browser terminal",
+        "description": "{challenges} practical challenges across {categories} categories, all solvable inside the built-in {commands}-command TypeScript terminal with local OPFS storage and post-solve defense notes.",
+        "linkLabel": "Open challenges",
+        "href": "/mashq"
+      },
+      "tergov": {
+        "title": "Tergov SOC simulator",
+        "description": "{shifts} live-queue analyst shifts ({alerts} alerts) and {cases} multi-file incident cases ({questions} questions and timeline reconstruction), running locally in the browser.",
+        "linkLabel": "Enter Tergov",
+        "href": "/tergov"
+      },
+      "qopqon": {
+        "title": "Qopqon spot-the-scam game",
+        "description": "{qopqon} simulated SMS, messenger, email, and web scenarios where students decide whether a message is safe or dangerous and inspect every marked clue.",
+        "linkLabel": "Play Qopqon",
+        "href": "/qopqon"
+      },
+      "tools": {
+        "title": "Client-side security tools",
+        "description": "{tools} encoders, classical ciphers, SHA-256 hashing, letter frequency, and password strength checks whose input never leaves the browser.",
+        "linkLabel": "Open tools",
+        "href": "/asboblar"
+      },
+      "ranking": {
+        "title": "Ranking and progress",
+        "description": "Overall, weekly, and private friends leaderboards with levels, {badges} badges, a daily challenge, and owner-only activity streaks.",
+        "linkLabel": "View ranking",
+        "href": "/reyting"
+      }
+    }
+  },
+  "tour": {
+    "heading": "A guided tour for non-Uzbek readers",
+    "intro": "The rest of the site is in Uzbek. Follow these four steps to inspect the main features, using the exact Uzbek button and menu labels translated below.",
+    "stepPrefix": "Step",
+    "labelsMeetHeading": "Uzbek labels on this page",
+    "glossaryHeading": "Common Uzbek interface labels",
+    "glossaryIntro": "These labels are read directly from the Uzbek locale file so they match the live site.",
+    "steps": [
+      {
+        "title": "Open an interactive beginner lesson",
+        "description": "Play the opening animated scene, click any underlined term for an inline glossary popover, toggle the simpler explanation, and check a task answer.",
+        "href": "/darslar/fayl-nima",
+        "linkLabel": "Open /darslar/fayl-nima",
+        "labelKeys": ["play", "simplerButton", "checkAnswer", "nextStep"]
+      },
+      {
+        "title": "Solve a CTF challenge in the browser terminal",
+        "description": "Load the challenge file into the split terminal, inspect it with ls, cat, and base64 -d, and submit the decoded flag as a guest.",
+        "href": "/mashq/salom-base64",
+        "linkLabel": "Open /mashq/salom-base64",
+        "labelKeys": ["loadIntoTerminal", "checkAnswer"]
+      },
+      {
+        "title": "Try the full Tergov SOC simulator",
+        "description": "Start a live shift or open a multi-file investigation case, pin lines from raw logs, and submit verdicts with attack types and actions.",
+        "href": "/tergov",
+        "linkLabel": "Open /tergov",
+        "labelKeys": ["openingStart", "hujum", "yolgon"]
+      },
+      {
+        "title": "Test Qopqon and the browser tools",
+        "description": "Play a round of spot-the-scam messages in Qopqon or decode Base64, Caesar, and SHA-256 locally in the tools bench.",
+        "href": "/qopqon",
+        "linkLabel": "Open /qopqon",
+        "labelKeys": ["danger", "safe"]
+      }
+    ],
+    "labelTranslations": {
+      "learn": "Learn",
+      "practice": "Practice",
+      "tergov": "Investigation",
+      "compete": "Ranking",
+      "hujum": "Real attack",
+      "yolgon": "False alarm",
+      "checkAnswer": "Check",
+      "simplerButton": "I don't get it (simpler text)",
+      "nextStep": "Next",
+      "play": "Play",
+      "loadIntoTerminal": "Load into terminal",
+      "openingStart": "Start shift",
+      "danger": "Dangerous",
+      "safe": "Safe"
+    },
+    "glossaryOrder": [
+      "learn",
+      "practice",
+      "tergov",
+      "compete",
+      "hujum",
+      "yolgon",
+      "checkAnswer",
+      "simplerButton",
+      "nextStep"
+    ]
+  },
+  "security": {
+    "heading": "Security decisions",
+    "intro": "Because the platform teaches security to minors, access control and anti-cheat rules are enforced in PostgreSQL and server routes rather than trusted in the browser.",
+    "threatLabel": "Threat",
+    "actionLabel": "What was done",
+    "whyLabel": "Why",
+    "items": [
+      {
+        "title": "Flags stored only as SHA-256 hashes and hashed by the database",
+        "threat": "Plaintext flags in a public repository or client bundle would give away answers, and an RPC accepting a pre-computed hash would let a student submit the public hash from the browser console.",
+        "action": "Only SHA-256 hashes live in challenge YAML files and the ctf_challenges table. The API sends the submitted flag over HTTPS to submit_ctf_flag, where PostgreSQL hashes it with extensions.digest(..., 'sha256').",
+        "why": "Even though migrations and challenge metadata are public on GitHub, reading a hash cannot unlock a solve."
+      },
+      {
+        "title": "Server-side XP with rate limit, trigger lock, and per-user lock",
+        "threat": "A student could edit their own XP from the browser, brute-force flags, or fire parallel requests to earn XP twice for one solve (a race condition caught in our own security review).",
+        "action": "A PostgreSQL trigger blocks client roles from changing xp, level, role, or class_name. Only the SECURITY DEFINER function submit_ctf_flag updates XP and level, enforcing 5 attempts per minute, holding pg_advisory_xact_lock per user, and adding XP only when a new solve row is inserted.",
+        "why": "Leaderboard scores remain accurate even if a user calls Supabase or API endpoints directly."
+      },
+      {
+        "title": "Row-level security on every database table",
+        "threat": "Broad read policies could expose minors' display_name, email, class_name, or private activity to other students or anonymous visitors.",
+        "action": "Row-level security is enabled on profiles, lesson_progress, ctf_challenges, challenge_attempts, challenge_solves, challenge_hint_unlocks, and follows. Public leaderboards and profile stats use narrow SECURITY DEFINER functions that return only username, level, XP, and solved challenge slugs.",
+        "why": "Privacy is enforced by the database itself, so a bug in a page component cannot leak private student columns."
+      },
+      {
+        "title": "Minor-safe social features: no chat, private follows, generated avatars",
+        "threat": "Direct messages, public follower lists, photo uploads, and public activity calendars create harassment, moderation, and personal-data risks for ages 13 to 17.",
+        "action": "There is no chat or friend request system. Following is private and one-way (max 100) with table access revoked from client roles; avatars are deterministic geometric SVG ornaments generated from the username; streaks and activity heatmaps are shown only to the account owner.",
+        "why": "Students can compare progress with classmates without exposing photos, real identities, or daily online habits."
+      },
+      {
+        "title": "Open redirect and hint-leak bugs caught and fixed in review",
+        "threat": "A crafted post-login parameter such as /\\evil.com could redirect a user off-site, and an unhandled database error in the hint route previously revealed hint text without recording the point deduction.",
+        "action": "The auth callback validates next with new URL(nextParam, origin) and rejects cross-origin or double-slash paths in getSafeNextPath. The hint API now returns HTTP 503 whenever unlock_ctf_hint fails, and the flag submit route returns HTTP 503 on database errors instead of claiming points.",
+        "why": "Auditing our own auth and API routes caught concrete failure modes before students used the site."
+      }
+    ]
+  },
+  "architecture": {
+    "heading": "How it is built",
+    "intro": "A single Next.js TypeScript codebase with custom client-side learning tools, a PostgreSQL security boundary in Supabase, and static content checked before every build.",
+    "diagramLabel": "Architecture diagram showing Browser (Next.js UI, TypeScript shell, OPFS local files), Server (Next.js App Router and API routes), Supabase Postgres (RLS and SECURITY DEFINER functions), and Content pipeline (Markdown and YAML validated before build).",
+    "diagram": {
+      "browserTitle": "Browser",
+      "browserLines": ["Next.js React UI", "TypeScript shell", "OPFS local files"],
+      "serverTitle": "Next.js Server",
+      "serverLines": ["App Router pages", "CTF & auth routes", "Static content loaders"],
+      "dbTitle": "Supabase Postgres",
+      "dbLines": ["RLS on every table", "SECURITY DEFINER RPCs", "SHA-256 & rate limit"],
+      "contentTitle": "Content (Build-time)",
+      "contentLines": ["Markdown & YAML", "Glossary & scene checks", "Solver validation"]
+    },
+    "stackLabel": "Stack",
+    "stackLine": "Next.js 16 (App Router, React 19), TypeScript, Tailwind CSS 4, Supabase (PostgreSQL, Auth, RLS), xterm.js, and Vitest. The shell, animated lesson scenes, and design system are written specifically for this project without external UI kits or animation libraries.",
+    "testingLabel": "Verification",
+    "testingLine": "Automated tests include the real TypeScript shell solving CTF challenges using only commands a student can type, lesson terminal scenes executing against the shell, and checks verifying that SQL migration hashes match challenge files. Prebuild validators check every lesson, glossary reference, and challenge solver.",
+    "aiLabel": "AI assistance",
+    "aiStatement": "The author makes the product, architecture, and security decisions and works with AI coding agents (Claude Code and Antigravity). Agent work happens on separate git branches and is tested and reviewed before merging."
+  },
+  "limits": {
+    "heading": "Limits and next steps",
+    "intro": "Current constraints that are openly tracked before a classroom launch.",
+    "items": [
+      {
+        "title": "No pilot with real students yet",
+        "detail": "The site is deployed and verified with automated tests and browser checks, but it has not yet been tested in a real classroom with 13 to 17 year old learners."
+      },
+      {
+        "title": "Tergov answers live in the browser and award no XP",
+        "detail": "SOC shifts and investigation cases run entirely client-side so guests can use them with zero database load, which means Tergov does not grant leaderboard XP."
+      },
+      {
+        "title": "Challenge solver scripts are public in the repository",
+        "detail": "Each challenge folder includes solve.py and solve.sh for build-time validation; before competitive use, solutions should be moved out of the public repository or the repo made private."
+      },
+      {
+        "title": "Uzbek teaching content needs teacher review",
+        "detail": "Lessons, scenarios, and glossary definitions were drafted with AI assistance and need review by teachers and cybersecurity practitioners for accuracy and age appropriateness."
+      },
+      {
+        "title": "English is limited to this overview page",
+        "detail": "All lessons, challenges, full SOC shifts, and navigation remain in Uzbek for the intended learners; /en is the only English page."
+      }
+    ]
+  }
+}
