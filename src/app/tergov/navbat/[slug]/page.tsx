@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { PageContainer, SplitSkeleton } from "@/components/ui";
 import { SocShiftRunner } from "@/components/tergov/SocShiftRunner";
 import { getAllLessons } from "@/lib/lessons/loader";
 import { createPageMetadata } from "@/lib/metadata";
@@ -27,7 +29,7 @@ export async function generateMetadata({
   );
 }
 
-export default async function TergovShiftPage({
+async function TergovShiftView({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -47,5 +49,25 @@ export default async function TergovShiftPage({
       lessonTitles={lessonTitles}
       labels={messages.tergov}
     />
+  );
+}
+
+export default function TergovShiftPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const messages = getMessages();
+
+  return (
+    <Suspense
+      fallback={
+        <PageContainer>
+          <SplitSkeleton label={messages.auth.loading} />
+        </PageContainer>
+      }
+    >
+      <TergovShiftView params={params} />
+    </Suspense>
   );
 }

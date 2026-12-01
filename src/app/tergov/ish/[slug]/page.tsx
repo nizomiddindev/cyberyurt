@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { PageContainer, SplitSkeleton } from "@/components/ui";
 import { CaseInvestigationRunner } from "@/components/tergov/CaseInvestigationRunner";
 import { getAllLessons } from "@/lib/lessons/loader";
 import { createPageMetadata } from "@/lib/metadata";
@@ -27,7 +29,7 @@ export async function generateMetadata({
   );
 }
 
-export default async function TergovCasePage({
+async function TergovCaseView({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -60,5 +62,25 @@ export default async function TergovCasePage({
         case: messages.tergov.case,
       }}
     />
+  );
+}
+
+export default function TergovCasePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const messages = getMessages();
+
+  return (
+    <Suspense
+      fallback={
+        <PageContainer>
+          <SplitSkeleton label={messages.auth.loading} />
+        </PageContainer>
+      }
+    >
+      <TergovCaseView params={params} />
+    </Suspense>
   );
 }

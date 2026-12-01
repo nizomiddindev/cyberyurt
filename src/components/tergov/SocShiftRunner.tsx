@@ -338,6 +338,13 @@ export function SocShiftRunner({
   const hasNextAvailable =
     openCount > 0 || arrivedCount < shift.alerts.length;
 
+  const handleSelectMobileTab = useCallback((tab: "queue" | "alert" | "decision") => {
+    setMobileTab(tab);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0 });
+    }
+  }, []);
+
   const stickyMobileAction = (
     <div className="flex items-center justify-between gap-2">
       <div className="min-w-0 flex-1 truncate text-xs text-ink-muted">
@@ -348,11 +355,16 @@ export function SocShiftRunner({
           <span>{labels.shift.finishShift}</span>
           <ArrowRight size={14} aria-hidden="true" />
         </Button>
+      ) : activeEvaluation && hasNextAvailable ? (
+        <Button variant="info" size="sm" onClick={goToNextOpenAlert}>
+          <span>{labels.shift.nextAlert}</span>
+          <ArrowRight size={14} aria-hidden="true" />
+        </Button>
       ) : mobileTab !== "decision" ? (
         <Button
           variant="primary"
           size="sm"
-          onClick={() => setMobileTab("decision")}
+          onClick={() => handleSelectMobileTab("decision")}
         >
           <span>{labels.shift.tabDecision}</span>
           <ArrowRight size={14} aria-hidden="true" />
@@ -361,7 +373,7 @@ export function SocShiftRunner({
         <Button
           variant="secondary"
           size="sm"
-          onClick={() => setMobileTab("alert")}
+          onClick={() => handleSelectMobileTab("alert")}
         >
           {labels.shift.tabAlert}
         </Button>
@@ -370,7 +382,7 @@ export function SocShiftRunner({
   );
 
   return (
-    <main className="flex w-full flex-1 flex-col bg-page pb-32 lg:h-[calc(100dvh-68px)] lg:max-h-[calc(100dvh-68px)] lg:overflow-hidden lg:pb-0">
+    <main className="flex w-full flex-1 flex-col bg-page pb-40 lg:h-[calc(100dvh-68px)] lg:max-h-[calc(100dvh-68px)] lg:overflow-hidden lg:pb-0">
       <SocStatusStrip
         shiftTitle={shift.title}
         organisation={shift.organisation}
@@ -387,7 +399,7 @@ export function SocShiftRunner({
       <SocMobileTabs
         activeTab={mobileTab}
         openCount={openCount}
-        onSelectTab={setMobileTab}
+        onSelectTab={handleSelectMobileTab}
         stickyAction={stickyMobileAction}
         labels={labels}
       />
