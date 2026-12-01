@@ -1,0 +1,18 @@
+slug: mayoq-signali
+title: Mayoq signali
+category: Tarmoq
+difficulty: medium
+points: 250
+description: "Kompyuter xonasidagi qurilmalardan biri har 60 soniyada bir xil noodatiy User-Agent bilan tashqi serverga mayoq (beacon) yuborayotgani sezildi. http_paketlar.txt faylidagi oddiy brauzer so‘rovlari orasidan kam uchraydigan g‘alati User-Agent ni toping. So‘ng uning 10 ta so‘rovidagi X-Beat hex bo‘laklarini yig‘ib oching va teskari yozuvni to‘g‘rilang."
+flag_sha256: 2b562a6ef54179d4d11273a1da2b0864857f29971b1361dcd8ec614b9e80a4c7
+hints:
+  - id: h1
+    cost: 30
+    text: "cut -d '|' -f 3 http_paketlar.txt | sort | uniq -c | sort -n | head -n 3 buyrug‘i noodatiy User-Agent (UA=UpdaterBot/0.1-dev) ni ko‘rsatadi."
+  - id: h2
+    cost: 55
+    text: "grep 'UA=UpdaterBot/0.1-dev' http_paketlar.txt | cut -d '|' -f 4 | cut -d '=' -f 2 | tr -d '\\n' | xxd -r -p | rev"
+takeaway:
+  what: "User-Agent chastotasini sanab va vaqt oraliqlarini (har 60 soniya) tekshirib, oddiy trafik ichidagi zararli mayoq (beacon) oqimini ajratdingiz."
+  life: "Zararli dasturlar boshqaruv serveri (C2) bilan aloqada qolish uchun muntazam oraliqda kichik so‘rovlar yuboradi; SOC jamoalari aynan shu ritm va g‘alati User-Agent dan uni fosh qiladi."
+  defend: "Tarmoqda notanish dasturlar chiqishini cheklang va muntazam takrorlanuvchi shubhali HTTP so‘rovlarni proksi jurnalida kuzatib boring."

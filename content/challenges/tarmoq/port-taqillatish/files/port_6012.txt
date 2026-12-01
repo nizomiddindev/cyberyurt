@@ -1,0 +1,3 @@
+# Port knocking bo‘lagi
+PORT=6012
+HEX=796f7069715f706f72745f3032

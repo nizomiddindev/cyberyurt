@@ -1,0 +1,5 @@
+Port knocking tekshiruv eslatmasi
+=================================
+1. Avval 2222-portdan [SYN, ACK] olgan IP manzilni aniqlang.
+2. O‘sha IP 2222-portga ulanishdan oldin ketma-ket SYN yuborgan 4 ta port tartibini toping.
+3. port_<raqam>.txt fayllaridagi HEX qiymatlarni aynan shu tartibda birlashtirib oching.

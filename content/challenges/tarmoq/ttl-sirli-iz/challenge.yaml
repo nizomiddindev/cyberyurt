@@ -1,0 +1,18 @@
+slug: ttl-sirli-iz
+title: TTL anomaliyasi
+category: Tarmoq
+difficulty: hard
+points: 350
+description: "Ichki tarmoq ICMP paketlari tahlilida barcha oddiy qurilmalar standart TTL (64 yoki 128) bilan javob berayotgani, ammo bitta qurilma g‘alati TTL qiymati orqali yashirin kanal ochgani aniqlandi. icmp_capture.txt dagi nostandart TTL qiymatini toping, o‘sha paketlardagi takroriy yuborishlarni tozalab seq bo‘yicha tartiblang. So‘ng data= hex baytlarini birlashtirib oching va Atbash shifrini bekor qiling."
+flag_sha256: 09329e0edb88be43e38a4ccdfbfc221f5e9b62d233b1e8d717d942734f35e68f
+hints:
+  - id: h1
+    cost: 45
+    text: "cut -d '|' -f 3 icmp_capture.txt | sort | uniq -c buyrug‘i standart 64 va 128 orasida ajralib turgan ttl=199 qiymatini ko‘rsatadi."
+  - id: h2
+    cost: 70
+    text: "grep 'ttl=199' icmp_capture.txt | cut -d '|' -f 4 | sort -u | cut -d '=' -f 3 | tr -d '\\n' | xxd -r -p | tr A-Za-z ZYXWVUTSRQPONMLKJIHGFEDCBAzyxwvutsrqponmlkjihgfedcba"
+takeaway:
+  what: "IP sarlavhasidagi nostandart TTL (199) qiymati orqali yashirin ICMP paketlari ajratildi, takroriy paketlar sort -u bilan tozalanib, hex va Atbash qatlami ochildi."
+  life: "Oddiy operatsion tizimlar standart boshlang‘ich TTL (Linux 64, Windows 128) ishlatadi; kutilmagan TTL ko‘pincha soxta paket yoki yashirin kanal belgisidir."
+  defend: "Tarmoq devorida (firewall) ichki tarmoqdan tashqariga ortiqcha ICMP ma'lumot uzatishni cheklang va anomaliya tizimlarida TTL og‘ishlarini kuzating."

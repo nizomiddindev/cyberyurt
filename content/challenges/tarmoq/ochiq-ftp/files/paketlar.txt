@@ -1,0 +1,98 @@
+Frame 001 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 002 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 003 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 004 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 005 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 006 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 007 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 008 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 009 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 010 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 011 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 012 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 013 | Stream 07 | 192.168.5.10 -> 192.168.5.31 | FTP | Response: 220 Fotostudiya FTP 2.4
+Frame 014 | Stream 07 | 192.168.5.31 -> 192.168.5.10 | FTP | Request: USER mehmon
+Frame 015 | Stream 07 | 192.168.5.10 -> 192.168.5.31 | FTP | Response: 331 Please specify the password.
+Frame 016 | Stream 07 | 192.168.5.31 -> 192.168.5.10 | FTP | Request: PASS 123456
+Frame 017 | Stream 07 | 192.168.5.10 -> 192.168.5.31 | FTP | Response: 530 Login incorrect.
+Frame 018 | Stream 07 | 192.168.5.10 -> 192.168.5.31 | FTP-DATA | cmFkX2V0aWxkaV9zaW5vdl94YXRvXzA3
+Frame 019 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 020 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 021 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 022 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 023 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 024 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 025 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 026 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 027 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 028 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 029 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 030 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 031 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 032 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 033 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 034 | Stream 10 | 192.168.5.10 -> 192.168.5.42 | FTP | Response: 220 Fotostudiya FTP 2.4
+Frame 035 | Stream 10 | 192.168.5.42 -> 192.168.5.10 | FTP | Request: USER admin
+Frame 036 | Stream 10 | 192.168.5.10 -> 192.168.5.42 | FTP | Response: 331 Please specify the password.
+Frame 037 | Stream 10 | 192.168.5.42 -> 192.168.5.10 | FTP | Request: PASS studio2025
+Frame 038 | Stream 10 | 192.168.5.10 -> 192.168.5.42 | FTP | Response: 530 Login incorrect.
+Frame 039 | Stream 10 | 192.168.5.10 -> 192.168.5.42 | FTP-DATA | cmFkX2V0aWxkaV9lc2tpX3Bhcm9sXzEw
+Frame 040 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 041 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 042 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 043 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 044 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 045 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 046 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 047 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 048 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 049 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 050 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 051 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 052 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 053 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 054 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 055 | Stream 14 | 192.168.5.10 -> 192.168.5.12 | FTP | Response: 220 Fotostudiya FTP 2.4
+Frame 056 | Stream 14 | 192.168.5.12 -> 192.168.5.10 | FTP | Request: USER arxivchi
+Frame 057 | Stream 14 | 192.168.5.10 -> 192.168.5.12 | FTP | Response: 331 Please specify the password.
+Frame 058 | Stream 14 | 192.168.5.12 -> 192.168.5.10 | FTP | Request: PASS foto_arxiv_2026!
+Frame 059 | Stream 14 | 192.168.5.10 -> 192.168.5.12 | FTP | Response: 230 Login successful.
+Frame 060 | Stream 14 | 192.168.5.12 -> 192.168.5.10 | FTP | Request: RETR kalit_nusxa.b64
+Frame 061 | Stream 14 | 192.168.5.10 -> 192.168.5.12 | FTP-DATA | S0lCRVJ7b2NoaXFfZnRwX3Bhcm9sX29xaW0xNH0=
+Frame 062 | Stream 14 | 192.168.5.10 -> 192.168.5.12 | FTP | Response: 226 Transfer complete.
+Frame 063 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 064 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 065 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 066 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 067 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 068 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 069 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 070 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 071 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 072 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 073 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 074 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 075 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 076 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 077 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 078 | Stream 18 | 192.168.5.10 -> 192.168.5.55 | FTP | Response: 220 Fotostudiya FTP 2.4
+Frame 079 | Stream 18 | 192.168.5.55 -> 192.168.5.10 | FTP | Request: USER operator
+Frame 080 | Stream 18 | 192.168.5.10 -> 192.168.5.55 | FTP | Response: 331 Please specify the password.
+Frame 081 | Stream 18 | 192.168.5.55 -> 192.168.5.10 | FTP | Request: PASS parol123
+Frame 082 | Stream 18 | 192.168.5.10 -> 192.168.5.55 | FTP | Response: 530 Login incorrect.
+Frame 083 | Stream 18 | 192.168.5.10 -> 192.168.5.55 | FTP-DATA | cmFkX2V0aWxkaV9ub3RvX2dyaV8xOA==
+Frame 084 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 085 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 086 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 087 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 088 | Stream 04 | 192.168.5.25 -> 198.51.100.18 | TLSv1.3 | Application Data [encrypted 208 bytes]
+Frame 089 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 090 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 091 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 092 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 093 | Stream 05 | 192.168.5.1 -> 192.168.5.255 | ARP | Who has 192.168.5.10? Tell 192.168.5.1
+Frame 094 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 095 | Stream 01 | 192.168.5.20 -> 192.168.5.1 | DNS | Standard query A studio.local.example
+Frame 096 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]
+Frame 097 | Stream 02 | 192.168.5.1 -> 192.168.5.20 | DNS | Standard query response A 192.168.5.10
+Frame 098 | Stream 03 | 192.168.5.22 -> 198.51.100.14 | TLSv1.3 | Application Data [encrypted 142 bytes]

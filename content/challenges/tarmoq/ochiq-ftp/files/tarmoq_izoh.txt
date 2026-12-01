@@ -1,0 +1,4 @@
+Tarmoq tahlili eslatmasi (FTP)
+==============================
+FTP (21-port) parollarni va fayllarni shifrlamasdan ochiq matnda yuboradi.
+230 kodi kirish muvaffaqiyatli bo‘lganini, 530 esa parol xatoligini bildiradi.
