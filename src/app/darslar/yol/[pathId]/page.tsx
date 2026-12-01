@@ -5,11 +5,11 @@ import {
   ListSkeleton,
   PageContainer,
   PathRoadmap,
-  type BannerArtVariant,
   type RoadmapPath,
 } from "@/components/ui";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getLessonHierarchy } from "@/lib/lessons/loader";
+import { getPathBannerArt } from "@/lib/lessons/path-art";
 import { estimateLessonMinutes, loadPathsConfig } from "@/lib/lessons/paths";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { buildModuleRecapQuestions } from "@/lib/lessons/recap";
@@ -69,8 +69,7 @@ async function PathDetailContent({ pathId }: { pathId: string }) {
     0,
   );
 
-  const artVariant: BannerArtVariant =
-    pathGroup.id === "0-daraja" ? "0-daraja" : "kiberxavfsizlik-asoslari";
+  const artVariant = getPathBannerArt(pathGroup.id);
 
   const roadmapPath: RoadmapPath = {
     id: pathGroup.id,

@@ -5,6 +5,10 @@ export type BannerArtVariant =
   | "hero"
   | "0-daraja"
   | "kiberxavfsizlik-asoslari"
+  | "veb-xavfsizlik"
+  | "tarmoq-asoslari"
+  | "raqamli-hayot"
+  | "kiber-izquvar"
   | "learn"
   | "mashq"
   | "greeting"
@@ -112,6 +116,209 @@ function renderBannerScene(variant: BannerArtVariant): ReactNode {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+        </>
+      );
+
+    case "veb-xavfsizlik":
+      return (
+        <>
+          <rect width="480" height="220" fill="var(--color-deep)" />
+          {/* Subtle architectural blueprint grid */}
+          <path
+            d="M0 55 H480 M0 110 H480 M0 165 H480 M80 0 V220 M160 0 V220 M240 0 V220 M320 0 V220 M400 0 V220"
+            stroke="var(--color-line)"
+            strokeOpacity="0.35"
+            strokeWidth="1"
+          />
+          {/* Distant horizon peaks */}
+          <path d="M0 190 L92 132 L188 168 L302 108 L408 156 L480 124 V220 H0 Z" fill="var(--color-card)" />
+          {/* Main browser / HTTP inspection window */}
+          <rect x="76" y="42" width="222" height="136" rx="8" fill="var(--color-terminal)" stroke="var(--color-info)" strokeWidth="2.2" />
+          <rect x="76" y="42" width="222" height="28" rx="8" fill="var(--color-header)" />
+          <path d="M76 70 H298" stroke="var(--color-line-strong)" strokeWidth="1.4" />
+          {/* Window dots + HTTPS address pill */}
+          <circle cx="94" cy="56" r="3.6" fill="var(--color-bad)" />
+          <circle cx="107" cy="56" r="3.6" fill="var(--color-warn)" />
+          <circle cx="120" cy="56" r="3.6" fill="var(--color-accent)" />
+          <rect x="136" y="49" width="144" height="14" rx="4" fill="var(--color-deep)" stroke="var(--color-line-strong)" strokeWidth="1.2" />
+          <rect x="142" y="53" width="6" height="6" rx="1.5" fill="var(--color-accent)" />
+          <path d="M154 56 H244" stroke="var(--color-ink-muted)" strokeWidth="2" strokeLinecap="round" />
+          {/* Request / Response header bars inside browser */}
+          <rect x="92" y="84" width="64" height="14" rx="3" fill="var(--color-info)" fillOpacity="0.28" stroke="var(--color-info)" strokeWidth="1.3" />
+          <path d="M100 91 H148" stroke="var(--color-ink)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M168 91 H276" stroke="var(--color-line-strong)" strokeWidth="2.4" strokeLinecap="round" />
+          <rect x="92" y="108" width="188" height="24" rx="4" fill="var(--color-header)" stroke="var(--color-line-strong)" strokeWidth="1.2" />
+          <path d="M104 120 H176" stroke="var(--color-accent)" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M188 120 H264" stroke="var(--color-ink-subtle)" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Safe code brackets + cookie pill */}
+          <path d="M104 148 L96 156 L104 164 M124 148 L132 156 L124 164" fill="none" stroke="var(--color-info)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M117 146 L111 166" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" />
+          <rect x="148" y="148" width="58" height="16" rx="8" fill="var(--color-card)" stroke="var(--color-accent)" strokeWidth="1.6" />
+          <circle cx="158" cy="156" r="2.4" fill="var(--color-accent)" />
+          <path d="M166 156 H196" stroke="var(--color-ink-muted)" strokeWidth="2" strokeLinecap="round" />
+          {/* Request stream into protective web filter gate */}
+          <path d="M298 96 H344" stroke="var(--color-accent)" strokeWidth="2.4" strokeDasharray="5 4" />
+          <path d="M298 134 H336 L326 150" fill="none" stroke="var(--color-bad)" strokeWidth="2.2" strokeDasharray="4 4" />
+          <circle cx="326" cy="150" r="4.5" fill="var(--color-bad)" />
+          {/* Hexagonal web filter / WAF shield */}
+          <path
+            d="M378 60 L414 78 V124 L378 144 L342 124 V78 Z"
+            fill="var(--color-header)"
+            stroke="var(--color-accent)"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          <rect x="366" y="96" width="24" height="20" rx="4" fill="var(--color-deep)" stroke="var(--color-accent)" strokeWidth="2" />
+          <path d="M371 96 V89 C371 84.5 374.2 81 378 81 C381.8 81 385 84.5 385 89 V96" fill="none" stroke="var(--color-accent)" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="378" cy="106" r="2.6" fill="var(--color-accent)" />
+          {/* Clean traffic line exiting right */}
+          <path d="M414 102 H452" stroke="var(--color-info)" strokeWidth="2.4" />
+          <circle cx="446" cy="102" r="4.5" fill="var(--color-accent)" />
+        </>
+      );
+
+    case "tarmoq-asoslari":
+      return (
+        <>
+          <rect width="480" height="220" fill="var(--color-deep)" />
+          {/* Concentric routing rings */}
+          <circle cx="240" cy="110" r="94" stroke="var(--color-line)" strokeOpacity="0.65" strokeWidth="1.4" />
+          <circle cx="240" cy="110" r="62" stroke="var(--color-line-strong)" strokeWidth="1.4" strokeDasharray="5 5" />
+          {/* Twin mountain skyline */}
+          <path d="M0 192 L106 126 L204 166 L316 110 L422 158 L480 132 V220 H0 Z" fill="var(--color-card)" />
+          <path d="M0 206 L154 156 L268 188 L378 142 L480 184 V220 H0 Z" fill="var(--color-header)" />
+          {/* Packet route links from center router to 6 perimeter nodes */}
+          <path
+            d="M240 110 L124 62 M240 110 L108 148 M240 110 L240 36 M240 110 L356 62 M240 110 L374 148 M240 110 L240 184"
+            stroke="var(--color-info)"
+            strokeWidth="2"
+            strokeDasharray="5 4"
+          />
+          {/* Active high-priority route */}
+          <path d="M124 62 L240 110 L356 62" fill="none" stroke="var(--color-accent)" strokeWidth="2.4" />
+          {/* Travelling packet markers */}
+          <rect x="174" y="80" width="14" height="8" rx="3" fill="var(--color-accent)" transform="rotate(22 181 84)" />
+          <rect x="294" y="80" width="14" height="8" rx="3" fill="var(--color-warn)" transform="rotate(-22 301 84)" />
+          <circle cx="176" cy="129" r="4" fill="var(--color-info)" />
+          <circle cx="308" cy="129" r="4" fill="var(--color-accent)" />
+          {/* Top DNS diamond node */}
+          <path d="M240 22 L254 36 L240 50 L226 36 Z" fill="var(--color-header)" stroke="var(--color-info)" strokeWidth="2.2" />
+          <circle cx="240" cy="36" r="3" fill="var(--color-accent)" />
+          {/* Left-top client node */}
+          <rect x="108" y="48" width="32" height="28" rx="5" fill="var(--color-header)" stroke="var(--color-accent)" strokeWidth="2.2" />
+          <path d="M116 58 H132 M116 66 H128" stroke="var(--color-ink-muted)" strokeWidth="2" strokeLinecap="round" />
+          {/* Right-top server stack node */}
+          <rect x="340" y="46" width="32" height="32" rx="5" fill="var(--color-header)" stroke="var(--color-warn)" strokeWidth="2.2" />
+          <path d="M348 56 H364 M348 64 H364 M348 72 H360" stroke="var(--color-warn)" strokeWidth="2" strokeLinecap="round" />
+          {/* Left-bottom Wi-Fi signal node */}
+          <circle cx="108" cy="148" r="16" fill="var(--color-header)" stroke="var(--color-info)" strokeWidth="2" />
+          <path d="M100 146 C104 141 112 141 116 146 M103 151 C106 148 110 148 113 151" fill="none" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="108" cy="155" r="2" fill="var(--color-accent)" />
+          {/* Right-bottom firewall node */}
+          <rect x="358" y="134" width="32" height="28" rx="5" fill="var(--color-header)" stroke="var(--color-info)" strokeWidth="2" />
+          <path d="M366 144 H382 M366 152 H382 M374 138 V158" stroke="var(--color-line-strong)" strokeWidth="1.8" />
+          {/* Bottom terminal / packet capture node */}
+          <circle cx="240" cy="184" r="12" fill="var(--color-header)" stroke="var(--color-accent)" strokeWidth="2" />
+          <circle cx="240" cy="184" r="4" fill="var(--color-info)" />
+          {/* Central hexagonal router hub */}
+          <path
+            d="M240 76 L270 93 V127 L240 144 L210 127 V93 Z"
+            fill="var(--color-header)"
+            stroke="var(--color-accent)"
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M240 90 L258 100 V120 L240 130 L222 120 V100 Z"
+            fill="var(--color-deep)"
+            stroke="var(--color-info)"
+            strokeWidth="1.8"
+          />
+          <circle cx="240" cy="110" r="6" fill="var(--color-accent)" />
+        </>
+      );
+
+    case "raqamli-hayot":
+      return (
+        <>
+          <rect width="480" height="220" fill="var(--color-deep)" />
+          {/* Calm stepped mountain ridge */}
+          <path d="M0 186 L96 130 L190 162 L292 104 L394 148 L480 122 V220 H0 Z" fill="var(--color-card)" />
+          <path d="M0 202 L148 158 L240 176 L346 146 L480 186 V220 H0 Z" fill="var(--color-header)" />
+          {/* Protective yurt-ribbed privacy dome overarching the center */}
+          <path
+            d="M116 178 C116 96 168 42 240 42 C312 42 364 96 364 178"
+            fill="none"
+            stroke="var(--color-accent)"
+            strokeWidth="2.4"
+            strokeDasharray="6 5"
+          />
+          <path
+            d="M148 178 C148 114 186 70 240 70 C294 70 332 114 332 178"
+            fill="none"
+            stroke="var(--color-line-strong)"
+            strokeWidth="1.5"
+          />
+          {/* Central digital profile & device card */}
+          <rect x="184" y="62" width="112" height="114" rx="10" fill="var(--color-header)" stroke="var(--color-info)" strokeWidth="2.4" />
+          <rect x="196" y="74" width="88" height="16" rx="4" fill="var(--color-deep)" />
+          <circle cx="206" cy="82" r="3" fill="var(--color-accent)" />
+          <path d="M216 82 H274" stroke="var(--color-ink-muted)" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Geometric avatar emblem + privacy shield */}
+          <circle cx="240" cy="116" r="17" fill="var(--color-deep)" stroke="var(--color-accent)" strokeWidth="2" />
+          <path d="M232 116 L238 122 L249 110" fill="none" stroke="var(--color-accent)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M206 148 H274 M218 160 H262" stroke="var(--color-line-strong)" strokeWidth="2.4" strokeLinecap="round" />
+          {/* Left signal / fake-message caution diamond */}
+          <path d="M116 112 H184" stroke="var(--color-warn)" strokeWidth="2" strokeDasharray="4 4" />
+          <path d="M92 88 L116 112 L92 136 L68 112 Z" fill="var(--color-header)" stroke="var(--color-warn)" strokeWidth="2.4" />
+          <path d="M92 103 V114" stroke="var(--color-warn)" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="92" cy="121" r="2.2" fill="var(--color-warn)" />
+          {/* Right verified privacy lock tile */}
+          <path d="M296 112 H364" stroke="var(--color-info)" strokeWidth="2" strokeDasharray="4 4" />
+          <rect x="364" y="88" width="48" height="48" rx="10" fill="var(--color-header)" stroke="var(--color-accent)" strokeWidth="2.2" />
+          <rect x="378" y="110" width="20" height="16" rx="3" fill="var(--color-deep)" stroke="var(--color-info)" strokeWidth="2" />
+          <path d="M382 110 V104 C382 100.5 384.6 98 388 98 C391.4 98 394 100.5 394 104 V110" fill="none" stroke="var(--color-info)" strokeWidth="2" strokeLinecap="round" />
+          {/* Top shanyrak crown accent */}
+          <ellipse cx="240" cy="42" rx="12" ry="4" fill="var(--color-deep)" stroke="var(--color-accent)" strokeWidth="2" />
+        </>
+      );
+
+    case "kiber-izquvar":
+      return (
+        <>
+          <rect width="480" height="220" fill="var(--color-deep)" />
+          {/* Investigative coordinate grid */}
+          <path
+            d="M0 44 H480 M0 88 H480 M0 132 H480 M0 176 H480 M60 0 V220 M120 0 V220 M180 0 V220 M240 0 V220 M300 0 V220 M360 0 V220 M420 0 V220"
+            stroke="var(--color-line)"
+            strokeOpacity="0.35"
+            strokeWidth="1"
+          />
+          {/* Mountain ridge */}
+          <path d="M0 192 L114 134 L216 170 L328 118 L434 162 L480 138 V220 H0 Z" fill="var(--color-card)" />
+          {/* Evidence hex & timeline strip */}
+          <rect x="64" y="64" width="352" height="92" rx="8" fill="var(--color-terminal)" stroke="var(--color-line-strong)" strokeWidth="2" />
+          <path d="M84 90 H164 M84 110 H148 M84 130 H172" stroke="var(--color-ink-subtle)" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M308 90 H396 M318 110 H384 M302 130 H396" stroke="var(--color-ink-subtle)" strokeWidth="2.4" strokeLinecap="round" />
+          {/* Highlighted evidence bytes in the center */}
+          <rect x="198" y="84" width="84" height="14" rx="3" fill="var(--color-warn)" fillOpacity="0.24" stroke="var(--color-warn)" strokeWidth="1.4" />
+          <path d="M208 91 H272" stroke="var(--color-warn)" strokeWidth="2.4" strokeLinecap="round" />
+          <rect x="198" y="106" width="84" height="14" rx="3" fill="var(--color-accent)" fillOpacity="0.2" stroke="var(--color-accent)" strokeWidth="1.4" />
+          <path d="M208 113 H262" stroke="var(--color-accent)" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M204 132 H276" stroke="var(--color-info)" strokeWidth="2.4" strokeLinecap="round" />
+          {/* Connected clue pins above & below */}
+          <path d="M118 42 L200 72 M362 42 L282 74 M134 182 L212 146" stroke="var(--color-warn)" strokeWidth="1.8" strokeDasharray="4 4" />
+          <circle cx="118" cy="42" r="7" fill="var(--color-header)" stroke="var(--color-warn)" strokeWidth="2.2" />
+          <circle cx="362" cy="42" r="7" fill="var(--color-header)" stroke="var(--color-accent)" strokeWidth="2.2" />
+          <circle cx="134" cy="182" r="7" fill="var(--color-header)" stroke="var(--color-info)" strokeWidth="2.2" />
+          {/* Large central inspection lens */}
+          <circle cx="240" cy="108" r="54" fill="var(--color-deep)" fillOpacity="0.28" stroke="var(--color-info)" strokeWidth="3.2" />
+          <circle cx="240" cy="108" r="44" stroke="var(--color-accent)" strokeWidth="1.6" strokeDasharray="5 5" />
+          {/* Crosshair ticks */}
+          <path d="M240 50 V62 M240 154 V166 M182 108 H194 M286 108 H298" stroke="var(--color-accent)" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Magnifier handle */}
+          <path d="M280 148 L314 182" stroke="var(--color-info)" strokeWidth="7" strokeLinecap="round" />
+          <path d="M280 148 L314 182" stroke="var(--color-accent)" strokeWidth="2.2" strokeLinecap="round" />
         </>
       );
 

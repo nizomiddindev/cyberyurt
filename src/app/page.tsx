@@ -20,7 +20,6 @@ import {
   PageContainer,
   Panel,
   WeeklyMissionCard,
-  type BannerArtVariant,
   type DashboardChallengeCardItem,
   type DashboardLessonRowItem,
   type GuestPathCardItem,
@@ -55,6 +54,7 @@ import {
   getAllLessons,
   getLessonHierarchy,
 } from "@/lib/lessons/loader";
+import { getPathBannerArt } from "@/lib/lessons/path-art";
 import { estimateLessonMinutes, loadPathsConfig } from "@/lib/lessons/paths";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { getToday } from "@/lib/time/today";
@@ -108,8 +108,7 @@ function GuestHome() {
       0,
     );
     const levelMap = messages.lessons.pathLevels as Record<string, string>;
-    const artVariant: BannerArtVariant =
-      pathGroup.id === "0-daraja" ? "0-daraja" : "kiberxavfsizlik-asoslari";
+    const artVariant = getPathBannerArt(pathGroup.id);
 
     return {
       id: pathGroup.id,
@@ -154,7 +153,9 @@ function GuestHome() {
         title={t.pathsTitle}
         link={{ href: "/darslar", label: t.pathsAll }}
       >
-        <GuestPathsList items={pathCards} />
+        <div className="lg:[&>div]:grid lg:[&>div]:grid-cols-2 lg:[&>div]:gap-5 lg:[&>div>article]:grid-cols-1 lg:[&>div>article]:grid-rows-[176px_minmax(0,1fr)] lg:[&>div>article>div:first-child]:h-44 lg:[&>div>article>div:first-child]:border-b lg:[&>div>article>div:first-child]:border-r-0">
+          <GuestPathsList items={pathCards} />
+        </div>
       </HomeSection>
 
       <HomeSection title={t.whyTitle}>
