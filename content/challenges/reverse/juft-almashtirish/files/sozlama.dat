@@ -1,0 +1,7 @@
+# Informatika to‘garagi sinov tizimi sozlamalari
+APP_NAME=togarak-sinov
+HOST=sinov.maktab.example
+PORT=8088
+MAX_TRIES=5
+TARGET=2}shmaaln_ri_oftjuR{BEKI
+LOG_FILE=sinov.log

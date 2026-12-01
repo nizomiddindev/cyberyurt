@@ -1,0 +1,18 @@
+slug: indeks-xor-qulf
+title: Indeks XOR qulf
+category: Reverse
+difficulty: medium
+points: 250
+description: "Laboratoriya kompyuteridagi qulf.py dasturi 24 belgili kalitning har bir baytini uning o‘rniga (indeksiga) qarab 3 xil niqob bilan XOR qiladi: 0..7 baytlar 0x22, 8..15 baytlar 0x33, 16..23 baytlar esa 0x55 bilan. qulf.py dagi KUTILGAN hex satrini 16 belgilab uch bo‘lakka ajrating, har bo‘lakning XOR niqobini bekor qiling va birlashtirib oching."
+flag_sha256: 0de904cfe5c638937398617fa5dfe73c69fde77d4058a876e0e6ed47cba2dd82
+hints:
+  - id: h1
+    cost: 30
+    text: "KUTILGAN hex satri 48 belgi: cut -c 1-16 ni 0x22 (tr 0123456789abcdef 23016745ab89efcd), 17-32 ni 0x33 (32107654ba98fedc), 33-48 ni 0x55 (54761032dcfe98ba) bilan q1.hex q2.hex q3.hex ga yozing."
+  - id: h2
+    cost: 55
+    text: "cat q1.hex q2.hex q3.hex | tr -d '\\n' | xxd -r -p"
+takeaway:
+  what: "Dastur indeksga qarab (i // 8) uch xil XOR niqobini qo‘llagan edi. Hex satrini 3 ta teng blokga bo‘lib, har blokda o‘z niqobini qayta XOR qilish orqali asl matn tiklandi."
+  life: "O‘yinlar va dasturlarda ma'lumotni oddiy strings dan yashirish uchun ko‘pincha indeksga bog‘liq XOR ishlatiladi, lekin dastur kodi tahlil qilinganda niqoblar ochiladi."
+  defend: "XOR niqoblarini o‘zgartirish kriptografik himoya emas. Maxfiy kalitlarni dastur kodida saqlamang."

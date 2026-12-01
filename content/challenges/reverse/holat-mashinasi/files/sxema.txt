@@ -1,0 +1,4 @@
+Eski chizma (toliq emas — mashina.js kodiga tayaning):
+  Boshlanish: S0
+  Yakun: OK (yoki XATO)
+  Diqqat: ba'zi holatlar chalg‘ituvchi tuzoq bo‘lib, faqat XATO ga olib boradi.

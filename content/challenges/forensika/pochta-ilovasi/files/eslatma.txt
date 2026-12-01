@@ -1,0 +1,5 @@
+MIME pochta ilovalari haqida
+----------------------------
+Ko‘p qismli (multipart) .eml fayllari bo‘limlarni boundary chizig‘i bilan ajratadi.
+Content-Transfer-Encoding: base64 sarlavhasidan keyingi bo‘sh satrdan so‘ng
+ilova faylining Base64 ko‘rinishi boshlanadi.

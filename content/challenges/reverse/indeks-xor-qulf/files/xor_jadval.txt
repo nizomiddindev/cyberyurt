@@ -1,0 +1,7 @@
+4-bit XOR niqob jadvallari (0123456789abcdef uchun)
+---------------------------------------------------
+0x22 (nibble ^ 2): 23016745ab89efcd
+0x33 (nibble ^ 3): 32107654ba98fedc
+0x55 (nibble ^ 5): 54761032dcfe98ba
+
+Har 8 bayt = 16 ta hex belgi (cut -c 1-16, 17-32, 33-48).

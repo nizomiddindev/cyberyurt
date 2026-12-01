@@ -1,0 +1,18 @@
+slug: sehrli-bayt-ovi
+title: Sehrli bayt ovi
+category: Forensika
+difficulty: medium
+points: 250
+description: "Dizayn to‘garagi serveriga 12 ta rasm (ikon_01.png – ikon_12.png) yuklangan, biroq ulardan biri aslida PNG formatida emas. Barcha 12 faylda chalg‘ituvchi TAG yozuvlari bor, shuning uchun avval file buyrug‘i bilan boshqa formatdagi yagona faylni aniqlang va uning ichidagi TAG qiymatini Base64 hamda teskari tartibdan oching."
+flag_sha256: db7ddb485cddf2b8f11d208fedbcf4e06befde977ba8606065af8b782259146e
+hints:
+  - id: h1
+    cost: 30
+    text: "file ikon_01.png ... ikon_12.png | grep -v PNG buyrug‘i bilan PNG bo‘lmagan faylni (ikon_09.png — GIF) toping."
+  - id: h2
+    cost: 55
+    text: "strings ikon_09.png | grep '^TAG=' | cut -d = -f 2 | base64 -d | rev"
+takeaway:
+  what: "12 ta bir xil kengaytmali fayl orasidan file buyrug‘i sehrli baytlarga qarab haqiqiy GIF faylini (ikon_09.png) ajratib berdi, so‘ng strings, base64 -d va rev bilan yashirin matn ochildi."
+  life: "Veb-saytlarga fayl yuklash bo‘limlarida tajovuzkorlar ko‘pincha boshqa turdagi faylni .png deb nomlab, rasm to‘plami orasiga yashirishga urinadi."
+  defend: "Fayl yuklashni tekshirganda faqat .png kengaytmasiga emas, faylning sehrli baytlari (magic bytes) va haqiqiy tuzilmasiga qarab tekshiring."

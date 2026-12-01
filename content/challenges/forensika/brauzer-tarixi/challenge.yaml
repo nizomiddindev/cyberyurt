@@ -1,0 +1,18 @@
+slug: brauzer-tarixi
+title: Brauzer tarixi
+category: Forensika
+difficulty: medium
+points: 200
+description: "Kompyuter sinfidagi noutbukda darsdan keyin shubhali sahifalar ochilgani aniqlandi. Brauzer tarixi tarix.log fayliga eksport qilingan: o‘nlab oddiy ta'limiy sahifalar orasida iz-uzat.example domening 4 ta so‘rovi tartibsiz joylashgan. Shu domenning satrlarini vaqt bo‘yicha tartiblang, q= parametridagi hex bo‘laklarini yig‘ib oching."
+flag_sha256: e393336075242acfc97f4d3797c5c70798bfb6168451bf11ed7e98f932b8d162
+hints:
+  - id: h1
+    cost: 25
+    text: "grep 'iz-uzat.example' tarix.log | sort bilan 4 ta so‘rovni vaqt tartibida chiqaring; har qatorda q= dan keyingi hex qiymati '|' belgisigacha davom etadi."
+  - id: h2
+    cost: 45
+    text: "grep 'iz-uzat.example' tarix.log | sort | cut -d = -f 3 | cut -d '|' -f 1 | tr -d '\\n' | xxd -r -p"
+takeaway:
+  what: "Brauzer tarixidagi o‘nlab normal tashriflar orasidan shubhali domen grep bilan ajratildi, vaqt bo‘yicha sort qilindi va URL parametrlarida bo‘lib uzatilgan hex ma'lumot tiklandi."
+  life: "Zararli brauzer kengaytmalari va skriptlar ma'lumotni oddiy sahifa so‘rovi (GET parametri) ko‘rinishida tashqariga chiqarishi mumkin; brauzer tarixi bu izni saqlab qoladi."
+  defend: "Tekshirilmagan brauzer kengaytmalarini o‘rnatmang va umumiy sinf kompyuterlarida shaxsiy hisoblarga kirmang."

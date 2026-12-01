@@ -1,0 +1,18 @@
+slug: juft-almashtirish
+title: Juft almashtirish
+category: Reverse
+difficulty: easy
+points: 100
+description: "Informatika to‘garagining sinov tizimi kirish kodini tekshir.py skripti orqali tekshiradi. Skript kiritilgan matnni avval teskari o‘giradi, keyin har ikkita qo‘shni belgining o‘rnini almashtirib sozlama.dat dagi TARGET bilan solishtiradi. Kodni o‘qing va ikkala qadamni teskari tartibda bekor qiling."
+flag_sha256: b736a33192a5e1295c32584685953ea96567ca828bbe036278697e050a8211d5
+hints:
+  - id: h1
+    cost: 15
+    text: "tekshir.py da avval teskari (rev), keyin juft-juft almashtirish bajarilgan; juft almashtirishni yana sed -E 's/(.)(.)/\\2\\1/g' bilan bekor qilib, so‘ng rev qiling."
+  - id: h2
+    cost: 30
+    text: "grep '^TARGET=' sozlama.dat | cut -d = -f 2 | sed -E 's/(.)(.)/\\2\\1/g' | rev"
+takeaway:
+  what: "Qo‘shni juftlarni almashtirish amali o‘zining teskarisidir: uni yana bir marta qo‘llash belgilarni joyiga qaytardi, keyin rev birinchi qadamni bekor qildi."
+  life: "Teskari muhandislikda har bir o‘zgartirish funksiyasining teskari amalini (inverse) topish va oxiridan boshiga qarab qo‘llash asosiy ko‘nikmadir."
+  defend: "Foydalanuvchi kompyuterida o‘qiladigan skript ichida kirish tekshiruvini saqlamang. Tekshiruvni serverda va kuchli xesh bilan bajaring."

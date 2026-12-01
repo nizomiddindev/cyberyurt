@@ -1,0 +1,18 @@
+slug: arifmetik-qulf
+title: Arifmetik qulf
+category: Reverse
+difficulty: hard
+points: 300
+description: "Maktab ustaxonasidagi elektron qulf kodi hisob_qulf.py da berilgan. U kiritilgan kalitni teskari o‘giradi, har bir belgining ASCII kodidan 3 ayiradi, natijani 16-lik (hex) ga o‘tkazib har bir hex raqamiga modul 16 bo‘yicha +1 qo‘shadi va natija.dat bilan solishtiradi. Barcha 4 qadamni teskari tartibda bekor qiling."
+flag_sha256: 6d83dddce98d9675f97613966167fcf4f791a53394f3a622fa3d714865de6b7e
+hints:
+  - id: h1
+    cost: 40
+    text: "hisob_qulf.py qadamlarini oxiridan boshlab bekor qiling: 1) hex raqamidan -1 (tr 123456789abcdef0 0123456789abcdef), 2) xxd -r -p, 3) ASCII +3 (tr '!-z' '$-}'), 4) rev."
+  - id: h2
+    cost: 65
+    text: "grep '^EXPECTED_HEX=' natija.dat | cut -d = -f 2 | tr 123456789abcdef0 0123456789abcdef | xxd -r -p | tr '!-z' '$-}' | rev"
+takeaway:
+  what: "Har bir belgi ustida bajarilgan arifmetik amallar (ASCII -3 va hex raqam +1 mod 16) tr buyrug‘ining oraliq xaritalari bilan teskari tartibda bekor qilindi."
+  life: "Kompilyatsiya qilingan dasturlarda matnni yashirish uchun ko‘pincha belgi kodlariga son qo‘shish yoki ayirish kabi oddiy arifmetik sikllar qo‘llanadi."
+  defend: "Har bir belgi ustidagi qaytariladigan arifmetik amallar kriptografik bir tomonlama xesh o‘rnini bosa olmaydi."

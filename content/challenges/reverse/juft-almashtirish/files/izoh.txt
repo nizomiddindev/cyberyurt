@@ -1,0 +1,3 @@
+Dasturchi eslatmasi:
+tekshir.py kodi ochiq turibdi. sozlama.dat dagi TARGET qiymatini
+qadam-baqadam teskari o‘girib asl kirish kodini tiklash mumkin.

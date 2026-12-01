@@ -1,0 +1,5 @@
+Forensika eslatmasi: JPEG tugash belgisi
+---------------------------------------
+Har bir JPEG fayl FF D8 FF bilan boshlanadi va FF D9 (EOI) bilan tugaydi.
+Rasm dasturlari FF D9 dan keyingi baytlarni e'tiborsiz qoldiradi,
+lekin xxd va strings bu qo‘shimcha qismni darhol ko‘rsatadi.

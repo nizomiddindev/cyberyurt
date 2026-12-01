@@ -1,0 +1,6 @@
+# Kutubxona tizimi zaxira yozuvi (2026-10-11)
+HOST=kutubxona.maktab.example
+USER=kutubxonachi
+SALT=yurt26
+SHA256=0daf956640b3b1194c0db4f8949327e1a26267aec7157110fc5fcd0c3fced60d
+FORMAT=sha256(SALT + ':' + PAROL)  # oxirida yangi qator yo‘q (echo -n)

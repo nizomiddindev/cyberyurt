@@ -1,0 +1,18 @@
+slug: tuzli-xesh
+title: Tuzli xesh
+category: Kriptografiya
+difficulty: medium
+points: 250
+description: "Maktab kutubxonasi tizimining eski zaxira faylida parol tuz bilan birga (tuz:parol) SHA-256 xeshga o‘tkazilgan. hash.txt da tuz va xesh qiymati, lugat.txt da esa 8 ta nomzod so‘z bor. echo -n va sha256sum (yoki /asboblar SHA-256) bilan haqiqiy parolni toping hamda kalitlar.tsv dan mos yozuvni oching."
+flag_sha256: 06e0d451039fcb131a2aff487193b23b58fcadabd015e80370f9ebd3aaa3f881
+hints:
+  - id: h1
+    cost: 30
+    text: "hash.txt da SALT=yurt26 berilgan; lugat.txt dagi so‘zlarni echo -n 'yurt26:<soz>' | sha256sum bilan tekshirib mos keladiganini (kitob_siri) toping."
+  - id: h2
+    cost: 55
+    text: "grep '^kitob_siri:' kalitlar.tsv | cut -d : -f 2 | xxd -r -p | base64 -d"
+takeaway:
+  what: "Tuz (salt) har bir foydalanuvchi xeshini noyob qiladi, lekin tuz sizib chiqsa va parol qisqa lug‘at so‘zi bo‘lsa, nomzodlarni tuz bilan birga xeshlab parol baribir topiladi."
+  life: "Tizim bazasi o‘g‘irlanganda hujumchilar tuzni ham oladi; zaif parollar lug‘at hujumi (dictionary attack) orqali tez ochiladi."
+  defend: "Har bir hisob uchun noyob uzun parol ishlating, tizimda esa oddiy SHA-256 emas, Argon2id yoki bcrypt kabi sekin parol xesh funksiyasini qo‘llang."

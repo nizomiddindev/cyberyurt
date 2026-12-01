@@ -1,0 +1,8 @@
+# Sport to‘garagi musobaqa qaydnoma fayli
+# Sana: 2026-10-16 | Portal: sport.maktab.example
+IZOH: Parol avval teskari o‘girilgan, keyin 2 qatorli panjaraga ajratilgan.
+SINOV_R1=slm2
+SINOV_R2=ao13
+RAIL1=}loa__rja{EI
+RAIL2=irtq2aanpRBK
+HOLAT: Musobaqa jadvali tayyor.

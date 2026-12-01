@@ -1,0 +1,18 @@
+slug: panjara-shifri
+title: Panjara shifri
+category: Kriptografiya
+difficulty: medium
+points: 250
+description: "Sport to‘garagi musobaqa parolini avval teskari o‘girib, so‘ng ikki qatorli panjara (rail fence) usulida ajratgan: juft o‘rindagi belgilar yuqori qatorga (RAIL1), toq o‘rindagilar pastki qatorga (RAIL2) yozilgan. panjara.txt faylidan ikkala qatorni juft-toq tartibda qaytadan birlashtirib, teskari o‘girishni bekor qiling."
+flag_sha256: 766321ab1538205df688358ac3927c22c9ed0634f1d4d59695b49cbdab691c0d
+hints:
+  - id: h1
+    cost: 30
+    text: "tushuntirish.txt da 2 qatorli panjara misoli bor; RAIL1 (12 belgi) va RAIL2 (12 belgi) ni tr '\\n' ':' bilan bir satrga qo‘shib, sed orqali juft-toq tering."
+  - id: h2
+    cost: 55
+    text: "grep '^RAIL' panjara.txt | cut -d = -f 2 | tr '\\n' ':' | sed -E 's/^(...)(...)(...)(...):(...)(...)(...)(...):$/\\1:\\5\\n\\2:\\6\\n\\3:\\7\\n\\4:\\8/' | sed -E 's/^(.)(.)(.):(.)(.)(.)$/\\1\\4\\2\\5\\3\\6/' | tr -d '\\n' | rev"
+takeaway:
+  what: "Panjara (rail fence) shifri belgilarni o‘zgartirmaydi, faqat zigzag ko‘rinishida ikki qatorga bo‘lib joyini almashtiradi. Qatorlarni juft-toq tartibda birlashtirib va rev bilan ag‘darib asl parol tiklandi."
+  life: "O‘rin almashtirish (transposition) shifrlari klassik kriptografiyaning ikkinchi katta yo‘nalishidir; zamonaviy blok shifrlarida ular almashtirish bilan birga ishlatiladi."
+  defend: "Belgilar tartibini aralashtirish qisqa matnlarda bir nechta urinishda topiladi. Parol va kalitlarni ochiq faylda o‘rin almashtirish bilan yashirmang."

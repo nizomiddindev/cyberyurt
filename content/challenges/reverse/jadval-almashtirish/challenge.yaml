@@ -1,0 +1,18 @@
+slug: jadval-almashtirish
+title: Jadval almashtirish
+category: Reverse
+difficulty: medium
+points: 200
+description: "Veb-to‘garakning kirish sahifasida tekshir.js skripti foydalanuvchi kodini maxsus klaviatura jadvali (QWERTY) hamda teskari raqamlar jadvali orqali almashtirib, malumot.json dagi expected qiymati bilan solishtiradi. tekshir.js dagi jadvalni o‘qing va tr buyrug‘i bilan teskari almashtirishni bajaring."
+flag_sha256: 4eb12a005531ac91a180b98839b66ff3713f3fb3876a4a5994d44fe428e31856
+hints:
+  - id: h1
+    cost: 25
+    text: "tekshir.js da ASL (a-z, A-Z, 0-9) va JADVAL (qwerty..., QWERTY..., 9876543210) berilgan; expected ni malumot.json dan olib, tr JADVAL ASL bilan qaytaring."
+  - id: h2
+    cost: 45
+    text: "grep '\"expected\"' malumot.json | cut -d '\"' -f 4 | tr qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM9876543210 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+takeaway:
+  what: "JavaScript kodidagi almashtirish jadvali (ASL -> JADVAL) o‘qib olindi va tr buyrug‘ida argumentlarni teskari (JADVAL -> ASL) qo‘yish orqali kutilgan satr asl holiga qaytarildi."
+  life: "Brauzerda ishlaydigan barcha JavaScript kodi foydalanuvchiga ochiq yuklanadi; mijoz tomonidagi har qanday maxsus jadval yoki tekshiruv osongina teskari o‘giriladi."
+  defend: "Parol va maxfiy tekshiruvlarni hech qachon brauzerdagi JavaScript ichiga qo‘ymang. Kirishni faqat serverda tekshiring."

@@ -1,0 +1,8 @@
+Kassa hisobot kaliti eslatmasi
+------------------------------
+Har bir bayt bitta bir xil ASCII belgi bilan XOR qilinadi.
+XOR xossasi: agar A ^ K = B bo‘lsa, u holda B ^ A = K.
+Matn boshi 'K' (0x4b) ekanini bilsangiz, birinchi hex baytdan K ni topasiz.
+Agar K ning ikkala 4-bit qismi bir xil bo‘lsa (masalan 0x55),
+har bir hex raqamini tr bilan almashtirib xxd -r -p ga berish mumkin,
+yoki /asboblar sahifasidagi XOR vositasidan foydalaning.

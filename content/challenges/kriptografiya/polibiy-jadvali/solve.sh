@@ -1,0 +1,2 @@
+# Polibiy koordinatalarini belgilarga almashtirish va tireni '_' ga o‘girish
+grep '^KOORD:' xabar.txt | cut -d ' ' -f 2- | tr ' ' '\n' | sed -e 's/^71$/K/' -e 's/^72$/I/' -e 's/^73$/B/' -e 's/^74$/E/' -e 's/^75$/R/' -e 's/^01$/{/' -e 's/^02$/}/' -e 's/^00$/-/' -e 's/^11$/a/' -e 's/^14$/d/' -e 's/^24$/j/' -e 's/^26$/l/' -e 's/^32$/n/' -e 's/^33$/o/' -e 's/^35$/q/' -e 's/^36$/r/' -e 's/^41$/s/' -e 's/^42$/t/' -e 's/^43$/u/' -e 's/^44$/v/' -e 's/^63$/6/' | tr -d '\n' | tr - _

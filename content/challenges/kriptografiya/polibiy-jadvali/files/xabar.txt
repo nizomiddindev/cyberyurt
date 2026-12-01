@@ -1,0 +1,7 @@
+# Tarix to‘garagi ko‘rgazma varaqasi
+# Sana: 2026-10-14 | Stend: stend-03.tarix.example
+IZOH: Har bir juftlik jadvaldagi bitta belgini bildiradi.
+NAMUNA: 41 23 32 33 44 00 31 11 42 32 23 00 55 53 55 63
+HOLAT: Arxiv nusxasi tasdiqlandi.
+KOORD: 71 72 73 74 75 01 35 11 42 33 36 00 43 41 42 43 32 00 24 11 14 44 11 26 00 63 63 02
+MUALLIF: 8-sinf tarix to‘garagi

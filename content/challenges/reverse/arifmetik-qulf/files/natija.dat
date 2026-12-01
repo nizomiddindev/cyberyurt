@@ -1,0 +1,5 @@
+# Ustaxona qulfi nazorat ma'lumotlari (2026-10-18)
+DEVICE=qulf-03.ustaxona.example
+VERSION=2.1
+EXPECTED_HEX=8b416d747a837f6d607d8177766d777771816f895053405759
+LOCK_STATUS=armed

@@ -1,0 +1,18 @@
+slug: ikkilik-xabar
+title: Ikkilik xabar
+category: Kriptografiya
+difficulty: easy
+points: 150
+description: "Fizika laboratoriyasidagi datchik barcha belgilarni 8 bitli ikkilik (0 va 1) ko‘rinishida yozib boradi. Sinov paytida laboratoriya yordamchisi tekshiruv kodini ham signal.txt faylining KOD satriga joylab qo‘ygan. Har 4 bitni 16-lik raqamga o‘girib (yoki /asboblar dagi ikkilik dekoderi bilan) bayroqni o‘qing."
+flag_sha256: 80ca39eefa0f8a0432db289749dc934f5459ba1ebce32ed2563a3dd9a8838440
+hints:
+  - id: h1
+    cost: 20
+    text: "kalibr.txt da 4 bit -> hex jadvali berilgan; signal.txt dan KOD: satrini grep bilan olib, bo‘shliqlarni tr -d ' ' bilan tozalang."
+  - id: h2
+    cost: 35
+    text: "grep '^KOD:' signal.txt | cut -d ' ' -f 2- | tr -d ' ' | sed -E 's/([01]{4})/\\1\\n/g' | sed -e 's/^0000$/0/' -e 's/^0001$/1/' -e 's/^0010$/2/' -e 's/^0011$/3/' -e 's/^0100$/4/' -e 's/^0101$/5/' -e 's/^0110$/6/' -e 's/^0111$/7/' -e 's/^1000$/8/' -e 's/^1001$/9/' -e 's/^1010$/a/' -e 's/^1011$/b/' -e 's/^1100$/c/' -e 's/^1101$/d/' -e 's/^1110$/e/' -e 's/^1111$/f/' | tr -d '\\n' | xxd -r -p"
+takeaway:
+  what: "Har bir ASCII belgi 8 ta bit (ikkita 4 bitli 16-lik raqam) ko‘rinishida saqlangan edi. Bitlarni hex raqamlariga almashtirib, xxd -r -p orqali asl matn tiklandi."
+  life: "Kompyuter xotirasi va tarmoq simlarida barcha matn, rasm va buyruqlar aslida aynan 0 va 1 bitlari ketma-ketligi sifatida saqlanadi."
+  defend: "Ikkilik yozuv faqat tasvirlash shaklidir, shifrlash emas. Maxfiy ma'lumotni 0 va 1 ga o‘girish uni begona ko‘zdan himoya qilmaydi."

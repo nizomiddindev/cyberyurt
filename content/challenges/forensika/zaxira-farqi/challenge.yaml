@@ -1,0 +1,18 @@
+slug: zaxira-farqi
+title: Zaxira farqi
+category: Forensika
+difficulty: hard
+points: 300
+description: "Maktab veb-serverining kechagi (eski_01.conf – eski_05.conf) va bugungi (yangi_01.conf – yangi_05.conf) zaxira nusxalari saqlangan. Fayllardan birida 3 ta izoh satri sezilmasdan o‘zgartirilgan. sha256sum bilan qaysi juftlik farq qilishini aniqlang, diff bilan qo‘shilgan satrlarni yig‘ing hamda teskari tartib va Base64 dan oching."
+flag_sha256: fb290eb8fc4e16828e35edf2d0943ea9ccf1a8c7a9975637f08e8810c3a7c98b
+hints:
+  - id: h1
+    cost: 40
+    text: "sha256sum eski_01.conf yangi_01.conf ... bilan faqat eski_03.conf va yangi_03.conf xeshlari farq qilishini toping; diff natijasidagi '>' satrlarida '=' dan keyin teskari Base64 bo‘laklari bor."
+  - id: h2
+    cost: 65
+    text: "diff eski_03.conf yangi_03.conf | grep '^>' | cut -d = -f 2 | tr -d '\\n' | rev | base64 -d"
+takeaway:
+  what: "Ikki zaxira nusxasini sha256sum bilan solishtirib o‘zgargan yagona fayl (03) tez topildi, so‘ng diff orqali aynan qo‘shilgan 3 ta satr ajratilib, rev va base64 -d bilan ma'lumot tiklandi."
+  life: "Tizim ma'murlari konfiguratsiyaga yashirin o‘zgarish (backdoor) kiritilganini aniqlash uchun har kuni zaxira fayllarning xeshlari va diff farqini tekshiradi."
+  defend: "Server konfiguratsiyalarini versiya nazoratida (Git) saqlang va muhim fayllar o‘zgarganda xesh tekshiruvi avtomatik ogohlantirish berishini sozlang."

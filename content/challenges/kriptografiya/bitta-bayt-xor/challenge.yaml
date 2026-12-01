@@ -1,0 +1,18 @@
+slug: bitta-bayt-xor
+title: Bitta bayt XOR
+category: Kriptografiya
+difficulty: medium
+points: 200
+description: "Kassa dasturi kunlik hisobot kalitini bitta ASCII belgi bilan XOR qilib, hisobot.log fayliga 16-lik (hex) ko‘rinishda yozib qo‘ygan. Kalit yo‘qolgan, ammo matn 'K' (0x4b) harfi bilan boshlanishini bilasiz. Birinchi shifrlangan baytni 0x4b bilan XOR qilib kalit baytini toping va butun satrni oching (terminalda yoki /asboblar XOR bo‘limida)."
+flag_sha256: 83933401cced855608d367d7b6fc97a051366f37d8c6ef7149f3f61d7cbb47c1
+hints:
+  - id: h1
+    cost: 25
+    text: "hisobot.log dagi XOR_HEX= satrining birinchi bayti 0x1e. 0x1e XOR 0x4b = 0x55 (ASCII 'U'). Har bir hex raqamini 5 bilan XOR qilish yetarli."
+  - id: h2
+    cost: 45
+    text: "grep '^XOR_HEX=' hisobot.log | cut -d = -f 2 | tr 0123456789abcdef 54761032dcfe98ba | xxd -r -p"
+takeaway:
+  what: "Bitta baytli XOR shifrida matnning birinchi harfini ('K' = 0x4b) bilish kifoya qildi: shifr bayti bilan XOR qilib kalit (0x55 = 'U') darhol topildi va butun xabar ochildi."
+  life: "Eski o‘yin fayllari va oddiy zararli skriptlar konfiguratsiyani yashirish uchun ko‘pincha 1 baytli XOR ishlatadi; ma'lum boshlanish (known-plaintext) uni bir zumda buzadi."
+  defend: "Bitta baytli yoki qisqa takrorlanuvchi XOR kalitini sir saqlash uchun ishlatmang. Haqiqiy shifrlash uchun AES-GCM kabi standart algoritmlardan foydalaning."

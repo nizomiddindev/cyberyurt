@@ -1,0 +1,6 @@
+Robototexnika klubi eslatma qoidasi
+-----------------------------------
+1. Kundalik har mashg‘ulotdan keyin yangilanadi.
+2. Klub shkafi kodini ochiq yozmaymiz: avval teskari (rev),
+   so‘ng harflarni 13 o‘ringa (ROT13) siljitib MAXFIY: satriga yozamiz.
+3. Aloqa: klub@robot.maktab.example
