@@ -75,28 +75,28 @@ lessons:
     challenges:
       - git-izlari
   soc-nima:
-    summary: "Xavfsizlik operatsiyalari markazi jamoasi hujumlarni qanday payqaydi va to‘xtatadi."
-    minutes: 5
+    summary: "SOC jamoasi tuzilishi, 4 bosqichli javob, yolg‘on signallar, SIEM, xavflilik darajasi va dalillarni saqlash."
+    minutes: 25
     challenges:
       - port-skaner
       - log-ichida
   log-oqish:
-    summary: "Server jurnallaridan shubhali urinish va IP manzillarni grep bilan toping."
-    minutes: 10
+    summary: "Server jurnallaridan shubhali urinish va hujumchi IP manzillarini grep, head, tail, cut, sort va uniq bilan toping."
+    minutes: 25
     challenges:
       - log-ichida
       - noyob-tashrif
       - sqli-izlari
   kodlash-va-shifrlash:
-    summary: "Base64, hex va Sezar shifri o‘rtasidagi farqni terminalda sinab ko‘ring."
-    minutes: 10
+    summary: "Base64, hex (xxd), Sezar shifri hamda simmetrik va asimmetrik zamonaviy shifrlash farqini terminalda o‘rganing."
+    minutes: 25
     challenges:
       - salom-base64
       - sezar-shifri
       - atbash-xat
   xesh-nima:
-    summary: "Bir tomonlama barmoq izi, SHA-256, tuz va fayl butunligini tekshirish."
-    minutes: 10
+    summary: "Bir tomonlama barmoq izi, SHA-256, MD5 farqi, tuzli parollar va sha256sum bilan fayl butunligini tekshiring."
+    minutes: 25
     challenges:
       - parol-xesh
       - butunlik-tekshiruvi
