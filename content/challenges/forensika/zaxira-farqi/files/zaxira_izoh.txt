@@ -1,0 +1,7 @@
+Zaxira nusxalar solishtiruv eslatmasi
+-------------------------------------
+eski_01..05.conf — 2026-10-18 23:00 zaxirasi
+yangi_01..05.conf — 2026-10-19 23:00 zaxirasi
+Bir xil fayllarning SHA-256 xeshi bir xil bo‘ladi.
+O‘zgargan juftlikni topib, diff buyrug‘i bilan qo‘shilgan satrlarni ko‘ring.
+Yashirin yozuv avval Base64 qilingan, so‘ng teskari o‘girilib 3 bo‘lakka bo‘lingan.

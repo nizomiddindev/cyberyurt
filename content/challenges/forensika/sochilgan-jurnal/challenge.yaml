@@ -1,0 +1,18 @@
+slug: sochilgan-jurnal
+title: Sochilgan jurnal
+category: Forensika
+difficulty: hard
+points: 350
+description: "Nosozlikdan so‘ng xavfsizlik jurnali o‘chib ketgan, ammo diskdan 8 ta bo‘lak (bolak_a.tmp – bolak_h.tmp) tiklandi. Fayl nomlari haqiqiy tartibni bildirmaydi va 2 ta bo‘lak buzilgan (HOLAT=BUZIQ). Faqat HOLAT=OK bo‘laklarini TARTIB raqami bo‘yicha terib, DATA hex qismini matnga o‘giring va ROT13 ni bekor qiling."
+flag_sha256: fd1d9ead2b052ad9a5543abdd285722f829fd6a2dd034d84c6e804b00ed92b10
+hints:
+  - id: h1
+    cost: 45
+    text: "grep -r '^PARC:' . | grep 'HOLAT=OK' faqat 6 ta sog‘lom bo‘lakni beradi; cut -d : -f 3 bilan TARTIB qismidan boshlab olib sort qiling."
+  - id: h2
+    cost: 70
+    text: "grep -r '^PARC:' . | grep 'HOLAT=OK' | cut -d : -f 3 | sort | cut -d = -f 4 | tr -d '\\n' | xxd -r -p | tr A-Za-z N-ZA-Mn-za-m"
+takeaway:
+  what: "Tartibsiz sochilgan va buzilgan bo‘laklar orasidan faqat sog‘lom (HOLAT=OK) yozuvlar ajratildi, TARTIB bo‘yicha tartiblanib hex va ROT13 dan asl jurnal satri tiklandi."
+  life: "Diskdan fayl tiklash (file carving) jarayonida ma'lumotlar ko‘pincha alohida sektorlarga bo‘linib qoladi; ularni sarlavha raqami va butunlik belgisi orqali qayta yig‘ish kerak bo‘ladi."
+  defend: "Muhim jurnallarni faqat bitta lokal diskda emas, alohida markaziy log serveriga real vaqtda nusxalab boring."

@@ -1,0 +1,3 @@
+Maktab portali | https://portal.maktab.example/
+Elektron kutubxona | https://kutubxona.maktab.example/
+Darsliklar | https://darslik.maktab.example/

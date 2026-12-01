@@ -1,0 +1,6 @@
+Tiklash dasturi hisoboti (2026-10-20 04:15)
+-------------------------------------------
+Jami topilgan bo‘laklar: 8 ta (bolak_a.tmp - bolak_h.tmp).
+Sog‘lom bo‘laklar (HOLAT=OK): 6 ta (TARTIB=01..06).
+Buzilgan bo‘laklar (HOLAT=BUZIQ): 2 ta — ularni chiqarib tashlang.
+Eslatma: DATA maydonlari hex ko‘rinishida bo‘lib, asl matn ROT13 bilan siljitilgan.

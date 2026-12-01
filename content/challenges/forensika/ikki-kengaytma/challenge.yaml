@@ -1,0 +1,18 @@
+slug: ikki-kengaytma
+title: Ikki kengaytma
+category: Forensika
+difficulty: easy
+points: 100
+description: "Fototo‘garak papkasida bayram.pdf.jpg nomli shubhali fayl topildi: ikki kengaytmali nom foydalanuvchini chalg‘itadi. Bundan tashqari, JPEG rasmning tugash belgisidan (FF D9) keyin yashirin matn ulab qo‘yilgan. Fayl turini tekshirib, tugash belgisidan keyingi APPEND_B64 satrini oching."
+flag_sha256: 37e8fa31de6787251f1b57765a096be3f4e78a797f3e3a1d6572fee137753a61
+hints:
+  - id: h1
+    cost: 15
+    text: "file bayram.pdf.jpg bilan uning aslida JPEG ekanini ko‘ring, keyin strings bayram.pdf.jpg orqali oxiriga ulangan APPEND_B64 satrini toping."
+  - id: h2
+    cost: 30
+    text: "strings bayram.pdf.jpg | grep '^APPEND_B64=' | cut -d = -f 2 | base64 -d"
+takeaway:
+  what: "bayram.pdf.jpg ikki kengaytmali bo‘lsa-da, oxirgi kengaytmasi va sehrli baytlari JPEG rasm ekanini ko‘rsatdi. JPEG tugash belgisidan (FF D9) keyin qo‘shilgan yashirin ma'lumot strings va base64 -d bilan ochildi."
+  life: "Hujumchilar ko‘pincha hisobot.pdf.exe kabi ikki kengaytmali fayllar yuboradi yoki rasm oxiriga qo‘shimcha ma'lumot yopishtirib yashiradi."
+  defend: "Fayl kengaytmalarini doim to‘liq ko‘rsatishni yoqib qo‘ying va noma'lum rasm yoki hujjatni ochishdan oldin file buyrug‘i bilan tekshiring."

@@ -1,0 +1,18 @@
+slug: pochta-ilovasi
+title: Pochta ilovasi
+category: Forensika
+difficulty: easy
+points: 150
+description: "Kitob do‘koni omboriga kelgan buyurtma xati buyurtma.eml ko‘rinishida eksport qilingan. Xat ichida oddiy matndan tashqari MIME qoidalari bo‘yicha Base64 shaklida biriktirilgan kalit.txt ilovasi bor. buyurtma.eml faylidan ilova qatorlarini ajratib oling va Base64 dan oching."
+flag_sha256: 691c9d37ed9fea03703be8de0478decc2829795c31358e6253f429a1106113eb
+hints:
+  - id: h1
+    cost: 20
+    text: "cat -n buyurtma.eml bilan oxiridagi Content-Transfer-Encoding: base64 qismini toping; ikki qatorli Base64 ilova oxirdan 4- va 3-qatorlarda turibdi."
+  - id: h2
+    cost: 35
+    text: "cat buyurtma.eml | tail -n 4 | head -n 2 | base64 -d"
+takeaway:
+  what: "Elektron pochta (.eml) fayllarida biriktirilgan fayllar MIME bo‘limi ichida Base64 ko‘rinishida saqlanadi. Ilova qatorlarini ajratib base64 -d ga berish orqali fayl mazmuni tiklandi."
+  life: "Hodisa tahlilchilari shubhali xatlarni pochta dasturida ochmasdan, aynan .eml matnini terminalda tekshirib ilovani xavfsiz ajratib oladi."
+  defend: "Noma'lum xatlardagi ilovalarni to‘g‘ridan-to‘g‘ri ishga tushirmang. Avval sarlavha va ilova turini xavfsiz muhitda tekshiring."

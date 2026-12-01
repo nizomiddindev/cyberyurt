@@ -1,0 +1,3 @@
+Sinf kompyuteri tekshiruv eslatmasi (#PC-07, 192.168.10.27)
+Brauzer tarixi eksportida qatorlar vaqt bo‘yicha tartiblanmagan bo‘lishi mumkin.
+Noma'lum domenlarga yuborilgan GET parametrlarini alohida tekshiring.
