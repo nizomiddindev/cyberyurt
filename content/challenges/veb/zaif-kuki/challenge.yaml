@@ -1,0 +1,18 @@
+slug: zaif-kuki
+title: Zaif cookie roli
+category: Veb
+difficulty: medium
+points: 200
+description: "Yosh dasturchilar klubi portalida foydalanuvchi roli imzosiz Base64 JSON cookie (club_role) ichida saqlangan. sessiya_izlari.http faylida 15 ta so‘rov cookie si qayd etilgan va ulardan faqat bittasi \"role\":\"admin\" huquqiga ega. O‘sha admin foydalanuvchining uid raqamini aniqlab, admin_panel.http dagi unga tegishli teskari Base64 yozuvni oching."
+flag_sha256: e9cc6364996cdcf0459a4d6fdeca7e34939990790b74e47a8e84ef95626ed7a5
+hints:
+  - id: h1
+    cost: 25
+    text: "grep '^Cookie:' sessiya_izlari.http | cut -d '=' -f 2 | cut -d ';' -f 1 | base64 -d | grep admin buyrug‘i admin sessiyasining uid raqamini chiqaradi."
+  - id: h2
+    cost: 45
+    text: "grep 'X-Session-UID: u719 ' admin_panel.http | cut -d '|' -f 3 | tr -d ' ' | rev | base64 -d"
+takeaway:
+  what: "Imzolanmagan Base64 cookie oddiy matn bo‘lib, istalgan kishi uni ochib o‘qishi yoki rolini student dan admin ga o‘zgartirib yuborishi mumkin."
+  life: "Saytlar foydalanuvchi huquqini faqat brauzer cookie siga ishonib tekshirsa, kirish nazorati oson buziladi."
+  defend: "Foydalanuvchi rolini serverdagi sessiyada saqlang yoki cookie ni server maxfiy kaliti bilan kriptografik imzolang (HttpOnly, Secure, SameSite bilan)."

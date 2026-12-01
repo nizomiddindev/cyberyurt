@@ -1,0 +1,6 @@
+IDOR tekshiruv eslatmasi (kundalik.maktab.example)
+==================================================
+1. api_audit.log da oddiy so‘rovlarda ACTOR == TARGET bo‘ladi.
+2. ACTOR != TARGET bo‘lib STATUS=200 qaytgan yozuv — kirish nazorati buzilgan (IDOR) holatdir.
+3. javoblar.json ichidagi export_blob avval Sezar (+9), so‘ng Base64 bilan kodlangan.
+   Ochish uchun avval base64 -d, keyin Sezar (-9) qo‘llang.

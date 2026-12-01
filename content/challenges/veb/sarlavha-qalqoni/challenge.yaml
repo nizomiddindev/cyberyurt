@@ -1,0 +1,18 @@
+slug: sarlavha-qalqoni
+title: Sarlavha qalqoni
+category: Veb
+difficulty: medium
+points: 250
+description: "Sport maktabi sayti yangilangach, HTTP xavfsizlik sarlavhalari (Content-Security-Policy, X-Frame-Options, Strict-Transport-Security) tekshiruvdan o‘tkazildi. eski_javob.http va yangi_javob.http fayllarini diff bilan solishtiring: yangi versiyada Content-Security-Policy ichiga ruxsatsiz begona domen qo‘shilib qolgan. O‘sha begona domenni csp_hisobot.log dan qidiring, 4 ta bo‘lakni tartiblang va ROT13 dan oching."
+flag_sha256: a26907aa64019d91da5fb4800240aa819592dfa82a9324cf37fd7c2fec43022e
+hints:
+  - id: h1
+    cost: 30
+    text: "diff eski_javob.http yangi_javob.http buyrug‘i Content-Security-Policy ga qo‘shilgan begona domen (cdn-stat77.example) ni ko‘rsatadi."
+  - id: h2
+    cost: 55
+    text: "grep 'cdn-stat77.example' csp_hisobot.log | cut -d '|' -f 3 | tr -d ' ' | sort | cut -d ':' -f 2 | tr -d '\\n' | tr A-Za-z N-ZA-Mn-za-m"
+takeaway:
+  what: "Ikki HTTP javob sarlavhasi solishtirilib, Content-Security-Policy ga kirib qolgan begona skript domeni aniqlandi va jurnaldan bo‘laklar tiklandi."
+  life: "CSP (Content-Security-Policy) brauzerga faqat ishonchli manbadan skript yuklashni buyuradi; unga bitta begona domen qo‘shilsa XSS xavfi oshadi."
+  defend: "Har bir yangilanishda xavfsizlik sarlavhalarini (CSP, HSTS, X-Frame-Options, X-Content-Type-Options) avtomatik tekshiring va faqat zarur domenlarga ruxsat bering."

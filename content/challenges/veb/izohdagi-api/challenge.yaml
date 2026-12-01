@@ -1,0 +1,18 @@
+slug: izohdagi-api
+title: Izohdagi API yo‘li
+category: Veb
+difficulty: easy
+points: 150
+description: "Maktab oshxonasining onlayn menyu sayti (app.js) tekshirilganda, dasturchi sinov uchun ishlatgan ichki API yo‘lini kod izohida unutib qoldirgani aniqlandi. app.js faylidan izohga olingan o‘sha API manzilini toping. So‘ng api_javoblar.txt dan aynan shu yo‘lga mos server javobini ajrating va secret_hex maydonini oching."
+flag_sha256: ee48cd216ba077bdd208054acad64b5cc0e85ef9b0b02e0acbcdd2da4613f65a
+hints:
+  - id: h1
+    cost: 20
+    text: "grep '/api/' app.js buyrug‘i barcha API manzillarini, jumladan izohda (//) qolgan yashirin yo‘lni ham ko‘rsatadi."
+  - id: h2
+    cost: 35
+    text: "grep '/api/v1/ichki-hisobot-94 ' api_javoblar.txt | cut -d '\"' -f 6 | xxd -r -p"
+takeaway:
+  what: "Brauzerga yuboriladigan JavaScript faylidagi izohlar hamma foydalanuvchiga ko‘rinadi; siz o‘sha izohdan ichki API manzilini topib javobni tahlil qildingiz."
+  life: "Dasturchilar ko‘pincha sinov (staging/debug) endpointlarini izohga olib qoldirishadi, hujumchilar esa manba kodini tekshirib ularni topadi."
+  defend: "Ishlab chiqarishga chiqarishdan oldin keraksiz sinov API larini butunlay o‘chiring va barcha ichki yo‘llarni serverda autentifikatsiya bilan himoyalang."

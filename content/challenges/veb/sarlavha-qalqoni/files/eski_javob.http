@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Date: Mon, 16 Nov 2026 09:00:00 GMT
+Server: nginx/1.26
+Content-Type: text/html; charset=utf-8
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: default-src 'self'; script-src 'self' https://static.sport.example; style-src 'self' https://fonts.sport.example; object-src 'none'
+
+<!doctype html>
+<html lang="uz"><body><h1>Sport maktabi portali</h1></body></html>

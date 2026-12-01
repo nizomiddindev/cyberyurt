@@ -1,0 +1,18 @@
+slug: idor-izquvar
+title: IDOR dalili
+category: Veb
+difficulty: hard
+points: 350
+description: "Onlayn kundalik portalida har bir foydalanuvchi faqat o‘z raqamiga (ACTOR == TARGET) tegishli profilni o‘qishi kerak edi. Ammo api_audit.log da 1042-foydalanuvchi boshqa profil raqamiga murojaat qilib, serverdan 200 OK javob olgani (IDOR xatosi) qayd etilgan. O‘sha ruxsatsiz kirishning RESP raqamini toping va javoblar.json dagi export_blob qiymatini Base64 hamda Sezar (+9) qatlamidan oching."
+flag_sha256: 35d18994392b8762b061b4f162dd239063b68b92b1172d69a4c7852369a77ef2
+hints:
+  - id: h1
+    cost: 45
+    text: "grep 'ACTOR=1042' api_audit.log | grep 'STATUS=200' | grep -v 'TARGET=1042' buyrug‘i IDOR orqali ochilgan javob raqamini (r-073) topadi."
+  - id: h2
+    cost: 70
+    text: "grep '\"r-073\"' javoblar.json | cut -d '\"' -f 14 | base64 -d | tr J-ZA-Ij-za-i A-Za-z"
+takeaway:
+  what: "Audit jurnalida foydalanuvchi o‘zidan boshqa ID ga 200 javob bilan kirgani (IDOR) topildi va fosh bo‘lgan eksport yozuvi ikki qatlamdan ochildi."
+  life: "IDOR (Insecure Direct Object Reference) veb ilovalardagi eng ko‘p uchraydigan kirish nazorati zaifliklaridan biridir: faqat raqamni o‘zgartirib begona ma'lumotni olish mumkin bo‘lib qoladi."
+  defend: "Har bir so‘rovda serverning o‘zi joriy sessiya egasi so‘ralayotgan obyektga haqiqatan ruxsatga ega ekanini tekshirishi shart."

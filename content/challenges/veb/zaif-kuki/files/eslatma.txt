@@ -1,0 +1,4 @@
+Cookie xavfsizligi eslatmasi
+============================
+club_role cookie qiymati Base64 bilan kodlangan JSON matnidir.
+admin_panel.http dagi uchinchi ustun esa teskari yozilgan Base64 audit yozuvidir.

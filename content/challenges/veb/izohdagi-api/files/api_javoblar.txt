@@ -1,0 +1,12 @@
+ENDPOINT=/api/v1/sinov-ping STATUS=200 BODY={"ok":true,"secret_hex":"70696e675f6a61766f625f31326d73"}
+ENDPOINT=/api/v1/tanaffus-vaqti STATUS=200 BODY={"ok":true,"secret_hex":"6b617474615f74616e61666675735f31315f3230"}
+ENDPOINT=/api/v1/arxiv-2025 STATUS=200 BODY={"ok":true,"secret_hex":"6f7467616e5f79696c5f6869736f626f74"}
+ENDPOINT=/api/v1/menyu STATUS=200 BODY={"ok":true,"secret_hex":"6f73685f736f6d73615f63686f795f32303236"}
+ENDPOINT=/api/v1/buyurtma STATUS=200 BODY={"ok":true,"secret_hex":"6e61766261745f74697a696d695f66616f6c"}
+ENDPOINT=/api/v1/oshpazlar STATUS=200 BODY={"ok":true,"secret_hex":"6e61766261746368695f67757275685f62"}
+ENDPOINT=/api/v1/ichki-hisobot-94 STATUS=200 BODY={"ok":true,"secret_hex":"4b494245527b697a6f6864615f716f6c67616e5f6170695f39347d"}
+ENDPOINT=/api/v1/narxlar STATUS=200 BODY={"ok":true,"secret_hex":"6e6172785f6a616476616c5f79616e67696c616e6469"}
+ENDPOINT=/api/v1/holat STATUS=200 BODY={"ok":true,"secret_hex":"7365727665725f6973686c6179617074695f6f6b"}
+ENDPOINT=/api/v1/allergenlar STATUS=200 BODY={"ok":true,"secret_hex":"796f6e676f6b5f7375745f65736c61746d61"}
+ENDPOINT=/api/v1/kunlik-reja STATUS=200 BODY={"ok":true,"secret_hex":"64757368616e62615f6a756d615f6a616476616c"}
+ENDPOINT=/api/v1/fikrlar STATUS=200 BODY={"ok":true,"secret_hex":"74616b6c69665f7175746973695f6f63686971"}
