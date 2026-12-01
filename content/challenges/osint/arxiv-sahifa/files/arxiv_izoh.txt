@@ -1,0 +1,5 @@
+Veb-arxiv tekshiruvi eslatmasi
+==============================
+sahifa_2026_10.html — 2026-yil 18-oktyabrda saqlangan arxiv nusxasi.
+sahifa_2026_11.html — 2026-yil 4-noyabrda tahrirlangan yangi nusxa.
+Ikki fayl o‘rtasidagi farqni diff bilan ko‘rish mumkin.

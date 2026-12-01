@@ -1,0 +1,18 @@
+slug: oxshash-domen
+title: O‘xshash domen
+category: Fishing
+difficulty: easy
+points: 100
+description: "Sinf chatiga yuborilgan 30 ta havola havolalar.txt fayliga to‘plangan. Rasmiy maktab portali domeni kundalik-maktab.example, ammo ro‘yxat ichida ko‘zga o‘xshash harflar (rn va m kabi) bilan yasab olingan bitta soxta domen yashiringan. Rasmiy domendan farq qiladigan qatorni toping va uning ref= Base64 parametrini oching."
+flag_sha256: 3fab0d1cfee6b483deb52b5bb1c161675bef31190fd4026662aa19d671cda1a7
+hints:
+  - id: h1
+    cost: 15
+    text: "grep -v 'kundalik-maktab.example' havolalar.txt buyrug‘i rasmiy domendan farq qiluvchi yagona soxta havolani (rnaktab) chiqarib beradi."
+  - id: h2
+    cost: 30
+    text: "grep -v 'kundalik-maktab.example' havolalar.txt | cut -d '=' -f 2- | base64 -d"
+takeaway:
+  what: "O‘xshash harflar (m o‘rniga rn) ko‘z bilan qaraganda sezilmaydi, lekin grep -v yordamida rasmiy domendan farqli yagona manzil bir zumda aniqlandi."
+  life: "Fishing hujumchilari tez-tez typosquatting (rn/m, 1/l, 0/o almashtirish) orqali soxta kirish sahifalari ochishadi."
+  defend: "Muhim saytlarga xabardagi havoladan emas, o‘zingiz saqlab qo‘ygan xatcho‘pdan (bookmark) kiring va domen nomini harfma-harf tekshiring."

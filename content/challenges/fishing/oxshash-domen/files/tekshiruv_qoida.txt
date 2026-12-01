@@ -1,0 +1,9 @@
+O‘xshash domenlarni (look-alike) aniqlash qoidasi
+==================================================
+Rasmiy maktab domeni: kundalik-maktab.example
+
+Ko‘p uchraydigan aldamchi almashtirishlar:
+  - m  o‘rniga  rn  (rnaktab)
+  - l  o‘rniga  1   (kunda1ik)
+  - o  o‘rniga  0   (p0rtal)
+Ro‘yxatdagi rasmiy domendan farqli qatorni grep -v bilan ajrating.

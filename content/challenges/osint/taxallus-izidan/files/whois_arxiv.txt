@@ -1,0 +1,90 @@
+farzin-klub.example: Registrar=YurtNIC-Example
+farzin-klub.example: Created=2025-02-14
+farzin-klub.example: Registrant-Email=farzin45@klub-e.example
+farzin-klub.example: Status=active
+farzin-klub.example: Note-Hex=6c616d726f6e5f31305f647961715f73696f6877
+
+lochin-oyin.example: Registrar=YurtNIC-Example
+lochin-oyin.example: Created=2025-03-14
+lochin-oyin.example: Registrant-Email=lochin12@klub-b.example
+lochin-oyin.example: Status=active
+lochin-oyin.example: Note-Hex=6c616d726f6e5f32305f647961715f73696f6877
+
+quyosh-vaqt.example: Registrar=YurtNIC-Example
+quyosh-vaqt.example: Created=2025-04-14
+quyosh-vaqt.example: Registrant-Email=quyosh95@klub-k.example
+quyosh-vaqt.example: Status=active
+quyosh-vaqt.example: Note-Hex=6c616d726f6e5f33305f647961715f73696f6877
+
+piyoda-uz.example: Registrar=YurtNIC-Example
+piyoda-uz.example: Created=2025-05-14
+piyoda-uz.example: Registrant-Email=piyoda52@klub-f.example
+piyoda-uz.example: Status=active
+piyoda-uz.example: Note-Hex=6c616d726f6e5f34305f647961715f73696f6877
+
+burgut-taxta.example: Registrar=YurtNIC-Example
+burgut-taxta.example: Created=2025-06-14
+burgut-taxta.example: Registrant-Email=burgut07@klub-a.example
+burgut-taxta.example: Status=active
+burgut-taxta.example: Note-Hex=6c616d726f6e5f35305f647961715f73696f6877
+
+tog-bellashuv.example: Registrar=YurtNIC-Example
+tog-bellashuv.example: Created=2025-07-14
+tog-bellashuv.example: Registrant-Email=tog39@klub-n.example
+tog-bellashuv.example: Status=active
+tog-bellashuv.example: Note-Hex=6c616d726f6e5f36305f647961715f73696f6877
+
+turon-shaxmat.example: Registrar=YurtNIC-Example
+turon-shaxmat.example: Created=2025-08-14
+turon-shaxmat.example: Registrant-Email=qaldirgoch88@shaxmat-klub.example
+turon-shaxmat.example: Status=active
+turon-shaxmat.example: Note-Hex=7d38385f69646e616c676f625f61626e616d5f6863757b524542494b
+
+shoh-turnir.example: Registrar=YurtNIC-Example
+shoh-turnir.example: Created=2025-09-14
+shoh-turnir.example: Registrant-Email=shohruh34@klub-d.example
+shoh-turnir.example: Status=active
+shoh-turnir.example: Note-Hex=6c616d726f6e5f38305f647961715f73696f6877
+
+fil-taktika.example: Registrar=YurtNIC-Example
+fil-taktika.example: Created=2025-10-14
+fil-taktika.example: Registrant-Email=fil71@klub-h.example
+fil-taktika.example: Status=active
+fil-taktika.example: Note-Hex=6c616d726f6e5f39305f647961715f73696f6877
+
+ruh-arena.example: Registrar=YurtNIC-Example
+ruh-arena.example: Created=2025-11-14
+ruh-arena.example: Registrant-Email=ruh63@klub-g.example
+ruh-arena.example: Status=active
+ruh-arena.example: Note-Hex=6c616d726f6e5f30315f647961715f73696f6877
+
+ot-kubok.example: Registrar=YurtNIC-Example
+ot-kubok.example: Created=2025-12-14
+ot-kubok.example: Registrant-Email=ot79@klub-i.example
+ot-kubok.example: Status=active
+ot-kubok.example: Note-Hex=6c616d726f6e5f31315f647961715f73696f6877
+
+bulut-reyting.example: Registrar=YurtNIC-Example
+bulut-reyting.example: Created=2025-01-14
+bulut-reyting.example: Registrant-Email=bulut19@klub-l.example
+bulut-reyting.example: Status=active
+bulut-reyting.example: Note-Hex=6c616d726f6e5f32315f647961715f73696f6877
+
+dengiz-hakam.example: Registrar=YurtNIC-Example
+dengiz-hakam.example: Created=2025-02-14
+dengiz-hakam.example: Registrant-Email=dengiz28@klub-m.example
+dengiz-hakam.example: Status=active
+dengiz-hakam.example: Note-Hex=6c616d726f6e5f33315f647961715f73696f6877
+
+tulpor-liga.example: Registrar=YurtNIC-Example
+tulpor-liga.example: Created=2025-03-14
+tulpor-liga.example: Registrant-Email=tulpor21@klub-c.example
+tulpor-liga.example: Status=active
+tulpor-liga.example: Note-Hex=6c616d726f6e5f34315f647961715f73696f6877
+
+yulduz-chess.example: Registrar=YurtNIC-Example
+yulduz-chess.example: Created=2025-04-14
+yulduz-chess.example: Registrant-Email=yulduz91@klub-j.example
+yulduz-chess.example: Status=active
+yulduz-chess.example: Note-Hex=6c616d726f6e5f35315f647961715f73696f6877
+

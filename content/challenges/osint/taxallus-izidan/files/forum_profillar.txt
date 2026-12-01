@@ -1,0 +1,16 @@
+# O‘ylab topilgan shaxmat forumi profillari (HANDLE | MAVZU | SANA)
+tog_39 | mavzu=online_bellashuv | qoshilgan=2026-02-11
+ruh_63 | mavzu=yozgi_musobaqa | qoshilgan=2026-03-12
+yulduz_91 | mavzu=qishki_liga | qoshilgan=2026-04-13
+dengiz_28 | mavzu=hakamlik_darsi | qoshilgan=2026-05-14
+bulut_19 | mavzu=reyting_jadval | qoshilgan=2026-06-15
+tulpor_21 | mavzu=tezkor_partiya | qoshilgan=2026-07-16
+fil_71 | mavzu=taktika_darsi | qoshilgan=2026-08-17
+ot_79 | mavzu=kuzgi_kubok | qoshilgan=2026-09-18
+farzin_45 | mavzu=masala_yechish | qoshilgan=2026-01-19
+quyosh_95 | mavzu=soat_qoidalari | qoshilgan=2026-02-20
+shohruh_34 | mavzu=bolalar_turniri | qoshilgan=2026-03-21
+qaldirgoch_88 | mavzu=shaxmat_2026 | qoshilgan=2026-04-22
+piyoda_52 | mavzu=maktab_jamoa | qoshilgan=2026-05-23
+burgut_07 | mavzu=endshpil_tahlil | qoshilgan=2026-06-24
+lochin_12 | mavzu=ochilish_nazariya | qoshilgan=2026-07-25

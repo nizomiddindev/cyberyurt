@@ -1,0 +1,18 @@
+slug: taxallus-izidan
+title: Taxallus izidan
+category: OSINT
+difficulty: medium
+points: 250
+description: "O‘ylab topilgan shaxmat klubining forum profillari (forum_profillar.txt), ochiq kod mualliflari (repo_mualliflar.txt) va domen WHOIS yozuvlari (whois_arxiv.txt) bir papkaga jamlangan. Forumda shaxmat_2026 mavzusini ochgan taxallusni toping, uning kod reposidagi pochta manzilini aniqlang va WHOIS arxivida o‘sha pochtaga bog‘langan domenning Note-Hex yozuvini ochib teskari o‘qing."
+flag_sha256: 17dd9175aa4304af0cb39d80348cbd59805ff4034bcff4e62ec41a5173248490
+hints:
+  - id: h1
+    cost: 30
+    text: "grep 'shaxmat_2026' forum_profillar.txt bilan taxallusni (qaldirgoch_88), so‘ng repo_mualliflar.txt dan uning pochta manzilini va whois_arxiv.txt dan tegishli domenni (turon-shaxmat.example) toping."
+  - id: h2
+    cost: 55
+    text: "grep '^turon-shaxmat.example: Note-Hex=' whois_arxiv.txt | cut -d '=' -f 2 | xxd -r -p | rev"
+takeaway:
+  what: "Bitta taxallusning forumda va kod omborida takrorlanishi orqali pochta manzili, u orqali esa WHOIS dagi domen yozuvi bog‘landi."
+  life: "Ochiq manbalar tahlilida (OSINT) bir xil taxallusni turli saytlarda ishlatish alohida akkauntlarni oson bog‘lab qo‘yadi."
+  defend: "Shaxsiy va ommaviy hisoblarda bir xil taxallus hamda asosiy pochtangizni takrorlamang; domen ro‘yxatdan o‘tkazishda maxfiylik himoyasini yoqing."

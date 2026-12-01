@@ -1,0 +1,18 @@
+slug: arxiv-sahifa
+title: Arxivlangan sahifa
+category: OSINT
+difficulty: easy
+points: 150
+description: "O‘ylab topilgan olimpiada-klub.example saytining oktyabr oyidagi nusxasida (sahifa_2026_10.html) xatolik bilan ichki zaxira meta-tegi chop etilib, noyabr oyida (sahifa_2026_11.html) o‘chirib tashlangan. Ikki arxiv nusxasini diff bilan solishtirib o‘chirilgan meta-tegni toping va uning Base64 qiymatini oching."
+flag_sha256: 72d91526ccbb6b0caa018f7d7c824ee27826d8177844520655ac2f115d70e1f1
+hints:
+  - id: h1
+    cost: 20
+    text: "diff sahifa_2026_10.html sahifa_2026_11.html buyrug‘i oktyabr nusxasidan o‘chirilgan draft-backup meta qatorini darhol ko‘rsatadi."
+  - id: h2
+    cost: 35
+    text: "diff sahifa_2026_10.html sahifa_2026_11.html | grep 'draft-backup' | cut -d '\"' -f 4 | base64 -d"
+takeaway:
+  what: "Veb-sahifaning eski va yangi arxiv nusxalari diff bilan solishtirilib, keyinchalik o‘chirib tashlangan maxfiy meta-teg topildi."
+  life: "Internetga bir marta chiqqan sahifa veb-arxivlarda va qidiruv keshlarida uzoq vaqt saqlanib qoladi; uni sahifadan o‘chirish yetarli emas."
+  defend: "Saytga joylashdan oldin qoralama ma'lumotlar va ichki kalitlarni tekshirib tozalang; agar sir fosh bo‘lsa, darhol uni almashtiring."

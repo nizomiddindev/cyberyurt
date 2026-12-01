@@ -1,0 +1,13 @@
+Return-Path: <sport@maktab.example>
+Received: from smtp.maktab.example ([192.0.2.10]) by mail.maktab.example with ESMTPS
+Authentication-Results: mail.maktab.example; spf=pass smtp.mailfrom=maktab.example; dkim=pass header.d=maktab.example; dmarc=pass
+Date: Mon, 23 Nov 2026 15:10:00 +0500
+From: sport@maktab.example
+To: oquvchi@maktab.example
+Reply-To: sport@maktab.example
+Subject: Shanba kungi futbol musobaqasi
+X-Trace-Hex: 4727f60737f55303f5471687f59796e657e6f617
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Shanba soat 10:00 da maktab maydonida sinflararo o‘yin boshlanadi.

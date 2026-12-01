@@ -1,0 +1,8 @@
+Elektron pochta autentifikatsiya tekshiruvi
+===========================================
+- SPF   : xat yuboruvchi server IP manzilini tekshiradi.
+- DKIM  : xat matni va sarlavhalaridagi kriptografik imzoni tekshiradi.
+- DMARC : From domeni SPF yoki DKIM bilan mos kelishini nazorat qiladi.
+
+Eslatma: qayta yo‘naltirilgan xatda SPF softfail bo‘lsa ham DKIM pass bo‘lishi mumkin.
+Haqiqiy fishing xatida esa spf=fail, dkim=fail va dmarc=fail birga chiqadi.

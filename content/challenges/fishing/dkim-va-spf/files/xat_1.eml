@@ -1,0 +1,13 @@
+Return-Path: <kutubxona@maktab.example>
+Received: from smtp.maktab.example ([192.0.2.10]) by mail.maktab.example with ESMTPS
+Authentication-Results: mail.maktab.example; spf=pass smtp.mailfrom=maktab.example; dkim=pass header.d=maktab.example; dmarc=pass
+Date: Mon, 23 Nov 2026 08:15:00 +0500
+From: kutubxona@maktab.example
+To: oquvchi@maktab.example
+Reply-To: kutubxona@maktab.example
+Subject: Yangi kitoblar ro‘yxati
+X-Trace-Hex: 16e6f68726574757b6f51303f5471687f59796e657e6f617
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Assalomu alaykum! Bu hafta kutubxonamizga 15 ta yangi darslik keldi.

@@ -1,0 +1,13 @@
+Return-Path: <fwd@pochta-relay.example>
+Received: from relay.pochta-relay.example ([198.51.100.22]) by mail.maktab.example with ESMTPS
+Authentication-Results: mail.maktab.example; spf=softfail smtp.mailfrom=pochta-relay.example; dkim=pass header.d=fan-klub.example; dmarc=pass
+Date: Mon, 23 Nov 2026 09:40:00 +0500
+From: yangilik@fan-klub.example
+To: oquvchi@maktab.example
+Reply-To: yangilik@fan-klub.example
+Subject: Fizika to‘garagi e'loni (qayta yo‘naltirilgan)
+X-Trace-Hex: b6f6f52303f5e61676c696279647c616e6f697f51647971617
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Ertangi fizika to‘garagi 304-xonada soat 15:00 da bo‘lib o‘tadi.

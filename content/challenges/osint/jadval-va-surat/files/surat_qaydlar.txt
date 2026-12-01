@@ -1,0 +1,13 @@
+# Festival suratlari dala qaydlari
+IMG_01 | TIME=10:15 | PLACE=sharqiy_kirish | CAM_ID=CAM-401 | NOTE=Ertalabki soya uzun, C-pavilyon tomonga yo‘l | KOD:c3VyYXRfMDFfeA=
+IMG_02 | TIME=11:00 | PLACE=shimoliy_darvoza | CAM_ID=CAM-402 | NOTE=Ochiq maydonda dronlar ko‘tarilmoqda | KOD:c3VyYXRfMDJfeA=
+IMG_03 | TIME=11:45 | PLACE=janubiy_hovli | CAM_ID=CAM-403 | NOTE=A-pavilyon oldida ishtirokchilar | KOD:c3VyYXRfMDNfeA=
+IMG_04 | TIME=12:30 | PLACE=sharqiy_kirish | CAM_ID=CAM-404 | NOTE=Tushki quyosh tik tushgan | KOD:c3VyYXRfMDRfeA=
+IMG_05 | TIME=14:30 | PLACE=garbiy_chiqish | CAM_ID=CAM-405 | NOTE=Avtobus bekati yonidagi stend | KOD:c3VyYXRfMDVfeA=
+IMG_06 | TIME=14:30 | PLACE=shimoliy_darvoza | CAM_ID=CAM-406 | NOTE=Katta bayroq va ro‘yxatga olish stoli | KOD:c3VyYXRfMDZfeA=
+IMG_07 | TIME=14:30 | PLACE=sharqiy_kirish | CAM_ID=CAM-407 | NOTE=B-pavilyon banneri va robotlar yo‘lagi ko‘rinadi | KOD:pbl93YmxfeHJmdm
+IMG_08 | TIME=15:15 | PLACE=sharqiy_kirish | CAM_ID=CAM-408 | NOTE=D-pavilyon dastgohlari tashilmoqda | KOD:c3VyYXRfMDhfeA=
+IMG_09 | TIME=14:30 | PLACE=janubiy_hovli | CAM_ID=CAM-409 | NOTE=Ichimlik suvi nuqtasi | KOD:c3VyYXRfMDlfeA=
+IMG_10 | TIME=16:00 | PLACE=garbiy_chiqish | CAM_ID=CAM-410 | NOTE=Kechki salqin soya | KOD:c3VyYXRfMTBfeA=
+IMG_11 | TIME=16:45 | PLACE=shimoliy_darvoza | CAM_ID=CAM-411 | NOTE=Sahnaga chiqish yo‘lagi | KOD:c3VyYXRfMTFfeA=
+IMG_12 | TIME=13:15 | PLACE=sharqiy_kirish | CAM_ID=CAM-412 | NOTE=Tushlik vaqtidagi mehmonlar oqimi | KOD:c3VyYXRfMTJfeA=
