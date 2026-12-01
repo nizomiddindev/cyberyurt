@@ -19,6 +19,13 @@ paths:
         summary: "Tizim ichidan fayl qidirish va buyruqlarni quvur orqali bog‘lash."
       - id: forensika-asoslari
         summary: "Faylning haqiqiy turini aniqlash va metama'lumotlarda qolgan izlarni o‘qish."
+  - id: veb-xavfsizlik
+    outcome: "Bu yo‘ldan keyin siz HTTP so‘rov va cookie tuzilishini o‘qiysiz, brauzer vositalarida xatolarni topasiz hamda SQL inyeksiya, XSS va IDOR dan himoyalanishni bilasiz."
+    modules:
+      - id: veb-asoslari
+        summary: "HTTP so‘rov va javoblar, holat kodlari, cookie, sessiya va brauzer ishlab chiquvchi vositalari."
+      - id: veb-himoya
+        summary: "Kiritish tekshiruvi, parametrli so‘rovlar, XSS ekranlash va server tomonidagi ruxsat nazorati."
 
 lessons:
   fayl-nima:
@@ -128,3 +135,34 @@ lessons:
       - exif-izquvar
       - foto-manzil
       - ochirilgan-iz
+  http-sorov-va-javob:
+    summary: "HTTP usullari, holat kodlari, xavfsizlik sarlavhalari va server jurnalini tahlil qilish."
+    minutes: 25
+    challenges:
+      - sarlavha-siri
+      - http-trafik
+      - robots-yoli
+  cookie-va-sessiya:
+    summary: "Sessiya qanday saqlanishi, HttpOnly/Secure/SameSite bayroqlari va JWT yuklamasini tekshirish."
+    minutes: 25
+    challenges:
+      - cookie-siri
+      - sarlavha-siri
+  brauzer-vositalari:
+    summary: "DevTools bo‘limlari, HTML izohlari, robots.txt va nima uchun tekshiruv serverda bo‘lishi kerakligi."
+    minutes: 25
+    challenges:
+      - manba-kodi
+      - robots-yoli
+  kiritish-tekshiruvi:
+    summary: "SQL inyeksiya nima uchun yuzaga kelishi, uni logda payqash va parametrli so‘rov bilan yopish."
+    minutes: 25
+    challenges:
+      - sqli-izlari
+      - log-ichida
+  xss-va-ruxsatlar:
+    summary: "XSS turlari, matnni ekranlash, CSP sarlavhasi va serverda IDOR zaifligining oldini olish."
+    minutes: 25
+    challenges:
+      - cookie-siri
+      - robots-yoli
