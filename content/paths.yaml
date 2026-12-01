@@ -33,6 +33,22 @@ paths:
         summary: "IPv4/IPv6 manzillari, portlar, DNS yozuvlari, TCP/UDP protokollari va paket tuzilishi."
       - id: tarmoq-himoya
         summary: "Xavfsiz Wi-Fi, ARP soxtalashtirishni aniqlash, VPN va matnli trafik jurnallarini tahlil qilish."
+  - id: raqamli-hayot
+    outcome: "Bu yo‘ldan keyin siz deepfake va soxta xabarlarni ajratasiz, o‘yin va onlayn firibgarlikdan saqlanasiz, kiberbulling hamda ijtimoiy muhandislikka qarshi tura olasiz va telefoningizni himoyalaysiz."
+    modules:
+      - id: aldovlar
+        summary: "Sun'iy intellekt, deepfake, soxta xabarlarni tekshirish hamda o‘yin va do‘kon firibgarliklaridan himoya."
+      - id: ozaro-munosabat
+        summary: "Kiberbullingda o‘zingiz va do‘stingizni himoya qilish hamda ijtimoiy muhandislik hiylalarini tanish."
+      - id: qurilma
+        summary: "Telefon ruxsatlari, yangilanishlar, ekran qulfi va qurilma yo‘qolganda harakat rejasi."
+  - id: kiber-izquvar
+    outcome: "Bu yo‘ldan keyin siz insidentga 6 bosqichda javob berasiz, elektron xat sarlavhalari va tizim loglarini o‘qiysiz, zararli dasturlarni xavfsiz tahlil qilasiz va terminalda vaqt chizig‘i tuzasiz."
+    modules:
+      - id: dalillar
+        summary: "Insidentga javob bosqichlari, xat sarlavhalaridagi SPF/DKIM/DMARC natijalari va Windows/Linux loglarini o‘qish."
+      - id: tahlil
+        summary: "Zararli dastur turlarini farqlash, xavfsiz statik tahlil va bir nechta logdan yagona vaqt chizig‘i qurish."
 
 lessons:
   fayl-nima:
@@ -205,3 +221,74 @@ lessons:
       - port-skaner
       - noyob-tashrif
       - dns-tunel
+  sun-iy-intellekt-va-deepfake:
+    summary: "Sun'iy intellekt yaratgan soxta ovoz, video va xatosiz fishing matnlarini aniqlash hamda qayta aloqa tekshiruvi."
+    minutes: 25
+    challenges:
+      - soxta-xat
+      - aldovchi-havola
+  soxta-xabarlar:
+    summary: "Shov-shuvli xabarlar, eski suratlar va soxta yangilik saytlarini besh qadamda faktcheking qilish."
+    minutes: 25
+    challenges:
+      - domen-tarixi
+      - exif-izquvar
+  oyin-va-dokon-firibgarligi:
+    summary: "Bepul olmos, skin almashish, soxta onlayn do‘kon va kuryer to‘lovi tuzoqlaridan hisob hamda pulni himoyalash."
+    minutes: 25
+    challenges:
+      - aldovchi-havola
+      - subdomen-xaritasi
+  kiberbulling:
+    summary: "Onlayn ozor berish va doksingni tanish, dalil saqlash, bloklash, kattalarga aytish va do‘stni qo‘llab-quvvatlash."
+    minutes: 25
+    challenges:
+      - foto-manzil
+      - exif-izquvar
+  ijtimoiy-muhandislik-darsi:
+    summary: "Preteksting, shoshirish, obro‘ va o‘zaro yaxshilik hiylalarini jonli dialoglarda fosh etish."
+    minutes: 25
+    challenges:
+      - soxta-xat
+      - soxta-pochta-sarlavha
+  telefon-xavfsizligi:
+    summary: "Ilova ruxsatlari, rasmiy do‘kon, tizim yangilanishlari, kuchli ekran qulfi va yo‘qolgan telefon rejasi."
+    minutes: 25
+    challenges:
+      - soxta-pdf
+      - butunlik-tekshiruvi
+  insidentga-javob:
+    summary: "Kiberhujum paytida 6 bosqichli javob rejasi, tarmoqdan cheklash va dalil zanjirini SHA-256 bilan muhrlash."
+    minutes: 25
+    challenges:
+      - log-ichida
+      - noyob-tashrif
+      - butunlik-tekshiruvi
+  xat-sarlavhalari:
+    summary: "Elektron xatning Received, From, Reply-To qatorlari hamda SPF, DKIM va DMARC natijalarini terminalda tahlil qilish."
+    minutes: 25
+    challenges:
+      - soxta-pochta-sarlavha
+      - soxta-xat
+      - domen-tarixi
+  windows-va-linux-loglari:
+    summary: "Linux auth.log va Windows Security Event ID (4624, 4625, 4688, 4720) yozuvlarini o‘qish va grep/cut bilan saralash."
+    minutes: 25
+    challenges:
+      - log-ichida
+      - satr-sanash
+      - sqli-izlari
+  zararli-dastur-turlari:
+    summary: "Virus, tarmoq qurti, troyan, tovlamachi va josus dasturlarni farqlash hamda file, sha256sum va strings bilan xavfsiz statik tahlil."
+    minutes: 25
+    challenges:
+      - soxta-pdf
+      - butunlik-tekshiruvi
+      - parol-qayerda
+  vaqt-chizigi:
+    summary: "Bir nechta server logini yagona UTC vaqt chizig‘iga birlashtirib, grep, sort va cut bilan hujum zanjirini tiklash."
+    minutes: 25
+    challenges:
+      - log-ichida
+      - noyob-tashrif
+      - satr-kaliti
