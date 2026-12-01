@@ -36,7 +36,7 @@
 - id: ovoz-bering
   kind: chat
   verdict: xavfli
-  context: Sinfdoshingiz Telegramdan yozdi. Odatda u bunday yozmaydi.
+  context: Sinfdoshingiz messenjerdan yozdi. Odatda u bunday yozmaydi.
   from: Jasur (sinfdosh)
   body:
     - text: "Salom! Jiyanim rasm tanlovida qatnashyapti, "
@@ -46,9 +46,9 @@
     - text: "ovoz-ber.example/jiyan"
       clue: Notanish sayt. Do‘stingiz yozgan bo‘lsa ham, akkaunti o‘g‘irlangan bo‘lishi mumkin.
     - text: ". Kirish uchun "
-    - text: "telefon raqaming va Telegramdan kelgan kodni yoz"
+    - text: "telefon raqaming va messenjerdan kelgan kodni yoz"
       clue: Bu kod akkauntingizning kaliti. Uni yozsangiz, akkaunt boshqaga o‘tadi.
-  explain: Do‘stingizning akkaunti o‘g‘irlangan bo‘lishi mumkin. Unga qo‘ng‘iroq qilib so‘rang. Telegram kodini hech kimga, hech qaysi saytga bermang.
+  explain: Do‘stingizning akkaunti o‘g‘irlangan bo‘lishi mumkin. Unga qo‘ng‘iroq qilib so‘rang. Messenjer kodini hech kimga, hech qaysi saytga bermang.
 
 - id: kirish-kodi
   kind: sms
@@ -207,12 +207,12 @@
   verdict: xavfli
   context: Kafedagi devorda “Bepul Wi-Fi” QR kodi bor ekan, skanerladingiz.
   from: Bepul Wi-Fi ulanishi
-  address: http://wifi-ulanish.example/telegram
+  address: http://wifi-ulanish.example/messenjer
   addressClue: Manzilda https ham yo‘q, kafe nomi ham yo‘q. QR kodni istagan odam yopishtirishi mumkin.
   body:
     - text: "Internetga ulanish uchun "
-    - text: "Telegram raqamingizni va kelgan kodni kiriting"
-      clue: Wi-Fi uchun Telegram kodi kerak emas. Bu kod akkauntni o‘g‘irlash uchun.
+    - text: "messenjer raqamingizni va kelgan kodni kiriting"
+      clue: Wi-Fi uchun messenjer kodi kerak emas. Bu kod akkauntni o‘g‘irlash uchun.
     - text: ". Ulanish tezligi: 100 Mbit/s."
   explain: QR kod ham havola, faqat ko‘zga ko‘rinmaydi. Skanerlagandan keyin ochiladigan manzilni o‘qing va Wi-Fi parolini kafe xodimidan so‘rang.
 
@@ -344,7 +344,7 @@
 - id: ish-taklifi-oldindan-tolov
   kind: chat
   verdict: xavfli
-  context: Telegramda notanish odam o‘quvchilar uchun oson ish taklif qildi.
+  context: Messenjerda notanish odam o‘quvchilar uchun oson ish taklif qildi.
   from: Tez daromad menejeri
   fromClue: Noma'lum akkaunt hech qanday suhbatsiz katta pul va'da qilmoqda.
   body:
@@ -530,7 +530,7 @@
     - text: ": "
     - text: "tezpost-bojxona.example/tolov"
       clue: Rasmiy domen emas, nomga «-bojxona» qo‘shilgan begona sayt.
-  explain: Kutilmagan posilka, shoshirish va kichik to‘lov bahonasida begona havola berish — klassik smishing. Buyurtmalarni faqat rasmiy ilovada tekshiring.
+  explain: Kutilmagan jo‘natma, shoshirish va kichik to‘lov bahonasida begona havola berish — odatiy smishing. Buyurtmalarni faqat rasmiy ilovada tekshiring.
 
 - id: oyin-skin-almashuv
   kind: chat
@@ -593,7 +593,7 @@
     - text: ". "
     - text: "Qo‘ng‘iroqni uzmang va hech kimga aytmang, bu maxfiy tekshiruv!»"
       clue: Aloqani uzmaslik va sir tutish talabi sizni ota-ona yoki bank bilan tekshirishdan to‘sish uchundir.
-  explain: Bu klassik vishing qo‘ng‘irog‘i. Go‘shakni darhol qo‘ying, ota-onangizga ayting va karta orqasidagi rasmiy raqamga o‘zingiz qo‘ng‘iroq qiling.
+  explain: Bu odatiy vishing qo‘ng‘irog‘i. Go‘shakni darhol qo‘ying, ota-onangizga ayting va karta orqasidagi rasmiy raqamga o‘zingiz qo‘ng‘iroq qiling.
 
 - id: video-layk-ish-taklifi
   kind: chat
@@ -667,7 +667,7 @@
   body:
     - text: "Salom! Robototexnika jamoamizga ovoz yetmayapti. "
     - text: "Messenjer sozlamalaridagi «Qurilma ulash» bo‘limidan mana bu QR kodni skanerlab ber"
-      clue: «Qurilma ulash» QR kodi ovoz berish uchun emas — u begona kompyuterga akkauntingizni ochib beradi!
+      clue: «Qurilma ulash» QR kodi ovoz berish uchun emas — u begona kompyuterga akkauntingizni ochib beradi.
     - text: ", "
     - text: "atigi 5 soniya ketadi, tezroq!"
       clue: Shoshirish va arzimas iltimos ko‘rinishida sessiya o‘g‘irlash.
@@ -773,7 +773,7 @@
   context: O‘zingiz ro‘yxatdan o‘tgan o‘quv platformasidan oylik xavfsizlik tavsiyasi keldi.
   from: O‘quv platformasi xavfsizligi
   address: xavfsizlik@oquv.example
-  addressClue: Platformaning rasmiy domeni (`oquv.example`).
+  addressClue: Platformaning rasmiy domeni (oquv.example).
   subject: "Hisobingiz xavfsizligi: 2FA himoyasini tekshiring"
   body:
     - text: "Hisobingizni yanada ishonchli qilish uchun ikki bosqichli himoyani yoqishni tavsiya qilamiz. "

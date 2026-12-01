@@ -229,7 +229,7 @@ alerts:
     bestAction: kill_session
     acceptedActions: [kill_session, reset_password, block_ip]
     clueLines: [2, 3, 5]
-    explanation: "Ayni bir tok_88a41 sessiya cookie qiymati bir soniya ichida ham ofisdagi Firefox dan, ham tashqi 198.51.100.77 manzilidan curl orqali ishlatilib, yangi foydalanuvchi yaratilgan. Bu sessiyani egallash (session hijacking): darhol sessiyani tugatish va yaratilgan hisobni tekshirish zarur."
+    explanation: "Ayni bir tok_88a41 sessiya cookie qiymati 12 soniya ichida ham ofisdagi Firefox dan, ham tashqi 198.51.100.77 manzilidan curl orqali ishlatilib, yangi foydalanuvchi yaratilgan. Bu sessiyani egallash (session hijacking): darhol sessiyani tugatish va yaratilgan hisobni tekshirish zarur."
     timelineNote: "s.murodovning o‘g‘irlangan sessiya tokeni orqali tashqi IP admin panelda hisob ochdi."
     lessonId: internet-qanday-ishlaydi
 
@@ -435,7 +435,7 @@ alerts:
     lessonId: havolani-oqish
 
   - id: dok-10
-    title: "Buyurtmalar bazasining rejali kechki zaxira nusxasi"
+    title: "Buyurtmalar bazasining rejali soatlik zaxira nusxasi"
     severity: orta
     time: "14:52"
     source: "DB-Audit"

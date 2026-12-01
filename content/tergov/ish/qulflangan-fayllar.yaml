@@ -1,6 +1,6 @@
 slug: qulflangan-fayllar
 title: "Qulflangan fayllar"
-organisation: "Samarkand Agro-Ombor (agroombor.example)"
+organisation: "Samarqand Agro-Ombor (agroombor.example)"
 difficulty: hard
 estimatedMinutes: 20
 summary: "Tovlamachi dastur (ransomware) pochta ilovasi orqali kirib, tarmoq papkasidagi hujjatlarni shifrladi. Kirish nuqtasi, tarqalish yo‘li va toza zaxira nusxani aniqlang."
@@ -111,7 +111,7 @@ questions:
     hints:
       - "s.rahimov ishlagan kompyuter nomini yozing."
       - "PC-SAVDO-02 deb yozing."
-    explain: "To‘g‘ri! Bemor-nol (patient zero) kompyuter — s.rahimov foydalanayotgan PC-SAVDO-02."
+    explain: "To‘g‘ri! Bemor nol (patient zero) kompyuter — s.rahimov foydalanayotgan PC-SAVDO-02."
 
   - id: q3
     prompt: "Zararli dasturning SHA-256 xeshi qaysi (logda ko‘rsatilgan ko‘rinishda)?"

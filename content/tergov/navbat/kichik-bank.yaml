@@ -5,7 +5,7 @@ roleTitle: "1-darajali SOC tahlilchi"
 difficulty: hard
 estimatedMinutes: 18
 summary: "Bankning asosiy tizimi, DNS serveri, pochta va kassa terminallaridagi 12 ta murakkab ogohlantirishni tahlil qiling: DNS tunneli, tarmoqda siljish va niqoblangan hujumlar."
-briefing: "Siz «Oltin Kassa» bankining tungi 22:00 smenasidasiz. Bank tizimida tungi hisob-kitob jarayonlari va texnik xizmatlar odatiy hol, ammo aynan shu shovqin ichida hujumchilar DNS tunneli, yashirin pochta qoidasi va lateral siljishni yashirishga urinadi. Diqqat bilan tekshiring."
+briefing: "Siz «Oltin Kassa» bankining tungi 22:00 navbatchiligidasiz. Bank tizimida tungi hisob-kitob jarayonlari va texnik xizmatlar odatiy hol, ammo aynan shu shovqin ichida hujumchilar DNS tunneli, yashirin pochta qoidasi va lateral siljishni yashirishga urinadi. Diqqat bilan tekshiring."
 skills:
   - "DNS tunnelini aniqlash"
   - "Lateral siljish va o‘rnashib qolish"

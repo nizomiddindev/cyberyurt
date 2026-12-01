@@ -274,7 +274,7 @@ alerts:
     verdict: yolgon
     acceptedActions: []
     clueLines: [1, 4]
-    explanation: "Juma kuni parolini yangilagan xodim dushanba ertalab eski parolni bir necha marta terishi odatiy holat. Urinishlar orasida 20 soniyacha pauza bor (avtomatik dastur emas), kirish maktab ichki kompyuteridan va 2FA orqali tasdiqlangan."
+    explanation: "Juma kuni parolini yangilagan xodim dushanba ertalab eski parolni bir necha marta terishi odatiy holat. Urinishlar orasida 20 soniyacha oraliq bor (avtomatik dastur emas), kirish maktab ichki kompyuteridan va 2FA orqali tasdiqlangan."
     timelineNote: "d.olimova dushanba ertalab parolini adashtirib, o‘z kompyuteridan muvaffaqiyatli kirdi."
     lessonId: soc-nima
 
