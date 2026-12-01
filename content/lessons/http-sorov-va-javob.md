@@ -170,7 +170,7 @@ checkFile: ~/javob.http
 
 HTTP [[sarlavha|sarlavhalari]] oddiy foydalanuvchiga sahifa ichida ko‘rinmaydi, lekin ular har bir so‘rov va javob bilan birga yuradi. Har bir sarlavha `Nom: Qiymat` shaklida yoziladi. Masalan, `Content-Type: text/html` brauzerga kelgan ma'lumot rasm emas, HTML sahifa ekanini tushuntiradi. `User-Agent` esa brauzer va operatsion tizim nomini bildiradi. `Host` sarlavhasi bitta serverda bir nechta sayt ishlaganda qaysi domen so‘ralganini ajratib beradi.
 
-Ayrim sarlavhalar `X-` bilan boshlanadi yoki dasturchilar tomonidan maxsus sinov uchun qo‘shiladi (masalan, `Server: Apache/2.4.1` yoki `X-Debug-Build: sinov-12`). Ko‘pchilik yangi dasturchilar bunday qatorlarni sahifada ko‘rinmaydi deb o‘ylab, serverda qoldirib ketishadi. Bu xato «ortiqcha texnik ma'lumot sizishi» deyiladi: hujumchi aniq dastur versiyasini ko‘rib, aynan o‘sha eski versiyadagi ma'lum [[zaiflik|zaifliklarni]] tezroq izlay boshlaydi.
+Ayrim sarlavhalar `X-` bilan boshlanadi yoki dasturchilar tomonidan maxsus sinov uchun qo‘shiladi (masalan, `Server: VebServer/2.4.1` yoki `X-Debug-Build: sinov-12`). Ko‘pchilik yangi dasturchilar bunday qatorlarni sahifada ko‘rinmaydi deb o‘ylab, serverda qoldirib ketishadi. Bu xato «ortiqcha texnik ma'lumot sizishi» deyiladi: hujumchi aniq dastur versiyasini ko‘rib, aynan o‘sha eski versiyadagi ma'lum [[zaiflik|zaifliklarni]] tezroq izlay boshlaydi.
 
 Himoyalanish qoidasi oddiy: haqiqiy ishlab turgan serverda `X-Debug-*` yoki ichki token saqlovchi sinov sarlavhalari qolmasligi kerak, server versiya qatorlari esa imkon qadar qisqartiriladi. Tahlilchi sifatida esa siz `grep` va `cut` yordamida fayldagi `X-` sarlavhalarini bir necha soniyada ajratib tekshira olasiz.
 
@@ -234,9 +234,11 @@ explanation: HSTS rasmlarni o‘chirmaydi, parolni URL ga qo‘ymaydi va holat k
 
 ## Vazifa 6: Server jurnalida HTTP kodlarini tahlil qilish
 
-Amaliyotda himoyachilar bitta javobni emas, yuzlab HTTP so‘rov yozilgan [[log]] faylini tekshirishadi. Har bir qatorda odatda mijozning [[ip-manzil|IP manzili]], so‘ralgan usul va yo‘l hamda server qaytargan [[holat-kodi]] turadi. Masalan, `192.0.2.15 GET /natijalar 200` qatori oddiy muvaffaqiyatli tashrifni bildiradi.
+Amaliyotda himoyachilar bitta javobni emas, yuzlab HTTP so‘rov yozilgan [[log]] faylini tekshirishadi. Har bir qatorda odatda mijozning [[ip-manzil|IP manzili]], so‘ralgan usul va yo‘l hamda server qaytargan [[holat-kodi]] turadi. Masalan, `192.0.2.15 GET /natijalar 200` qatori oddiy muvaffaqiyatli tashrifni bildiradi; bunday yozuvlar kun davomida ko‘plab foydalanuvchilardan tabiiy ravishda kelib turadi.
 
-Agar jurnalda bitta IP manzildan qisqa vaqtda `/admin`, `/backup`, `/hakamlar` kabi bo‘limlarga ketma-ket `403` va `404` javoblari ko‘payib ketsa, bu kimdir saytdagi yashirin sahifalarni qidirayotganining yaqqol belgisidir. Yangi o‘rganuvchilar ko‘pincha butun faylni ko‘z bilan o‘qib chiqishga urinishadi va muhim qatorni o‘tkazib yuborishadi. Terminalda `grep` va `wc -l` buyruqlarini [[quvur]] bilan ulab ishlatsangiz, xavfli qatorlarni bir soniyada sanab bera olasiz.
+Agar jurnalda bitta IP manzildan qisqa vaqtda `/admin`, `/backup`, `/hakamlar` kabi bo‘limlarga ketma-ket `403` va `404` javoblari ko‘payib ketsa, bu kimdir saytdagi yashirin sahifalarni qidirayotganining yaqqol belgisidir. Yangi o‘rganuvchilar ko‘pincha ikki xatoga yo‘l qo‘yishadi: birinchidan, butun faylni ko‘z bilan o‘qib chiqishga urinib muhim qatorni o‘tkazib yuborishadi; ikkinchidan, `grep 403` deb bo‘sh joysiz yozib, ichida `403` raqami bor IP manzil yoki sana qatorlarini ham adashib qo‘shib olishadi.
+
+Aniqroq filtrlash uchun `grep " 403"` (oldida bo‘sh joy bilan) va `wc -l` buyruqlarini [[quvur]] orqali ulab ishlating. Shunda siz faqat haqiqiy `403` holat kodli qatorlarni ajratib, necha marta ruxsatsiz urinish bo‘lganini bir soniyada sanab bera olasiz. Himoya sifatida bunday faol manzil tarmoq devorida vaqtincha cheklanadi va ma'muriy bo‘limlarning ruxsat sozlamalari qayta tekshiriladi.
 
 Quyidagi terminal misolida `olimpiada.log` faylini yaratamiz va `403` ruxsatsiz kirish urinishlarini ajratib sanaymiz:
 
@@ -317,9 +319,9 @@ explanation: "404 kodi server buzilganini emas, so‘ralgan yo‘l topilmaganini
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
-Bu darsda siz veb-saytlar bilan muloqotning asosi bo‘lgan HTTP protokolini ichkaridan ko‘rdingiz. Endi bilasizki, har bir [[sorov]] usul, yo‘l, [[sarlavha|sarlavhalar]] va zarurat bo‘lsa tanadan iborat; har bir [[javob]] esa uch xonali [[holat-kodi]], javob sarlavhalari va sahifa mazmunini olib keladi. `GET` o‘qish uchun, `POST` esa ma'lumot yuborish uchun xizmat qiladi, ammo parol va maxfiy ma'lumotlar uchun [[https]] shifrlashi har doim shart.
+Bu darsda siz veb-saytlar bilan muloqotning asosi bo‘lgan HTTP protokolini ichkaridan ko‘rdingiz. Endi bilasizki, har bir [[sorov]] usul (`GET` yoki `POST`), yo‘l, [[sarlavha|sarlavhalar]] va zarurat bo‘lsa tanadan iborat; har bir [[javob]] esa uch xonali [[holat-kodi]], javob sarlavhalari va sahifa mazmunini olib keladi. `GET` sahifa o‘qish uchun, `POST` esa serverga ma'lumot yuborish uchun xizmat qiladi, ammo parol va shaxsiy ma'lumotlarni hech qachon `GET` URL parametriga qo‘ymang va har doim [[https]] ([[tls]]) shifrlashi yoqilganini tekshiring.
 
-Holat kodlari oilalarini eslab qoling: `2xx` muvaffaqiyat, `3xx` yo‘naltirish, `4xx` mijoz xatosi yoki ruxsat yetishmasligi (`401`, `403`, `404`), `5xx` esa server ichki xatosi. Shuningdek, foydali xavfsizlik sarlavhalari (HSTS, `X-Frame-Options`, `X-Content-Type-Options`, CSP) brauzerda qo‘shimcha qalqon vazifasini o‘taydi, keraksiz `X-Debug-*` sarlavhalari esa ortiqcha ma'lumot oshkor qiladi. Keyingi darsda brauzer sizning kirganingizni qanday eslab qolishini — cookie va sessiya mexanizmini o‘rganasiz.
+Holat kodlari oilalarini eslab qoling: `2xx` muvaffaqiyat, `3xx` yo‘naltirish, `4xx` mijoz xatosi yoki ruxsat yetishmasligi (`401` — kirilmagan, `403` — ruxsat yo‘q, `404` — topilmadi), `5xx` esa server ichki xatosi. Shuningdek, foydali xavfsizlik sarlavhalari (HSTS, `X-Frame-Options`, `X-Content-Type-Options`, CSP) brauzerda qo‘shimcha qalqon vazifasini o‘taydi, keraksiz `X-Debug-*` sarlavhalari esa ortiqcha ichki ma'lumotni oshkor qilib qo‘yadi. Terminalda `head`, `grep` va `wc -l` bilan HTTP javoblari va jurnallarini tekshirish ko‘nikmasini ham egalladingiz. Keyingi darsda brauzer sizning kirganingizni qanday eslab qolishini — cookie va sessiya mexanizmini o‘rganasiz.
 
 :::simpler
 HTTP xabari — so‘rov, sarlavha, holat kodi va tanadan iborat tushunarli muloqot. Parolni hech qachon GET URL ga qo‘ymang, HTTPS ni tekshiring va sarlavhalarda ortiqcha sir qoldirmang.

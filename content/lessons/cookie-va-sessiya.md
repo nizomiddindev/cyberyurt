@@ -109,9 +109,11 @@ explanation: HttpOnly brauzerning serverga cookie yuborishiga ham, HTTPS ga ham,
 
 ## Vazifa 3: Terminalda Set-Cookie sarlavhalarini tekshirish
 
-Sayt xavfsizligini tekshirayotganda himoyachilar server qaytargan HTTP javoblardan barcha `Set-Cookie` qatorlarini ajratib, har birida `HttpOnly`, `Secure` va `SameSite` bor-yo‘qligini tekshirishadi. Ayniqsa katta saytlarda bir nechta cookie bo‘ladi: biri til tanlovini saqlaydi (`lang=uz`), ikkinchisi esa haqiqiy sessiya kaliti (`session_id=...`). Til tanlovi maxfiy emas, lekin sessiya cookieda himoya bayroqlari bo‘lmasligi jiddiy kamchilikdir.
+Sayt xavfsizligini tekshirayotganda himoyachilar server qaytargan HTTP javoblardan barcha `Set-Cookie` qatorlarini ajratib, har birida `HttpOnly`, `Secure` va `SameSite` bor-yo‘qligini tekshirishadi. Ayniqsa katta saytlarda bir nechta cookie bo‘ladi: biri til yoki qorong‘i mavzu tanlovini saqlaydi (`theme=dark`), ikkinchisi esa haqiqiy sessiya kaliti (`sid=k8m2`), uchinchisi esa dasturchi sinov paytida unutib qoldirgan qo‘shimcha yozuv (`debug_user=rustam`) bo‘lishi mumkin.
 
-Keling, o‘ng tomondagi terminalda `sport-klub.example` serveridan olingan namuna HTTP javobni faylga yozamiz va `grep` yordamida barcha `Set-Cookie` qatorlarini ajratamiz. E'tibor bering: `^Set-Cookie:` shablonidagi `^` belgisi faqat qator boshida kelgan sarlavhani topadi.
+Har bir `Set-Cookie` qatorida avval `nom=qiymat` juftligi keladi, undan keyin nuqtali vergul (`;`) bilan ajratilgan himoya bayroqlari yoziladi. Yangi o‘rganuvchilar ko‘pincha bitta cookieda `HttpOnly` borligini ko‘rib, qolgan barcha cookielar ham avtomatik himoyalangan deb o‘ylashadi. Aslida har bir `Set-Cookie` qatori mustaqil ishlaydi: agar ikkinchi muhim cookieda bayroq tushib qolsa, u ochiq qolaveradi.
+
+Himoya odati sifatida har bir server yangilanishidan keyin kirish javobining barcha `Set-Cookie` satrlarini bir joyda tekshirish kerak. Keling, o‘ng tomondagi terminalda `sport-klub.example` serveridan olingan namuna HTTP javobni faylga yozamiz va `grep "^Set-Cookie:"` buyrug‘i bilan faqat qator boshida kelgan cookie sarlavhalarini ajratib ko‘ramiz:
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -191,11 +193,11 @@ explanation: JWT payload shifrlanmagan, balki Base64URL da kodlangan bo‘ladi, 
 
 ## Vazifa 5: Terminalda JWT yuklamasini ochib tekshirish
 
-Endi JWT haqiqatan ham shifrlanmaganini amalda ko‘ramiz. Tasavvur qiling, dasturchi sinov uchun yaratgan JWT token `token.txt` faylida saqlangan: uning nuqtalar bilan ajratilgan uchta qismi bor. Ikkinchi qismni `cut -d . -f 2` buyrug‘i bilan ajratib olib, `base64 -d` orqali ochsangiz, ichidagi JSON matn ekranga chiqadi.
+Endi [[jwt]] haqiqatan ham shifrlanmaganini amalda ko‘ramiz. Tasavvur qiling, dasturchi sinov uchun yaratgan JWT token `token.txt` faylida saqlangan: uning nuqtalar (`.`) bilan ajratilgan uchta qismi bor — birinchi qism algoritm sarlavhasi, ikkinchi qism foydalanuvchi ma'lumotlari (payload), uchinchi qism esa raqamli imzo.
 
-Xavfsizlik tekshiruvida bu usul juda muhim: himoyachilar sayt tarqatayotgan tokenlarni tekshirib, ularda tasodifan ortiqcha ichki maydonlar (masalan, email, maktab nomi yoki ichki sinov qatorlari) qolib ketmaganiga ishonch hosil qilishadi. Agar shunday ortiqcha ma'lumot chiqib qolsa, dasturchi uni payload dan olib tashlashi lozim.
+Terminalda `cut -d . -f 2 token.txt` buyrug‘ini bersangiz, u nuqta bo‘yicha aynan 2-ustunni (yuklama qismini) kesib oladi. Keyin bu satrni [[quvur]] (`|`) orqali `base64 -d` buyrug‘iga uzatganingizda, kompyuter hech qanday parol yoki maxfiy kalitsiz uning ichidagi JSON matnni ekranga chiqaradi. Ko‘pchilik yangi boshlovchilar Base64 satridagi harflar aralashmasini ko‘rib, uni sirli shifr deb adashadi va token ichiga parol, telefon raqami yoki yopiq ichki ma'lumotlarni yozib qo‘yadi.
 
-Terminalda o‘quv misolimizni tekshirib ko‘ring:
+Xavfsizlik tekshiruvida bu ko‘nikma juda foydali: himoyachilar sayt tarqatayotgan tokenlarni aynan shunday ochib tekshiradi va yuklama ichida faqat minimal ochiq maydonlar (masalan, foydalanuvchi ID si va muddati) qolganiga ishonch hosil qiladi. Agar ortiqcha maxfiy maydon chiqib qolsa, dasturchi uni darhol olib tashlashi lozim. Terminalda o‘quv misolimizni tekshirib ko‘ring:
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -220,9 +222,11 @@ checkFile: ~/token.txt
 
 ## Vazifa 6: Himoyasiz cookie qatorlarini topish
 
-Endi oldingi `sessiya.http` faylimizga qaytamiz. Katta ilovalarda o‘nlab `Set-Cookie` qatori bo‘lishi mumkin. Qaysi qatorda `HttpOnly` bayrog‘i yo‘qligini tez topish uchun `grep -v` (teskari filtr — berilgan so‘z **yo‘q** qatorlarni ko‘rsatish) juda qo‘l keladi. Avval `grep "^Set-Cookie:"` bilan faqat cookie qatorlarini olamiz, so‘ng `|` orqali `grep -v HttpOnly` ga uzatamiz.
+Endi oldingi `sessiya.http` faylimizga qaytamiz. Katta ilovalarda o‘nlab `Set-Cookie` qatori bo‘lishi mumkin va ularning hammasini ko‘z bilan birma-bir o‘qib chiqishda xatoga yo‘l qo‘yish oson. Qaysi qatorda `HttpOnly` bayrog‘i yetishmayotganini tez topish uchun `grep -v` (teskari filtr — berilgan so‘z **qatnashmagan** qatorlarni chiqarish) juda qo‘l keladi.
 
-Bunday tekshiruvni avtomatik ravishda har bir yangilanishdan oldin o‘tkazish foydali. Chunki ba'zan dasturchi yangi funksiya qo‘shayotganda bitta qo‘shimcha cookie yaratadi va unda himoya bayroqlarini unutib qoldiradi. Albatta, `theme=dark` kabi faqat tashqi ko‘rinishga oid cookie uchun `HttpOnly` shart bo‘lmasligi mumkin, lekin foydalanuvchi nomi yoki kirish holatini saqlaydigan har qanday cookie albatta himoyalangan bo‘lishi kerak.
+Bu ikki bosqichli zanjirda ishlaydi: avval `grep "^Set-Cookie:" sessiya.http` faqat cookie berilgan satrlarni ajratadi (aks holda `HTTP/1.1 200 OK` qatori ham `HttpOnly` so‘zi yo‘qligi uchun chiqib ketar edi — bu yangi boshlovchilar tez-tez qiladigan kichik xatodir). Keyin `|` orqali natija `grep -v HttpOnly` ga uzatiladi va faqat `HttpOnly` bayrog‘isiz cookielar qoladi.
+
+Bunday tekshiruvni har bir yangilanishdan oldin o‘tkazish foydali. Chunki ba'zan dasturchi yangi funksiya qo‘shayotganda qo‘shimcha cookie yaratib, unda himoya bayroqlarini unutib qoldiradi. Albatta, `theme=dark` kabi faqat tashqi ko‘rinishga oid cookie uchun `HttpOnly` shart bo‘lmasligi mumkin, lekin foydalanuvchi nomi yoki kirish holatini saqlaydigan har qanday cookie albatta `HttpOnly` va `Secure` bilan himoyalangan bo‘lishi kerak.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -284,9 +288,9 @@ explanation: Cookie nomi tili, nuqtali vergul ajratuvchisi va bitta domen bilan 
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
-Endi siz veb-saytlar foydalanuvchini qanday eslab qolishini yaxshi tushunasiz. [[http]] xotirasiz protokol bo‘lgani uchun server sizga [[cookie]] orqali [[sessiya]] identifikatori beradi. Har bir xavfsiz sessiya cookieda uchta tayanch bayroq turishi shart: `HttpOnly` (JavaScript o‘qiy olmasligi uchun), `Secure` (faqat [[https]] da ketishi uchun) va `SameSite` (begona saytdan yashirin so‘rov kelmasligi uchun).
+Endi siz veb-saytlar foydalanuvchini sahifadan sahifaga o‘tganda qanday eslab qolishini to‘liq tushunasiz. [[http]] xotirasiz protokol bo‘lgani uchun server sizni tanib turish maqsadida `Set-Cookie` sarlavhasi orqali brauzerga [[cookie]] ichida [[sessiya]] identifikatori beradi. Har bir xavfsiz sessiya cookieda uzun tasodifiy qiymat va uchta tayanch bayroq turishi shart: `HttpOnly` (JavaScript o‘qiy olmasligi uchun), `Secure` (faqat [[https]] orqali ketishi uchun) hamda `SameSite` (begona saytdan yashirin so‘rov bilan cookie jo‘natilib ketmasligi uchun).
 
-Agar sayt [[jwt]] ishlatsa, uning o‘rta qismi (payload) shifrlanmagan, shunchaki [[base64]] bilan kodlanganini unutmang — unga hech qachon parol yoki maxfiy sir yozilmaydi. O‘zingiz esa umumiy kompyuterlardan foydalanganda oynani shunchaki yopib ketmang, har doim «Chiqish» tugmasini bosing. Keyingi darsda brauzerning ichki ishlab chiquvchi vositalari orqali sahifa kodini va tarmoq so‘rovlarini tekshirishni o‘rganasiz.
+Agar sayt [[jwt]] tokenidan foydalansa, uning o‘rta qismi (payload) shifrlanmagan, shunchaki [[base64]] bilan kodlanganini unutmang — uni `cut` va `base64 -d` bilan har kim ochib o‘qiy oladi, shuning uchun yuklamaga hech qachon parol yoki maxfiy sir yozilmaydi. O‘zingiz esa maktab yoki kutubxonadagi umumiy kompyuterlardan foydalanganda brauzer oynasini shunchaki yopib ketmang — har doim «Chiqish» (Logout) tugmasini bosing. Keyingi darsda brauzerning ichki ishlab chiquvchi vositalari orqali sahifa kodini va tarmoq so‘rovlarini tekshirishni o‘rganasiz.
 
 :::simpler
 Cookie — kirgan hisobingizning vaqtinchalik guvohnomasi. Uni tasodifiy va uzun qiling, HttpOnly/Secure/SameSite bilan qulflang, JWT ga sir yozmang va umumiy kompyuterda albatta Chiqish bosing.

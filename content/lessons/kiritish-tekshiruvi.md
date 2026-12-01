@@ -183,9 +183,11 @@ explanation: SQL xatosi monitorni kuydirmaydi, parolni o‘zgartirmaydi va brauz
 
 ## Vazifa 5: Server loglarida SQL inyeksiya izlarini topish
 
-Himoyachilar (masalan, [[soc]] tahlilchilari) hujum urinishlarini ko‘pincha serverning `access.log` jurnalidan payqashadi. Oddiy qidiruv so‘rovi `/qidiruv?q=fizika 200` kabi ko‘rinadi. Shubhali urinishlarda esa URL ichida `UNION`, `SELECT`, `%27` (URL kodlangan tirnoq belgisi `'` ) kabi belgilar paydo bo‘ladi va zaif bo‘lmagan yoki xato bergan serverda ko‘pincha `400` yoki `500` holat kodi qayd etiladi.
+Himoyachilar (masalan, [[soc]] tahlilchilari) [[sql-inyeksiya]] urinishlarini ko‘pincha serverning `access.log` jurnalidan payqashadi. Oddiy qidiruv so‘rovi `/qidiruv?q=fizika 200` ko‘rinishida bo‘ladi va hech qanday baza xatosi chiqarmaydi. Shubhali urinishlarda esa URL ichida `UNION`, `SELECT`, `--` yoki `%27` (URL kodlangan yakka tirnoq belgisi `'`) kabi noodatiy belgilar paydo bo‘ladi; agar server zaif bo‘lsa va so‘rov sintaksisi buzilsa, ko‘pincha `500` (server ichki xatosi) holat kodi qayd etiladi.
 
-Terminalda `grep` yordamida jurnal ichidan `SELECT` yoki ` 500` qatorlarini bir zumda ajratib olishingiz mumkin. Keling, kutubxona qidiruv serveridan olingan namuna `qidiruv.log` faylini yaratib tekshiramiz:
+Yangi o‘rganuvchilar ko‘pincha `500` xatosini shunchaki «internet uzilib qoldi» deb e'tiborsiz qoldirishadi. Aslida esa qidiruv yoki kirish sahifasida ketma-ket `500` xatolari chiqishi baza so‘rovi sinayotganidan va kimdir kiritish maydonini tekshirayotganidan jiddiy signal beradi. Terminalda `grep " 500"` buyrug‘i yordamida minglab oddiy `200` qatorlari orasidan aynan xato chiqargan shubhali so‘rovlarni bir zumda ajratib olishingiz mumkin.
+
+Agar bunday qatorlarni ko‘rsangiz, darhol o‘sha `/qidiruv` sahifasining server kodini tekshirib, unda [[parametrli-sorov]] ishlatilganiga ishonch hosil qilish kerak. Keling, kutubxona qidiruv serveridan olingan namuna `qidiruv.log` faylini yaratib tekshiramiz:
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -216,12 +218,13 @@ checkFile: ~/qidiruv.log
 
 ## Vazifa 6: Shubhali manzilni quvur bilan hisoblash
 
-Katta jurnalda bir nechta IP manzil aralashib keladi. Qaysi manzil eng ko‘p `500` xatosini keltirib chiqarayotganini topish uchun buyruqlarni [[quvur]] (`|`) bilan zanjirlaymiz:
-1. `grep " 500" qidiruv.log` — faqat 500 xatoli qatorlarni ajratadi.
-2. `cut -d ' ' -f 1` — har qatordan faqat 1-ustunni (IP manzilni) kesib oladi.
-3. `sort | uniq -c` — bir xil IP larni yonma-yon tizib, har biri necha marta uchraganini sanaydi.
+Katta jurnalda bir nechta foydalanuvchi va tashqi IP manzillar aralashib keladi. Shunchaki `grep " 500"` natijasiga qarab qaysi manzil eng ko‘p xato keltirib chiqarayotganini ko‘z bilan sanash qiyin. Shuning uchun tahlilchilar to‘rtta buyruqni [[quvur]] (`|`) bilan zanjirlab, bir soniyada aniq hisobot olishadi:
+1. `grep " 500" qidiruv.log` — faqat 500 xatoli shubhali qatorlarni ajratadi.
+2. `cut -d ' ' -f 1` — har qatordan bo‘sh joy bo‘yicha 1-ustunni (IP manzilni) kesib oladi.
+3. `sort` — bir xil IP manzillarni yonma-yon tizadi (bu qadamsiz `uniq -c` tarqoq qatorlarni qo‘sha olmaydi).
+4. `uniq -c` — har bir IP manzil necha marta uchraganini aniq sanab beradi.
 
-Bu qisqa zanjir real xavfsizlik markazlarida ham har kuni qo‘llanadi. Natijani ko‘rgach, tahlilchi shubhali IP ni vaqtincha bloklash va eng muhimi, dasturchiga zaif sahifani parametrli so‘rovga o‘tkazish haqida xabar berish qarorini qabul qiladi.
+Yangi o‘rganuvchilar ba'zan shubhali IP ni bloklash bilan muammo butunlay hal bo‘ldi deb o‘ylashadi. Aslida IP ni cheklash faqat vaqtinchalik yordam beradi, chunki hujumchi boshqa manzildan yana urinishi mumkin; haqiqiy yakuniy himoya esa dasturchiga xabar berib, zaif sahifani [[parametrli-sorov|parametrli so‘rovga]] o‘tkazishdir. Quyidagi misolni sinab ko‘ring:
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -290,9 +293,9 @@ explanation: Ikkala variant ham kitoblar jadvalidan qidiruv qiladi va HTTPS ga t
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
-Bu darsda siz [[sql-inyeksiya]] qanday paydo bo‘lishini va uni qanday to‘xtatishni o‘rgandingiz. Muammoning ildizi doim bitta: foydalanuvchi kiritgan matnni tekshirmay to‘g‘ridan-to‘g‘ri [[sql]] buyrug‘iga ulash. Asosiy va eng ishonchli yechim ham aniq — [[parametrli-sorov]] (Prepared Statement), chunki u buyruq tuzilishi bilan ma'lumotni qat'iy ajratadi.
+Bu darsda siz [[sql-inyeksiya]] qanday paydo bo‘lishini va uni qanday to‘xtatishni o‘rgandingiz. Muammoning ildizi doim bitta: foydalanuvchi kiritgan matnni tekshirmasdan `+` belgisi bilan to‘g‘ridan-to‘g‘ri [[sql]] buyrug‘iga ulash, natijada oddiy ma'lumot baza buyrug‘iga aylanib ketadi. Asosiy va yagona ishonchli yechim ham aniq — [[parametrli-sorov]] (Prepared Statement), chunki u buyruq qolipini oldindan muhrlab, foydalanuvchi qiymatini alohida uzatadi.
 
-Bundan tashqari, kiritilgan ma'lumotning turi va uzunligini tekshirish, ichki baza xatolarini ekranga chiqarmaslik, bazaga eng kam huquq bilan ulanish va server loglarini `grep`/`cut`/`sort`/`uniq` yordamida kuzatish ilovani yanada mustahkam qiladi. Keyingi darsda foydalanuvchi kiritgan matn bazaga emas, boshqa foydalanuvchining brauzeriga yetib borganda yuzaga keladigan XSS hamda ruxsat nazorati (IDOR) muammolarini o‘rganasiz.
+Bitta so‘zni (`SELECT` yoki `OR` ni) matndan o‘chirib tashlash (qora ro‘yxat) ishonchli himoya bermaydi, aksincha oddiy ismlarni ham buzadi. Parametrli so‘rovga qo‘shimcha ravishda kiritilgan ma'lumotning turi va uzunligini tekshirish, ruxsat ro‘yxatidan (allowlist) foydalanish, ichki baza xatolarini foydalanuvchi ekraniga chiqarmaslik, bazaga eng kam huquq bilan ulanish va server loglarini `grep`/`cut`/`sort`/`uniq` yordamida kuzatish ilovani har tomonlama mustahkamlaydi. Keyingi darsda foydalanuvchi kiritgan matn bazaga emas, boshqa foydalanuvchining brauzeriga yetib borganda yuzaga keladigan XSS hamda ruxsat nazorati (IDOR) muammolarini o‘rganasiz.
 
 :::simpler
 Hech qachon foydalanuvchi matnini SQL buyrug‘iga `+` bilan ulamang. Har doim parametrli so‘rov ishlating va kiruvchi ma'lumot formatini serverda tekshiring.

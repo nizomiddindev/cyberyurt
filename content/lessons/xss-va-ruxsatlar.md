@@ -108,7 +108,7 @@ explanation: DNS XSS va Firewall XSS degan turlar yo‘q. Aks ettirilgan XSS baz
 
 XSS ni to‘xtatishning asosiy va eng ishonchli usuli — [[ekranlash]] (Output Escaping). Ekranlash jarayonida matndagi maxsus HTML belgilari xavfsiz kodlarga almashtiriladi: `<` belgisi `&lt;` ga, `>` belgisi `&gt;` ga, `&` esa `&amp;` ga, `"` esa `&quot;` ga aylanadi. Shunda brauzer `<script>` matnini bajariladigan teg sifatida emas, balki ekrandagi oddiy harflar sifatida ko‘rsatadi.
 
-Zamonaviy veb-freymvorklar (masalan, React) matnni odatiy holatda avtomatik ekranlaydi; oddiy JavaScript da esa xavfli `element.innerHTML = matn` o‘rniga doim xavfsiz `element.textContent = matn` ishlatish kerak. Bundan tashqari, ikkita qo‘shimcha qalqon ham muhim: birinchisi — server javobida [[csp|Content-Security-Policy]] sarlavhasini yoqish (u noma'lum ichki skriptlarni bloklaydi), ikkinchisi esa sessiya cookiesida `HttpOnly` bayrog‘ini yoqib qo‘yish (skript ishga tushgan taqdirda ham sessiya cookieni o‘qiy olmasin).
+Zamonaviy veb-freymvorklar matnni odatiy holatda avtomatik ekranlaydi; oddiy JavaScript da esa xavfli `element.innerHTML = matn` o‘rniga doim xavfsiz `element.textContent = matn` ishlatish kerak. Bundan tashqari, ikkita qo‘shimcha qalqon ham muhim: birinchisi — server javobida [[csp|Content-Security-Policy]] sarlavhasini yoqish (u noma'lum ichki skriptlarni bloklaydi), ikkinchisi esa sessiya cookiesida `HttpOnly` bayrog‘ini yoqib qo‘yish (skript ishga tushgan taqdirda ham sessiya cookieni o‘qiy olmasin).
 
 Yangi dasturchilar ko‘pincha faqat `<script>` so‘zini o‘chirib tashlash yetarli deb o‘ylashadi. Bu ham qora ro‘yxat xatosi: HTML da rasmlar yoki tugmalar ichida ham kod chaqiruvchi atributlar mavjud. Shuning uchun barcha maxsus belgilarni to‘liq ekranlash va `textContent` dan foydalanish shart.
 
@@ -185,9 +185,11 @@ explanation: DNS, rasm hajmi va shriftlar kirish ruxsatiga aloqador emas. Foydal
 
 ## Vazifa 5: Terminalda izoh jurnalidan XSS urinishlarini topish
 
-Endi himoyachi sifatida forum izohlari saqlangan kichik `izohlar.log` faylini tekshirib ko‘ramiz. Ba'zan foydalanuvchilar oddiy fikrlar orasida `<script>` teglarini yuborib, sayt ekranlash qilyaptimi-yo‘qmi tekshirishga urinishadi. Server loglarini muntazam kuzatish orqali bunday urinishlarni erta payqab, ekranlash ishlayotganini tekshirish mumkin.
+Endi himoyachi sifatida forum izohlari saqlangan kichik `izohlar.log` faylini tekshirib ko‘ramiz. Sayt ishlab turgan paytda ba'zi foydalanuvchilar yoki avtomatik botlar izoh maydoniga `<script>` kabi [[html]] teglarini yuborib, sayt [[ekranlash]] qilyaptimi-yo‘qmi tekshirishga urinishadi. Agar saytda to‘g‘ri ekranlash va [[csp]] yoqilgan bo‘lsa, bu matn zararsiz harf bo‘lib ko‘rinadi; lekin server [[log]] faylida bunday urinishlar qayd etilganini ko‘rib, sahifani qayta sinovdan o‘tkazish muhimdir.
 
-Keling, terminalda `izohlar.log` faylini yaratamiz va `grep` yordamida `<script>` qatnashgan barcha qatorlarni ajratamiz:
+Yangi o‘rganuvchilar ko‘pincha terminalda `<` va `>` belgilarini qo‘shtirnoqsiz yozib qo‘yishadi (`grep <script> izohlar.log`). Bu jiddiy xato: terminalda `>` belgisi faylga yozish ([[yonaltirish]]) buyrug‘i hisoblanadi! Shuning uchun HTML teglarini `grep` da qidirayotganda ularni albatta qo‘shtirnoq ichiga olib (`grep "<script>" izohlar.log`) yozish shart.
+
+Keling, terminalda `izohlar.log` faylini yaratamiz va qo‘shtirnoq ichidagi `grep "<script>"` yordamida shubhali izoh qatorlarini ajratamiz:
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -222,9 +224,11 @@ checkFile: ~/izohlar.log
 
 ## Vazifa 6: Logda ketma-ket IDOR tekshiruvini payqash
 
-IDOR zaifligini izlayotgan shubhali so‘rovlar ham server logida o‘ziga xos iz qoldiradi: bitta IP manzildan bir necha soniya ichida ketma-ket `/profil?id=101`, `/profil?id=102`, `/profil?id=103`, `/profil?id=104` kabi so‘rovlar yuboriladi. Agar ruxsat tekshiruvi to‘g‘ri ishlasa, bu so‘rovlarning hammasi `403` qaytaradi; agar zaiflik bo‘lsa, `200 OK` qaytib, begona ma'lumotlar oqib chiqadi!
+[[idor]] zaifligini izlayotgan shubhali so‘rovlar ham server jurnalida o‘ziga xos aniq iz qoldiradi: oddiy o‘quvchi faqat o‘zining bitta profil sahifasini ochadi, lekin begona ma'lumotlarni yig‘moqchi bo‘lgan skript bitta [[ip-manzil|IP manzildan]] bir necha soniya ichida ketma-ket `/profil?id=101`, `/profil?id=102`, `/profil?id=103` kabi o‘nlab so‘rovlar yuboradi.
 
-Terminalda `profil.log` faylini yaratib, bitta manzil nechta `/profil?id=` so‘rovi yuborganini `grep` va `wc -l` quvuri bilan sanaymiz:
+Agar serverda [[avtorizatsiya]] to‘g‘ri ishlasa, begona ID larga qilingan barcha so‘rovlar `403` qaytaradi. Ammo jurnalda bitta manzildan ketma-ket turli profil ID lariga `200 OK` qaytganini ko‘rsangiz, bu jiddiy ma'lumot sizishining bevosita dalilidir! Yangi o‘rganuvchilar bu yerda bitta kichik terminal tuzog‘iga tushishadi: `grep` shablonida `?` belgisi maxsus qidiruv belgisi bo‘lgani uchun `grep "/profil?id="` kutilgan natijani bermaydi; shuning uchun `grep "/profil"` deb toza yo‘l bo‘yicha filtrlash ishonchliroq.
+
+Terminalda `profil.log` faylini yaratib, `grep "/profil"` va `wc -l` quvuri bilan profil so‘rovlari sonini hisoblaymiz:
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -302,9 +306,9 @@ explanation: Parametrli so‘rov SQL inyeksiyadan himoyalaydi, lekin ruxsat nazo
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
-Siz «Veb xavfsizligi» yo‘lining barcha besh darsini yakunladingiz! Bu darsda ikki muhim himoya qoidasini o‘zlashtirdingiz. Birinchisi — [[xss]] ga qarshi himoya: foydalanuvchi kiritgan hech bir matnni ekranlamasdan HTML ga joylamang, `innerHTML` o‘rniga `textContent` ishlating, [[csp]] va `HttpOnly` cookie qalqonlarini yoqing.
+Siz «Veb xavfsizligi» yo‘lining barcha besh darsini yakunladingiz! Bu darsda veb-ilovalarni himoyalashning ikki hal qiluvchi yo‘nalishini o‘zlashtirdingiz. Birinchisi — [[xss]] (saqlangan, aks ettirilgan va DOM) zaifligiga qarshi himoya: foydalanuvchi kiritgan hech bir matnni [[ekranlash|ekranlamasdan]] HTML ga joylamang, JavaScript da `innerHTML` o‘rniga doim `textContent` ishlating, hamda [[csp]] sarlavhasi va `HttpOnly` cookie qalqonlarini yoqib qo‘ying.
 
-Ikkinchisi — [[avtorizatsiya]] va [[idor]] ga qarshi himoya: foydalanuvchi hisobga kirgani (autentifikatsiya) hamma ma'lumotni ko‘ra oladi degani emas. Server har bir yopiq yozuv uchun «joriy sessiya egasi shu yozuvga haqlimi?» degan tekshiruvni albatta bajarishi va ruxsat bo‘lmasa `403` qaytarishi shart. Endi siz HTTP so‘rovlaridan tortib cookie, DevTools, SQL inyeksiya, XSS va IDOR gacha veb-ilovaning butun himoya xaritasini ko‘ra olasiz.
+Ikkinchisi — [[avtorizatsiya]] va [[idor]] ga qarshi himoya: foydalanuvchi hisobga kirgani ([[autentifikatsiya]]) saytdagi hamma yozuvlarni ko‘ra oladi degani emas. Server har bir yopiq yozuv uchun foydalanuvchi ID sini URL dan emas, ishonchli [[sessiya|sessiyadan]] olib, `egasi_id` ustunini solishtirishi va ruxsat bo‘lmasa `403 Forbidden` qaytarishi shart. Endi siz HTTP so‘rovlaridan tortib cookie, DevTools, SQL inyeksiya, XSS va IDOR gacha veb-ilovaning butun himoya xaritasini aniq ko‘ra olasiz.
 
 :::simpler
 Veb-ilova himoyasining uch tayanchi: bazada parametrli so‘rov (SQLi ga qarshi), sahifada ekranlash va CSP (XSS ga qarshi), har bir yozuvda egasini tekshirish (IDOR ga qarshi).

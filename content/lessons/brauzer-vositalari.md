@@ -185,11 +185,11 @@ checkFile: ~/robots.txt
 
 ## Vazifa 5: Manba kodidagi Base64 izohni tekshirish
 
-2-vazifada yaratgan `sahifa.html` faylida `<!-- SINOV_ESLATMA: c2lub3ZfcmVqaW0= -->` degan qator bor edi. Ko‘plab yangi dasturchilar ichki qayd, vaqtinchalik parol yoki API kalitini [[base64]] ga o‘tkazib qo‘ysa, odam ko‘ziga tushunarsiz ko‘rinadi va xavfsiz bo‘ladi deb o‘ylashadi.
+2-vazifada yaratgan `sahifa.html` faylida `<!-- SINOV_ESLATMA: c2lub3ZfcmVqaW0= -->` degan qator bor edi. Ko‘plab yangi dasturchilar ichki qayd, vaqtinchalik parol yoki sinov manzilini [[base64]] ga o‘tkazib qo‘ysa, odam ko‘ziga tushunarsiz ko‘rinadi va xavfsiz bo‘ladi deb o‘ylashadi. Bu keng tarqalgan xato «kodlashni shifrlash bilan adashtirish» deb ataladi.
 
-Aslida esa `=` belgisi bilan tugaydigan yoki lotin harflari va raqamlardan tuzilgan bunday satrni ko‘rgan har qanday tahlilchi uni darhol [[kodlash|kodlangan]] matn deb tanib oladi. Terminalda `cut` bilan kerakli ustunni kesib, `base64 -d` ga uzatish kifoya. Shu sababli hech qanday maxfiy kalit, parol yoki ichki token brauzerga yuboriladigan HTML yoki JavaScript fayliga na ochiq holda, na Base64 shaklida joylashtirilmasligi shart.
+Aslida `=` belgisi bilan tugaydigan yoki faqat lotin harflari va raqamlardan tuzilgan bunday satrni ko‘rgan har qanday tahlilchi uni darhol [[kodlash|kodlangan]] matn deb tanib oladi. Terminalda bu uch qadamda tekshiriladi: avval `grep "SINOV_ESLATMA" sahifa.html` bilan aynan kerakli izoh qatorini topasiz, keyin `cut -d ' ' -f 3` bilan uchinchi bo‘lakdagi Base64 satrini kesib olasiz, nihoyat `base64 -d` buyrug‘iga uzatib asl matnni ko‘rasiz.
 
-Keling, `sahifa.html` ichidagi o‘sha Base64 qiymatni terminalda ochib ko‘ramiz:
+Himoyalanish qoidasi mutlaqo qat'iy: hech qanday maxfiy kalit, parol, yopiq yo‘l yoki ichki token brauzerga yuboriladigan [[html]] yoki [[javascript]] fayliga na ochiq holda, na Base64 shaklida joylashtirilmasligi shart. Barcha sirlar faqat server tomonida saqlanishi kerak. Keling, `sahifa.html` ichidagi o‘sha Base64 qiymatni terminalda ochib ko‘ramiz:
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -282,9 +282,9 @@ explanation: robots.txt ni o‘chirish, nomini o‘zgartirish yoki matnni Base64
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
-Bu darsda siz [[devtools]] orqali brauzer nimalarni ko‘ra olishini va nima uchun frontend (brauzer) tomoni hech qachon ishonchli qal'a bo‘la olmasligini bilib oldingiz. [[html]] kodi, izohlar, [[javascript]] fayllari, `robots.txt` va `localStorage` — bularning hammasi foydalanuvchining ko‘z o‘ngida turadi.
+Bu darsda siz [[devtools]] orqali brauzer nimalarni ko‘ra olishini va nima uchun frontend (mijoz) tomoni hech qachon ishonchli xavfsizlik qal'asi bo‘la olmasligini bilib oldingiz. Sahifaning [[html]] kodi, ko‘rinmaydigan `<!-- ... -->` izohlari, `<input type="hidden">` maydonlari, [[javascript]] fayllari, `robots.txt` va `localStorage` — bularning hammasi foydalanuvchining o‘z kompyuterida va ko‘z o‘ngida turadi.
 
-Esda tuting: Base64 kodlash maxfiylik bermaydi, `robots.txt` esa qulf emas. Barcha muhim tekshiruvlar (narx, ball, foydalanuvchi huquqi, maxfiy kalitlar) faqat serverda bajarilishi va saqlanishi kerak. Keyingi modulda biz veb-ilovalardagi eng mashhur ikki xato sinfi — kiritish tekshiruvi (SQL inyeksiya) hamda XSS va ruxsat nazorati zaifliklarini himoya nuqtayi nazaridan o‘rganamiz.
+Esda tuting: [[base64]] kodlash maxfiylik bermaydi, `robots.txt` esa ruxsatsiz kirishni to‘sadigan qulf emas, Elements bo‘limida qilingan o‘zgarish esa faqat mahalliy nusxaga ta'sir qiladi. Shuning uchun barcha muhim tekshiruvlar (mahsulot narxi, o‘quvchi bali, foydalanuvchi huquqi, maxfiy API kalitlari) faqat serverda bajarilishi va saqlanishi shart. Sessiya kalitlarini `localStorage` da emas, `HttpOnly` cookie ichida tutish kerak. Keyingi modulda biz veb-ilovalardagi eng mashhur ikki xato sinfi — kiritish tekshiruvi (SQL inyeksiya) hamda XSS va ruxsat nazorati zaifliklarini himoya nuqtayi nazaridan o‘rganamiz.
 
 :::simpler
 Brauzerga yuborilgan hamma narsa ochiq kitobdir. Yashirishga emas, server tomonidagi qat'iy tekshiruvga tayaning.
