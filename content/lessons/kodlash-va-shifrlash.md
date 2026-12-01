@@ -130,7 +130,7 @@ explanation: Kodlash ham, shifrlash ham har qanday ma'lumotda ishlaydi; kodlanga
 
 Ikkala usul ham kiberxavfsizlik va dasturlashda har kuni ishlatiladi, lekin ularning vazifasi butunlay boshqa. Agar siz rasmni veb-sahifa ichiga joylashtirmoqchi yoki ma'lumotni matnli protokol orqali buzilmasdan uzatmoqchi bo‘lsangiz — [[kodlash]] (Base64 yoki hex) ishlatasiz. Agar parol, shaxsiy yozishma yoki bank ma'lumotini begonalardan yashirmoqchi bo‘lsangiz — faqat zamonaviy [[shifrlash]] (masalan, [[https]]) ishlatiladi.
 
-Yana bir keng tarqalgan xato — «o‘zimning shaxsiy maxfiy shifrlash usulimni o‘ylab topaman» deyishdir. Kriptografiyada muhim qoida bor: **o‘zingiz yangi shifr ixtiro qilmang**. Hatto kuchli matematiklar yaratgan algoritmlar ham yillar davomida butun dunyo mutaxassislari tomonidan sinovdan o‘tkaziladi. Amaliyotda faqat ochiq, tekshirilgan zamonaviy standartlardan foydalanish xavfsizdir.
+Yana bir keng tarqalgan xato — «o‘zimning shaxsiy maxfiy shifrlash usulimni o‘ylab topaman» deyishdir. Kriptografiyada muhim qoida bor: **o‘zingiz yangi shifr ixtiro qilmang**. Hatto kuchli matematiklar yaratgan algoritmlar ham yillar davomida butun dunyo mutaxassislari tomonidan sinovdan o‘tkaziladi. Amaliyotda faqat ochiq, tekshirilgan zamonaviy standartlardan (masalan, ma'lumot uzatishda HTTPS/TLS, fayl va disk himoyasida AES) foydalanish xavfsizdir. Kodlash esa hech qachon xavfsizlik o‘rnini bosmasligini doim yodda tuting.
 
 ::compare
 leftTitle: Kodlash (Base64 / Hex)
@@ -241,7 +241,7 @@ Tasavvur qiling, maktab dasturlash klubi loyihasining sozlama faylida kimdir `eX
 
 Qator oxiridagi `=` belgisiga va faqat lotin harflaridan iborat tuzilishiga qarab, siz darhol bu [[shifrlash]] emas, balki [[base64]] kodlash ekanini sezasiz. Keling, buni terminalda amalda isbotlaymiz: `eXVydAo=` matnini `sirli.txt` fayliga saqlang va `base64 -d sirli.txt` bilan hech qanday kalitsiz ochib ko‘ring.
 
-Ekranda `yurt` so‘zi darhol ko‘ringach, dalil aniq bo‘ladi: bu matn umuman himoyalanmagan edi. Real loyihada bunday holat topilganda, kodlash o‘rniga maxfiy ma'lumotni koddan chiqarib xavfsiz muhitda saqlash va haqiqiy shifrlash qo‘llash tavsiya etiladi.
+Ekranda `yurt` so‘zi darhol ko‘ringach, dalil aniq bo‘ladi: bu matn umuman himoyalanmagan edi. Agar siz xuddi shunday holatga haqiqiy o‘quv loyihasida duch kelsangiz, avval fosh bo‘lgan parol yoki kalitni yangisiga almashtiring, keyin uni kod faylidan chiqarib xavfsiz muhit sozlamalariga o‘tkazing va uzatishda faqat zamonaviy shifrlash qo‘llang.
 
 ::steps
 - title: 1. Belgilarga qarab turini toping
@@ -266,7 +266,14 @@ checkFile: ~/sirli.txt
 
 Bu darsda kriptografiyaning eng muhim chegarasini chizib oldingiz: **[[kodlash]]** (`base64`, `xxd -p` hex) ma'lumotni qulay uzatish uchun xizmat qiladi va maxfiy kalitsiz hamma ochadi; **[[shifrlash]]** esa sirni begonalardan yashirish uchun maxfiy [[kalit]] talab qiladi.
 
-Tarixiy Sezar shifri (`tr`) g‘oyani tushunish uchun foydali, ammo real himoyaga yaramaydi. Zamonaviy internet ([[https]]) esa asimmetrik (ochiq + maxfiy kalit) va simmetrik (tez umumiy kalit) shifrlashni birgalikda qo‘llab ma'lumotlaringizni himoya qiladi. Keyingi darsda uchinchi muhim tushuncha — bir tomonlama **[[xesh]]** (SHA-256) bilan tanishasiz.
+Tarixiy Sezar shifri (`tr`) g‘oyani tushunish uchun foydali, ammo real himoyaga yaramaydi. Zamonaviy internet ([[https]]) esa asimmetrik (ochiq + maxfiy kalit) va simmetrik (tez umumiy kalit) shifrlashni birgalikda qo‘llab ma'lumotlaringizni himoya qiladi.
+
+Amaliyotda tezkor tekshiruv ro‘yxati:
+- Oxiri `=` bilan tugagan lotincha satr ko‘rsangiz, uni `base64 -d` bilan, faqat `0–9` va `a–f` harflaridan iborat juft qatorni esa `xxd -r -p` bilan tekshiring.
+- Parol, API kalit yoki shaxsiy xabarni hech qachon Base64 yoki Hex bilan «yashirdim» deb o‘ylamang.
+- Haqiqiy maxfiylik kerak bo‘lganda o‘zingiz shifr ixtiro qilmay, faqat sinovdan o‘tgan standart shifrlashdan (AES, HTTPS/TLS) foydalaning.
+
+Keyingi darsda uchinchi muhim tushuncha — bir tomonlama **[[xesh]]** (SHA-256) bilan tanishasiz.
 
 ::diagram tree
 id: kripto-xulosa

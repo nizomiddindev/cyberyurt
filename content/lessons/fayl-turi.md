@@ -131,7 +131,7 @@ checkFile: ~/namuna.bin
 
 Forensika tahlilchisi eng ko‘p uchraydigan fayl imzolarini ko‘rgan zahoti taniydi. PDF hujjati `%PDF-` (`25 50 44 46 2d`), PNG rasmi `89 50 4e 47` (`.PNG`), JPEG rasmi `ff d8 ff`, GIF rasmi esa `GIF87a` yoki `GIF89a` bilan boshlanadi.
 
-Agar siz `xxd` bilan faylning birinchi satrini ko‘rib, o‘ng tomondagi ASCII ustunida `%PDF-` ni ko‘rsangiz, nomi `.jpg` bo‘lsa ham bu PDF hujjat ekanini bir soniyada bilasiz. Xuddi shunday, fayl nomi `.txt` bo‘lsa-yu, boshida `89 50 4e 47` tursa, u matn emas — PNG rasmdir.
+Agar siz `xxd` bilan faylning birinchi satrini ko‘rib, o‘ng tomondagi ASCII ustunida `%PDF-` ni ko‘rsangiz, nomi `.jpg` bo‘lsa ham bu PDF hujjat ekanini bir soniyada bilasiz. Xuddi shunday, fayl nomi `.txt` bo‘lsa-yu, boshida `89 50 4e 47` tursa, u matn emas — PNG rasmdir. Yangi o‘rganuvchilar ko‘pincha faqat ASCII ustuniga qarab xulosa qilishadi, lekin JPEG (`ff d8 ff`) kabi formatlarning dastlabki baytlari o‘qiladigan harflarga mos kelmagani uchun o‘ng tomonda nuqtalar (`...`) chiqadi. Shu sababli har ikkala ustunni — chapdagi hex qiymatlarni ham, o‘ngdagi matn belgisini ham birgalikda tekshirish eng ishonchli odatdir.
 
 ::compare
 leftTitle: PDF hujjat
@@ -248,7 +248,7 @@ Tasavvur qiling, umumiy papkaga `sovga.jpg` degan shubhali fayl kelib tushdi, le
 1. Avval faylni xavfsiz tekshirish uchun `file sovga.jpg` buyrug‘ini ishga tushirasiz — u fayl rasm emas, aslida `PDF document` (`%PDF-1.4` imzoli) ekanini fosh qiladi.
 2. Keyin faylni PDF o‘quvchida ochib tavakkal qilish o‘rniga, `strings sovga.jpg | grep MUALLIF` quvuri bilan uning ichidagi yashirin qaydini (`MUALLIF=begona`) xavfsiz ajratib olasiz.
 
-O‘ng tomondagi terminalda sinov faylini yaratib, ikkala tekshiruvni ketma-ket bajaring.
+Nima uchun aynan shu tartib muhim? Agar `sovga.jpg` ichida zararli skript yoki buzilgan ma'lumot bo‘lganida, uni grafik dasturda ochish xavf tug‘dirishi mumkin edi. Terminalda `file` va `strings` esa faylni umuman ishga tushirmasdan, faqat uning baytlarini passiv o‘qiydi. Agar natijada boshqa shubhali havola yoki muallif izi chiqsa, uni darhol qayd etib, faylni ochmasdan xavfsizlik tekshiruviga topshirish mumkin. O‘ng tomondagi terminalda sinov faylini yaratib, ikkala tekshiruvni ketma-ket bajaring.
 
 ::steps
 - title: 1. Namuna dalil faylini yarating
@@ -273,7 +273,14 @@ checkFile: ~/sovga.jpg
 
 Endi siz fayl nomining tashqi yorlig‘iga aldanmaysiz. [[forensika|Raqamli forensikada]] faylning haqiqiy turini uning kengaytmasi emas, boshidagi [[sehrli-baytlar]] belgilaydi.
 
-Shubhali faylga duch kelganingizda uni ishga tushirmasdan, uchta xavfsiz terminal vositasini qo‘llang: `file` — avtomatik format aniqlash uchun; `xxd` yoki `hexdump -C` — boshidagi hex baytlar va buzilgan sarlavhalarni ko‘rish uchun; `strings` — ikkilik fayl ichidan yashirin matn va izohlarni topish uchun. Keyingi darsda esa surat va hujjatlar ichida yashiringan [[metamalumot|metama'lumotlarni]] (EXIF, GPS, muallif) tahlil qilishni o‘rganasiz.
+Shubhali faylga duch kelganingizda uni ishga tushirmasdan, uchta xavfsiz terminal vositasini qo‘llang: `file` — avtomatik format aniqlash uchun; `xxd` yoki `hexdump -C` — boshidagi hex baytlar va buzilgan sarlavhalarni ko‘rish uchun; `strings` — ikkilik fayl ichidan yashirin matn va izohlarni topish uchun.
+
+Tezkor amaliy eslatma:
+- `file` natijasi kengaytmaga mos kelmasa (masalan, `.txt` ichida `ELF executable` yoki `.jpg` ichida `Zip archive data`), faylni ochmang va manbasini tekshiring.
+- `file` javobi `data` chiqsa, darhol voz kechmang: `xxd fayl | head -n 3` orqali boshidagi bir-ikki bayt buzilganini ko‘rib, haqiqiy formatni aniqlashingiz mumkin.
+- `strings` natijasi uzun bo‘lsa, uni `grep` bilan birlashtirib, faqat kerakli kalit so‘z yoki havolani ajratib oling.
+
+Keyingi darsda esa surat va hujjatlar ichida yashiringan [[metamalumot|metama'lumotlarni]] (EXIF, GPS, muallif) tahlil qilishni o‘rganasiz.
 
 ::diagram tree
 id: fayl-tahlil-xulosa

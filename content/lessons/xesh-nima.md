@@ -246,7 +246,7 @@ Tasavvur qiling, olimpiada rasmiy sahifasida `hujjat.txt` faylining to‘g‘ri 
 
 Keling, buni terminalda tekshiramiz. `echo "asl hujjat!" > soxta.txt` buyrug‘i bilan o‘zgartirilgan nusxani yarating, so‘ng `sha256sum hujjat.txt soxta.txt` buyrug‘i bilan ikkala faylning xeshini bir vaqtda chiqarib solishtiring.
 
-Natijaga e'tibor bering: atigi bitta `!` belgisi qo‘shilgani uchun `hujjat.txt` `948cb777...` bilan, `soxta.txt` esa tamoman boshqa `873465bf...` bilan boshlanadi. Shu birgina buyruq bilan siz rasmiy faylni soxtasidan aniq ajratib oldingiz.
+Natijaga e'tibor bering: atigi bitta `!` belgisi qo‘shilgani uchun `hujjat.txt` `948cb777...` bilan, `soxta.txt` esa tamoman boshqa `873465bf...` bilan boshlanadi. Shu birgina buyruq bilan siz rasmiy faylni soxtasidan aniq ajratib oldingiz. Haqiqiy hayotda dastur yoki arxiv yuklab olganingizda ham xuddi shunday `sha256sum` natijasini rasmiy sahifadagi qiymat bilan solishtirasiz — bitta belgi farq qilsa ham, faylni ochmasdan o‘chirasiz.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -275,7 +275,14 @@ checkFile: ~/soxta.txt
 
 Endi siz kriptografiyaning uchta ustunini aniq farqlay olasiz: **[[kodlash]]** — qulay uzatish uchun (kalitsiz ochiladi), **[[shifrlash]]** — sirni yashirish uchun (kalit bilan ochiladi), **[[xesh]]** esa — bir tomonlama raqamli barmoq izi (ortga qaytmaydi).
 
-[[sha256]] xeshi ko‘chki effekti tufayli fayldagi eng kichik o‘zgarishni ham fosh qiladi va yuklab olingan fayllar [[butunlik|butunligini]] tekshirishda ishlatiladi. Parollarni saqlashda esa har bir foydalanuvchi uchun alohida [[tuz]] qo‘shilib, maxsus sekin xeshlash qo‘llaniladi. Eski MD5 xavfsizlik tekshiruviga yaramaydi. Keyingi modulda Linuxda fayllar qidirish va murakkab quvurlar tuzishni chuqur mashq qilasiz.
+[[sha256]] xeshi ko‘chki effekti tufayli fayldagi eng kichik o‘zgarishni ham fosh qiladi va yuklab olingan fayllar [[butunlik|butunligini]] tekshirishda ishlatiladi. Parollarni saqlashda esa har bir foydalanuvchi uchun alohida [[tuz]] qo‘shilib, maxsus sekin xeshlash qo‘llaniladi. Eski MD5 xavfsizlik tekshiruviga yaramaydi.
+
+Amaliyot uchun qisqa tekshiruv ro‘yxati:
+- Muhim dastur yoki arxiv yuklab olganda uning `sha256sum` qiymatini rasmiy sahifadagi to‘liq 64 belgili xesh bilan solishtiring.
+- Biror sayt «parolni unutdim» deganda eski parolingizni ochiq yuborsa, u saytda parollar xavfsiz xeshlanmayotganini biling va noyob parol ishlating.
+- Kiberxavfsizlik tekshiruvlarida kolliziya xavfi sababli MD5 o‘rniga doim SHA-256 ni tanlang.
+
+Keyingi modulda Linuxda fayllar qidirish va murakkab quvurlar tuzishni chuqur mashq qilasiz.
 
 ::diagram tree
 id: uch-ustun

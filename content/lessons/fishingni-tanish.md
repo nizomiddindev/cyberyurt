@@ -305,7 +305,14 @@ explanation: "`.pdf.exe` hujjat emas, ko‘rinadigan ismni istalgan odam yozishi
 
 Endi siz [[fishing]] hujumlari qanday ishlashini to‘liq bilasiz: ular texnik zaiflikdan ko‘ra [[ijtimoiy-muhandislik]] — shoshiltirish, qo‘rquv va sovg‘a va'dasi orqali odamni aldaydi. Fishing xabarlari chatda, elektron pochtada, soxta `.apk`/`.exe` fayllarda, telefon qo‘ng‘iroqlarida va hatto do‘stingizning buzilgan akkauntida ham uchrashi mumkin.
 
-O‘zingizni va yaqinlaringizni himoya qilish uchun doimo 5 soniya to‘xtab tekshiring: yuboruvchining haqiqiy manzili kim, havolaning asl domeni qaysi, faylning oxirgi kengaytmasi nima va nima uchun mendan maxfiy kod so‘ralyapti? Keyingi darsda parolingiz hatto sizib chiqqan taqdirda ham hisobingizni qutqarib qoladigan [[ikki-bosqichli-himoya]] haqida o‘rganasiz.
+O‘zingizni va yaqinlaringizni himoya qilish uchun doimo 5 soniya to‘xtab tekshiring: yuboruvchining haqiqiy manzili kim, havolaning asl domeni qaysi, faylning oxirgi kengaytmasi nima va nima uchun mendan maxfiy kod so‘ralyapti?
+
+Shubhali xabar yoki qo‘ng‘iroqda darhol bajariladigan qisqa reja:
+- Hech qachon chatdagi havola orqali bank yoki pochta hisobingizga kirmang — ilovani o‘zingiz alohida ochib tekshiring.
+- Do‘stingiz hisobidan pul, ovoz berish yoki SMS kod so‘ralsa, o‘sha chatda emas, telefon qo‘ng‘irog‘i yoki yuzma-yuz gaplashib tasdiqlang.
+- Agar tasodifan soxta sahifaga parol kiritib qo‘ysangiz, darhol o‘sha hisobning parolini almashtiring va faol sessiyalarni yoping.
+
+Keyingi darsda parolingiz hatto sizib chiqqan taqdirda ham hisobingizni qutqarib qoladigan [[ikki-bosqichli-himoya]] haqida o‘rganasiz.
 
 ::diagram flow
 - Shubhali xabar yoki qo‘ng‘iroq keladi

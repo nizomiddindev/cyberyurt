@@ -295,7 +295,14 @@ explanation: Kodni yuborish yoki so‘rovni tasdiqlash hujumchiga darhol eshikni
 
 [[ikki-bosqichli-himoya|Ikki bosqichli himoya]] (2FA) — parolingiz fosh bo‘lganda ham hisobingizni saqlab qoladigan ikkinchi mustahkam qalqondir. U bitta emas, ikki xil tasdiqlash omilini (odatda «biladigan narsangiz» + «sizda bor qurilma») talab qiladi.
 
-Imkon bor barcha muhim hisoblarda — eng avval asosiy elektron pochta, parol menejeri va messenjerlarda — SMS o‘rniga oflayn ishlaydigan autentifikator ilovasini yoqing. [[zaxira-kod|Zaxira kodlarni]] qog‘ozga yozib uyda saqlang, kutilmagan push so‘rovlarini hech qachon tasdiqlamang va [[bir-martalik-kod|6 raqamli kodni]] hech kimga bermang. Keyingi darsda ijtimoiy tarmoqlardagi shaxsiy ma'lumotlaringiz va raqamli izingizni qanday himoyalashni o‘rganasiz.
+Imkon bor barcha muhim hisoblarda — eng avval asosiy elektron pochta, parol menejeri va messenjerlarda — SMS o‘rniga oflayn ishlaydigan autentifikator ilovasini yoqing. [[zaxira-kod|Zaxira kodlarni]] qog‘ozga yozib uyda saqlang, kutilmagan push so‘rovlarini hech qachon tasdiqlamang va [[bir-martalik-kod|6 raqamli kodni]] hech kimga bermang.
+
+Bugun bajarish uchun qisqa 2FA tekshiruv ro‘yxati:
+- Asosiy elektron pochta sozlamasiga kirib, 2FA yoqilganini va autentifikator ilovasi bog‘langanini tekshiring.
+- Hosil qilingan bir martalik zaxira kodlarni telefon ekranida emas, uydagi daftarga yozib xavfsiz joyda saqlang.
+- Agar siz kirmagan vaqtda telefonga tasdiqlash so‘rovi yoki SMS kod kelsa, uni rad eting va darhol parolingizni almashtiring.
+
+Keyingi darsda ijtimoiy tarmoqlardagi shaxsiy ma'lumotlaringiz va raqamli izingizni qanday himoyalashni o‘rganasiz.
 
 ::diagram tree
 id: 2fa-xulosa

@@ -309,7 +309,14 @@ explanation: Fayl nomini o‘zgartirish yoki ZIP arxivga solish ichki metama'lum
 
 [[metamalumot|Metama'lumot]] — raqamli dunyoning ko‘rinmas izidir. U suratlarda [[exif]] (kamera, vaqt, [[geolokatsiya]]), hujjatlarda esa muallif nomi, dastur va kompyuter yo‘li ko‘rinishida yashiringan bo‘ladi.
 
-Raqamli [[forensika]] va [[osint]] mutaxassisi uchun bu qimmatli dalil (lekin doim boshqa dalillar bilan solishtirilishi kerak, chunki uni soxtalashtirish mumkin). O‘z [[maxfiylik|maxfiyligingiz]] uchun esa uchta oltin odat yetarli: kamerada GPS ni o‘chiring, asl fayllarni yuborishdan oldin EXIF ni tozalang va ochiq PDF/DOCX hujjatlardagi «Muallif» maydonini tekshiring. Shu bilan siz Kiberxavfsizlik asoslari yo‘lining barcha darslarini yakunladingiz.
+Raqamli [[forensika]] va [[osint]] mutaxassisi uchun bu qimmatli dalil (lekin doim boshqa dalillar bilan solishtirilishi kerak, chunki uni soxtalashtirish mumkin). O‘z [[maxfiylik|maxfiyligingiz]] uchun esa uchta oltin odat yetarli: kamerada GPS ni o‘chiring, asl fayllarni yuborishdan oldin EXIF ni tozalang va ochiq PDF/DOCX hujjatlardagi «Muallif» maydonini tekshiring.
+
+Fayl ulashishdan oldin qisqa tekshiruv ro‘yxati:
+- Telefon sozlamasidan Kamera ilovasining joylashuv (GPS) ruxsatini o‘chirib qo‘ying — shunda uyda va maktabda olingan suratlarga koordinata yozilmaydi.
+- Tanlov, forum yoki notanish odamga rasm yuborishda uni «Fayl sifatida» jo‘natmang, yuborishdan oldin EXIF ni tozalang.
+- Ochiq PDF yoki DOCX topshirishdan avval hujjat xossalarini ochib, to‘liq ismingiz va kompyuter foydalanuvchi yo‘li qolib ketmaganini tekshiring.
+
+Shu bilan siz Kiberxavfsizlik asoslari yo‘lining barcha darslarini yakunladingiz.
 
 ::steps
 - title: 1. Kamerada GPS ni o‘chiring

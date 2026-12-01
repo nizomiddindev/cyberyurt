@@ -285,7 +285,14 @@ explanation: Fleshkani sog‘lom kompyuterga ulash zararli dasturni tarqatadi, p
 
 Yangilanish va zaxira nusxa — kiberxavfsizlikdagi ikkita bir-birini to‘ldiruvchi qalqon: **[[yangilanish]]** [[zaiflik|zaifliklarni]] yopib hujumning oldini oladi, **[[zaxira-nusxa]]** esa hatto disk buzilsa yoki [[tovlamachi-dastur]] tushsa ham mehnatingizni saqlab qoladi.
 
-Esda tuting: yangilanishlarni faqat rasmiy sozlamalar va rasmiy ilovalar do‘konidan o‘rnating, begona saytlardagi «brauzeringiz eskirgan» oynalariga ishonmang. Muhim fayllaringiz uchun 3-2-1 qoidasiga amal qiling — kamida bitta nusxa uzilgan oflayn tashuvchida tursin va uni vaqti-vaqti bilan ochib sinab ko‘ring. Shu bilan siz 0-daraja yo‘lining barcha asosiy ko‘nikmalarini egalladingiz.
+Esda tuting: yangilanishlarni faqat rasmiy sozlamalar va rasmiy ilovalar do‘konidan o‘rnating, begona saytlardagi «brauzeringiz eskirgan» oynalariga ishonmang. Muhim fayllaringiz uchun 3-2-1 qoidasiga amal qiling — kamida bitta nusxa uzilgan oflayn tashuvchida tursin va uni vaqti-vaqti bilan ochib sinab ko‘ring.
+
+Bugun bajarish uchun qisqa reja:
+- Telefon, brauzer va kompyuter sozlamalarida avtomatik xavfsizlik yangilanishlari yoqilganini tekshiring.
+- Qayta tiklab bo‘lmaydigan loyihalar va oilaviy rasmlarni ham 2FA li bulutga, ham ish tugagach uzib qo‘yiladigan fleshkaga ko‘chiring.
+- Oyda bir marta zaxira fleshkasidan bir-ikkita faylni ochib, nusxalar haqiqatan ham buzilmaganini tekshirib turing.
+
+Shu bilan siz 0-daraja yo‘lining barcha asosiy ko‘nikmalarini egalladingiz.
 
 ::compare
 leftTitle: Hujumdan oldingi himoya (Yangilanish)

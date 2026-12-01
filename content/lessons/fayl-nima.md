@@ -332,7 +332,14 @@ explanation: Rasmning 3,2 MB bo‘lishi normal holat, oddiy `.txt` fayl ham dast
 
 Bu darsda kompyuterdagi har bir narsa aslida [[fayl]] va [[papka]] tizimida yashashini ko‘rdingiz. Endi siz faylning to‘liq manzilini ([[yol|mutlaq va nisbiy yo‘lni]]) o‘qiy olasiz, matnli va [[ikkilik-fayl|ikkilik fayllar]] farqini tushunasiz hamda [[yashirin-fayl|yashirin fayllar]] sirni himoya qilmasligini bilasiz.
 
-Eng muhim amaliy ko‘nikma — fayl [[kengaytma|kengaytmasini]] to‘g‘ri o‘qishdir. Operatsion tizim doimo eng oxirgi nuqtadan keyingi qismga ishonadi. Shu bois begona manbadan kelgan har qanday faylni ochishdan oldin to‘liq nomini tekshirish sizni ko‘plab [[zararli-dastur|zararli dasturlardan]] himoya qiladi. Keyingi darsda shu fayl va papkalarni sichqonchasiz, to‘g‘ridan-to‘g‘ri [[terminal]] orqali boshqarishni boshlaysiz.
+Eng muhim amaliy ko‘nikma — fayl [[kengaytma|kengaytmasini]] to‘g‘ri o‘qishdir. Operatsion tizim doimo eng oxirgi nuqtadan keyingi qismga ishonadi. Shu bois begona manbadan kelgan har qanday faylni ochishdan oldin to‘liq nomini tekshirish sizni ko‘plab [[zararli-dastur|zararli dasturlardan]] himoya qiladi.
+
+Kundalik tekshiruv ro‘yxati:
+- Kompyuteringizda fayl kengaytmalarini ko‘rsatish sozlamasini yoqib qo‘ying — shunda `vazifa.pdf.exe` kabi qo‘shaloq nomlar darhol ko‘rinadi.
+- Notanish chat yoki fleshkadan kelgan faylni ikki marta bosishdan oldin oxirgi nuqtadan keyingi qismga (`.pdf`, `.docx`mi yoki `.exe`, `.scr`, `.apk`mi) qarang.
+- Shaxsiy parol yoki muhim qaydlarni shunchaki nuqta bilan boshlanadigan yashirin faylda saqlamang, chunki uni `ls -a` yoki yashirin fayllarni ko‘rsatish sozlamasi bir soniyada ochib beradi.
+
+Keyingi darsda shu fayl va papkalarni sichqonchasiz, to‘g‘ridan-to‘g‘ri [[terminal]] orqali boshqarishni boshlaysiz.
 
 ::steps
 - title: 1. Yo‘lni aniq biling

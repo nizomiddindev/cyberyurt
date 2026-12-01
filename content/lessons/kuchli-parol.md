@@ -304,7 +304,14 @@ explanation: 20 belgili parol va parol menejeri yaratgan parollar zaif emas, 10 
 
 Kuchli [[parol]] — shaxsiy kiberxavfsizlikning eng birinchi devori. Bu darsda qisqa va shaxsiy ma'lumotli parollar [[brute-force]] hujumida bir zumda topilishini, [[parol-iborasi]] uzunligi tufayli ancha mustahkam ekanini va bitta parolni qayta ishlatish [[malumotlar-sizishi]] paytida barcha hisoblarni xavfga qo‘yishini ko‘rdingiz.
 
-Barcha qoidalarni hayotda oson qo‘llash uchun bitta kuchli asosiy parol iborasi tuzib, [[parol-menejeri]] ishlating. Parollarni ochiq chat yoki matn fayllariga yozmang, maxfiy tiklash savollariga esa haqiqiy shaxsiy faktlar emas, tasodifiy iboralar kiriting. Keyingi darsda firibgarlar odamni aldab parol olishga urinadigan [[fishing]] hujumlarini tanib olishni o‘rganasiz.
+Barcha qoidalarni hayotda oson qo‘llash uchun bitta kuchli asosiy parol iborasi tuzib, [[parol-menejeri]] ishlating. Parollarni ochiq chat yoki matn fayllariga yozmang, maxfiy tiklash savollariga esa haqiqiy shaxsiy faktlar emas, tasodifiy iboralar kiriting.
+
+Bugun bajarish uchun qisqa parol tekshiruvi:
+- Eng avval asosiy elektron pochtangiz parolini tekshiring: u kamida 16 belgili va boshqa hech bir saytda takrorlanmagan bo‘lsin.
+- Eski o‘yin yoki forumlarda ishlatgan bir xil parollaringizni alohida noyob parollarga almashtiring.
+- Agar biror saytda ma'lumotlar sizishi haqida xabar chiqsa, o‘sha saytdagi va unga o‘xshash parol qo‘yilgan boshqa hisoblardagi parolni darhol yangilang.
+
+Keyingi darsda firibgarlar odamni aldab parol olishga urinadigan [[fishing]] hujumlarini tanib olishni o‘rganasiz.
 
 ::steps
 - title: 1. Uzun va tasodifiy bo‘lsin

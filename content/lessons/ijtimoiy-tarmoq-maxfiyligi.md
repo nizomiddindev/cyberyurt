@@ -310,7 +310,14 @@ explanation: Qolgan uchta variant aniq xavflarni bartaraf etadi. Faqat profil ra
 
 Ijtimoiy tarmoq [[maxfiylik|maxfiyligi]] — internetdan voz kechish emas, balki shaxsiy chegarangizni oqilona boshqarishdir. Siz ochiq qoldirgan har bir kichik tafsilot [[raqamli-iz]] bo‘lib qoladi va [[osint]] orqali birlashib [[fishing]] yoki bezovta qilish uchun ishlatilishi mumkin.
 
-Bugunoq o‘z profillaringizda kichik tekshiruv o‘tkazing: telefon raqamingiz yopiqmi, [[geolokatsiya]] o‘chirilganmi, ilova ruxsatlarida ortiqcha narsa yo‘qmi va har bir suratdan oldin 5 soniya qoidasiga amal qilyapsizmi? Keyingi darsda qurilmalaringizni dasturiy zaifliklardan asrash (yangilanishlar) va fayllaringizni yo‘qotmaslik (zaxira nusxa) qoidalarini o‘rganasiz.
+Bugunoq o‘z profillaringizda kichik tekshiruv o‘tkazing: telefon raqamingiz yopiqmi, [[geolokatsiya]] o‘chirilganmi, ilova ruxsatlarida ortiqcha narsa yo‘qmi va har bir suratdan oldin 5 soniya qoidasiga amal qilyapsizmi?
+
+Har oy bajariladigan qisqa maxfiylik tekshiruvi:
+- Profil tavsifidan (bio) maktab raqami, tug‘ilgan sana, uy manzili va kundalik dars yoki mashg‘ulot jadvalini olib tashlang.
+- «Ulangan ilovalar» ro‘yxatini ochib, eski test saytlari yoki foydalanmayotgan uchinchi tomon ilovalarining kirish ruxsatini uzing.
+- Do‘stlar ro‘yxatini ko‘zdan kechiring va real hayotda tanimaydigan shubhali akkauntlarni chiqarib tashlang; har bir yangi sayt uchun alohida neytral taxallus tanlang.
+
+Keyingi darsda qurilmalaringizni dasturiy zaifliklardan asrash (yangilanishlar) va fayllaringizni yo‘qotmaslik (zaxira nusxa) qoidalarini o‘rganasiz.
 
 ::steps
 - title: 1. Profil sozlamalarini yoping

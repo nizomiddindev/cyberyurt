@@ -207,7 +207,7 @@ checkFile: ~/iz.txt
 
 Ba'zan quvur o‘rtasidagi natijani **ham ekranda ko‘rish, ham bir vaqtda faylga yozib qo‘yish** kerak bo‘ladi. Oddiy `>` faylga yozganda ekran bo‘sh qoladi. Buning uchun `tee` buyrug‘i (santexnikadagi T-shaklli uchlik quvur nomidan) ishlatiladi: `grep XATO iz.txt | tee xatolar.txt` natijani ham ekranga chiqaradi, ham `xatolar.txt` fayliga saqlaydi.
 
-Yana bir foydali quvur buyrug‘i — `sed` (stream editor). U oqim ichidagi matnni asl faylga tegmasdan almashtirib beradi. Masalan, hisobot chiqarishdan oldin `XATO` so‘zini `OGOH` so‘ziga almashtirish uchun `sed 's/XATO/OGOH/' iz.txt` yoziladi (`s` — substitute, ya'ni almashtirish). Asl `iz.txt` fayli butunlay o‘zgarishsiz qoladi.
+Yana bir foydali quvur buyrug‘i — `sed` (stream editor). U oqim ichidagi matnni asl faylga tegmasdan almashtirib beradi. Masalan, hisobot chiqarishdan oldin `XATO` so‘zini `OGOH` so‘ziga almashtirish uchun `sed 's/XATO/OGOH/' iz.txt` yoziladi (`s` — substitute, ya'ni almashtirish). Asl `iz.txt` fayli butunlay o‘zgarishsiz qoladi. Shuningdek, agar bir qatorda bir so‘z bir necha marta uchrasa va hammasini almashtirish kerak bo‘lsa, oxiriga `g` (global) belgisi qo‘shiladi: `sed "s/eski/yangi/g"`. `tee` va `sed` birga ishlatilganda, hisobotlarni ham tozalab, ham zudlik bilan faylga saqlash mumkin.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -242,7 +242,7 @@ Tasavvur qiling, dasturlash klubi serverining kirish jurnalida (`klub.csv`) quyi
 
 Sizning vazifangiz — bitta haqiqiy tahlil zanjiri qurib, faqat `XATO` qatorlarini ajratish, 1-ustundan ismlarni kesish (`cut -d , -f 1`), tartiblash (`sort`), har bir ism necha marta xato qilganini sanash (`uniq -c`), eng ko‘p xato qilganni tepaga chiqarish (`sort -rn`) va natijani `top.txt` fayliga saqlash.
 
-Bunda `malika` chiqib ketadi (chunki u `OK`), `sardor` 2 marta va `temur` 1 marta bo‘lgani uchun `top.txt` ning birinchi qatorida `2 sardor` turadi. O‘ng tomondagi terminalda shu to‘liq quvurni o‘zingiz ishga tushiring.
+Bunda `malika` chiqib ketadi (chunki u `OK`), `sardor` 2 marta va `temur` 1 marta bo‘lgani uchun `top.txt` ning birinchi qatorida `2 sardor` turadi. E'tibor bering: agar bu yerda `sort` ni tushirib qoldirsangiz, turli qatorlarda tarqoq turgan bir xil ismlar `uniq -c` tomonidan bitta guruhga jamlanmay qoladi. O‘ng tomondagi terminalda shu to‘liq quvurni o‘zingiz ishga tushiring va `cat top.txt` bilan yakuniy natijani tekshiring.
 
 ::steps
 - title: 1. Jurnal faylini yarating
@@ -267,7 +267,14 @@ checkFile: ~/top.txt
 
 Endi siz Linux terminalining eng kuchli ko‘nikmalaridan biri — [[quvur|quvurlar]] va [[yonaltirish]] bilan ishlashni bilasiz. Bitta murakkab dastur yozib o‘tirish o‘rniga kichik buyruqlarni `|` bilan zanjirlab, log va CSV fayllardan kerakli dalillarni soniyalar ichida ajratib olasiz.
 
-Har doim uchta qoidani yodda tuting: `>` faylga yozadi, `|` esa keyingi buyruqqa uzatadi; `uniq` dan oldin doim `sort` keladi; raqamlarni kamayish tartibida saralash uchun `sort -rn` ishlatiladi. Keyingi modulda raqamli [[forensika]] olamiga — faylning sehrli baytlari va metama'lumotlarini tekshirishga o‘tasiz.
+Har doim uchta qoidani yodda tuting: `>` faylga yozadi, `|` esa keyingi buyruqqa uzatadi; `uniq` dan oldin doim `sort` keladi; raqamlarni kamayish tartibida saralash uchun `sort -rn` ishlatiladi.
+
+Murakkab quvurni xatosiz qurish odati:
+- Uzun quvurni birato‘la yozib yubormang — avval `grep` natijasini ko‘ring, keyin `| cut` qo‘shing, keyin `| sort | uniq -c` ni tekshiring.
+- Har bir bosqich kutilgan ustunni chiqarayotganiga ishonch hosil qilgach, oxiriga `| sort -rn > hisobot.txt` yoki `| tee hisobot.txt` qo‘shing.
+- Asl log fayliga `>` bilan qayta yozib yubormang — natijani doim yangi fayl nomiga yo‘naltiring.
+
+Keyingi modulda raqamli [[forensika]] olamiga — faylning sehrli baytlari va metama'lumotlarini tekshirishga o‘tasiz.
 
 ::diagram tree
 id: quvur-vositalari

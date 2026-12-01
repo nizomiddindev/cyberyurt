@@ -302,6 +302,11 @@ Siz Linux [[terminal|terminalida]] ishlashning eng muhim asosiy buyruqlarini o�
 
 Terminal bilan do‘stlashish kiberxavfsizlikdagi barcha keyingi bosqichlar — loglarni o‘qish, yashirin fayllarni qidirish, quvurlar tuzish va forensika tahlili uchun mustahkam poydevor bo‘ladi. Har safar xato chiqsa qo‘rqmang: xato xabarini diqqat bilan o‘qing, ko‘pincha bitta bo‘sh joy, katta harf yoki noto‘g‘ri katalog sabab bo‘ladi.
 
+Har bir terminal sessiyasida foydali uch odat:
+- O‘zgartirish yoki `rm` qilishdan oldin `pwd` va `ls` yozib, aniq qaysi papkada turganingizni tekshiring.
+- Faylga eski matnni yo‘qotmasdan yangi qator qo‘shishda bitta `>` emas, ikkita `>>` ishlating.
+- Notanish fayl nomida bo‘sh joy qoldirmay, pastki chiziq (`fayl_nomi.txt`) qo‘llang.
+
 ::diagram tree
 id: terminal-asoslari
 title: Asosiy terminal buyruqlari

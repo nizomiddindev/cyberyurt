@@ -240,7 +240,7 @@ Tasavvur qiling, kutubxona serverining tungi jurnalida (`tungi.log`) bir nechta 
 
 Sizning vazifangiz — tahlilchi sifatida `tungi.log` faylini tayyorlab, undan faqat hujumga tegishli `XATO` qatorlarini ajratib olish va dalil sifatida `hisobot.txt` fayliga saqlashdir. Bunda asl `tungi.log` fayli o‘zgarmasdan butun qoladi (dalilni buzmaslik qoidasi), `hisobot.txt` da esa 2-daraja tahlilchi uchun toza xato qatorlar tayyor bo‘ladi.
 
-Buning uchun `grep XATO tungi.log > hisobot.txt` buyrug‘ini ishlatamiz: `grep` kerakli qatorlarni filtrlaydi, `>` esa ularni yangi `hisobot.txt` fayliga yozib qo‘yadi. Oxirida `cat hisobot.txt` bilan hisobotingiz to‘g‘ri saqlanganini tekshiring.
+Buning uchun `grep XATO tungi.log > hisobot.txt` buyrug‘ini ishlatamiz: `grep` kerakli qatorlarni filtrlaydi, `>` esa ularni yangi `hisobot.txt` fayliga yozib qo‘yadi. Oxirida `cat hisobot.txt` bilan hisobotingiz to‘g‘ri saqlanganini va `cat tungi.log` orqali asl jurnal o‘zgarmaganini tekshiring. Haqiqiy tergovda ham dalilni ko‘chirishda asl faylni saqlab qolish juda muhim.
 
 ::steps
 - title: 1. Tungi logni tayyorlash
@@ -265,7 +265,14 @@ checkFile: ~/hisobot.txt
 
 Endi siz haqiqiy [[soc]] tahlilchisining kundalik qurollarini amalda ishlatib ko‘rdingiz. Server [[log]] faylidagi har bir qator vaqt belgisi, holat va manba IP manzilidan iborat. Minglab qator ichidan muammoni ko‘z bilan izlash o‘rniga terminal buyruqlari bir necha soniyada aniq javob beradi.
 
-Esda tuting: tahlil paytida asl log faylini hech qachon o‘zgartirmang yoki o‘chirmang — `grep`, `head`, `tail`, `cut`, `sort`, `uniq` va `wc` faqat o‘qiydi va kerak bo‘lsa natijani `>` bilan alohida hisobot fayliga yozadi. Keyingi modulda kriptografiya asoslarini — kodlash, shifrlash va xeshlashni o‘rganasiz.
+Esda tuting: tahlil paytida asl log faylini hech qachon o‘zgartirmang yoki o‘chirmang — `grep`, `head`, `tail`, `cut`, `sort`, `uniq` va `wc` faqat o‘qiydi va kerak bo‘lsa natijani `>` bilan alohida hisobot fayliga yozadi.
+
+Log tahlilida amaliy ketma-ketlik:
+- Avval `head -n 5` yoki `tail -n 5` bilan fayl ustunlari qaysi tartibda joylashganini ko‘rib oling.
+- Keyin `grep -in` bilan xato yoki ogohlantirish qatorlarini aniq raqami bilan ajrating (`grep -v OK` esa oddiy qatorlarni chetga suradi).
+- Oxirida `cut | sort | uniq -c` quvuri orqali qaysi IP manzil eng ko‘p xato urinish qilganini sanab, natijani alohida hisobotga yozing.
+
+Keyingi modulda kriptografiya asoslarini — kodlash, shifrlash va xeshlashni o‘rganasiz.
 
 ::compare
 leftTitle: Buyruq

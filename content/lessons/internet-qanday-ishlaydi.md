@@ -291,7 +291,14 @@ explanation: Dizaynni soxtalashtirish juda oson, havolani guruhga tarqatish bosh
 
 Endi siz brauzerga sayt nomini yozganingizda parda ortida qanday aniq zanjir ishlashini bilasiz: avval [[dns]] [[domen]] nomini [[ip-manzil|IP manzilga]] aylantiradi, keyin [[brauzer]] kerakli port (masalan, HTTPS uchun `443`) orqali [[server|serverga]] ulanadi. Ma'lumotlar [[paket|paketlarga]] bo‘linib, [[https]] yordamida [[shifrlash|shifrlangan]] holda borib-keladi va server javobni `200`, `302`, `404` kabi holat kodlari bilan qaytaradi.
 
-Tarmoq qanday ishlashini bilish sizga xavfsiz odatlar beradi: umumiy [[wi-fi|Wi-Fi]] tarmoqlarida `http://` sahifalarga parol kiritmaslik, kutilmagan yo‘naltirishlarni sezish va serverdagi g‘alati [[trafik]] hamda [[log]] yozuvlarining ma'nosini tushunish. Keyingi darsda brauzer satridagi havolalarni (URL) sinchiklab o‘qishni o‘rganasiz.
+Tarmoq qanday ishlashini bilish sizga xavfsiz odatlar beradi: umumiy [[wi-fi|Wi-Fi]] tarmoqlarida `http://` sahifalarga parol kiritmaslik, kutilmagan yo‘naltirishlarni sezish va serverdagi g‘alati [[trafik]] hamda [[log]] yozuvlarining ma'nosini tushunish.
+
+Kundalik internet foydalanishida yodda tuting:
+- Parol yoki shaxsiy ma'lumot kiritishdan oldin brauzer satrida `https://` borligini va domen nomi to‘g‘ri yozilganini ko‘zdan kechiring.
+- Sahifa kutilmaganda `302` orqali siz kutmagan boshqa domenga yo‘naltirsa, to‘xtang va manzilni qayta tekshiring.
+- `404` (topilmadi) yoki `403` (ruxsat yo‘q) kabi holat kodlari xatolik sababini ko‘rsatadi; tarmoqda muammo chiqqanda avval manzil va ulanishni tekshiring.
+
+Keyingi darsda brauzer satridagi havolalarni (URL) sinchiklab o‘qishni o‘rganasiz.
 
 ::diagram flow
 - Domen nomi kiritiladi -> DNS uni IP manzilga aylantiradi

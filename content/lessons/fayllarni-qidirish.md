@@ -126,7 +126,7 @@ matchCommand: ^grep\s+(?:-[rRincv]*[rR][rRincv]*\s+)+['"]?[Oo][Gg][Oo][Hh]['"]?\
 
 Yangi o‘rganuvchilar ko‘pincha `find` va `grep -r` buyruqlarini adashtirib yuborishadi, chunki ikkalasi ham butun katalog daraxtini chuqur aylanib chiqadi. Ammo ular mutlaqo ikki xil narsani qidiradi: `find` **fayl nomi va turini**, `grep -r` esa **fayllarning ichki matnini** izlaydi.
 
-Masalan, agar `hisobot.txt` fayli ichida `XATO` so‘zi yozilgan bo‘lsa, `find . -name XATO` uni topa olmaydi, chunki faylning nomi `XATO` emas. Aksincha, `xato.log` nomli bo‘sh fayl bor bo‘lsa, `grep -r xato .` uni topa olmaydi, chunki fayl ichida hech qanday matn yo‘q. Ikkalasining farqini aniq bilish sizga har qanday tizimda kerakli dalilni soniyalar ichida topish imkonini beradi.
+Masalan, agar `hisobot.txt` fayli ichida `XATO` so‘zi yozilgan bo‘lsa, `find . -name XATO` uni topa olmaydi, chunki faylning nomi `XATO` emas. Aksincha, `xato.log` nomli bo‘sh fayl bor bo‘lsa, `grep -r xato .` uni topa olmaydi, chunki fayl ichida hech qanday matn yo‘q. Shuning uchun avval o‘zingizga bitta savol bering: «Men qidirayotgan narsa faylning **nomida**mi (`find`) yoki faylning **ichidagi qatorda**mi (`grep -r`)?» Ikkalasining farqini aniq bilish sizga har qanday tizimda kerakli dalilni soniyalar ichida topish imkonini beradi.
 
 ::compare
 leftTitle: find -name
@@ -263,6 +263,11 @@ checkFile: ~/tekshir/ichki/.kalit
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
 Endi siz Linux fayl tizimidagi har qanday murakkab papka daraxtida yo‘qolib qolmaysiz. Bitta papkadagi yashirin fayllarni `ls -a`, barcha pastki papkalardagi fayl yoki katalog nomlarini `find` (`-name`, `-iname`, `-type f/d`), fayllar ichidagi aniq so‘zlarni esa `grep -rin` bilan bir necha soniyada topasiz.
+
+Amaliyotda qaysi buyruqni tanlash bo‘yicha qisqa tekshiruv:
+- Papkada nuqta bilan boshlanadigan yashirin fayllar (`.env`, `.kalit`) bor-yo‘qligini tekshirish uchun doim `ls -a` ishlating.
+- Kengaytma yoki fayl nomining katta-kichik harfiga ishonchingiz komil bo‘lmasa, `-name` o‘rniga `-iname` yozing (`find . -type f -iname "*.log"`).
+- O‘nlab fayl ichidan ma'lum bir IP, foydalanuvchi yoki xato so‘zini izlaganda `grep -rin` bitta buyruqda ham fayl yo‘lini, ham aniq qator raqamini ko‘rsatib beradi.
 
 Keyingi darsda shu qidiruv va matn buyruqlarini [[quvur]] (`|`) hamda [[yonaltirish]] (`>`, `>>`, `tee`) orqali birlashtirib, haqiqiy tahlil zanjirlari qurishni chuqur o‘rganasiz.
 

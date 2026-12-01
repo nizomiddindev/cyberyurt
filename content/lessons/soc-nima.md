@@ -321,7 +321,14 @@ explanation: Signal A oddiy inson xatosi, Signal C esa oldindan rejalashtirilgan
 
 Endi siz yirik tashkilotlarni tunu kun himoya qiladigan [[soc]] markazi ichkaridan qanday ishlashini bilasiz. [[ciso]] strategiyani belgilaydi, SOC menejeri jamoani boshqaradi, SIEM barcha [[log|loglarni]] bir ekranga jamlaydi, 1-daraja va 2-daraja tahlilchilar haqiqiy tahdidlarni yolg‘on signallardan ajratadi, insident javobgari esa hujumni to‘xtatib tizimni tiklaydi.
 
-Har bir [[insident]] to‘rt aniq bosqichda boshqariladi: **Aniqlash -> Tahlil -> Cheklash -> Tiklash va saboq**. Keyingi darsda siz o‘zingiz haqiqiy SOC tahlilchisidek terminalga o‘tirib, server loglarini `grep`, `cut`, `sort` va `uniq` yordamida qo‘lda tahlil qilishni o‘rganasiz.
+Har bir [[insident]] to‘rt aniq bosqichda boshqariladi: **Aniqlash -> Tahlil -> Cheklash -> Tiklash va saboq**.
+
+Yangi tahlilchi uchun qisqa tekshiruv ro‘yxati:
+- Ogohlantirish kelganda avval uning vaqti, manba IP manzili va odatiy ish jadvaliga (me'yorga) mosligini tekshirib, yolg‘on signalni haqiqiy tahdiddan ajrating.
+- Bir vaqtda bir nechta signal tushsa, xavflilik darajasi yuqori (Critical/High) va faol buzilish alomatlari bor hodisani birinchi o‘ringa qo‘ying.
+- Hujumni cheklash paytida loglarni o‘chirmang — ular 2-daraja tahlil va kelajakdagi himoya qoidalarini kuchaytirish uchun asosiy dalildir.
+
+Keyingi darsda siz o‘zingiz haqiqiy SOC tahlilchisidek terminalga o‘tirib, server loglarini `grep`, `cut`, `sort` va `uniq` yordamida qo‘lda tahlil qilishni o‘rganasiz.
 
 ::diagram flow
 - SIEM barcha qurilmalar loglarini yig‘ib signal chiqaradi

@@ -306,7 +306,11 @@ explanation: Birinchi havolaning asl domeni `tez-natija.example`, ikkinchisida `
 
 Endi siz istalgan [[url|havolani]] qo‘rqmasdan, xuddi xavfsizlik tahlilchisidek qismlarga ajratib o‘qiy olasiz. Havolaning ko‘rinishi qanchalik uzun va ishonarli bo‘lmasin, uning haqiqiy egasini faqat bitta joy — `https://` va birinchi yakka `/` (yoki `@` bo‘lsa undan keyingi qism) orasidagi **asl domen** belgilaydi.
 
-Kundalik hayotda shoshilinch xabar, chegirma yoki sovg‘a va'dasi bilan kelgan havolalarga hech qachon darhol bosmang. Quyidagi 4 qadamni odat qilib olsangiz, [[fishing]] saytlarining aksariyatini bir necha soniyada fosh qilasiz.
+Kundalik hayotda shoshilinch xabar, chegirma yoki sovg‘a va'dasi bilan kelgan havolalarga hech qachon darhol bosmang. Quyidagi 4 qadamni odat qilib olsangiz, [[fishing]] saytlarining aksariyatini bir necha soniyada fosh qilasiz:
+- Avval havolada `@` belgisi yo‘qligiga qarang — agar bor bo‘lsa, brauzer `@` dan oldingi emas, undan o‘ngdagi domenga o‘tadi.
+- Keyin birinchi yakka `/` belgisidan chapdagi oxirgi ikki qismni o‘qing (`olimpiada.example.tez-natija.example` da haqiqiy egasi `tez-natija.example`).
+- Domen ichida o‘xshash harflar (`0` va `o`, `rn` va `m`, `1` va `l`) yo‘qligini tekshiring va faqat shundan so‘ng `https://` borligiga e'tibor bering.
+- Qisqartirilgan havola yoki notanish QR kodga duch kelsangiz, ularni ochishdan oldin asl manzilini tekshiring yoki rasmiy saytga manzilni qo‘lda yozib kiring.
 
 ::steps
 - title: 1. @ belgisi va qisqartmani tekshiring
