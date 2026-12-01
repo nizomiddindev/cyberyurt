@@ -23,7 +23,10 @@ database on 2026-12-01 (80 rows, md5 equal to the files). Antigravity then proof
 **Antigravity hit its 5-hour limit** in four of six chats after writing everything; the remaining checks were
 done by Claude. Old branches/worktrees: `D:/AGY workspace/cyberyurt-*` (can be removed after the push).
 
-**Next:** optional English page for interviewers.
+**English page:** `/en` (branch drafts/en, reviewed): real counts, three playable alerts from `content/en/alerts.yaml`,
+security decisions, limits. Claims were checked against the code and softened where too strong.
+
+**Next:** test a new challenge with a real account on the live site.
 
 
 ## Earlier session (2026-11-29, Claude Code; Antigravity in parallel worktrees)
