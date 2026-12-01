@@ -62,8 +62,8 @@ Ommaviy IP — maktabning shahardagi rasmiy pochta manzili. Shaxsiy IP — bino 
 :::question
 prompt: Maktab kompyuterining manzili `192.168.1.24` bo‘lsa, bu qaysi turdagi IP manzil hisoblanadi?
 options:
-  - Butun dunyo internetidan to‘g‘ridan-to‘g‘ri ochiladigan ommaviy IP
   - Faqat mahalliy tarmoq (LAN) ichida ishlatiladigan shaxsiy IP
+  - Butun dunyo internetidan to‘g‘ridan-to‘g‘ri ochiladigan ommaviy IP
   - Faqat HTTPS saytlari uchun ajratilgan DNS manzili
   - Kompyuterning o‘zgarmas zavod MAC manzili
 answer: Faqat mahalliy tarmoq (LAN) ichida ishlatiladigan shaxsiy IP
@@ -153,7 +153,7 @@ explanation: 22-port SSH uchun, 53-port DNS uchun, 80-port esa shifrlanmagan odd
 
 [[firewall]] (tarmoq devori) serverga kelayotgan har bir ulanish urinishini [[log]] fayliga yozib boradi. Bunday qatorda odatda [[vaqt-belgisi]], manba IP manzili (`SRC=...`) va manzil porti (`DPT=...`) aniq ko‘rsatiladi. Masalan, `22:01 SRC=192.0.2.15 DPT=443` yozuvi soat 22:01 da `192.0.2.15` manzilidan serverning 443-portiga (HTTPS) oddiy tashrif kelganini bildiradi.
 
-Amaliyotda tahlilchi ko‘pincha bitta aniq xizmatga kelgan so‘rovlarni alohida tekshirishi kerak bo‘ladi: masalan, faqat HTTPS (`DPT=443`) yoki faqat SSH (`DPT=22`) ulanishlarini ko‘rish. Yangi o‘rganuvchilar ko‘pincha shunchaki `grep 22 portlar.log` deb yozib xato qilishadi — natijada soat `22:01` yoki `22:02` yozilgan barcha qatorlar ham chiqib ketadi!
+Amaliyotda tahlilchi ko‘pincha bitta aniq xizmatga kelgan so‘rovlarni alohida tekshirishi kerak bo‘ladi: masalan, faqat HTTPS (`DPT=443`) yoki faqat SSH (`DPT=22`) ulanishlarini ko‘rish. Yangi o‘rganuvchilar ko‘pincha shunchaki `grep 22 portlar.log` deb yozib xato qilishadi — natijada soat `22:01` yoki `22:02` yozilgan barcha qatorlar ham chiqib ketadi.
 
 Aniq natija olish uchun har doim maydon nomi bilan birga yozing: `grep "DPT=443" portlar.log`. Shunda vaqt yoki IP ichidagi o‘xshash raqamlar aralashmaydi. Himoya nuqtayi nazaridan, siz shu usul bilan ochiq turgan portlarga haqiqatan kimlar kirayotganini muntazam tekshirib tura olasiz. Keling, `portlar.log` faylini yaratib, `DPT=443` qatorlarini ajratib ko‘ramiz:
 
@@ -205,7 +205,7 @@ lines:
 ::end
 
 :::simpler
-Oddiy mehmon bitta kerakli xonadon eshigini taqillatadi. Port skaneri esa bir necha soniyada butun pod'ezddagi barcha eshik tutqichlarini tortib ko‘radi.
+Oddiy mehmon bitta kerakli xonadon eshigini taqillatadi. Port skaneri esa bir necha soniyada ko‘p qavatli uydagi barcha eshik tutqichlarini tortib ko‘radi.
 :::
 
 :::terminal-task
@@ -280,11 +280,11 @@ Do‘konning mijozlar kiradigan eshigi (443) ochiq bo‘ladi, lekin omborxona va
 :::question
 prompt: Maktab veb-serverida ma'lumotlar bazasi (3306-port) bilan faqat o‘sha serverning o‘zidagi veb-ilova ishlasa, 3306-port qanday sozlanishi kerak?
 options:
-  - Butun internetga ochiq qoldirilib, nomi o‘zgartiriladi
-  - Tashqi internetdan yopilib, faqat mahalliy `127.0.0.1` ulanishiga cheklanadi
-  - 443-port bilan birlashtirilib hammaga ochiladi
-  - 80-port orqali ochiq HTTP da uzatiladi
-answer: Tashqi internetdan yopilib, faqat mahalliy `127.0.0.1` ulanishiga cheklanadi
+  - Butun internetga ochiq qoldirilib, faqat foydalanuvchi nomi almashtiriladi
+  - Tashqi ulanishdan yopilib, faqat mahalliy `127.0.0.1` ga cheklanadi
+  - 443-port bilan birlashtirilib, barcha foydalanuvchilarga ochiq qoldiriladi
+  - 80-port orqali shifrlanmagan oddiy HTTP ko‘rinishida tashqariga uzatiladi
+answer: Tashqi ulanishdan yopilib, faqat mahalliy `127.0.0.1` ga cheklanadi
 explanation: Ma'lumotlar bazasini tashqi internetga ochiq qoldirish juda katta xavf tug‘diradi. Agar unga faqat serverdagi ilova murojaat qilsa, 3306-portni faqat 127.0.0.1 (loopback) ichida qoldirish va tarmoq devorida tashqi kirishni yopish eng to‘g‘ri himoyadir.
 :::
 
@@ -301,10 +301,10 @@ IP manzil — qaysi kompyuterga borish, port — o‘sha kompyuterdagi qaysi das
 :::question
 prompt: Tarmoq devori (firewall) jurnalida bitta tashqi IP manzil 5 soniya ichida 21, 22, 23, 80, 443, 3306 va 8080 portlariga ulanishga uringani ko‘rindi. Bu nimaning belgisi?
 options:
-  - Oddiy foydalanuvchi rasm yuklab olayotganining belgisi
-  - Serverda qaysi portlar va xizmatlar ochiqligini aniqlashga qaratilgan port skanerlash belgisi
-  - Wi-Fi paroli muvaffaqiyatli yangilanganining belgisi
-  - IPv6 manzilining IPv4 ga aylanayotganining belgisi
-answer: Serverda qaysi portlar va xizmatlar ochiqligini aniqlashga qaratilgan port skanerlash belgisi
+  - Serverda qaysi portlar va xizmatlar ochiqligini tekshiruvchi port skanerlash
+  - Oddiy foydalanuvchi veb-sahifadan yuqori sifatli rasmlarni yuklab olayotgani
+  - Mahalliy tarmoqdagi Wi-Fi router paroli muvaffaqiyatli yangilanganining belgisi
+  - Serverning IPv6 tarmoq manzili avtomatik IPv4 ko‘rinishiga aylanayotgani
+answer: Serverda qaysi portlar va xizmatlar ochiqligini tekshiruvchi port skanerlash
 explanation: Oddiy rasm yuklash faqat veb portiga (443/80) murojaat qiladi; Wi-Fi paroli va IPv6 tarjimasi bunday ko‘p portli urinish chiqarmaydi. Qisqa vaqtda ko‘plab turli portlarni ketma-ket tekshirish aynan port skanerlashning asosiy belgisidir.
 :::

@@ -33,7 +33,7 @@ Ko‘pchilik barcha xavfli dasturlarni bitta so‘z bilan «virus» deb ataydi. 
 Hujum turini to‘g‘ri tanish himoya chorasini tez tanlashga yordam beradi. Birinchi uchta asosiy tur aynan **qanday kirishi va tarqalishi** bilan farqlanadi:
 
 - **[[virus|Kompyuter virusi]]**: mustaqil yashamaydi — boshqa halol fayl yoki dasturga yopishib oladi. Foydalanuvchi o‘sha zararlangan faylni ochmaguncha yoki ishga tushirmaguncha virus faollashmaydi va ko‘paymaydi.
-- **[[qurt-dastur|Tarmoq qurti (Worm)]]**: boshqa faylga yopishishi ham, foydalanuvchi bosishi ham shart emas! U tarmoqdagi yangilanmagan kompyuterlarning dasturiy [[zaiflik|zaifliklaridan]] foydalanib, bir mashinadan ikkinchisiga o‘zi mustaqil tarqaladi. Aynan shuning uchun cheklash bosqichida tarmoqni uzish va tizimlarni o‘z vaqtida yangilash juda muhim.
+- **[[qurt-dastur|Tarmoq qurti (Worm)]]**: boshqa faylga yopishishi ham, foydalanuvchi bosishi ham shart emas. U tarmoqdagi yangilanmagan kompyuterlarning dasturiy [[zaiflik|zaifliklaridan]] foydalanib, bir mashinadan ikkinchisiga o‘zi mustaqil tarqaladi. Aynan shuning uchun cheklash bosqichida tarmoqni uzish va tizimlarni o‘z vaqtida yangilash juda muhim.
 - **[[troyan|Troyan (Trojan)]]**: ko‘payishga urinmaydi, balki foydalanuvchini aldashga tayanadi. U o‘zini foydali dastur, «bepul o‘yin», «hisobot.docx.exe» yoki «video pleer yangilanishi» qilib ko‘rsatadi. Foydalanuvchi uni o‘z qo‘li bilan ishga tushirgach, troyan yashirincha tizimga eshik ochadi yoki boshqa zararli fayllarni yuklab oladi.
 
 Yangi boshlovchilar ko‘p qiladigan xato — «men hech qanday shubhali faylni bosmadim, demak kompyuterim zararlanishi mumkin emas» deb o‘ylashdir. Virus va troyandan ehtiyotkorlik qutqaradi, lekin tarmoq qurtidan himoyalanish uchun muntazam [[yangilanish]] va xavfsizlik devori (firewall) zarur.
@@ -63,12 +63,12 @@ Virus — boshqa qog‘ozga yopishib ko‘chadigan bo‘yoq; qurt — ochiq qolg
 :::question
 prompt: Foydalanuvchi hech qanday faylni bosmasa ham, yangilanmagan tarmoq zaifligi orqali bir kompyuterdan boshqasiga mustaqil tarqala oladigan zararli dastur turi qaysi?
 options:
+  - Oddiy Troyan (Trojan)
   - Tarmoq qurti (Worm)
-  - Oddiy matn muharriri
-  - Fayl kengaytmasi
-  - Ekran qulfi
+  - Kompyuter virusi
+  - Josus dastur (Spyware)
 answer: Tarmoq qurti (Worm)
-explanation: Matn muharriri, kengaytma va ekran qulfi zararli dastur emas. Virusdan farqli ravishda, tarmoq qurti (worm) foydalanuvchi harakatisiz ham tarmoqdagi ochiq zaifliklar orqali o‘zi mustaqil tarqaladi.
+explanation: Virus ko‘payishi uchun zararlangan fayl ochilishi kerak, troyan esa foydalanuvchini aldash orqali o‘rnatiladi va o‘zi ko‘paymaydi, josus dastur esa ma'lumot yig‘adi. Tarmoq qurti (worm) foydalanuvchi harakatisiz ham tarmoqdagi zaifliklar orqali o‘zi mustaqil tarqaladi.
 :::
 
 ## Vazifa 2: Tovlamachi dastur (Ransomware) va Josus dastur (Spyware)
@@ -78,7 +78,7 @@ Keyingi ikkita tur o‘zining **maqsadi va yetkazadigan zarari** bilan ajralib t
 - **[[tovlamachi-dastur|Tovlamachi dastur (Ransomware)]]**: tizimga tushgach, foydalanuvchining barcha hujjat, rasm va loyiha fayllarini [[shifrlash]] orqali qulflab qo‘yadi. Ekranda «fayllaringizni qaytarish uchun pul to‘lang» degan talab chiqadi. Muhim mudofaa qoidasi: pul to‘lash fayllar qaytishiga hech qachon kafolat bermaydi va hujumchilarni yanada kuchaytiradi. Tovlamachi dasturga qarshi eng kuchli va yagona ishonchli qalqon — alohida joyda (oflayn diskda yoki himoyalangan bulutda) saqlanadigan muntazam [[zaxira-nusxa|zaxira nusxadir]].
 - **[[josus-dastur|Josus dastur (Spyware)]]**: tovlamachi dasturdan farqli ravishda, u shovqin ko‘tarmaydi va o‘zini yashirishga harakat qiladi. U orqa fonda jim ishlab, klaviaturada bosilgan tugmalarni (keylogger), saqlangan brauzer parollarini, ekran tasvirlarini yoki telefon xabarlarini yig‘ib, hujumchi serveriga jo‘natib turadi. Ba'zan zararlangan telefon g‘alati qizishi, batareyasi tez tugashi yoki internet trafigi sababsiz oshishi bilan sezilishi mumkin.
 
-Yangi boshlovchilar ko‘p qiladigan xato — zaxira nusxani doimiy ravishda o‘sha kompyuterga ulangan bitta fleshkada qoldirishdir. Agar kompyuterga tovlamachi dastur tushsa, u ulangan fleshkadagi zaxira fayllarni ham qo‘shib shifrlab qo‘yadi! Zaxira disk nusxa olingandan so‘ng albatta uzib qo‘yilishi kerak.
+Yangi boshlovchilar ko‘p qiladigan xato — zaxira nusxani doimiy ravishda o‘sha kompyuterga ulangan bitta fleshkada qoldirishdir. Agar kompyuterga tovlamachi dastur tushsa, u ulangan fleshkadagi zaxira fayllarni ham qo‘shib shifrlab qo‘yadi. Zaxira disk nusxa olingandan so‘ng albatta uzib qo‘yilishi kerak.
 
 ::diagram tree
 id: malware-goals
@@ -103,17 +103,17 @@ Tovlamachi dastur uyingizdagi barcha qutilarni qulflab kalitini olib ketadi (shu
 :::question
 prompt: Tovlamachi dastur (ransomware) hujumidan keyin fayllaringizni pul to‘lamasdan qaytarib olishning eng ishonchli yo‘li qaysi?
 options:
-  - Kompyuterni tarmoqdan ajratmasdan hujumchiga pul o‘tkazish
-  - Oldindan olingan va kompyuterdan uzib saqlangan toza oflayn zaxira nusxadan tiklash
-  - Fayllarning kengaytmasini qo‘lda `.txt` ga o‘zgartirib chiqish
-  - Kompyuter monitorini yangisiga almashtirish
-answer: Oldindan olingan va kompyuterdan uzib saqlangan toza oflayn zaxira nusxadan tiklash
+  - Kompyuterni tarmoqdan ajratmasdan hujumchiga so‘ralgan pulni o‘tkazish
+  - Shifrlangan fayllarning kengaytmasini qo‘lda `.txt` ga almashtirib chiqish
+  - Kompyuter monitori va klaviaturasini yangisiga almashtirib yoqish
+  - Oldindan olingan uzilgan toza oflayn zaxira nusxadan tiklash
+answer: Oldindan olingan uzilgan toza oflayn zaxira nusxadan tiklash
 explanation: Pul to‘lash fayllar ochilishiga kafolat bermaydi, kengaytmani o‘zgartirish shifrlangan faylni ochmaydi, monitor almashtirish esa diskka ta'sir qilmaydi. Faqat hujum yetib bormagan toza zaxira nusxa ma'lumotlarni kafolatli qaytaradi.
 :::
 
 ## Vazifa 3: Mudofaachilar shubhali faylni qanday xavfsiz tahlil qiladi?
 
-Haqiqiy zararli faylni tekshirayotgan kiber izquvar uni hech qachon o‘zining ishchi kompyuterida ikki marta bosib ishga tushirmaydi! Buning o‘rniga xavfsizlik mutaxassislari ikkita xavfsiz yondashuvdan foydalanishadi: **[[statik-tahlil]]** va **[[qumdon]] (Sandbox)** ichida dinamik tahlil.
+Haqiqiy zararli faylni tekshirayotgan kiber izquvar uni hech qachon o‘zining ishchi kompyuterida ikki marta bosib ishga tushirmaydi. Buning o‘rniga xavfsizlik mutaxassislari ikkita xavfsiz yondashuvdan foydalanishadi: **[[statik-tahlil]]** va **[[qumdon]] (Sandbox)** ichida dinamik tahlil.
 
 **Statik tahlil** — bu faylni *umuman ishga tushirmasdan* tekshirishdir. Bunda izquvar quyidagilarni ko‘radi:
 1. Faylning haqiqiy turi (`file` buyrug‘i va [[sehrli-baytlar]]).
@@ -122,7 +122,7 @@ Haqiqiy zararli faylni tekshirayotgan kiber izquvar uni hech qachon o‘zining i
 
 **Dinamik tahlil** esa faqat maxsus yopiq muhit — [[qumdon]] (internetdan va asosiy kompyuterdan ajratilgan virtual mashina) ichida o‘tkaziladi. Qumdon ichida fayl nima qilishi (qaysi fayllarni yaratishi, qaysi manzilga ulanishga urinishi) xavfsiz kuzatiladi, so‘ngra qumdon butunlay tozalab tashlanadi.
 
-Boshlovchilarning eng xavfli xatosi — «mening kompyuterimda antivirus bor, shubhali faylni ochib ko‘rsam hech narsa qilmaydi» deb o‘ylashdir. Yangi yaratilgan zararli dasturni antivirus hali tanimasligi mumkin. Hech qachon shubhali faylni o‘z kompyuteringizda ishga tushirmang!
+Boshlovchilarning eng xavfli xatosi — «mening kompyuterimda antivirus bor, shubhali faylni ochib ko‘rsam hech narsa qilmaydi» deb o‘ylashdir. Yangi yaratilgan zararli dasturni antivirus hali tanimasligi mumkin. Hech qachon shubhali faylni o‘z kompyuteringizda ishga tushirmang.
 
 ::steps
 - title: 1. Ishga tushirmang
@@ -142,11 +142,11 @@ Statik tahlil — shubhali xatni ochmasdan rentgen apparatidan o‘tkazishga o�
 :::question
 prompt: Statik tahlilning dinamik (qumdon) tahlilidan asosiy farqi nimada?
 options:
-  - Statik tahlilda shubhali fayl umuman ishga tushirilmaydi — faqat uning turi, xeshi va ichki matni tekshiriladi
-  - Statik tahlil faqat telefonlarda bajariladi
-  - Dinamik tahlil paytida kompyuter elektrdan uzib qo‘yiladi
-  - Statik tahlil faylni darhol o‘chirib tashlaydi
-answer: Statik tahlilda shubhali fayl umuman ishga tushirilmaydi — faqat uning turi, xeshi va ichki matni tekshiriladi
+  - Statik tahlil faqat mobil telefonlarda va planshetlarda bajariladi
+  - Dinamik tahlil paytida kompyuter elektr tarmog‘idan butunlay uzib qo‘yiladi
+  - Statik tahlilda fayl ishga tushirilmay, turi, xeshi va matni ko‘riladi
+  - Statik tahlil shubhali faylni tekshirmasdan darhol o‘chirib tashlaydi
+answer: Statik tahlilda fayl ishga tushirilmay, turi, xeshi va matni ko‘riladi
 explanation: Statik tahlil eng birinchi va xavfsiz qadam bo‘lib, fayl kodini bajarmasdan uning barmoq izi (xesh), turi va ichidagi matn satrlarini o‘rganadi. Dinamik tahlil esa faylni ajratilgan qumdonda ishga tushirib kuzatadi.
 :::
 
@@ -154,7 +154,7 @@ explanation: Statik tahlil eng birinchi va xavfsiz qadam bo‘lib, fayl kodini b
 
 Endi o‘ng tomondagi terminalda xavfsiz o‘quv mashqini bajaramiz. Biz haqiqiy zararli kod emas, balki tahlil mashqi uchun oddiy matnli sinov fayli (`namuna.bin`) yaratamiz va uning turini hamda noyob xeshini tekshiramiz.
 
-Eslab qoling: ikkita faylning nomi har xil bo‘lsa ham (`hisobot.exe` va `oyin.exe`), agar ichidagi baytlar bir xil bo‘lsa, ularning [[sha256]] xeshi harfma-harf bir xil chiqadi! Shu sababli kiber izquvarlar zararli fayllarni nomiga qarab emas, aynan xeshiga qarab butun tarmoqdan qidirishadi va bloklashadi.
+Eslab qoling: ikkita faylning nomi har xil bo‘lsa ham (`hisobot.exe` va `oyin.exe`), agar ichidagi baytlar bir xil bo‘lsa, ularning [[sha256]] xeshi harfma-harf bir xil chiqadi. Shu sababli kiber izquvarlar zararli fayllarni nomiga qarab emas, aynan xeshiga qarab butun tarmoqdan qidirishadi va bloklashadi.
 
 Quyidagi buyruqlar natijasini kuzating:
 
@@ -203,7 +203,7 @@ lines:
     note: 32 belgili MD5 xesh hisoblandi
   - cmd: strings namuna.bin | grep example
     out: URL=http://sinov-c2.example/ping
-    note: faylni ishga tushirmasdan turib ichidagi URL topildi!
+    note: faylni ishga tushirmasdan turib ichidagi URL topildi
 ::end
 
 Yangi boshlovchilar e'tibor berishi kerak bo‘lgan texnik fakt: eski **MD5** algoritmi bugun xavfsizlikda ishonchli hisoblanmaydi (chunki bir xil MD5 beradigan ikki xil fayl yasash — to‘qnashuv topish mumkin). Shuning uchun asosiy standart har doim **SHA-256** dir; MD5 faqat eski qidiruv bazalari bilan solishtirish uchun qo‘shimcha sifatida ko‘riladi. Bundan tashqari, `strings` hamma zararli fayllarda ham ochiq matn bermasligi mumkin, chunki ba'zi hujumchilar matnni shifrlab qo‘yadi — shuning uchun statik tahlil qumdon tahlili bilan to‘ldiriladi.
@@ -226,7 +226,7 @@ Zararli dastur turlarini bilish — yarim g‘alaba; ikkinchi yarmi — ularning
 2. **Ehtiyotkor yuklab olish**: dasturlarni faqat rasmiy sayt yoki [[rasmiy-dokon]] dan olish, chatdan kelgan `.exe`, `.apk` va makrosli hujjatlarni ochmaslik troyan va viruslar yo‘lini to‘sadi.
 3. **Minimal huquqlar**: kundalik ishda administrator (`root`) huquqisiz oddiy hisobdan foydalanish zararli dasturning butun tizimni egallashini qiyinlashtiradi.
 4. **Oflayn [[zaxira-nusxa]]**: muhim fayllarning kompyuterdan uzilgan nusxasini saqlash tovlamachi dastur (ransomware) tahdidini puchga chiqaradi.
-5. **Kuzatuv va antivirus**: tizimning ichki himoya dasturini hech qachon o‘chirmaslik — ko‘p «bepul o‘yin» saytlari ataylab «antivirusni vaqtincha o‘chiring» deb yozadi, bu esa yuz foiz troyan belgisidir!
+5. **Kuzatuv va antivirus**: tizimning ichki himoya dasturini hech qachon o‘chirmaslik — ko‘p «bepul o‘yin» saytlari ataylab «antivirusni vaqtincha o‘chiring» deb yozadi, bu esa jiddiy troyan belgisidir.
 
 Yangi boshlovchilar qiladigan eng xavfli xato — bepul dastur o‘rnatish uchun antivirusni o‘z qo‘li bilan o‘chirib qo‘yishdir. Halol dastur sizdan hech qachon himoyani o‘chirishni so‘ramaydi.
 
@@ -244,11 +244,11 @@ Himoya qatlamlari qishki kiyimga o‘xshaydi: bitta yupqa ko‘ylak o‘rniga bi
 :::question
 prompt: Biror saytdan yuklab olingan «bepul dastur» yo‘riqnomasida «O‘rnatishdan oldin antivirusni vaqtincha o‘chirib qo‘ying» deb yozilgan bo‘lsa, bu nimani bildiradi?
 options:
+  - Faylda antivirus to‘sadigan troyan borligi ehtimoli juda yuqoriligini
   - Dastur juda sifatli va tez ishlashi uchun antivirus xalaqit berayotganini
-  - Fayl ichida antivirus bloklaydigan troyan yoki boshqa zararli dastur borligi ehtimoli juda yuqoriligini
-  - Antivirus faqat ertalab ishlashini
-  - Kompyuteringizda qattiq disk to‘lib qolganini
-answer: Fayl ichida antivirus bloklaydigan troyan yoki boshqa zararli dastur borligi ehtimoli juda yuqoriligini
+  - Kompyuterdagi antivirus faqat ertalabki soatlarda to‘g‘ri ishlashini
+  - Kompyuter qattiq diskida dastur o‘rnatish uchun joy qolmaganini
+answer: Faylda antivirus to‘sadigan troyan borligi ehtimoli juda yuqoriligini
 explanation: Ishonchli rasmiy dasturlar foydalanuvchidan antivirusni o‘chirishni talab qilmaydi. Bunday ko‘rsatma ko‘pincha qaroqchi saytlarda tarqatiladigan troyan va parol o‘g‘irlovchi dasturlarni himoyadan o‘tkazish uchun yoziladi.
 :::
 
@@ -279,11 +279,11 @@ Bu kichik ishda izquvar faylni ochmasdan turib uni to‘liq fosh etdi: nomi PDF,
 :::question
 prompt: Yuqoridagi kichik ishda faylni ishga tushirmasdan topilgan `http://yigish-panel.example/upload` manzili va faylning SHA-256 xeshi mudofaachilar uchun nima sifatida ishlatiladi?
 options:
-  - Yangi o‘quv sayti reklamasi sifatida
-  - Butun tarmoq bo‘ylab shu tahdidni qidirish va bloklash uchun buzilish belgilari (IOC) sifatida
-  - Kompyuter ekranini bezash uchun fon rasmi sifatida
-  - Xodimning parolini tiklash kodi sifatida
-answer: Butun tarmoq bo‘ylab shu tahdidni qidirish va bloklash uchun buzilish belgilari (IOC) sifatida
+  - Yangi o‘quv saytini foydalanuvchilarga tanishtirish reklamasi sifatida
+  - Tarmoqda tahdidni qidirish va bloklash uchun buzilish belgisi (IOC) sifatida
+  - Kompyuter ekranining ish stolini bezash uchun fon rasmi sifatida
+  - Buxgalteriya xodimining unutilgan parolini tiklash kodi sifatida
+answer: Tarmoqda tahdidni qidirish va bloklash uchun buzilish belgisi (IOC) sifatida
 explanation: Fayl xeshi va uning aloqa qiladigan zararli domeni IOC (Indicator of Compromise) hisoblanadi. Himoyachilar bu belgilarni antivirus va tarmoq devoriga kiritib, boshqa kompyuterlarni ham shu hujumdan himoya qiladilar.
 :::
 
@@ -324,10 +324,10 @@ Har bir zararli dasturning o‘z zaif tomoni bor: qurt yangilanishdan, troyan hu
 :::question
 prompt: Quyidagi ta'riflardan qaysi biri «Troyan» va «Josus dastur» o‘rtasidagi farqni to‘g‘ri ifodalaydi?
 options:
-  - Troyan o‘zini foydali dastur qilib ko‘rsatib tizimga kirish usulini bildiradi, josus dastur esa tizimda jim ishlab parol va ma'lumotlarni yashirincha yig‘ib uzatadi
-  - Troyan faqat kompyuter sichqonchasini buzadi, josus dastur esa faqat fayllarni shifrlab pul so‘raydi
-  - Ikkalasi ham foydali tizim yangilanishlaridir
-  - Troyan hech qachon foydalanuvchi harakatisiz ham kirmaydi va hech qanday zarar yetkazmaydi
-answer: Troyan o‘zini foydali dastur qilib ko‘rsatib tizimga kirish usulini bildiradi, josus dastur esa tizimda jim ishlab parol va ma'lumotlarni yashirincha yig‘ib uzatadi
+  - Troyan faqat sichqonchani buzadi, josus dastur esa fayllarni shifrlab pul so‘raydi
+  - Ikkalasi ham operatsion tizimni tezlashtiruvchi foydali rasmiy yangilanishlardir
+  - Troyan foydali dastur niqobida kiradi; josus dastur jim ma'lumot o‘g‘irlaydi
+  - Troyan foydalanuvchi harakatisiz tarqaladi va hech qanday zarar yetkazmaydi
+answer: Troyan foydali dastur niqobida kiradi; josus dastur jim ma'lumot o‘g‘irlaydi
 explanation: Fayllarni shifrlab pul talab qiladigan dastur tovlamachi dastur (ransomware) deyiladi. Troyan foydali narsa niqobida kirib keladi, josus dastur (spyware) esa orqa fonda bildirmasdan parol va yozishmalarni kuzatib yuboradi.
 :::

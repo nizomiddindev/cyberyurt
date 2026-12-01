@@ -29,7 +29,7 @@ messages:
     text: "Tezroq kir, 5 daqiqada boshqa odamga berib yuboraman. Login, parol va SMS kodni yozsang skin darhol tushadi."
   - from: Siz
     me: true
-    text: Rasmiy o‘yin ichida savdo bo‘limi bor, begona saytga parol kiritish shart emas. Bu akkaunt o‘g‘irlash tuzog‘i!
+    text: Rasmiy o‘yin ichida savdo bo‘limi bor, begona saytga parol kiritish shart emas. Bu akkaunt o‘g‘irlash tuzog‘i.
 ::end
 
 O‘yin ichidagi skinlar, bepul tangalar va internet-do‘konlardagi «arzon» gadjetlar o‘smirlar eng ko‘p duch keladigan [[skam]] turlaridir. Bu darsda o‘yin hisobingizni va cho‘ntak pulingizni firibgarlardan qanday saqlashni o‘rganasiz.
@@ -57,11 +57,11 @@ O‘yin balansi bank seyfida saqlanadi. Ko‘chadagi begona odam «kalitingni be
 :::question
 prompt: Nima uchun uchinchi tomon saytlari rasmiy onlayn o‘yin hisobingizga haqiqatan ham «bepul olmos» qo‘shib bera olmaydi?
 options:
-  - Chunki o‘yin balansi faqat o‘yin kompaniyasining himoyalangan serverida saqlanadi
-  - Chunki begona saytlar faqat tunda ishlaydi
-  - Chunki olmoslar faqat telefon xotira kartasida saqlanadi
-  - Chunki bunday saytlarda rangli tugmalar ishlamaydi
-answer: Chunki o‘yin balansi faqat o‘yin kompaniyasining himoyalangan serverida saqlanadi
+  - Begona o‘yin saytlari texnik sababga ko‘ra faqat tungi soatlarda ishlaydi
+  - O‘yin ichidagi olmos va tangalar faqat telefon xotira kartasida saqlanadi
+  - O‘yin balansi faqat kompaniyaning himoyalangan rasmiy serverida saqlanadi
+  - Bunday begona saytlarda olmos qo‘shadigan maxsus rangli tugmalar ishlamaydi
+answer: O‘yin balansi faqat kompaniyaning himoyalangan rasmiy serverida saqlanadi
 explanation: Tashqi saytlarning ish vaqti yoki dizayni bunga aloqador emas, onlayn o‘yin balansi esa telefonda emas, kompaniya serverida yuritiladi. Shuning uchun begona saytning «bepul tanga» va'dasi faqat parol yoki zararli fayl tuzog‘idir.
 :::
 
@@ -102,11 +102,11 @@ Rasmiy o‘yin almashuvi ikki kishi bir vaqtning o‘zida qo‘lma-qo‘l buyum 
 :::question
 prompt: O‘yinda notanish foydalanuvchi qimmat buyumini sizning oddiy buyumingizga almashishni taklif qilib, «ishonch uchun avval sen yubor» desa, qaysi qaror to‘g‘ri?
 options:
-  - Darhol buyumni yuborish, chunki bunday foydali taklif kam uchraydi
-  - Taklifni rad etish va faqat o‘yinning o‘z ichidagi bir vaqtli rasmiy almashuvdan foydalanish
-  - O‘yin parolingizni unga berib, o‘zi almashib olishini so‘rash
+  - Taklifni rad etib, faqat o‘yin ichidagi rasmiy almashuv tizimidan foydalanish
+  - Darhol buyumni yuborish, chunki bunday foydali taklif o‘yinda kam uchraydi
+  - O‘yin parolingizni unga berib, almashuvni o‘zi yakunlab qo‘yishini so‘rash
   - U tavsiya qilgan notanish «kafolatchi» chatiga o‘tib, buyumni unga topshirish
-answer: Taklifni rad etish va faqat o‘yinning o‘z ichidagi bir vaqtli rasmiy almashuvdan foydalanish
+answer: Taklifni rad etib, faqat o‘yin ichidagi rasmiy almashuv tizimidan foydalanish
 explanation: Avval buyum yuborish ham, parol berish ham, firibgar tanlagan notanish kafolatchiga topshirish ham buyumingiz va akkauntingizni yo‘qotishga olib keladi. Xavfsiz almashuv faqat rasmiy o‘yin mexanizmi orqali bir vaqtning o‘zida amalga oshiriladi.
 :::
 
@@ -141,11 +141,11 @@ Soxta onlayn do‘kon — bu bozor chetida bir soatga stol qo‘yib, «pulni old
 :::question
 prompt: Quyidagi belgilardan qaysi biri onlayn do‘konning firibgarlik ekanini eng aniq ko‘rsatadi?
 options:
-  - Do‘kon mahsulotni qo‘lga olganda to‘lash va rasmiy chek berish imkonini taklif qilsa
-  - Mashhur telefonni bozor narxidan 75 foiz arzon qilib, faqat notanish shaxsiy kartaga oldindan to‘lov talab qilsa
-  - Saytda do‘konning haqiqiy manzili va qaytarish shartlari aniq yozilgan bo‘lsa
-  - Mahsulot narxi boshqa rasmiy do‘konlardagi narxga yaqin bo‘lsa
-answer: Mashhur telefonni bozor narxidan 75 foiz arzon qilib, faqat notanish shaxsiy kartaga oldindan to‘lov talab qilsa
+  - Do‘kon mahsulotni qo‘lga olganda to‘lash va rasmiy chek berishni taklif qilsa
+  - Saytda do‘konning haqiqiy manzili, telefoni va qaytarish shartlari yozilsa
+  - Mahsulot narxi boshqa rasmiy do‘konlardagi o‘rtacha bozor narxiga yaqin bo‘lsa
+  - Telefonni 75 foiz arzon qilib, notanish shaxsiy kartaga oldindan to‘lov so‘rasa
+answer: Telefonni 75 foiz arzon qilib, notanish shaxsiy kartaga oldindan to‘lov so‘rasa
 explanation: Qo‘lga olganda to‘lash, chek, aniq manzil va bozor narxiga yaqinlik ishonchli do‘kon belgilaridir. Haddan tashqari arzon narx bilan faqat shaxsiy kartaga oldindan pul so‘rash esa pulni olib g‘oyib bo‘luvchi firibgarlarning asosiy usulidir.
 :::
 
@@ -155,7 +155,7 @@ E'lonlar taxtasi orqali eski velosiped, kitob yoki o‘yin konsolini sotmoqchi b
 
 Havola bosilganda mashhur pochta xizmatiga juda o‘xshash sahifa ochiladi. Sahifada «pulni olish uchun karta raqamingiz, muddati, orqasidagi 3 xonali CVV kod va kartangizdagi qoldiq summani kiriting» deb yozilgan bo‘ladi. Keyin esa telefoningizga kelgan SMS kodni kiritishni so‘raydi. Aslida bu sahifa pul tushirish uchun emas, balki kartangizdan bor pulni yechib olish uchun tuzilgan.
 
-Yangi boshlovchilar bilishi shart bo‘lgan qat'iy qoida bor: **kartaga pul tushishi uchun hech qachon CVV kod, SMS tasdiqlash kodi yoki karta balansi kerak bo‘lmaydi!** Pul qabul qilish uchun faqat 16 xonali karta raqamining o‘zi yetarli (yoki rasmiy ilovadagi to‘lov so‘rovi). Agar «xaridor» pul o‘tkazish uchun sizga havola yuborib, u yerda karta ma'lumotlarini to‘ldirishni so‘rasa, bu yuz foiz [[fishing]].
+Yangi boshlovchilar bilishi shart bo‘lgan qat'iy qoida bor: **kartaga pul tushishi uchun hech qachon CVV kod, SMS tasdiqlash kodi yoki karta balansi kerak bo‘lmaydi**. Pul qabul qilish uchun faqat 16 xonali karta raqamining o‘zi yetarli (yoki rasmiy ilovadagi to‘lov so‘rovi). Agar «xaridor» pul o‘tkazish uchun sizga havola yuborib, u yerda karta ma'lumotlarini to‘ldirishni so‘rasa, bu aniq [[fishing]].
 
 ::steps
 - title: 1. Soxta xaridor yozadi
@@ -175,11 +175,11 @@ Birov sizga pul bermoqchi bo‘lsa, hamyoningizning kalitini so‘ramaydi. CVV v
 :::question
 prompt: Internetda narsa sotayotganingizda «xaridor» pulni olish uchun havola yuborib, u yerda karta CVV kodi va SMS kodni kiritishni so‘rasa, nima bo‘lyapti?
 options:
-  - Pochta xizmati sizga pul o‘tkazish uchun kartangizni tekshiryapti
-  - Firibgar pul o‘tkazish bahonasida kartangizdan pul yechib olishga urinyapti
-  - Bank kartangizga keshbek qo‘shilyapti
-  - Kuryer uy manzilingizni aniqlayapti
-answer: Firibgar pul o‘tkazish bahonasida kartangizdan pul yechib olishga urinyapti
+  - Pochta xizmati sizga pul o‘tkazish uchun bank kartangizni tekshiryapti
+  - Firibgar pul o‘tkazish bahonasida kartangizdan pul yechishga urinyapti
+  - Bank tizimi xariddan keyin kartangizga qo‘shimcha keshbek qo‘shyapti
+  - Kuryer xizmati yetkazib berish uchun uy manzilingizni aniqlayapti
+answer: Firibgar pul o‘tkazish bahonasida kartangizdan pul yechishga urinyapti
 explanation: Pul qabul qilish uchun hech qachon CVV kodi va SMS tasdiqlash kodi kerak bo‘lmaydi — ular faqat kartadan pul yechish operatsiyasini tasdiqlaydi. Bunday havola orqali firibgar kartadagi mablag‘ni o‘g‘irlaydi.
 :::
 
@@ -205,15 +205,15 @@ Chatdan kelgan noma'lum `.exe` yoki `.apk` faylni ochish — ko‘chada begona o
 :::question
 prompt: Firibgarlar zararli faylni yuborayotganda nima uchun ko‘pincha uni parolli ZIP arxivga solib, parolni xabarning o‘zida yozishadi?
 options:
-  - Fayl hajmini 100 barobar kattalashtirish uchun
-  - Antivirus va xavfsizlik tekshiruvlari arxiv ichidagi zararli faylni ko‘ra olmasligi uchun
-  - Faqat parolli arxivlar o‘yin sifatida ishga tushgani uchun
-  - Internet tezligini oshirish uchun
-answer: Antivirus va xavfsizlik tekshiruvlari arxiv ichidagi zararli faylni ko‘ra olmasligi uchun
+  - Faylning umumiy hajmini keskin kattalashtirib, yuklashni sekinlashtirish uchun
+  - Faqat parol bilan yopilgan arxiv fayllargina o‘yin sifatida ishga tushgani uchun
+  - Antivirus va filtrlar arxiv ichidagi zararli faylni ko‘ra olmasligi uchun
+  - Chat orqali yuborilganda internet tezligini ikki barobar oshirish uchun
+answer: Antivirus va filtrlar arxiv ichidagi zararli faylni ko‘ra olmasligi uchun
 explanation: Parol qo‘yish faylni kattalashtirmaydi, tezlikni oshirmaydi va o‘yin ishlashiga ham aloqasi yo‘q. Bu usulning yagona maqsadi — arxiv ichidagi zararli kodni antivirus tekshiruvidan yashirib o‘tkazishdir.
 :::
 
-## Vazifa 6: O‘yin hisobingizni temirdek himoyalash va buzilganda chora ko‘rish
+## Vazifa 6: O‘yin hisobingizni ishonchli himoyalash va buzilganda chora ko‘rish
 
 O‘yin hisobingizda oylab yig‘ilgan yutuqlar, do‘stlar va ba'zan bog‘langan to‘lov usullari bo‘ladi. Uni himoyalash uchun to‘rtta oddiy chorani hoziroq bajaring. Birinchidan, har bir o‘yin va unga ulangan elektron pochta uchun alohida, uzun [[parol-iborasi]] qo‘ying. Agar bitta saytda [[malumotlar-sizishi]] sodir bo‘lsa, bir xil parol ishlatilgan boshqa hisoblaringiz ham xavf ostida qoladi. Ikkinchidan, ham o‘yin hisobida, ham elektron pochtada [[ikki-bosqichli-himoya|ikki bosqichli himoyani]] (2FA) yoqing va [[zaxira-kod|zaxira kodlarni]] qog‘ozga yozib xavfsiz joyda saqlang. Uchinchidan, o‘yin hisobingizga ota-onangizning bank kartasini saqlab qoldirmang.
 
@@ -239,18 +239,18 @@ Hisob buzilganda eng katta xato — uyalib jim o‘tirish. Qancha tez harakat qi
 :::question
 prompt: O‘yin hisobingiz o‘g‘irlanib qolsa, qaysi harakat eng to‘g‘ri va xavfsiz?
 options:
-  - Telegramda «hisob qaytarib beruvchi xaker» topib, unga pul o‘tkazish
-  - Uyalib hech kimga aytmaslik va bir hafta kutib turish
-  - Avval ulangan pochta parolini yangilab, o‘yinning rasmiy yordam xizmatiga murojaat qilish
-  - Xuddi o‘sha eski parol bilan yangi hisob ochib davom etish
-answer: Avval ulangan pochta parolini yangilab, o‘yinning rasmiy yordam xizmatiga murojaat qilish
+  - Messenjerda «hisob qaytarib beruvchi» notanish odam topib, unga pul o‘tkazish
+  - Uyalib hech kimga aytmaslik va bir hafta davomida vaziyatni kutib turish
+  - Xuddi o‘sha eski parol bilan yangi o‘yin hisobi ochib, o‘ynashda davom etish
+  - Ulangan pochta parolini yangilab, o‘yinning rasmiy yordam xizmatiga murojaat qilish
+answer: Ulangan pochta parolini yangilab, o‘yinning rasmiy yordam xizmatiga murojaat qilish
 explanation: «Hisob qaytarib beruvchi» degan notanish odamlar firibgar bo‘ladi, kutib o‘tirish hujumchiga vaqt beradi, eski parolni qayta ishlatish esa yana xavf tug‘diradi. Pochta xavfsizligini tiklash va rasmiy yordamga murojaat qilish yagona to‘g‘ri yo‘ldir.
 :::
 
 ## Vazifa 7: Kichik ish — «Katta chegirma va o‘yin sovg‘asi»
 
 Sizning ukangiz telefonini ko‘rsatib maslahat so‘radi. U ikkita taklif ko‘rib qolibdi:
-1. **Do‘kon sayti** `https://smartfon-arzon-bugun.example/aksiya`: bozor narxi 3 500 000 so‘mlik yangi quloqchin va telefon to‘plami «faqat 450 000 so‘m» deb yozilgan. Sahifa tepasida «02:59 qoldi» taymeri yuribdi, sahifani yangilaganingizda taymer yana 02:59 ga qaytdi. To‘lov faqat notanish odamning shaxsiy kartasiga oldindan o‘tkazish orqali qabul qilinadi.
+1. **Do‘kon sayti** `https://smartfon-arzon-bugun.example/aksiya`: bozor narxi 3 000 000 so‘mlik yangi quloqchin va telefon to‘plami «faqat 450 000 so‘m» deb yozilgan. Sahifa tepasida «02:59 qoldi» taymeri yuribdi, sahifani yangilaganingizda taymer yana 02:59 ga qaytdi. To‘lov faqat notanish odamning shaxsiy kartasiga oldindan o‘tkazish orqali qabul qilinadi.
 2. **O‘yin chati xabari**: notanish o‘yinchi `bonus-tanga.example/olish` havolasini yuborib, «o‘yin logini va parolini yozsang, 10 000 tanga tushadi» debdi.
 
 ::scene monitor
@@ -273,11 +273,11 @@ Aqlga sig‘mas arzon narx ham, begona saytdagi bepul tanga ham bitta qoidani bu
 :::question
 prompt: Yuqoridagi kichik ishda do‘kon sahifasini yangilaganda chegirma taymeri yana 02:59 ga qaytib qolgani nimani bildiradi?
 options:
-  - Do‘kon sizga ataylab ko‘proq o‘ylash uchun qo‘shimcha vaqt berayotganini
-  - Taymer haqiqiy aksiya emas, xaridorlarni shoshirish uchun qo‘yilgan soxta skript ekanini
-  - Sayt serveri juda tezkor ishlayotganini
-  - Mahsulot omborda ko‘p ekanini
-answer: Taymer haqiqiy aksiya emas, xaridorlarni shoshirish uchun qo‘yilgan soxta skript ekanini
+  - Taymer haqiqiy aksiya emas, xaridorlarni shoshirish uchun qo‘yilgan soxta skript
+  - Do‘kon sizga ataylab xotirjam o‘ylab ko‘rish uchun qo‘shimcha vaqt bermoqda
+  - Sayt serveri juda tezkor ishlagani uchun sahifa vaqti doim yangilanib turadi
+  - Do‘kon omborida bu mahsulotdan hali juda ko‘p zaxira mavjudligini bildiradi
+answer: Taymer haqiqiy aksiya emas, xaridorlarni shoshirish uchun qo‘yilgan soxta skript
 explanation: Haqiqiy vaqt bilan cheklangan aksiya har sahifa yangilanganda boshidan boshlanmaydi. Qayta boshlanuvchi taymer faqat xaridorda shoshilinchlik hissi uyg‘otib, tekshirishga yo‘l qo‘ymaslik uchun ishlatiladigan hiyladir.
 :::
 

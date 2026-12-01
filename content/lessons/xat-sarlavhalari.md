@@ -37,7 +37,7 @@ Har bir elektron xat ikki qismdan iborat: siz ko‘radigan asosiy matn (body) va
 
 Nima uchun oddiy `From` qatoriga ko‘r-ko‘rona ishonib bo‘lmaydi? Chunki elektron pochta protokoli (SMTP) yaratilgan paytda xavfsizlik qat'iy tekshirilmagan. Hujumchi xuddi qog‘oz konvertning «Kimdan» joyiga «Bank direktori» deb qo‘lda yozib yuborgandek, elektron xatning `From` qatoriga ham `info@yulduz.example` deb yozib yuborishi mumkin. Bu hiyla [[manzil-soxtalashtirish]] (Email Spoofing) deb ataladi.
 
-Yangi boshlovchilar ko‘p qiladigan xato — xatning yuqorisida rasmiy domen ko‘rinsa, «demak bu 100 foiz o‘sha bankdan kelgan» deb ishonishdir. Izquvar esa `From` qatorini faqat tekshirilmagan da'vo deb qaraydi va uni texnik dalillar (`Received`, `Return-Path`, `SPF`, `DKIM`, `DMARC`) bilan tekshirib chiqadi. Pochta qutingizda har qanday shubhali xat kelganda uni ochishdan oldin asl sarlavhasini ko‘rish odatini shakllantiring — bu sizga xat ortidagi haqiqiy manbani ko‘rsatadi.
+Yangi boshlovchilar ko‘p qiladigan xato — xatning yuqorisida rasmiy domen ko‘rinsa, «demak bu aniq o‘sha bankdan kelgan» deb ishonishdir. Izquvar esa `From` qatorini faqat tekshirilmagan da'vo deb qaraydi va uni texnik dalillar (`Received`, `Return-Path`, `SPF`, `DKIM`, `DMARC`) bilan tekshirib chiqadi. Pochta qutingizda har qanday shubhali xat kelganda uni ochishdan oldin asl sarlavhasini ko‘rish odatini shakllantiring — bu sizga xat ortidagi haqiqiy manbani ko‘rsatadi.
 
 ::compare
 leftTitle: Oddiy foydalanuvchi ko‘radigan qism
@@ -68,11 +68,11 @@ Xat sarlavhasi — bu qog‘oz konvertdagi pochta muhrlariga o‘xshaydi. Konver
 :::question
 prompt: Elektron xatning «From» (Kimdan) qatorida rasmiy bank manzili yozilgan bo‘lsa, nega bu o‘z-o‘zidan xat haqiqiy ekanini isbotlamaydi?
 options:
-  - Chunki From qatorini hujumchi manzil soxtalashtirish (spoofing) orqali qalbakilashtirishi mumkin
-  - Chunki banklar hech qachon From qatorini to‘ldirmaydi
-  - Chunki From qatori faqat xatning hajmini ko‘rsatadi
-  - Chunki brauzer barcha From qatorlarini tasodifiy almashtirib qo‘yadi
-answer: Chunki From qatorini hujumchi manzil soxtalashtirish (spoofing) orqali qalbakilashtirishi mumkin
+  - Chunki rasmiy banklar xat yuborganda From qatorini hech qachon to‘ldirmaydi
+  - Chunki From qatori xat jo‘natuvchisini emas, faqat xatning hajmini ko‘rsatadi
+  - Chunki hujumchi From qatorini soxtalashtirish (spoofing) orqali yozishi mumkin
+  - Chunki brauzer barcha kelgan xatlardagi From qatorlarini tasodifiy almashtiradi
+answer: Chunki hujumchi From qatorini soxtalashtirish (spoofing) orqali yozishi mumkin
 explanation: Banklar From qatorini to‘ldiradi va brauzer uni o‘zgartirmaydi, lekin elektron pochta standartida From maydonini istalgan matn bilan to‘ldirish mumkin. Haqiqiylikni tasdiqlash uchun Received, SPF, DKIM va DMARC natijalarini tekshirish shart.
 :::
 
@@ -80,7 +80,7 @@ explanation: Banklar From qatorini to‘ldiradi va brauzer uni o‘zgartirmaydi,
 
 Sarlavhada manzil bilan bog‘liq uchta asosiy qator uchraydi va ularning har biri alohida vazifa bajaradi:
 - **`From`** — foydalanuvchi ekranida ko‘rinadigan jo‘natuvchi nomi va manzili.
-- **`Reply-To`** — siz «Javob berish» tugmasini bosganingizda xatingiz aslida qayerga ketishini belgilaydi. Firibgarlar ko‘pincha `From` qatoriga rasmiy tashkilotni yozib, `Reply-To` qatoriga o‘zlarining begona manzilini (`tez@boshqa.example`) qo‘yib qo‘yishadi!
+- **`Reply-To`** — siz «Javob berish» tugmasini bosganingizda xatingiz aslida qayerga ketishini belgilaydi. Firibgarlar ko‘pincha `From` qatoriga rasmiy tashkilotni yozib, `Reply-To` qatoriga o‘zlarining begona manzilini (`tez@boshqa.example`) qo‘yib qo‘yishadi.
 - **`Return-Path`** — agar xat yetib bormasa, pochta serveri xato xabarini qaytaradigan texnik manzil (konvert jo‘natuvchisi).
 
 Masalan, agar `From: info@yulduz.example` bo‘lsa-yu, `Reply-To: tez@boshqa.example` ko‘rsatilgan bo‘lsa, siz javob yozganingizda xatingiz bankka emas, firibgarning shaxsiy qutisiga tushadi.
@@ -103,7 +103,7 @@ lines:
     out: |-
       From: info@yulduz.example
       Reply-To: tez@boshqa.example
-    note: ikki domen bir-biriga mos emas!
+    note: ikki domen bir-biriga mos emas
 ::end
 
 Boshlovchilar qiladigan xato — `From` va `Reply-To` har doim bir xil bo‘lishi shart deb o‘ylashdir. Ba'zan haqiqiy yangilik xatlarida ham ular farq qilishi mumkin, lekin ikkalasi ham bir xil tashkilotning rasmiy domeniga tegishli bo‘ladi. Bank nomidan kelib, mutlaqo begona domenga `Reply-To` qo‘yilishi esa kuchli [[fishing]] belgisidir. Shuningdek, agar `Return-Path` qatori ham mutlaqo boshqa tashqi serverni ko‘rsatsa, bu xat rasmiy bank tizimidan chiqmaganini tasdiqlaydi.
@@ -122,11 +122,11 @@ checkFile: ~/xat.eml
 
 Elektron xat sizning qutingizga yetib kelguncha bir nechta pochta serverlari (o‘tish nuqtalari) orqali o‘tadi. Xatni qabul qilgan har bir server sarlavhaning **eng tepasiga** o‘zining `Received:` qatorini qo‘shib boradi.
 
-Shuning uchun izquvarlarning oltin qoidasi bor: **`Received` qatorlari har doim PASTDAN TEPAGA qarab o‘qiladi!**
+Shuning uchun izquvarlarning oltin qoidasi bor: **`Received` qatorlari har doim PASTDAN TEPAGA qarab o‘qiladi.**
 - **Eng pastki `Received`** — xatni eng birinchi bo‘lib qabul qilgan (jo‘natuvchiga eng yaqin) server.
 - **Eng yuqorigi `Received`** — xatni oxirgi bo‘lib qabul qilgan (sizning pochta serveringiz).
 
-Nima uchun bu muhim? Hujumchi xatni yuborishdan oldin uning eng pastiga o‘zi soxta `Received` qatori yozib qo‘yishi ham mumkin, ammo sizning pochta serveringiz qo‘shgan eng yuqorigi `Received` qatorini u soxtalashtira olmaydi! Sizning serveringiz o‘ziga aynan qaysi IP manzil ulanganini aniq yozib qo‘yadi.
+Nima uchun bu muhim? Hujumchi xatni yuborishdan oldin uning eng pastiga o‘zi soxta `Received` qatori yozib qo‘yishi ham mumkin, ammo sizning pochta serveringiz qo‘shgan eng yuqorigi `Received` qatorini u soxtalashtira olmaydi. Sizning serveringiz o‘ziga aynan qaysi IP manzil ulanganini aniq yozib qo‘yadi.
 
 Keling, terminalda `xat.eml` faylidan `Received:` qatorini ajratib, jo‘natuvchi IP manzilini topamiz:
 
@@ -166,7 +166,7 @@ checkFile: ~/xat.eml
 
 **[[dkim]] (DomainKeys Identified Mail)** — bu raqamli imzo. Jo‘natuvchi rasmiy server xatni yuborishdan oldin uni maxfiy kalit bilan raqamli imzolaydi. Qabul qiluvchi server domenning ochiq kaliti orqali shu imzoni tekshiradi. Agar xat yo‘lda biror harfga o‘zgartirilgan bo‘lsa yoki imzo soxta bo‘lsa, natija `dkim=fail` chiqadi. Imzo to‘g‘ri bo‘lsa, `dkim=pass` bo‘ladi.
 
-Yangi boshlovchilar ko‘p qiladigan xato — «SPF=pass chiqdi, demak xat 100 foiz xavfsiz» deb o‘ylashdir. Ehtiyot bo‘ling! Agar firibgar o‘zining `yulduz-soxta.example` domenini sotib olib, unga to‘g‘ri SPF va DKIM sozlasa, tekshiruv `pass` chiqadi! Shuning uchun `pass` natijasini ko‘rganda ham **qaysi domen** uchun `pass` bo‘lganini (`d=yulduz.example`mi yoki `d=yulduz-soxta.example`mi) albatta tekshiring.
+Yangi boshlovchilar ko‘p qiladigan xato — «SPF=pass chiqdi, demak xat mutlaqo xavfsiz» deb o‘ylashdir. Ehtiyot bo‘ling: agar firibgar o‘zining `yulduz-soxta.example` domenini sotib olib, unga to‘g‘ri SPF va DKIM sozlasa, tekshiruv `pass` chiqadi. Shuning uchun `pass` natijasini ko‘rganda ham **qaysi domen** uchun `pass` bo‘lganini (`d=yulduz.example`mi yoki `d=yulduz-soxta.example`mi) albatta tekshiring.
 
 ::diagram tree
 id: mail-auth
@@ -191,11 +191,11 @@ SPF — kuryer kompaniyaning rasmiy ro‘yxatida bormi-yo‘qligini tekshiradi. 
 :::question
 prompt: Xat sarlavhasida `spf=fail` natijasi chiqishi texnik jihatdan nimani anglatadi?
 options:
-  - Xat ichidagi matn juda uzun ekanini
-  - Xatni yuborgan pochta serverining IP manzili o‘sha domenning ruxsat etilgan serverlar ro‘yxatida yo‘qligini
-  - Qabul qiluvchining pochta qutisi to‘lib qolganini
-  - Xatda rasm ilovasi yo‘qligini
-answer: Xatni yuborgan pochta serverining IP manzili o‘sha domenning ruxsat etilgan serverlar ro‘yxatida yo‘qligini
+  - Xat ichidagi matn ruxsat etilgan hajmdan ancha uzun yozilganini
+  - Qabul qiluvchining elektron pochta qutisi butunlay to‘lib qolganini
+  - Xatga hech qanday rasm yoki rasmiy hujjat ilova qilinmaganini
+  - Jo‘natuvchi server IP si domenning ruxsat etilgan ro‘yxatida yo‘qligini
+answer: Jo‘natuvchi server IP si domenning ruxsat etilgan ro‘yxatida yo‘qligini
 explanation: SPF matn uzunligi, quti hajmi yoki rasm borligini tekshirmaydi. U faqat jo‘natuvchi server IP manzili domen egasi DNS da ko‘rsatgan ruxsatnoma ro‘yxatiga kirishi yoki kirmasligini tekshiradi.
 :::
 
@@ -216,7 +216,7 @@ title: yurt
 lines:
   - cmd: grep -i "spf=" xat.eml
     out: "Authentication-Results: spf=fail dkim=fail"
-    note: ham SPF, ham DKIM muvaffaqiyatsiz — bu aniq soxta xat!
+    note: ham SPF, ham DKIM muvaffaqiyatsiz — bu aniq soxta xat
 ::end
 
 Boshlovchilar ko‘p qiladigan xato — `p=none` siyosati bor domenni «butunlay himoyalangan» deb hisoblashdir. `p=none` faqat kuzatish rejimidir; soxta xatlarni haqiqatan to‘sish uchun tashkilotlar `p=quarantine` yoki `p=reject` qo‘yishadi. Izquvar `Authentication-Results` qatorida `fail` ko‘rishi bilan xatni darhol shubhali deb belgilaydi.
@@ -233,13 +233,13 @@ checkFile: ~/xat.eml
 
 ## Vazifa 6: Ko‘rinadigan nom va o‘xshash domen (Lookalike) aldovi
 
-Ba'zan `Authentication-Results` qatorida `spf=pass dkim=pass dmarc=pass` deb yozilgan bo‘ladi, lekin xat baribir [[fishing]] bo‘lib chiqadi! Qanday qilib?
+Ba'zan `Authentication-Results` qatorida `spf=pass dkim=pass dmarc=pass` deb yozilgan bo‘ladi, lekin xat baribir [[fishing]] bo‘lib chiqadi. Qanday qilib?
 
 Hujumchilar bunga ikki xil yo‘l bilan erishishadi. Birinchi yo‘l — **Ko‘rinadigan nom (Display Name) aldovi**: hujumchi bepul pochta qutisi ochadi, lekin uning ism qismiga «Maktab Direktori» deb yozib qo‘yadi:
 `From: "Maktab Direktori" <dost123@tezkor-pochta.example>`
-Telefon ekranida ko‘pincha faqat `"Maktab Direktori"` ko‘rinadi, burchak qavslar ichidagi manzil yashirinib qoladi. `tezkor-pochta.example` haqiqiy pochta xizmati bo‘lgani uchun SPF ham, DKIM ham `pass` chiqadi!
+Telefon ekranida ko‘pincha faqat `"Maktab Direktori"` ko‘rinadi, burchak qavslar ichidagi manzil yashirinib qoladi. `tezkor-pochta.example` haqiqiy pochta xizmati bo‘lgani uchun SPF ham, DKIM ham `pass` chiqadi.
 
-Ikkinchi yo‘l — **o‘xshash domen (lookalike domain)**: hujumchi `yulduz.example` o‘rniga `yu1duz.example` yoki `yulduz-xavfsizlik.example` domenini ro‘yxatdan o‘tkazadi va o‘z domeniga to‘liq SPF, DKIM va DMARC sozlab qo‘yadi. Texnik tekshiruvlar «ha, bu xat rostdan ham `yu1duz.example` dan kelgan» deb `pass` beradi, lekin u haqiqiy bank domeni emas!
+Ikkinchi yo‘l — **o‘xshash domen (lookalike domain)**: hujumchi `yulduz.example` o‘rniga `yu1duz.example` yoki `yulduz-xavfsizlik.example` domenini ro‘yxatdan o‘tkazadi va o‘z domeniga to‘liq SPF, DKIM va DMARC sozlab qo‘yadi. Texnik tekshiruvlar «ha, bu xat rostdan ham `yu1duz.example` dan kelgan» deb `pass` beradi, lekin u haqiqiy bank domeni emas.
 
 Shuningdek, ba'zi firibgarlar xalqaro alifbodagi o‘xshash harflardan (masalan, lotin `o` o‘rniga boshqa alifbodagi o‘xshash harf) ham foydalanishadi; zamonaviy pochta tizimlari bunday domenlarni `xn--...` ko‘rinishida ochib ko‘rsatadi. Shuning uchun kiber izquvar har doim ikki qatlamli tekshiruv o‘tkazadi: avval burchak qavslar (`<...>`) ichidagi domen **harfma-harf** to‘g‘riligini tekshiradi, keyin esa SPF, DKIM va DMARC natijasini ko‘radi.
 
@@ -253,7 +253,7 @@ rows:
     diff: true
   - label: SPF / DKIM / DMARC
     left: Odatda fail chiqadi
-    right: Pass chiqishi mumkin (firibgarning o‘z domeni!)
+    right: Pass chiqishi mumkin (firibgarning o‘z domeni)
     diff: true
   - label: Qanday aniqlanadi
     left: Authentication-Results tekshiruvi bilan
@@ -268,11 +268,11 @@ SPF va DKIM faqat «xat haqiqatan ham konvertda yozilgan manzildan chiqdi» deb 
 :::question
 prompt: 'From: "Yulduz Bank" <info@yu1duz.example> xatida spf=pass va dkim=pass chiqsa, bu xatga ishonish mumkinmi?'
 options:
-  - Ha, chunki SPF va DKIM pass chiqqan har qanday xat mutlaqo xavfsiz
-  - Yo‘q, chunki firibgar o‘xshash `yu1duz.example` domenini sotib olib, o‘z domeniga SPF va DKIM sozlab qo‘ygan
-  - Ha, chunki ko‘rinadigan nomda «Yulduz Bank» deb to‘g‘ri yozilgan
-  - Yo‘q, chunki haqiqiy xatlarda SPF har doim fail chiqishi kerak
-answer: Yo‘q, chunki firibgar o‘xshash `yu1duz.example` domenini sotib olib, o‘z domeniga SPF va DKIM sozlab qo‘ygan
+  - Yo‘q, firibgar o‘xshash `yu1duz.example` domeniga o‘zi SPF va DKIM sozlagan
+  - Ha, chunki SPF va DKIM pass chiqqan har qanday elektron xat mutlaqo xavfsiz
+  - Ha, chunki ko‘rinadigan ism qismida «Yulduz Bank» deb to‘g‘ri yozilgan
+  - Yo‘q, chunki haqiqiy rasmiy bank xatlarida SPF har doim fail chiqishi kerak
+answer: Yo‘q, firibgar o‘xshash `yu1duz.example` domeniga o‘zi SPF va DKIM sozlagan
 explanation: SPF va DKIM faqat ko‘rsatilgan domen (`yu1duz.example`) haqiqiy jo‘natuvchi ekanini tasdiqlaydi, lekin bu domen bankning rasmiy domeni (`yulduz.example`) emas. Ko‘rinadigan nomni esa istalgan odam yozishi mumkin.
 :::
 
@@ -290,10 +290,10 @@ Subject: Shoshilinch: 500 dollar stipendiya uchun hujjat yuboring!
 ```
 
 Keling, barcha dalillarni bir joyga jamlaymiz:
-1. **`From` vs `Return-Path` va `Reply-To`**: Xat o‘zini `talim-rasmiy.example` deb ko‘rsatmoqda, lekin `Return-Path` (`tashqi-server.example`) ham, `Reply-To` (`bepul-pochta.example`) ham mutlaqo boshqa domenlar! Agar xodim «Javob berish» tugmasini bosib o‘quvchilar hujjatini jo‘natsa, xat rasmiy tashkilotga emas, firibgarning bepul pochta qutisiga ketadi.
+1. **`From` vs `Return-Path` va `Reply-To`**: Xat o‘zini `talim-rasmiy.example` deb ko‘rsatmoqda, lekin `Return-Path` (`tashqi-server.example`) ham, `Reply-To` (`bepul-pochta.example`) ham mutlaqo boshqa domenlar. Agar xodim «Javob berish» tugmasini bosib o‘quvchilar hujjatini jo‘natsa, xat rasmiy tashkilotga emas, firibgarning bepul pochta qutisiga ketadi.
 2. **`Received`**: Xat `talim-rasmiy.example` serveridan emas, `203.0.113.45` IP manzilli begona serverdan kelgan. Bu haqiqiy jo‘natuvchi serverning texnik izidir.
 3. **`Authentication-Results`**: `spf=fail` (IP manzil ruxsat etilmagan), `dkim=none` (raqamli imzo umuman yo‘q), `dmarc=fail` va domen egasining siyosati `p=reject` (qabul qilinmasin).
-4. **Mantiqiy dalil**: Mavzuda shoshirish va kutilmagan pul va'dasi bor — bu [[ijtimoiy-muhandislik]] belgisidir. Shuning uchun xat rad etiladi, `203.0.113.45` manzili bloklanadi va barcha xodimlar ogohlantiriladi. Bunday holatda sarlavhani saqlab qolish keyingi hujumlarni oldindan to‘sishga yordam beradi.
+4. **Mantiqiy dalil**: Mavzuda shoshirish va kutilmagan pul va'dasi bor — bu [[ijtimoiy-muhandislik]] belgisidir. Shuning uchun xatga javob yozilmaydi, u o‘chiriladi, `203.0.113.45` manzili bloklanadi va pochta shlyuzida DMARC `p=reject` siyosati qat'iy qo‘llanishi tekshiriladi. Bunday holatda sarlavhani saqlab qolish keyingi hujumlarni oldindan to‘sishga yordam beradi.
 
 ::steps
 - title: 1. From va Reply-To ni solishtirdik
@@ -303,7 +303,7 @@ Keling, barcha dalillarni bir joyga jamlaymiz:
 - title: 3. SPF/DKIM/DMARC ni o‘qidik
   body: SPF fail, DKIM yo‘q, DMARC fail (p=reject).
 - title: 4. Yakuniy qaror
-  body: Bu 100 foiz soxtalashtirilgan fishing xati — foydalanuvchilarga yetkazmasdan rad etiladi va IP bloklanadi.
+  body: Bu soxtalashtirilgan fishing xati — javob yozilmaydi, o‘chiriladi va jo‘natuvchi IP bloklanadi.
 ::end
 
 :::simpler
@@ -313,11 +313,11 @@ Bu xatda hamma texnik signallar qizil yonib turibdi: xat boshqa serverdan kelgan
 :::question
 prompt: Yuqoridagi kichik ishda maktab xodimi ushbu xatga «Javob berish» tugmasini bosib o‘quvchilar ro‘yxatini yuborsa, xat qaysi manzilga ketadi?
 options:
-  - grant@talim-rasmiy.example manziliga
-  - hujjat.yigish@bepul-pochta.example manziliga (Reply-To qatorida ko‘rsatilgan begona pochtaga)
-  - mx.maktab.example serverining o‘ziga
-  - Hech qayerga ketmaydi, chunki DKIM yo‘q
-answer: hujjat.yigish@bepul-pochta.example manziliga (Reply-To qatorida ko‘rsatilgan begona pochtaga)
+  - grant@talim-rasmiy.example rasmiy manziliga
+  - hujjat.yigish@bepul-pochta.example manziliga (Reply-To)
+  - mx.maktab.example pochta serverining o‘ziga
+  - Hech qayerga ketmaydi, chunki xatda DKIM imzosi yo‘q
+answer: hujjat.yigish@bepul-pochta.example manziliga (Reply-To)
 explanation: Pochta dasturlari javob yuborishda From o‘rniga Reply-To manzilini ishlatadi. Firibgar aynan shuning uchun Reply-To qatoriga o‘zining bepul-pochta.example manzilini yozib qo‘ygan.
 :::
 
@@ -346,10 +346,10 @@ Xat sarlavhasini o‘qish — xatning pasportini tekshirishdir. `Received` qayer
 :::question
 prompt: Elektron xat sarlavhasini tekshirayotganda quyidagi qoidalardan qaysi biri to‘g‘ri?
 options:
-  - Received qatorlari har doim pastdan tepaga qarab o‘qiladi, DMARC esa SPF/DKIM muvaffaqiyatsiz bo‘lganda xat bilan nima qilishni belgilaydi
-  - Received qatorlari faqat xatdagi rasmlar sonini ko‘rsatadi
+  - Received qatorlari faqat xatdagi rasmlar va fayllar sonini tartiblab ko‘rsatadi
   - Reply-To qatori har doim From qatori bilan bir xil bo‘lishi texnik jihatdan majburiy
-  - DMARC p=none siyosati barcha soxta xatlarni avtomatik o‘chirib tashlaydi
-answer: Received qatorlari har doim pastdan tepaga qarab o‘qiladi, DMARC esa SPF/DKIM muvaffaqiyatsiz bo‘lganda xat bilan nima qilishni belgilaydi
+  - Received pastdan tepaga o‘qiladi, DMARC esa fail bo‘lganda harakatni belgilaydi
+  - DMARC p=none siyosati barcha soxta xatlarni avtomatik o‘chirib bloklab tashlaydi
+answer: Received pastdan tepaga o‘qiladi, DMARC esa fail bo‘lganda harakatni belgilaydi
 explanation: Received qatorlari rasmlarni emas, serverlar zanjirini ko‘rsatadi; Reply-To From dan farq qilishi mumkin (va firibgarlar bundan foydalanadi); p=none esa xatlarni o‘chirmaydi, faqat hisobot yig‘adi.
 :::

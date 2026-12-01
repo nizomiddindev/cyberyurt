@@ -59,8 +59,8 @@ HTTP suhbati pochta orqali standart blankada yozishishga o‘xshaydi. Siz blanka
 prompt: HTTP so‘rov va javobida sarlavhalar bilan asosiy tana (body) bir-biridan nima bilan ajratiladi?
 options:
   - Uchta yulduzcha belgisi (***) bilan
-  - Bitta bo‘sh qator bilan
   - Nuqtali vergul (;) belgisi bilan
+  - Bitta bo‘sh qator bilan
   - Serverning IP manzili bilan
 answer: Bitta bo‘sh qator bilan
 explanation: HTTP standartida sarlavhalar blokining tugagani va tana boshlangani aynan bitta bo‘sh qator bilan belgilanadi. Yulduzcha, nuqtali vergul yoki IP manzil bunday ajratuvchi sifatida ishlatilmaydi.
@@ -103,11 +103,11 @@ rows:
 :::question
 prompt: Nima uchun login va parolni GET so‘rovidagi URL parametri (?parol=...) orqali yuborish xavfli?
 options:
-  - Chunki GET so‘rovi 5 ta belgidan uzun matnni qabul qilmaydi
-  - Chunki URL brauzer tarixi, xatcho‘plar va server loglarida ochiq saqlanib qoladi
-  - Chunki GET so‘rovi faqat rasmlarni yuklash uchun ishlaydi
-  - Chunki serverlar GET so‘rovini qabul qilmaydi
-answer: Chunki URL brauzer tarixi, xatcho‘plar va server loglarida ochiq saqlanib qoladi
+  - URL brauzer tarixi, xatcho‘plar va server loglarida ochiq saqlanib qoladi
+  - GET so‘rovi besh belgidan uzun bo‘lgan hech qanday matnni qabul qilmaydi
+  - GET so‘rovi faqat rasm fayllarini yuklab olish uchun mo‘ljallangan
+  - Zamonaviy veb-serverlar GET so‘rovini qabul qilmasdan darhol rad etadi
+answer: URL brauzer tarixi, xatcho‘plar va server loglarida ochiq saqlanib qoladi
 explanation: GET so‘rovlari uzun matn ham tashiydi va matnli sahifalar uchun keng ishlatiladi, serverlar uni doim qabul qiladi. Xavf shundaki, URL manzili log fayllarida va brauzer tarixida saqlanadi, natijada parol sizib chiqadi.
 :::
 
@@ -224,10 +224,10 @@ Xavfsizlik sarlavhalari maktab ichidagi aniq ichki tartib qoidalariga o‘xshayd
 :::question
 prompt: Server javobida Strict-Transport-Security (HSTS) sarlavhasi bo‘lishi brauzerga nima buyuradi?
 options:
-  - Sahifadagi barcha rasmlarni o‘chirib tashlashni
+  - Sahifadagi barcha tashqi rasmlar va skriptlarni yuklamasdan o‘chirib qo‘yishni
+  - Foydalanuvchi login va parolini keyingi safar URL parametri orqali yuborishni
+  - Serverdan kelgan barcha 404 xatolarini avtomatik 200 OK kodiga almashtirishni
   - Keyingi tashriflarda ham ushbu saytga faqat HTTPS orqali ulanishni
-  - Foydalanuvchi parolini URL satrida yuborishni
-  - Barcha 404 xatolarini 200 ga almashtirishni
 answer: Keyingi tashriflarda ham ushbu saytga faqat HTTPS orqali ulanishni
 explanation: HSTS rasmlarni o‘chirmaydi, parolni URL ga qo‘ymaydi va holat kodlarini o‘zgartirmaydi. Uning aniq vazifasi brauzerga bu domen bilan faqat shifrlangan HTTPS orqali ishlashni eslatib qo‘yishdir.
 :::
@@ -309,11 +309,11 @@ rows:
 :::question
 prompt: Yuqoridagi kichik ishda qaysi holat darhol tuzatilishi shart bo‘lgan xavfsizlik muammosini ko‘rsatmoqda?
 options:
-  - 1-holat, chunki 404 kodi server buzilganini anglatadi
-  - 2-holat, chunki parol GET URL da ketgan va X-Debug-Server ichki ma'lumotni oshkor qilgan
-  - Ikkalasi ham birdek xavfsiz, chunki hech birida 500 xatosi yo‘q
-  - Faqat 1-holatdagi imlo xatosini tuzatish yetarli
-answer: 2-holat, chunki parol GET URL da ketgan va X-Debug-Server ichki ma'lumotni oshkor qilgan
+  - 1-holat, chunki 404 kodi server buzilib, baza fayllari o‘chganini anglatadi
+  - 2-holat, chunki parol GET URL da ketgan va X-Debug-Server ichki manzilni ochgan
+  - Ikkalasi ham xavfsiz, chunki javoblar orasida 500 server xatosi uchramagan
+  - Faqat 1-holatdagi manzil imlo xatosini tuzatish xavfsizlik uchun yetarli
+answer: 2-holat, chunki parol GET URL da ketgan va X-Debug-Server ichki manzilni ochgan
 explanation: "404 kodi server buzilganini emas, so‘ralgan yo‘l topilmaganini bildiradi. 500 xatosi yo‘qligi sayt xavfsiz degani emas: 2-holatda parol loglarda qolib ketadi va ichki server nomi tashqariga sizib chiqmoqda."
 :::
 
@@ -330,10 +330,10 @@ HTTP xabari — so‘rov, sarlavha, holat kodi va tanadan iborat tushunarli mulo
 :::question
 prompt: Server jurnalida bitta IP manzildan 1 daqiqa ichida /admin, /zaxira va /panel sahifalariga ketma-ket 403 va 404 javoblari qayd etildi. Bu eng avvalo nimadan darak beradi?
 options:
-  - Serverning barcha fayllari to‘liq shifrlanganidan
-  - Foydalanuvchi brauzeri HTTPS protokolini qo‘llab-quvvatlamasligidan
-  - O‘sha IP manzildan saytdagi yashirin yoki cheklangan sahifalar qidirilayotganidan
-  - Saytning rasmlari muvaffaqiyatli yuklanganidan
-answer: O‘sha IP manzildan saytdagi yashirin yoki cheklangan sahifalar qidirilayotganidan
+  - Serverdagi barcha maxfiy fayllar avtomatik tarzda qayta shifrlanganidan
+  - Foydalanuvchi brauzeri zamonaviy HTTPS protokolini qo‘llab-quvvatlamasligidan
+  - O‘sha IP manzildan yashirin yoki cheklangan sahifalar qidirilayotganidan
+  - Saytning bosh sahifasidagi barcha rasmlar muvaffaqiyatli yuklanganidan
+answer: O‘sha IP manzildan yashirin yoki cheklangan sahifalar qidirilayotganidan
 explanation: 403 va 404 javoblari rasmlar yuklangani yoki HTTPS yo‘qligini bildirmaydi va fayllar shifrlanganiga ham dalil emas. Bitta manzildan ko‘plab ma'muriy yo‘llarga ketma-ket 403/404 kelishi yashirin bo‘limlar izlanayotganining tipik belgisidir.
 :::

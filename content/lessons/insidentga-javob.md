@@ -68,8 +68,8 @@ Olti bosqich uydagi yong‘in xavfsizligiga o‘xshaydi: oldindan o‘t o‘chir
 prompt: Insidentga javobning qaysi bosqichi kiberhujum sodir bo‘lishidan oldin bajariladi?
 options:
   - Yo‘qotish (Eradication)
-  - Tayyorgarlik (Preparation)
   - Tiklash (Recovery)
+  - Tayyorgarlik (Preparation)
   - Cheklash (Containment)
 answer: Tayyorgarlik (Preparation)
 explanation: Cheklash, yo‘qotish va tiklash hujum aniqlangandan keyin bajariladi. Tayyorgarlik esa oldindan — loglarni yoqish, zaxira nusxalar yaratish va jamoa rejasini tuzib qo‘yish bosqichidir.
@@ -116,7 +116,7 @@ Insident tasdiqlangach, eng shoshilinch qadam — [[cheklash]]. Uning maqsadi hu
 
 Qisqa muddatli cheklash bir necha daqiqada bajariladi: masalan, hujum kelayotgan `198.51.100.77` IP manzilini bloklash, buzilgan `ali` hisobini vaqtincha to‘xtatish yoki zararlangan kompyuterni Wi-Fi va tarmoq kabelidan uzish. Uzoq muddatli cheklash esa tizim vaqtincha xavfsiz ishlashda davom etishi uchun vaqtinchalik qoidalar qo‘yish, zararlangan serverni alohida tarmoq qismiga o‘tkazish va barcha boshqa hisoblarda shubhali sessiyalarni tekshirishni o‘z ichiga oladi.
 
-Juda muhim qoida va keng tarqalgan xato: ko‘p boshlovchilar zararlangan kompyuterni darhol elektrdan sug‘urib o‘chirib qo‘yish kerak deb o‘ylashadi. Aslida **tarmoqdan uzish** (kabelni chiqarish yoki Wi-Fi ni o‘chirish) elektrdan o‘chirishdan ancha afzalroq! Nima uchun? Chunki kompyuterni o‘chirsangiz, tezkor xotirada (RAM) turgan hujumchi dasturlari va ochiq ulanish izlari bir soniyada yo‘qolib ketadi. Tarmoqdan uzilganda esa hujumchi boshqa mashinalarga o‘tolmaydi, lekin tezkor xotiradagi dalillar mutaxassislar tahlil qilishi uchun to‘liq saqlanib qoladi.
+Juda muhim qoida va keng tarqalgan xato: ko‘p boshlovchilar zararlangan kompyuterni darhol elektrdan sug‘urib o‘chirib qo‘yish kerak deb o‘ylashadi. Aslida **tarmoqdan uzish** (kabelni chiqarish yoki Wi-Fi ni o‘chirish) elektrdan o‘chirishdan ancha afzalroq. Nima uchun? Chunki kompyuterni o‘chirsangiz, tezkor xotirada (RAM) turgan hujumchi dasturlari va ochiq ulanish izlari bir soniyada yo‘qolib ketadi. Tarmoqdan uzilganda esa hujumchi boshqa mashinalarga o‘tolmaydi, lekin tezkor xotiradagi dalillar mutaxassislar tahlil qilishi uchun to‘liq saqlanib qoladi.
 
 ::compare
 leftTitle: Tarmoqdan uzish (To‘g‘ri cheklash)
@@ -143,11 +143,11 @@ Cheklash paytida kompyuterni elektrdan o‘chirish — jinoyat joyini tekshirmas
 :::question
 prompt: Zararlangan kompyuterni cheklash bosqichida elektrdan sug‘urib o‘chirish o‘rniga tarmoqdan uzish nima uchun afzalroq?
 options:
-  - Chunki tarmoqdan uzilganda hujum tarqalishi to‘xtaydi, shu bilan birga tezkor xotiradagi (RAM) muhim dalillar saqlanib qoladi
-  - Chunki elektrdan o‘chirilsa monitor rangi o‘zgarib qoladi
-  - Chunki tarmoqdan uzilgan kompyuter o‘z-o‘zidan virusni o‘chirib tashlaydi
-  - Chunki tarmoq kabeli elektrdan ko‘ra ko‘proq quvvat beradi
-answer: Chunki tarmoqdan uzilganda hujum tarqalishi to‘xtaydi, shu bilan birga tezkor xotiradagi (RAM) muhim dalillar saqlanib qoladi
+  - Hujum tarqalishi to‘xtaydi va tezkor xotiradagi (RAM) dalillar saqlanib qoladi
+  - Elektrdan to‘satdan o‘chirilsa, qattiq diskdagi barcha foydalanuvchi fayllari buziladi
+  - Tarmoqdan uzilgan kompyuter ichidagi zararli dasturni o‘zi avtomatik o‘chiradi
+  - Elektr o‘chirilmasa, tarmoq devori hujumchining parolini qaytarib yuborishi mumkin
+answer: Hujum tarqalishi to‘xtaydi va tezkor xotiradagi (RAM) dalillar saqlanib qoladi
 explanation: Tarmoqdan uzish virusni o‘zi o‘chirmaydi, lekin zararli dasturning boshqa qurilmalarga va hujumchi serveriga chiqishini to‘sadi, ayni paytda RAM dagi vaqtinchalik dalillarni izquvarlar uchun saqlab qoladi.
 :::
 
@@ -155,7 +155,7 @@ explanation: Tarmoqdan uzish virusni o‘zi o‘chirmaydi, lekin zararli dasturn
 
 Raqamli tergovda ([[forensika]]) bitta qat'iy qoida bor: **asl dalilga hech qachon o‘zgartirish kiritilmaydi**. Tahlilchi avval dalil faylining nusxasini oladi va uning [[sha256]] [[xesh|xeshini]] hisoblab qayd daftariga yozib qo‘yadi. Bu tartib [[dalil-zanjiri]] (Chain of Custody) deb ataladi.
 
-Nima uchun xesh kerak? Chunki fayl ichida bitta bo‘sh joy yoki bitta harf o‘zgarsa ham, uning SHA-256 xeshi butunlay boshqacha chiqadi. Agar bir haftadan keyin rahbariyat yoki sud «bu log faylini kimdir keyinchalik tahrirlamaganiga qanday ishonch bor?» deb so‘rasa, faylning xeshi qayta hisoblanadi va birinchi kungi xesh bilan solishtiriladi. Ikkalasi bir xil chiqsa, dalilning [[butunlik|butunligi]] 100 foiz isbotlanadi.
+Nima uchun xesh kerak? Chunki fayl ichida bitta bo‘sh joy yoki bitta harf o‘zgarsa ham, uning SHA-256 xeshi butunlay boshqacha chiqadi. Agar bir haftadan keyin rahbariyat yoki sud «bu log faylini kimdir keyinchalik tahrirlamaganiga qanday ishonch bor?» deb so‘rasa, faylning xeshi qayta hisoblanadi va birinchi kungi xesh bilan solishtiriladi. Ikkalasi bir xil chiqsa, dalilning [[butunlik|butunligi]] ishonchli isbotlanadi.
 
 Keling, oldingi vazifada yaratgan `hodisa.log` faylining xeshini `sha256sum` buyrug‘i bilan hisoblab muhrlaymiz:
 
@@ -173,7 +173,7 @@ lines:
     note: endi fayl o‘zgarmaganini istalgan payt tekshirish mumkin
 ::end
 
-Yangi boshlovchilar ko‘p qiladigan xato — log faylini ochib, qulay bo‘lsin deb ichiga o‘z izohlarini yozib saqlab qo‘yishdir. Asl dalil fayliga hech qachon qo‘l tekkizmang; barcha izohlarni alohida tahlil daftariga yozing! Yana bir muhim odat — dalil xeshini olish bilan birga, fayl qaysi kompyuterdan, qaysi soatda va kim tomonidan olinganini qisqa qaydnoma sifatida saqlab qo‘yishdir. Shunda dalil zanjiri to‘liq va ishonchli bo‘ladi.
+Yangi boshlovchilar ko‘p qiladigan xato — log faylini ochib, qulay bo‘lsin deb ichiga o‘z izohlarini yozib saqlab qo‘yishdir. Asl dalil fayliga hech qachon qo‘l tekkizmang; barcha izohlarni alohida tahlil daftariga yozing. Yana bir muhim odat — dalil xeshini olish bilan birga, fayl qaysi kompyuterdan, qaysi soatda va kim tomonidan olinganini qisqa qaydnoma sifatida saqlab qo‘yishdir. Shunda dalil zanjiri to‘liq va ishonchli bo‘ladi.
 
 :::simpler
 Dalil zanjiri — bu topilgan ashyoviy dalilni muhrlangan konvertga solib, ustiga kim, qachon olganini va muhr raqamini (SHA-256 xeshni) yozib qo‘yishga o‘xshaydi.
@@ -193,7 +193,7 @@ Yo‘qotish paytida bajariladigan asosiy ishlar: zararli dastur va ruxsatsiz yar
 
 Shundan keyingina **Tiklash (Recovery)** bosqichi boshlanadi. Tizim hujumdan **oldingi** toza [[zaxira-nusxa|zaxira nusxadan]] qayta tiklanadi va oddiy ishga tushiriladi. Lekin ish shu bilan tugamaydi: tiklashdan keyin bir necha kun davomida loglar odatdagidan diqqatliroq kuzatiladi, chunki hujumchi qaytib kirishga urinishi mumkin.
 
-Boshlovchilarning keng tarqalgan xatosi — hujumdan *keyingi* kun olingan zaxira nusxani tiklab qo‘yishdir. Agar zaxira nusxa zararlanish boshlanganidan keyin olingan bo‘lsa, u bilan birga zararli dastur ham tizimga qaytib keladi! Shuning uchun avval hujum qachon boshlanganini aniqlab, undan avvalgi toza nusxani tanlash shart.
+Boshlovchilarning keng tarqalgan xatosi — hujumdan *keyingi* kun olingan zaxira nusxani tiklab qo‘yishdir. Agar zaxira nusxa zararlanish boshlanganidan keyin olingan bo‘lsa, u bilan birga zararli dastur ham tizimga qaytib keladi. Shuning uchun avval hujum qachon boshlanganini aniqlab, undan avvalgi toza nusxani tanlash shart.
 
 ::diagram flow
 - Hujumning tub sababi (zaiflik va yashirin hisob) topiladi
@@ -210,11 +210,11 @@ Yo‘qotish — uydagi suv toshqinini keltirib chiqargan teshik quvurni almashti
 :::question
 prompt: Tiklash (Recovery) bosqichida zaxira nusxani tanlayotganda nima uchun hujum aniqlangan sanadan oldingi toza nusxani olish shart?
 options:
-  - Chunki eski zaxira nusxalar hajmi doim 1 kilobayt bo‘ladi
-  - Chunki hujum boshlanganidan keyin olingan zaxira nusxa ichida ham zararli dastur yoki hujumchi izi qolgan bo‘lishi mumkin
-  - Chunki yangi zaxira nusxalar Linuxda ochilmaydi
-  - Chunki faqat eski nusxalarda parollar saqlanadi
-answer: Chunki hujum boshlanganidan keyin olingan zaxira nusxa ichida ham zararli dastur yoki hujumchi izi qolgan bo‘lishi mumkin
+  - Eski zaxira nusxalar hajmi doim juda kichik bo‘lib, tezroq ko‘chiriladi
+  - Yangi olingan zaxira nusxalarni Linux va Windows tizimlari ocha olmaydi
+  - Faqat eski zaxira nusxalardagina foydalanuvchilarning parollari saqlanadi
+  - Hujumdan keyin olingan nusxada zararli dastur yoki hujumchi izi bo‘lishi mumkin
+answer: Hujumdan keyin olingan nusxada zararli dastur yoki hujumchi izi bo‘lishi mumkin
 explanation: Hujum boshlangan paytdan keyin olingan nusxani qayta tiklash zararli dasturni tizimga o‘z qo‘lingiz bilan qaytarib olib kelish demakdir. Shu bois avval zararlanish boshlangan vaqtni bilib, undan oldingi toza nusxa ishlatiladi.
 :::
 
@@ -253,11 +253,11 @@ Saboq olish — bu futbol o‘yinidan keyin murabbiy bilan o‘yin yozuvini ko�
 :::question
 prompt: Insidentga javobning «Saboq olish (Lessons Learned)» bosqichida qaysi yondashuv eng to‘g‘ri va foydali?
 options:
-  - Faqat xato qilgan bitta foydalanuvchini ayblab, tizim sozlamalarini o‘zgarishsiz qoldirish
-  - Hodisa sababini xolis tahlil qilib, 2FA yoqish, cheklovlar qo‘yish va monitoringni yaxshilash kabi aniq choralar belgilash
-  - Barcha log fayllarini hech kim ko‘rmasligi uchun darhol o‘chirib tashlash
-  - Keyingi safar hujum bo‘lsa hech kimga aytmaslikka kelishish
-answer: Hodisa sababini xolis tahlil qilib, 2FA yoqish, cheklovlar qo‘yish va monitoringni yaxshilash kabi aniq choralar belgilash
+  - Xato qilgan foydalanuvchini ayblab, tizim sozlamalarini o‘zgarishsiz qoldirish
+  - Hodisa sababini tahlil qilib, 2FA, cheklov va monitoring choralarini belgilash
+  - Voqea takrorlanmasligi uchun barcha eski log fayllarini darhol o‘chirib tashlash
+  - Keyingi safar shunga o‘xshash hujum bo‘lsa, uni sir saqlashga kelishib olish
+answer: Hodisa sababini tahlil qilib, 2FA, cheklov va monitoring choralarini belgilash
 explanation: Bitta odamni ayblash tizimdagi zaiflikni yopmaydi, loglarni o‘chirish yoki yashirish esa xavfni yanada oshiradi. Saboq olishning maqsadi — tizimli bo‘shliqlarni tuzatib, kelajakdagi hujumlarni oldindan to‘sishdir.
 :::
 
@@ -268,13 +268,13 @@ Quyidagi haqiqiyga yaqin vaziyatni o‘qing va bosqichlarni to‘g‘ri tanlang.
 Juma kuni soat 11:00 da informatika xonasidagi 7-kompyuterda g‘alati holat kuzatildi:
 - Kompyuter ekranida noma'lum oyna chiqib, mahalliy tarmoq orqali qo‘shni kompyuterlardagi umumiy papkalarga ulanishga urinmoqda.
 - Tarmoq logida 7-kompyuterdan (`192.168.1.17`) bir daqiqada 15 ta qo‘shni kompyuterga so‘rov ketgani qayd etildi.
-- O‘quvchilardan biri «hozir elektrdan sug‘urib o‘chirib tashlaylik, keyin diskni format qilamiz» dedi.
+- O‘quvchilardan biri «hozir elektrdan sug‘urib o‘chirib tashlaylik, keyin diskni formatlaymiz» dedi.
 
 Siz kiber izquvar sifatida 6 bosqich bo‘yicha to‘g‘ri reja taklif qilasiz:
 1. **Aniqlash**: tarmoq logidagi 15 ta so‘rovni va shubhali oynani qayd etib, haqiqiy insident ekanini tasdiqlaysiz.
 2. **Cheklash**: kompyuterni elektrdan **o‘chirmasdan**, uning tarmoq kabelini darhol ajratasiz (Wi-Fi ni o‘chirasiz). Shunda qo‘shni kompyuterlar himoyalanadi va RAM dagi dalillar saqlanadi.
 3. **Dalil saqlash**: log fayllaridan nusxa olib, `sha256sum` bilan [[dalil-zanjiri]] uchun xeshlaysiz.
-4. **Yo‘qotish va tiklash**: zararli fayl qayerdan kelganini aniqlab (masalan, begona USB fleshka), tizimni toza tasvirdan tiklaysiz.
+4. **Yo‘qotish va tiklash**: zararli fayl qayerdan kelganini aniqlab (masalan, begona USB fleshka), tizimni toza zaxira nusxadan tiklaysiz.
 5. **Saboq olish**: laboratoriyada begona USB dan avtomatik ishga tushishni cheklash va muntazam zaxira olishni yo‘lga qo‘yasiz.
 
 ::compare
@@ -303,10 +303,10 @@ Laboratoriyada zararlangan kompyuterni darhol formatlab yuborish — kasallik sa
 prompt: Yuqoridagi kichik ishda 7-kompyuter qo‘shni kompyuterlarga tarqalishini to‘xtatish va ayni paytda dalillarni saqlab qolish uchun eng to‘g‘ri birinchi qadam qaysi?
 options:
   - Kompyuterni darhol elektrdan sug‘urib, qattiq diskni formatlab yuborish
-  - Kompyuterni elektrdan o‘chirmasdan tarmoqdan (kabel va Wi-Fi dan) ajratib cheklash
   - Barcha qo‘shni kompyuterlarda ham o‘sha faylni ochib tekshirib ko‘rish
-  - Hech narsa qilmasdan dars tugashini kutish
-answer: Kompyuterni elektrdan o‘chirmasdan tarmoqdan (kabel va Wi-Fi dan) ajratib cheklash
+  - Kompyuterni o‘chirmasdan tarmoqdan (kabel va Wi-Fi dan) ajratib cheklash
+  - Hech qanday chora ko‘rmasdan dars tugashini va o‘z-o‘zidan to‘xtashini kutish
+answer: Kompyuterni o‘chirmasdan tarmoqdan (kabel va Wi-Fi dan) ajratib cheklash
 explanation: Elektrdan sug‘urish va formatlash dalillarni yo‘qotadi, qo‘shni kompyuterda ochish hujumni tarqatadi, kutish esa boshqa mashinalarni xavf ostida qoldiradi. Tarmoqdan uzish tarqalishni darhol to‘xtatib, dalillarni saqlab qoladi.
 :::
 
@@ -335,9 +335,9 @@ Olti bosqichli reja izquvarning kompasidir: oldindan tayyorlan, dalil bilan aniq
 prompt: Insidentga javobning olti bosqichi qaysi javobda to‘g‘ri tartibda joylashtirilgan?
 options:
   - Tiklash -> Cheklash -> Tayyorgarlik -> Aniqlash -> Yo‘qotish -> Saboq olish
-  - Tayyorgarlik -> Aniqlash -> Cheklash -> Yo‘qotish -> Tiklash -> Saboq olish
   - Aniqlash -> Saboq olish -> Yo‘qotish -> Cheklash -> Tayyorgarlik -> Tiklash
   - Cheklash -> Tiklash -> Saboq olish -> Aniqlash -> Tayyorgarlik -> Yo‘qotish
+  - Tayyorgarlik -> Aniqlash -> Cheklash -> Yo‘qotish -> Tiklash -> Saboq olish
 answer: Tayyorgarlik -> Aniqlash -> Cheklash -> Yo‘qotish -> Tiklash -> Saboq olish
 explanation: Jarayon har doim hujumdan oldingi Tayyorgarlikdan boshlanadi, so‘ng hodisani Aniqlash, tarqalishini Cheklash, tub sababini Yo‘qotish, tizimni toza holatda Tiklash va oxirida Saboq olish bilan yakunlanadi.
 :::

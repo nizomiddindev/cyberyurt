@@ -52,11 +52,11 @@ Ma'lumotlar bazasi — minglab kartochkali kutubxona javoni, SQL esa kutubxonach
 :::question
 prompt: "`SELECT nomi FROM kitoblar WHERE sinf = 9;` ko‘rinishidagi SQL so‘rovida `SELECT` va `WHERE` nima vazifani bajaradi?"
 options:
-  - Sahifadagi rasm rangini o‘zgartiradi
-  - Bazadan qaysi ustunni va qaysi shart bo‘yicha olishni ko‘rsatuvchi SQL buyruqlari hisoblanadi
-  - Foydalanuvchining Wi-Fi parolini shifrlaydi
-  - Brauzerdagi barcha cookielarni o‘chirib tashlaydi
-answer: Bazadan qaysi ustunni va qaysi shart bo‘yicha olishni ko‘rsatuvchi SQL buyruqlari hisoblanadi
+  - Sahifadagi rasm va tugmalarning rang uslubini o‘zgartiradi
+  - Foydalanuvchi qurilmasining Wi-Fi parolini shifrlab yuboradi
+  - Bazadan qaysi ustun va qaysi shart bo‘yicha olishni ko‘rsatadi
+  - Brauzer xotirasidagi barcha cookie fayllarini o‘chirib tashlaydi
+answer: Bazadan qaysi ustun va qaysi shart bo‘yicha olishni ko‘rsatadi
 explanation: SQL rasmlar rangi, Wi-Fi shifrlashi yoki brauzer cookielari bilan ishlamaydi. SELECT qaysi ma'lumot kerakligini, WHERE esa qaysi shartga mos qatorlarni tanlashni ko‘rsatadi.
 :::
 
@@ -65,7 +65,7 @@ explanation: SQL rasmlar rangi, Wi-Fi shifrlashi yoki brauzer cookielari bilan i
 Endi xato qayerdan chiqishini oddiy o‘quv misolida ko‘raylik. Tasavvur qiling, tajribasiz dasturchi qidiruv so‘rovini matnlarni oddiy `+` belgisi bilan ulab (string concatenation) yozib qo‘ygan:
 `"SELECT nomi FROM kitoblar WHERE muallif = '" + kiritilganMatn + "'"`
 
-Agar o‘quvchi `Navoiy` deb yozsa, so‘rov to‘g‘ri chiqadi: `WHERE muallif = 'Navoiy'`. Endi tasavvur qiling, foydalanuvchi qidiruvga bitta yakka tirnoq belgisi bor ism yozdi (masalan, `Sa'dulla`) — natijada SQL tirnoqlari buzilib, baza xato (`500`) qaytaradi! Yanada yomoni, agar kimdir ataylab tirnoqni yopib, davomidan mantiqiy shart qo‘shsa (masalan, zararsiz o‘quv misoli: `' OR 1=1 --`), yig‘ilgan buyruq shunday ko‘rinish oladi: `WHERE muallif = '' OR 1=1 --'`.
+Agar o‘quvchi `Navoiy` deb yozsa, so‘rov to‘g‘ri chiqadi: `WHERE muallif = 'Navoiy'`. Endi tasavvur qiling, foydalanuvchi qidiruvga bitta yakka tirnoq belgisi bor ism yozdi (masalan, `Sa'dulla`) — natijada SQL tirnoqlari buzilib, baza xato (`500`) qaytaradi. Yanada yomoni, agar kimdir ataylab tirnoqni yopib, davomidan mantiqiy shart qo‘shsa (masalan, zararsiz o‘quv misoli: `' OR 1=1 --`), yig‘ilgan buyruq shunday ko‘rinish oladi: `WHERE muallif = '' OR 1=1 --'`.
 
 Baza uchun `1=1` sharti har doim rost, `--` esa qolgan qismni izohga aylantiradi. Natijada baza bitta kitob o‘rniga jadvaldagi barcha yozuvlarni chiqarib yuborishi mumkin. Mana shu — [[sql-inyeksiya]] tushunchasi: foydalanuvchi kiritgan oddiy matn tekshirilmagani sababli **ma'lumot** bo‘lishdan chiqib, bazaning **buyrug‘iga** aylanib qoldi. Eslatma: bunday sinovlarni begona saytlarda o‘tkazish qonunga zid va zararli; bu tushuncha faqat zaif kodni tanib tuzatish uchun o‘rganiladi.
 
@@ -98,11 +98,11 @@ Xavfli usul — xat matnini yozib bo‘lmay turib begona odamga ruchka berib qo�
 :::question
 prompt: Nima uchun SQL so‘rovini matnlarni `+` bilan ulab tuzish SQL inyeksiya zaifligiga olib keladi?
 options:
-  - Chunki `+` belgisi faqat sonlarni qo‘shishda ishlaydi va matnni qabul qilmaydi
-  - Chunki foydalanuvchi kiritgan maxsus belgilar SQL buyrug‘ining bir qismi sifatida talqin qilinib ketishi mumkin
-  - Chunki SQL tili bo‘sh joylarni o‘qiy olmaydi
-  - Chunki ma'lumotlar bazasi faqat inglizcha so‘zlarni saqlaydi
-answer: Chunki foydalanuvchi kiritgan maxsus belgilar SQL buyrug‘ining bir qismi sifatida talqin qilinib ketishi mumkin
+  - Kiritilgan maxsus belgilar SQL buyrug‘ining qismi sifatida bajarilishi mumkin
+  - Matnlarni ulashda `+` belgisi faqat sonlar bilan ishlaydi, matn qabul qilmaydi
+  - SQL so‘rov tili kiritilgan matndagi bo‘sh joylarni umuman o‘qiy olmaydi
+  - Ma'lumotlar bazasi faqat inglizcha so‘zlarni qabul qilib, boshqa tilni buzadi
+answer: Kiritilgan maxsus belgilar SQL buyrug‘ining qismi sifatida bajarilishi mumkin
 explanation: Dasturlash tillarida `+` bilan matn ulash texnik jihatdan ishlaydi, ammo xavfsizlik jihatdan xatodir. Sababi — kiritilgan tirnoq yoki shartlar ma'lumot emas, SQL buyrug‘i sifatida bajarilib ketadi.
 :::
 
@@ -133,11 +133,11 @@ Parametrli so‘rov — tayyor savol varaqasidagi «Muallif nomi: [____]» katag
 :::question
 prompt: Dasturchi SQL inyeksiyadan himoyalanish uchun `OR` so‘zini matndan o‘chirib tashlashni o‘ylayapti. Nima uchun bu usul o‘rniga parametrli so‘rov ishlatish kerak?
 options:
-  - Chunki parametrli so‘rov kod va ma'lumotni to‘liq ajratadi, so‘z o‘chirish esa oddiy ismlarni buzadi va oson chetlab o‘tiladi
-  - Chunki parametrli so‘rov ma'lumotlar bazasini o‘chirib, oddiy matn fayliga o‘tkazadi
-  - Chunki SQL tilida `OR` so‘zi umuman mavjud emas
-  - Chunki parametrli so‘rov internet tezligini ikki barobar oshiradi
-answer: Chunki parametrli so‘rov kod va ma'lumotni to‘liq ajratadi, so‘z o‘chirish esa oddiy ismlarni buzadi va oson chetlab o‘tiladi
+  - Parametrli so‘rov ma'lumotlar bazasini o‘chirib, oddiy matn fayliga o‘tkazadi
+  - SQL tilida `OR` kalit so‘zi umuman mavjud emas va so‘rovda ishlatilmaydi
+  - Parametrli so‘rov serverning internet tezligini ikki barobar oshirib beradi
+  - Parametrli so‘rov kod va ma'lumotni ajratadi, so‘z o‘chirish esa ismlarni buzadi
+answer: Parametrli so‘rov kod va ma'lumotni ajratadi, so‘z o‘chirish esa ismlarni buzadi
 explanation: Parametrli so‘rov bazani matn fayliga aylantirmaydi va tezlikni sun'iy oshirmaydi; SQL da esa OR mavjud. Uning kuchi shundaki, foydalanuvchi kiritgan matn hech qachon buyruq sifatida talqin qilinmaydi.
 :::
 
@@ -173,12 +173,12 @@ Kiritish tekshiruvi aeroport nazoratiga o‘xshaydi: chipta tekshiriladi (ruxsat
 :::question
 prompt: Nima uchun ma'lumotlar bazasida xato yuz berganda server foydalanuvchi ekraniga to‘liq SQL xato matnini chiqarmasligi kerak?
 options:
-  - Chunki uzun xato matni monitorni kuydirib qo‘yadi
-  - Chunki ichki SQL xatosi jadval nomlari va baza tuzilishini oshkor qilib qo‘yishi mumkin
-  - Chunki brauzer inglizcha xato xabarlarini ko‘rsata olmaydi
-  - Chunki xato chiqsa parollar avtomatik o‘zgarib ketadi
-answer: Chunki ichki SQL xatosi jadval nomlari va baza tuzilishini oshkor qilib qo‘yishi mumkin
-explanation: SQL xatosi monitorni kuydirmaydi, parolni o‘zgartirmaydi va brauzer uni ko‘rsata oladi. Muammo shundaki, batafsil baza xatosi hujumchiga qaysi baza dasturi va qaysi jadvallar ishlatilayotganini aytib beradi.
+  - Uzun xato matni brauzer xotirasini to‘ldirib, monitorni ishdan chiqaradi
+  - Ichki SQL xatosi jadval nomlari va baza tuzilishini oshkor qilib qo‘yadi
+  - Zamonaviy brauzerlar ingliz tilidagi texnik xato matnlarini ko‘rsata olmaydi
+  - Baza xatosi ekranda ko‘rinsa, barcha foydalanuvchilar paroli o‘zgarib ketadi
+answer: Ichki SQL xatosi jadval nomlari va baza tuzilishini oshkor qilib qo‘yadi
+explanation: SQL xatosi monitorni buzmaydi, parolni o‘zgartirmaydi va brauzer uni ko‘rsata oladi. Muammo shundaki, batafsil baza xatosi hujumchiga qaysi baza dasturi va qaysi jadvallar ishlatilayotganini aytib beradi.
 :::
 
 ## Vazifa 5: Server loglarida SQL inyeksiya izlarini topish
@@ -283,11 +283,11 @@ Bir nechta yomon so‘zni taqiqlash yirtiq devorga qog‘oz yopishtirishga o‘x
 :::question
 prompt: Kutubxona qidiruv sahifasi uchun nima sababdan B variant xavfsiz, A variant esa zaif hisoblanadi?
 options:
-  - Chunki B variant parametrli so‘rov, uzunlik cheklovi, eng kam huquq va umumiy xato xabaridan foydalanadi
-  - Chunki A variantda kitoblar jadvali mavjud emas
-  - Chunki B variant foydalanuvchidan qidiruv matnini qabul qilmaydi
-  - Chunki A variant HTTPS dan foydalanishni taqiqlaydi
-answer: Chunki B variant parametrli so‘rov, uzunlik cheklovi, eng kam huquq va umumiy xato xabaridan foydalanadi
+  - A variantda kitoblar jadvali umuman mavjud emas, shuning uchun qidiruv ishlamaydi
+  - B variant foydalanuvchidan qidiruv matnini qabul qilmasdan tayyor ro‘yxat chiqaradi
+  - B variant parametrli so‘rov, uzunlik cheklovi va eng kam huquqdan foydalanadi
+  - A variant serverda HTTPS shifrlashini o‘chirib, faqat oddiy HTTP da ishlaydi
+answer: B variant parametrli so‘rov, uzunlik cheklovi va eng kam huquqdan foydalanadi
 explanation: Ikkala variant ham kitoblar jadvalidan qidiruv qiladi va HTTPS ga to‘g‘ridan-to‘g‘ri bog‘liq emas. B variant parametrli so‘rov orqali kod va ma'lumotni ajratgani hamda qo‘shimcha himoya qatlamlarini qo‘llagani uchun xavfsizdir.
 :::
 
@@ -304,9 +304,9 @@ Hech qachon foydalanuvchi matnini SQL buyrug‘iga `+` bilan ulamang. Har doim p
 :::question
 prompt: Serverda SQL inyeksiya zaifligining oldini olish uchun eng ishonchli dasturlash usuli qaysi?
 options:
-  - Foydalanuvchi kiritgan matndan faqat `SELECT` so‘zini olib tashlash
   - Parametrli so‘rov (Prepared Statement) dan foydalanish
-  - Qidiruv oynasini HTML da `hidden` qilib qo‘yish
+  - Foydalanuvchi matnidan faqat `SELECT` so‘zini olib tashlash
+  - Qidiruv oynasini HTML da `hidden` qilib yashirib qo‘yish
   - Barcha foydalanuvchilarga bazani tahrirlash huquqini berish
 answer: Parametrli so‘rov (Prepared Statement) dan foydalanish
 explanation: Bitta so‘zni olib tashlash oson chetlab o‘tiladi, maydonni yashirish himoya bermaydi, ortiqcha huquq berish esa xavfni kuchaytiradi. Faqat parametrli so‘rov SQL buyrug‘i va foydalanuvchi ma'lumotini ishonchli ajratadi.

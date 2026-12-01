@@ -63,11 +63,11 @@ Qisqa parol uch raqamli oddiy chamadon qulfiga o‘xshaydi — dastur barcha raq
 :::question
 prompt: Nima uchun `ali2011` kabi parollar xavfli hisoblanadi?
 options:
-  - Chunki bunday parolni server xotirasi saqlay olmaydi
-  - Chunki qisqa va shaxsiy so‘zlarni hujum dasturi juda tez topadi
-  - Chunki raqamli parollar faqat telefonlarda ishlaydi
-  - Chunki 7 belgili parollarda katta harf bo‘lishi taqiqlangan
-answer: Chunki qisqa va shaxsiy so‘zlarni hujum dasturi juda tez topadi
+  - Server bunday qisqa parolni bazada to‘g‘ri saqlay olmaydi
+  - Raqam qatnashgan parollar faqat telefon ilovalarida ishlaydi
+  - Yetti belgili parollarda katta harf yozish texnik taqiqlangan
+  - Qisqa va ism-yilli parolni hujum dasturi juda tez topadi
+answer: Qisqa va ism-yilli parolni hujum dasturi juda tez topadi
 explanation: Server har qanday uzunlikdagi matnli parolni saqlay oladi va raqamli parollar barcha qurilmalarda ishlaydi. Xavf shundaki, ism va tug‘ilgan yildan tuzilgan qisqa parollar lug‘at va brute-force hujumida birinchi bo‘lib topiladi.
 :::
 
@@ -148,7 +148,7 @@ Yigirmata yoki o‘ttizta uzun va bir-biriga o‘xshamaydigan parolni inson xoti
 
 Parol menejeri — bu barcha sayt parollaringizni kuchli [[shifrlash]] yordamida himoyalangan omborda saqlaydigan dastur. Siz faqat bitta narsani — o‘sha omborni ochadigan juda kuchli **asosiy parol iborasini** yodlab qolasiz. Qolgan barcha saytlar uchun menejer o‘zi tasodifiy, uzun va noyob parol yaratib beradi hamda kerak paytda avtomatik to‘ldiradi.
 
-Parol menejerining yana bir yashirin foydasi bor: u [[fishing]] hujumlaridan ham himoyalaydi! Chunki menejer parolni faqat aniq rasmiy [[domen]] nomiga bog‘lab saqlaydi. Agar siz bilmasdan `kit0b-dokon.example` kabi soxta saytga kirib qolsangiz, menejer domen mos kelmagani uchun parolni avtomatik to‘ldirmaydi — bu esa sizga darhol «to‘xta, bu soxta sayt!» degan signal beradi. Asosiy xatodan saqlaning: menejeringizga oddiy qisqa asosiy parol qo‘ymang va unga albatta [[ikki-bosqichli-himoya]] yoqing.
+Parol menejerining yana bir yashirin foydasi bor: u [[fishing]] hujumlaridan ham himoyalaydi. Chunki menejer parolni faqat aniq rasmiy [[domen]] nomiga bog‘lab saqlaydi. Agar siz bilmasdan `kit0b-dokon.example` kabi soxta saytga kirib qolsangiz, menejer domen mos kelmagani uchun parolni avtomatik to‘ldirmaydi — bu esa sizga darhol «to‘xta, bu soxta sayt» degan signal beradi. Asosiy xatodan saqlaning: menejeringizga oddiy qisqa asosiy parol qo‘ymang va unga albatta [[ikki-bosqichli-himoya]] yoqing.
 
 ::diagram flow
 - Bitta kuchli asosiy parol iborasini yodlaysiz
@@ -178,7 +178,7 @@ Ko‘pchilik o‘quvchilar kuchli parol tuzishadi, lekin uni saqlash joyida xato
 
 Agar telefoningiz qulflanmagan paytda kimdir qo‘liga olsa, zararli dastur fayllaringizni o‘qisa yoki messenjer hisobingiz buzilsa, bir zumda barcha parollaringiz begonalar qo‘liga o‘tadi. Yana bir xavfli odat — «bu eng yaqin do‘stim» deb parolni chatda yozib berishdir. Hatto do‘stingiz halol bo‘lsa ham, uning telefoni yo‘qolishi yoki hisobi buzilishi mumkin va yozishma tarixida parolingiz qolib ketadi.
 
-Bitta istisno bor: parol menejerining **asosiy parolini** unutib qo‘ymaslik uchun uni qog‘ozga yozib, uyda faqat siz va ota-onangiz biladigan xavfsiz joyda (masalan, hujjatlar saqlanadigan qutida) saqlash mumkin. Chunki internetdagi hujumchi uyingizdagi qog‘oz varaqni masofadan o‘g‘irlay olmaydi, ammo ekran chetiga yopishtirilgan stiker hammaga ko‘rinadi!
+Bitta istisno bor: parol menejerining **asosiy parolini** unutib qo‘ymaslik uchun uni qog‘ozga yozib, uyda faqat siz va ota-onangiz biladigan xavfsiz joyda (masalan, hujjatlar saqlanadigan qutida) saqlash mumkin. Chunki internetdagi hujumchi uyingizdagi qog‘oz varaqni masofadan o‘g‘irlay olmaydi, ammo ekran chetiga yopishtirilgan stiker hammaga ko‘rinadi.
 
 ::compare
 leftTitle: Xavfli saqlash usullari
@@ -217,9 +217,9 @@ explanation: Parol menejeri, noyob parollar va uyda yopiq saqlangan asosiy parol
 
 Ko‘p saytlar parol unutilganda hisobni tiklash uchun «maxfiy savollar» qo‘yishni taklif qiladi: *«Birinchi maktabingiz raqami?»*, *«Sevimli uy hayvoningiz ismi?»*, *«Tug‘ilgan shahringiz?»*. Ko‘pchilik bu savollarga haqiqiy javobini yozib qo‘yadi va hisobini himoyalangan deb o‘ylaydi.
 
-Aslida bu juda zaif joy! Chunki maktabingiz, shahringiz, tug‘ilgan kuningiz va hatto mushugingizning ismi ko‘pincha ijtimoiy tarmoqdagi ochiq rasmlaringizda yoki do‘stlaringiz izohlarida ko‘rinib turadi. Hujumchi [[osint]] orqali 5 daqiqada bu ma'lumotlarni topib, parolingizni umuman bilmasdan «Parolni unutdim» tugmasi orqali hisobingizni egallab olishi mumkin.
+Aslida bu juda zaif joy. Chunki maktabingiz, shahringiz, tug‘ilgan kuningiz va hatto mushugingizning ismi ko‘pincha ijtimoiy tarmoqdagi ochiq rasmlaringizda yoki do‘stlaringiz izohlarida ko‘rinib turadi. Hujumchi [[osint]] orqali 5 daqiqada bu ma'lumotlarni topib, parolingizni umuman bilmasdan «Parolni unutdim» tugmasi orqali hisobingizni egallab olishi mumkin.
 
-Himoyalanishning aqlli usuli bor: maxfiy savolga **haqiqiy javob yozmang!** Uning o‘rniga xuddi paroldek tasodifiy so‘zlar birikmasini yozing (masalan, *«Tug‘ilgan shahringiz?»* savoliga `Zangori-Choynak-59`) va o‘sha javobni parol menejeringizdagi qaydga saqlab qo‘ying. Shuningdek, parolni tiklash uchun biriktirilgan asosiy elektron pochtangiz eng kuchli parol va [[ikki-bosqichli-himoya]] bilan himoyalangan bo‘lishi shart.
+Himoyalanishning aqlli usuli bor: maxfiy savolga **haqiqiy javob yozmang**. Uning o‘rniga xuddi paroldek tasodifiy so‘zlar birikmasini yozing (masalan, *«Tug‘ilgan shahringiz?»* savoliga `Zangori-Choynak-59`) va o‘sha javobni parol menejeringizdagi qaydga saqlab qo‘ying. Shuningdek, parolni tiklash uchun biriktirilgan asosiy elektron pochtangiz eng kuchli parol va [[ikki-bosqichli-himoya]] bilan himoyalangan bo‘lishi shart.
 
 ::diagram tree
 id: tiklash-himoyasi
@@ -244,11 +244,11 @@ Maxfiy savolga haqiqiy javob yozish — bu eshik kodini peshonaga yozib yurishga
 :::question
 prompt: Sayt sizdan «Birinchi o‘qigan maktabingiz nomi?» degan maxfiy tiklash savolini so‘rasa, xavfsizlik uchun qanday javob kiritish eng to‘g‘ri?
 options:
-  - Maktabingizning aniq haqiqiy nomini, chunki ijtimoiy tarmoqda hech kim qidirmaydi
-  - Tasodifiy, maktabga bog‘liq bo‘lmagan so‘zlar birikmasini yozib, uni parol menejerida saqlash
-  - Bo‘sh joy yoki faqat `1234` deb yozib qo‘yish
-  - O‘z ismingiz va tug‘ilgan yilingizni yozib qo‘yish
-answer: Tasodifiy, maktabga bog‘liq bo‘lmagan so‘zlar birikmasini yozib, uni parol menejerida saqlash
+  - Maktabingizning haqiqiy nomini, chunki tarmoqda uni hech kim izlamaydi
+  - Oson esda qolishi uchun shunchaki bo‘sh joy yoki `1234` raqamini yozish
+  - O‘z ismingiz va tug‘ilgan yilingizni birlashtirib qisqa javob yozish
+  - Tasodifiy so‘zlar birikmasini yozib, uni parol menejerida saqlash
+answer: Tasodifiy so‘zlar birikmasini yozib, uni parol menejerida saqlash
 explanation: Haqiqiy maktab nomi, ismingiz va `1234` kabi javoblar ochiq manbalardan (OSINT) yoki oddiy taxmin bilan juda oson topiladi. Maxfiy savolga tasodifiy ibora kiritib menejerda saqlash bu zaif eshikni butunlay yopadi.
 :::
 
@@ -261,7 +261,7 @@ Sinfdoshingiz Sardor o‘zining to‘rtta hisobi xavfsizligini tekshirib berishi
 3. **O‘yin hisobi** — paroli `K0mpyuter!`, lekin maxfiy savoli «Tug‘ilgan shahringiz?» va unga ochiq profilida yozilgan shahar nomi kiritilgan.
 4. **Dasturlash forumi** — paroli menejer yaratgan 18 belgili noyob parol, ammo Sardor uni telefonning ochiq «Qaydlar» dasturiga ham ko‘chirib qo‘ygan.
 
-Dalillarga qarasangiz, **eng xavfli va birinchi navbatda tuzatilishi shart bo‘lgan hisob — asosiy elektron pochta**! Nega? Birinchidan, uning paroli qisqa va shaxsiy ma'lumotli (`sardor2011`), ikkinchidan, u boshqa saytda qayta ishlatilgan, uchinchidan esa elektron pochta buzilsa, hujumchi «Parolni unutdim» orqali Sardorning qolgan barcha hisoblarini ham tortib oladi. Keyin esa o‘yin hisobidagi zaif parol va maxfiy savolni almashtirish, forum parolini esa ochiq «Qaydlar»dan o‘chirib tashlash kerak.
+Dalillarga qarasangiz, **eng xavfli va birinchi navbatda tuzatilishi shart bo‘lgan hisob — asosiy elektron pochta**. Nega? Birinchidan, uning paroli qisqa va shaxsiy ma'lumotli (`sardor2011`), ikkinchidan, u boshqa saytda qayta ishlatilgan, uchinchidan esa elektron pochta buzilsa, hujumchi «Parolni unutdim» orqali Sardorning qolgan barcha hisoblarini ham tortib oladi. Keyin esa o‘yin hisobidagi zaif parol va maxfiy savolni almashtirish, forum parolini esa ochiq «Qaydlar»dan o‘chirib tashlash kerak.
 
 ::compare
 leftTitle: Sardorning hisobi
@@ -269,7 +269,7 @@ rightTitle: Xavf darajasi va chora
 rows:
   - label: Asosiy pochta (sardor2011)
     left: Qisqa, shaxsiy, qayta ishlatilgan
-    right: Eng yuqori xavf! Darhol noyob uzun parol va 2FA qo‘ying
+    right: Eng yuqori xavf — darhol noyob uzun parol va 2FA qo‘ying
     diff: true
   - label: Maktab kundaligi
     left: 20 belgili noyob ibora, menejerda
@@ -292,11 +292,11 @@ To‘rtta eshikni tekshirganda avval boshqa hamma eshiklarning kalitini saqlaydi
 :::question
 prompt: Sardorning yuqoridagi to‘rtta hisobidan qaysi birining parolini ENG BIRINCHI bo‘lib almashtirish shart?
 options:
-  - Maktab kundaligini, chunki unda 20 ta belgi juda ko‘p
-  - Asosiy elektron pochtani, chunki paroli zaif, qayta ishlatilgan va u orqali boshqa hisoblarni tiklash mumkin
-  - Dasturlash forumini, chunki parol menejeri yaratgan parollar kuchsiz bo‘ladi
-  - Hech birini almashtirish shart emas, chunki 10 belgi yetarli
-answer: Asosiy elektron pochtani, chunki paroli zaif, qayta ishlatilgan va u orqali boshqa hisoblarni tiklash mumkin
+  - Maktab kundaligini, chunki unda 20 ta belgi tizim uchun juda uzun
+  - Dasturlash forumini, chunki menejer yaratgan parollar odatda kuchsiz bo‘ladi
+  - Asosiy pochtani, chunki paroli zaif va u orqali boshqa hisoblar tiklanadi
+  - Hech birini almashtirish shart emas, chunki 10 belgili parol yetarli
+answer: Asosiy pochtani, chunki paroli zaif va u orqali boshqa hisoblar tiklanadi
 explanation: 20 belgili parol va parol menejeri yaratgan parollar zaif emas, 10 belgili ism-yilli parol esa juda oson topiladi. Asosiy elektron pochta buzilsa, boshqa barcha hisoblarning parolini tiklash mumkin bo‘lgani uchun uni birinchi navbatda himoyalash shart.
 :::
 
@@ -322,10 +322,10 @@ Kuchli parol formulasi uch so‘zda: uzun, har joyda noyob va parol menejerida s
 :::question
 prompt: Quyidagi odatlardan qaysi biri hisoblaringizni eng yaxshi himoya qiladi?
 options:
-  - Har bir sayt uchun parol menejeri yaratgan uzun noyob paroldan foydalanish va asosiy pochtada 2FA yoqish
-  - Bitta juda murakkab 18 belgili parol tuzib, uni barcha 15 ta saytda ishlatish
-  - Har oyda parol oxiridagi sonni 1 ga oshirib borish (`parol1`, `parol2`, `parol3`)
-  - Parollarni unutmaslik uchun do‘st bilan yozishma chatiga tashlab qo‘yish
-answer: Har bir sayt uchun parol menejeri yaratgan uzun noyob paroldan foydalanish va asosiy pochtada 2FA yoqish
+  - Bitta 18 belgili murakkab parol tuzib, uni barcha 15 ta saytda qayta ishlatish
+  - Har saytda parol menejeri yaratgan uzun noyob parol va pochtada 2FA ishlatish
+  - Har oyda eski parol oxiridagi sonni birga oshirib borish (`parol1`, `parol2`)
+  - Parollarni unutmaslik uchun yaqin do‘st bilan yozishma chatida saqlab qo‘yish
+answer: Har saytda parol menejeri yaratgan uzun noyob parol va pochtada 2FA ishlatish
 explanation: Bitta uzun parolni hamma joyda ishlatish ma'lumotlar sizishida hamma hisobni xavfga qo‘yadi, oxiridagi raqamni 1 ga oshirish oson taxmin qilinadi, chatda saqlash esa ochiq matn xavfidir. Har bir sayt uchun noyob uzun parol va 2FA eng ishonchli himoyadir.
 :::

@@ -130,10 +130,10 @@ HTTP orqali xabar yuborish ochiq otkritkaga o‘xshaydi — pochta yo‘lidagi h
 :::question
 prompt: Kafe Wi-Fi tarmog‘ida hisobga kirayotganda nima uchun HTTPS muhim?
 options:
+  - Internet tezligi va yuklash darajasi keskin oshib ketadi
+  - Telefon batareyasi odatdagidan ancha uzoq vaqtga yetadi
+  - Saytdagi barcha reklamalar brauzerda avtomatik o‘chiriladi
   - Ma'lumot yo‘lda shifrlanadi va begonalar o‘qiy olmaydi
-  - Internet tezligi o‘n barobar oshib ketadi
-  - Telefon batareyasi ikki kun ko‘proq yetadi
-  - Sayt reklamalari avtomatik o‘chib ketadi
 answer: Ma'lumot yo‘lda shifrlanadi va begonalar o‘qiy olmaydi
 explanation: HTTPS internet tezligini keskin oshirmaydi, batareya quvvatiga ham, reklamalarga ham ta'sir qilmaydi. U brauzer va server orasidagi paketlarni shifrlab, umumiy tarmoqdagi tinglovchilardan himoya qiladi.
 :::
@@ -178,7 +178,7 @@ Uyingizdagi [[wi-fi|Wi-Fi]] tarmog‘iga telefon, noutbuk va televizor bir vaqtd
 
 Ammo bitta serverda bir vaqtning o‘zida bir nechta xizmat ishlashi mumkin: veb-sayt, elektron pochta, masofaviy terminal. So‘rov aynan qaysi dasturga mo‘ljallanganini ajratish uchun **port** raqami ishlatiladi (0 dan 65535 gacha). Masalan, oddiy [[http]] odatda `80`-portda, xavfsiz [[https]] esa `443`-portda ishlaydi.
 
-Yangi boshlovchilar ko‘pincha `192.168.1.5` kabi ichki IP manzilni ko‘rib «endi meni butun internet topib oladi!» deb qo‘rqishadi yoki aksincha, uy routerining boshqaruv panelida oddiy standart parolni (`admin/admin`) o‘zgartirmay qoldirishadi. Ichki IP manzil tashqi internetdan to‘g‘ridan-to‘g‘ri ko‘rinmaydi, ammo uy routerining parolini kuchli qilib o‘zgartirish va keraksiz portlarni ochiq qoldirmaslik tarmog‘ingizni begona ulanishlardan himoya qiladi.
+Yangi boshlovchilar ko‘pincha `192.168.1.5` kabi ichki IP manzilni ko‘rib «endi meni butun internet topib oladi» deb qo‘rqishadi yoki aksincha, uy routerining boshqaruv panelida oddiy standart parolni (`admin/admin`) o‘zgartirmay qoldirishadi. Ichki IP manzil tashqi internetdan to‘g‘ridan-to‘g‘ri ko‘rinmaydi, ammo uy routerining parolini kuchli qilib o‘zgartirish va keraksiz portlarni ochiq qoldirmaslik tarmog‘ingizni begona ulanishlardan himoya qiladi.
 
 ::compare
 leftTitle: Ichki (mahalliy) IP
@@ -205,11 +205,11 @@ IP manzil — ko‘p qavatli uyning ko‘cha manzili. Port esa o‘sha uy ichida
 :::question
 prompt: Bitta serverda ishlayotgan veb-sayt (HTTPS) va boshqa tarmoq xizmatlarini bir-biridan ajratib, so‘rovni to‘g‘ri dasturga yetkazish uchun nima ishlatiladi?
 options:
-  - Port raqami (masalan, HTTPS uchun 443)
-  - Monitor o‘lchami
-  - Fayl kengaytmasi (.txt)
+  - Monitorning piksellar o‘lchami
+  - Port raqami (HTTPS uchun 443)
+  - Faylning kengaytmasi (.txt)
   - Foydalanuvchi taxallusi
-answer: Port raqami (masalan, HTTPS uchun 443)
+answer: Port raqami (HTTPS uchun 443)
 explanation: Monitor o‘lchami va taxallus tarmoq marshrutiga aloqador emas, fayl kengaytmasi esa diskdagi hujjat turini bildiradi. Server ichidagi aniq tarmoq dasturiga ulanish uchun port raqami ishlatiladi.
 :::
 
@@ -247,12 +247,12 @@ HTTP holat kodlari pochta xizmatining qisqa muhrlariga o‘xshaydi: 200 — «ye
 :::question
 prompt: Server jurnalida (logida) bitta begona IP manzildan 1 daqiqa ichida `/admin`, `/backup`, `/secret` kabi sahifalarga yuzlab `404` va `403` javoblari qayd etildi. Bu nimani anglatishi mumkin?
 options:
-  - Kimdir avtomatik dastur bilan saytda yashirin sahifalar va zaif joylarni qidirmoqda
-  - Barcha o‘quvchilarning telefon batareyasi tugab qolgan
-  - DNS serveri barcha domen nomlarini o‘chirib yuborgan
-  - Saytda HTTPS shifrlashi ikki barobar kuchaygan
-answer: Kimdir avtomatik dastur bilan saytda yashirin sahifalar va zaif joylarni qidirmoqda
-explanation: Telefon batareyasi, DNS o‘chishi yoki HTTPS kuchayishi bunday 404/403 ketma-ketligini keltirib chiqarmaydi. Qisqa vaqtda ko‘plab mavjud bo‘lmagan yoki yopiq manzillarga so‘rov yuborish — skanerlash (yashirin sahifa qidirish) belgisidir.
+  - Barcha foydalanuvchilarning telefon batareyasi bir paytda tugab qolganini
+  - DNS serveri tarmoqdagi barcha domen nomlarini vaqtincha o‘chirib yuborganini
+  - Kimdir avtomatik dastur bilan saytda yashirin sahifalarni qidirayotganini
+  - Saytdagi HTTPS shifrlash kalitlari avtomatik ikki barobar uzayganini
+answer: Kimdir avtomatik dastur bilan saytda yashirin sahifalarni qidirayotganini
+explanation: Telefon batareyasi, DNS o‘chishi yoki HTTPS kalitlari bunday 404/403 ketma-ketligini keltirib chiqarmaydi. Qisqa vaqtda ko‘plab mavjud bo‘lmagan yoki yopiq manzillarga so‘rov yuborish — skanerlash (yashirin sahifa qidirish) belgisidir.
 :::
 
 ## Vazifa 7: Kichik ish: Umumiy Wi-Fi da shubhali ulanishni tekshirish
@@ -279,10 +279,10 @@ Do‘konga bordingiz, lekin eshik sizni boshqa qorong‘i xonaga olib kirib, kal
 :::question
 prompt: Kutubxona Wi-Fi tarmog‘ida tanish sayt sizni `http://198.51.100.77/kirish` sahifasiga o‘tkazib, parolingizni so‘rasa nima qilasiz?
 options:
-  - Dizayni o‘xshash bo‘lsa, parolni kiritib sinab ko‘rasiz
   - Parol kiritmasdan sahifani yopasiz va shubhali Wi-Fi tarmog‘idan uzilasiz
+  - Sahifa dizayni tanish ko‘rinsa, parolni kiritib tizimni sinab ko‘rasiz
   - IP manzilni sinf guruhiga yuborib, boshqalardan ham kirib ko‘rishni so‘raysiz
-  - Manzil oldiga qo‘lda `www.` qo‘shib parol yozaverasiz
+  - Manzil oldiga qo‘lda `www.` qo‘shib parol yozishda davom etasiz
 answer: Parol kiritmasdan sahifani yopasiz va shubhali Wi-Fi tarmog‘idan uzilasiz
 explanation: Dizaynni soxtalashtirish juda oson, havolani guruhga tarqatish boshqalarni ham xavfga qo‘yadi, `www.` qo‘shish esa xavfsizlikni ta'minlamaydi. Begona IP va shifrlanmagan `http://` sahifada parol kiritmay darhol uzilish eng xavfsiz qarordir.
 :::
@@ -291,7 +291,7 @@ explanation: Dizaynni soxtalashtirish juda oson, havolani guruhga tarqatish bosh
 
 Endi siz brauzerga sayt nomini yozganingizda parda ortida qanday aniq zanjir ishlashini bilasiz: avval [[dns]] [[domen]] nomini [[ip-manzil|IP manzilga]] aylantiradi, keyin [[brauzer]] kerakli port (masalan, HTTPS uchun `443`) orqali [[server|serverga]] ulanadi. Ma'lumotlar [[paket|paketlarga]] bo‘linib, [[https]] yordamida [[shifrlash|shifrlangan]] holda borib-keladi va server javobni `200`, `302`, `404` kabi holat kodlari bilan qaytaradi.
 
-Tarmoq qanday ishlashini bilish sizga xavfsiz odatlar beradi: umumiy [[wi-fi|Wi-Fi]] tarmoqlarida `http://` sahifalarga parol kiritmaslik, kutilmagan yo‘naltirishlarni sezish va serverdagi g‘alati [[trafik]] hamda [[log]] yozuvlarining ma'nosini tushunish. Keyingi darsda brauzer satridagi havolalarni (URL) zarrabin ostida o‘qishni o‘rganasiz.
+Tarmoq qanday ishlashini bilish sizga xavfsiz odatlar beradi: umumiy [[wi-fi|Wi-Fi]] tarmoqlarida `http://` sahifalarga parol kiritmaslik, kutilmagan yo‘naltirishlarni sezish va serverdagi g‘alati [[trafik]] hamda [[log]] yozuvlarining ma'nosini tushunish. Keyingi darsda brauzer satridagi havolalarni (URL) sinchiklab o‘qishni o‘rganasiz.
 
 ::diagram flow
 - Domen nomi kiritiladi -> DNS uni IP manzilga aylantiradi
@@ -307,10 +307,10 @@ Internet sehr emas, aniq ketma-ketlik: DNS manzilni topadi, paketlar HTTPS konve
 :::question
 prompt: Siz brauzerga `https://dasturlash-klubi.example` deb yozganingizda voqealar qaysi to‘g‘ri tartibda sodir bo‘ladi?
 options:
-  - DNS domenni IP manzilga aylantiradi -> brauzer serverning 443-portiga shifrlangan HTTPS ulanish ochadi -> server javob va holat kodini qaytaradi
   - Server avval brauzerga parol yuboradi -> keyin DNS faylni o‘chiradi -> so‘ng monitor IP manzil yaratadi
   - Brauzer avval barcha paketlarni ochiq HTTP da yuboradi -> sahifa ochilgandan keyin DNS ishga tushadi
-  - Router domen nomini `.exe` faylga aylantiradi -> brauzer uni shifrsiz ishga tushiradi
-answer: DNS domenni IP manzilga aylantiradi -> brauzer serverning 443-portiga shifrlangan HTTPS ulanish ochadi -> server javob va holat kodini qaytaradi
+  - Router domen nomini `.exe` faylga aylantiradi -> brauzer uni shifrsiz ishga tushirib sahifa ochadi
+  - DNS domenni IP manzilga aylantiradi -> brauzer 443-portga HTTPS ulanish ochadi -> server javob qaytaradi
+answer: DNS domenni IP manzilga aylantiradi -> brauzer 443-portga HTTPS ulanish ochadi -> server javob qaytaradi
 explanation: "DNS ulanishdan oldin ishlaydi (undan keyin emas), monitor IP yaratmaydi, router esa domenni `.exe` ga aylantirmaydi. To‘g‘ri zanjir: DNS tarjimasi -> 443-port orqali HTTPS shifrlangan ulanish -> server javobi."
 :::

@@ -34,7 +34,7 @@ Har bir zamonaviy [[brauzer]] ichida [[devtools|ishlab chiquvchi vositalari]] (D
 
 DevTools to‘rtta asosiy bo‘limdan iborat. **Elements** (Elementlar) bo‘limi sahifaning jonli [[html]] daraxtini va uslublarini ko‘rsatadi. **Network** (Tarmoq) bo‘limi sahifa ochilganda ketgan barcha [[http]] so‘rovlarni, [[holat-kodi|holat kodlarini]] va [[sarlavha|sarlavhalarni]] yozib boradi. **Console** (Konsol) [[javascript]] xatolarini ko‘rsatadi, **Application** (Ilova) esa brauzer saqlayotgan [[cookie]] va mahalliy xotira (`localStorage`) yozuvlarini chiqaradi.
 
-Yangi o‘rganuvchilar ko‘pincha Elements bo‘limida biror matn yoki narxni o‘zgartirib, «saytni buzdim!» deb o‘ylashadi. Aslida siz faqat o‘z kompyuteringiz xotirasidagi vaqtinchalik nusxani tahrirlagan bo‘lasiz — sahifani yangilashingiz bilan serverdagi asl ko‘rinish qaytadi. Himoyachi uchun muhim xulosa shuki, brauzerga yetib kelgan **har qanday** matn, izoh yoki skriptni foydalanuvchi bemalol o‘qiy va tahrirlay oladi.
+Yangi o‘rganuvchilar ko‘pincha Elements bo‘limida biror matn yoki narxni o‘zgartirib, «saytni buzdim» deb o‘ylashadi. Aslida siz faqat o‘z kompyuteringiz xotirasidagi vaqtinchalik nusxani tahrirlagan bo‘lasiz — sahifani yangilashingiz bilan serverdagi asl ko‘rinish qaytadi. Himoyachi uchun muhim xulosa shuki, brauzerga yetib kelgan **har qanday** matn, izoh yoki skriptni foydalanuvchi bemalol o‘qiy va tahrirlay oladi.
 
 ::diagram tree
 id: devtools-tabs
@@ -62,11 +62,11 @@ DevTools — sahifa orqasiga qarash oynasi. U serverni o‘zgartirmaydi, faqat b
 :::question
 prompt: Agar siz DevTools dagi Elements bo‘limida saytdagi e'lon matnini o‘zgartirsangiz, aslida nima sodir bo‘ladi?
 options:
-  - Sayt serveridagi ma'lumot hamma foydalanuvchilar uchun o‘zgaradi
-  - Faqat sizning brauzeringizdagi vaqtinchalik nusxa o‘zgaradi, sahifa yangilansa asl holiga qaytadi
-  - Saytning ma'lumotlar bazasi avtomatik o‘chib ketadi
-  - Boshqa barcha o‘quvchilarning sessiyasi yopiladi
-answer: Faqat sizning brauzeringizdagi vaqtinchalik nusxa o‘zgaradi, sahifa yangilansa asl holiga qaytadi
+  - Faqat sizning brauzeringizdagi nusxa o‘zgaradi, sahifa yangilansa asl holiga qaytadi
+  - Sayt serveridagi e'lon matni hamma foydalanuvchilar uchun doimiy ravishda o‘zgaradi
+  - Saytning ma'lumotlar bazasidagi tegishli jadval avtomatik yangilanib saqlanadi
+  - Boshqa foydalanuvchilarning faol sessiyalari yopilib, qayta kirish so‘raladi
+answer: Faqat sizning brauzeringizdagi nusxa o‘zgaradi, sahifa yangilansa asl holiga qaytadi
 explanation: Elements bo‘limi faqat sizning kompyuteringizga yuklangan nusxani tahrirlaydi. U server fayllarini ham, bazani ham, boshqa foydalanuvchilar sessiyasini ham o‘zgartira olmaydi.
 :::
 
@@ -139,11 +139,11 @@ Brauzer tekshiruvi — do‘kon peshtaxtasidagi «iltimos, pulini to‘lang» de
 :::question
 prompt: Onlayn do‘kon formasida mahsulot narxi yashirin HTML maydonida (type="hidden") yuborilsa va server uni qayta tekshirmasa, qanday xavf tug‘iladi?
 options:
-  - Sahifa umuman ochilmay qoladi
-  - Foydalanuvchi brauzer vositalari orqali narx qiymatini o‘zgartirib yuborishi mumkin
-  - Mahsulot rasmlari ko‘rinmay qoladi
-  - HTTPS shifrlashi avtomatik o‘chib ketadi
-answer: Foydalanuvchi brauzer vositalari orqali narx qiymatini o‘zgartirib yuborishi mumkin
+  - Brauzer yashirin maydonli formani xato deb hisoblab, serverga yuborishni to‘sadi
+  - HTTPS shifrlashi yashirin maydonlarni o‘tkazmagani uchun aloqa avtomatik uziladi
+  - Mahsulot sahifasidagi barcha rasmlar va uslublar yuklanmay qoladi
+  - Foydalanuvchi DevTools orqali narx qiymatini o‘zgartirib yuborishi mumkin
+answer: Foydalanuvchi DevTools orqali narx qiymatini o‘zgartirib yuborishi mumkin
 explanation: Yashirin HTML maydoni sahifa ochilishiga ham, rasmlarga ham, HTTPS ga ham xalaqit bermaydi. Xavf shundaki, brauzerdagi har qanday qiymatni o‘zgartirish mumkin, shuning uchun server narxni doim o‘z bazasidan olishi shart.
 :::
 
@@ -151,7 +151,7 @@ explanation: Yashirin HTML maydoni sahifa ochilishiga ham, rasmlarga ham, HTTPS 
 
 Deyarli har bir yirik saytning ildizida `robots.txt` nomli oddiy matnli fayl bo‘ladi (masalan, `tanlov.example/robots.txt`). Uning asl vazifasi qidiruv tizimi robotlariga qaysi sahifalarni qidiruv natijasiga kiritmaslikni (`Disallow: /ichki-hisobot`) odob bilan aytib qo‘yishdir.
 
-Ammo yangi dasturchilar ko‘pincha katta xatoga yo‘l qo‘yishadi: maxfiy boshqaruv paneli yoki zaxira papkasini parol bilan yopish o‘rniga shunchaki `robots.txt` ga `Disallow: /hakamlar-arxiv` deb yozib qo‘yishadi. Vaholanki `robots.txt` hammaga ochiq fayl! Tekshiruvchi yoki hujumchi birinchi bo‘lib aynan shu faylni ochadi va dasturchi yashirmoqchi bo‘lgan barcha manzillar ro‘yxatini bir soniyada ko‘rib oladi.
+Ammo yangi dasturchilar ko‘pincha katta xatoga yo‘l qo‘yishadi: maxfiy boshqaruv paneli yoki zaxira papkasini parol bilan yopish o‘rniga shunchaki `robots.txt` ga `Disallow: /hakamlar-arxiv` deb yozib qo‘yishadi. Vaholanki `robots.txt` hammaga ochiq fayl. Tekshiruvchi yoki hujumchi birinchi bo‘lib aynan shu faylni ochadi va dasturchi yashirmoqchi bo‘lgan barcha manzillar ro‘yxatini bir soniyada ko‘rib oladi.
 
 Xavfsizlikda bu tamoyil «yashirish — himoya emas» deb ataladi. Biror sahifaning havolasini menyudan olib tashlash yoki `robots.txt` ga yozish unga kirishni to‘smaydi. Haqiqiy himoya — o‘sha sahifaga faqat kirgan va yetarli huquqqa ega foydalanuvchini qo‘yish ([[autentifikatsiya]] va [[avtorizatsiya]])dir. Keling, terminalda `robots.txt` faylini tekshirib ko‘ramiz.
 
@@ -213,11 +213,11 @@ matchCommand: (?:^|\|\s*)base64\s+-d$
 checkFile: ~/sahifa.html
 :::
 
-## Vazifa 6: Brauzer xotirasi va nimani hech qachon frontendda saqlamaslik kerak?
+## Vazifa 6: Brauzer xotirasi va nimani hech qachon mijoz tomonida saqlamaslik kerak?
 
-DevTools dagi **Application** bo‘limida siz nafaqat cookielarni, balki `localStorage` va `sessionStorage` deb ataladigan brauzer omborlarini ham ko‘rasiz. Saytlar bu joylarga odatda foydalanuvchining qorong‘i/yorug‘ mavzu tanlovi, qoralama matni yoki til sozlamasini saqlaydi.
+DevTools dagi **Application** bo‘limida siz nafaqat cookie fayllarini, balki `localStorage` va `sessionStorage` deb ataladigan brauzer omborlarini ham ko‘rasiz. Saytlar bu joylarga odatda foydalanuvchining qorong‘i/yorug‘ mavzu tanlovi, qoralama matni yoki til sozlamasini saqlaydi.
 
-Muammo shundaki, `localStorage` ichidagi barcha ma'lumotlar sahifadagi istalgan [[javascript]] kodiga to‘liq ochiq bo‘ladi — unga `HttpOnly` bayrog‘ini qo‘yib bo‘lmaydi. Agar saytga [[xss]] orqali begona skript tushib qolsa, u `localStorage` ichida turgan sessiya tokenini bir qator kod bilan o‘qib olishi mumkin. Shuningdek, JavaScript fayllarining o‘zida (frontend kodida) bazaga ulanish paroli, pullik xizmatning maxfiy API kaliti yoki ma'muriy kirish kodini yozib qo‘yish ham juda keng tarqalgan xatodir.
+Muammo shundaki, `localStorage` ichidagi barcha ma'lumotlar sahifadagi istalgan [[javascript]] kodiga to‘liq ochiq bo‘ladi — unga `HttpOnly` bayrog‘ini qo‘yib bo‘lmaydi. Agar saytga [[xss]] orqali begona skript tushib qolsa, u `localStorage` ichida turgan sessiya tokenini bir qator kod bilan o‘qib olishi mumkin. Shuningdek, JavaScript fayllarining o‘zida (mijoz kodida, frontend) bazaga ulanish paroli, pullik xizmatning maxfiy API kaliti yoki ma'muriy kirish kodini yozib qo‘yish ham juda keng tarqalgan xatodir.
 
 Himoya qilish uchun oddiy ro‘yxatga amal qiling: brauzer kodi va `localStorage` faqat ochiq sozlamalar uchun; maxfiy kalitlar faqat serverning muhit o‘zgaruvchilarida (`.env`) turadi; sessiya identifikatori esa `HttpOnly` cookie ichida saqlanadi.
 
@@ -239,11 +239,11 @@ Brauzer — hamma kirib ko‘ra oladigan zal. U yerga faqat ochiq plakatlarni il
 :::question
 prompt: Quyidagilardan qaysi birini brauzerga yuboriladigan JavaScript faylida yoki localStorage da saqlash xavfsiz hisoblanadi?
 options:
-  - Ma'lumotlar bazasining bosh parolini
-  - Foydalanuvchining sayt mavzusi (qorong‘i yoki yorug‘ rejim) tanlovini
-  - Serverning maxfiy to‘lov API kalitini
-  - Boshqa o‘quvchilarning shaxsiy ma'lumotlarini
-answer: Foydalanuvchining sayt mavzusi (qorong‘i yoki yorug‘ rejim) tanlovini
+  - Ma'lumotlar bazasiga ulanish uchun bosh parolni
+  - Foydalanuvchining qorong‘i yoki yorug‘ mavzu tanlovini
+  - Serverning pullik to‘lov xizmati uchun maxfiy API kalitini
+  - Boshqa foydalanuvchilarning shaxsiy pochta va telefon raqamlarini
+answer: Foydalanuvchining qorong‘i yoki yorug‘ mavzu tanlovini
 explanation: Baza paroli, maxfiy API kaliti va begonalarning shaxsiy ma'lumotlari hech qachon brauzer kodida saqlanmasligi kerak, chunki har kim DevTools orqali ularni o‘qiy oladi. Mavzu tanlovi esa maxfiy bo‘lmagan oddiy interfeys sozlamasidir.
 :::
 
@@ -259,8 +259,8 @@ Keling, uchala topilmani tahlil qilamiz. Birinchidan, HTML izohi ham, `robots.tx
 Himoyachi sifatida siz dasturchiga aniq uchta tuzatish tavsiya qilasiz: `/hakam-2026` sahifasiga qat'iy server autentifikatsiyasi va hakam roli tekshiruvini qo‘yish, `ball` qiymatini formadan butunlay olib tashlab faqat server tomonida belgilash va HTML dan barcha sinov izohlarini tozalash.
 
 ::diagram flow
-- "Topilma 1: HTML izohi va robots.txt /hakamlar-2026 manzilini oshkor qildi"
-- "Topilma 2: /hakamlar-2026 sahifasida server ruxsat tekshiruvi yo‘q"
+- "Topilma 1: HTML izohi va robots.txt /hakam-2026 manzilini oshkor qildi"
+- "Topilma 2: /hakam-2026 sahifasida server ruxsat tekshiruvi yo‘q"
 - "Topilma 3: Yashirin ball maydoni DevTools orqali o‘zgartirilishi mumkin"
 - "Yechim: Serverda rol tekshiruvi + ballni serverda hisoblash + izohni o‘chirish"
 ::end
@@ -272,17 +272,17 @@ Saytni himoyalash uchun eshik manzilini yashirish emas, eshikka qulf qo‘yish k
 :::question
 prompt: Yuqoridagi kichik ishda `/hakam-2026` sahifasini haqiqatan himoyalash uchun eng muhim chora qaysi?
 options:
-  - Faqat `robots.txt` dan o‘sha qatorni o‘chirib tashlash
-  - Sahifa nomini `/hakam-999` ga o‘zgartirib, hech kimga aytmaslik
-  - Server tomonida foydalanuvchi hakam ekanini tekshiruvchi kirish va ruxsat nazoratini o‘rnatish
-  - Sahifa matnini Base64 ko‘rinishida yozib qo‘yish
-answer: Server tomonida foydalanuvchi hakam ekanini tekshiruvchi kirish va ruxsat nazoratini o‘rnatish
+  - Faqat `robots.txt` faylidan `/hakam-2026` qatorini o‘chirib qo‘yish
+  - Sahifa manzilini `/hakam-999` ga o‘zgartirib, uni hech kimga aytmaslik
+  - Serverda foydalanuvchi hakam ekanini tekshiruvchi kirish va rol nazoratini qo‘yish
+  - Sahifa ichidagi HTML matnini Base64 ko‘rinishiga o‘tkazib joylashtirish
+answer: Serverda foydalanuvchi hakam ekanini tekshiruvchi kirish va rol nazoratini qo‘yish
 explanation: robots.txt ni o‘chirish, nomini o‘zgartirish yoki matnni Base64 ga o‘tkazish haqiqiy himoya bermaydi («yashirish — himoya emas»). Faqat server tomonidagi kirish va rol tekshiruvi begona tashriflarni to‘sadi.
 :::
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
-Bu darsda siz [[devtools]] orqali brauzer nimalarni ko‘ra olishini va nima uchun frontend (mijoz) tomoni hech qachon ishonchli xavfsizlik qal'asi bo‘la olmasligini bilib oldingiz. Sahifaning [[html]] kodi, ko‘rinmaydigan `<!-- ... -->` izohlari, `<input type="hidden">` maydonlari, [[javascript]] fayllari, `robots.txt` va `localStorage` — bularning hammasi foydalanuvchining o‘z kompyuterida va ko‘z o‘ngida turadi.
+Bu darsda siz [[devtools]] orqali brauzer nimalarni ko‘ra olishini va nima uchun mijoz tomoni (frontend) hech qachon ishonchli xavfsizlik qal'asi bo‘la olmasligini bilib oldingiz. Sahifaning [[html]] kodi, ko‘rinmaydigan `<!-- ... -->` izohlari, `<input type="hidden">` maydonlari, [[javascript]] fayllari, `robots.txt` va `localStorage` — bularning hammasi foydalanuvchining o‘z kompyuterida va ko‘z o‘ngida turadi.
 
 Esda tuting: [[base64]] kodlash maxfiylik bermaydi, `robots.txt` esa ruxsatsiz kirishni to‘sadigan qulf emas, Elements bo‘limida qilingan o‘zgarish esa faqat mahalliy nusxaga ta'sir qiladi. Shuning uchun barcha muhim tekshiruvlar (mahsulot narxi, o‘quvchi bali, foydalanuvchi huquqi, maxfiy API kalitlari) faqat serverda bajarilishi va saqlanishi shart. Sessiya kalitlarini `localStorage` da emas, `HttpOnly` cookie ichida tutish kerak. Keyingi modulda biz veb-ilovalardagi eng mashhur ikki xato sinfi — kiritish tekshiruvi (SQL inyeksiya) hamda XSS va ruxsat nazorati zaifliklarini himoya nuqtayi nazaridan o‘rganamiz.
 
@@ -293,10 +293,10 @@ Brauzerga yuborilgan hamma narsa ochiq kitobdir. Yashirishga emas, server tomoni
 :::question
 prompt: Nima uchun dasturchilar foydalanuvchi kiritgan ma'lumotni brauzerda tekshirgan bo‘lsalar ham, serverda uni qayta tekshirishlari shart?
 options:
-  - Chunki brauzer faqat inglizcha matnni tekshira oladi
-  - Chunki foydalanuvchi brauzerdagi tekshiruvni DevTools yoki maxsus HTTP so‘rov bilan chetlab o‘tishi mumkin
-  - Chunki server brauzerdan kelgan POST so‘rovlarini o‘qiy olmaydi
-  - Chunki brauzer tekshiruvi internet tezligini nolga tushirib qo‘yadi
-answer: Chunki foydalanuvchi brauzerdagi tekshiruvni DevTools yoki maxsus HTTP so‘rov bilan chetlab o‘tishi mumkin
+  - Brauzer tekshiruvini DevTools yoki maxsus HTTP so‘rov bilan chetlab o‘tish mumkin
+  - Brauzer tekshiruvi faqat inglizcha harflarni taniydi, boshqa tillarda ishlamaydi
+  - Server brauzerdan yuborilgan POST so‘rovlarining tanasini o‘qiy olmaydi
+  - Brauzerdagi tekshiruv har safar ishga tushganda tarmoq tezligini nolga tushiradi
+answer: Brauzer tekshiruvini DevTools yoki maxsus HTTP so‘rov bilan chetlab o‘tish mumkin
 explanation: Brauzer har qanday tilni tekshira oladi, server esa POST so‘rovlarini bemalol o‘qiydi. Asosiy sabab shundaki, mijoz tomoni foydalanuvchi nazoratida bo‘lgani uchun uni chetlab o‘tish oson; haqiqiy himoya faqat serverda bo‘ladi.
 :::

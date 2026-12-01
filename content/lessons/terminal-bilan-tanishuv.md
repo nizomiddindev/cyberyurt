@@ -105,7 +105,7 @@ lines:
     note: yangi bo‘sh fayl yaratildi, terminal jim turadi
   - cmd: ls
     out: challenges  salom.txt
-    note: mana yangi faylimiz!
+    note: yangi fayl ro‘yxatda paydo bo‘ldi
 ::end
 
 Terminalda `touch salom.txt` buyrug‘ini bajarib yangi fayl yarating.
@@ -138,8 +138,8 @@ Buyruq xuddi o‘zbekcha gapga o‘xshaydi: «ko‘rsat (`ls`) hammasini (`-a`) 
 prompt: Joriy katalogning to‘liq manzilini ko‘rsatadigan buyruq qaysi?
 options:
   - ls
-  - pwd
   - clear
+  - pwd
   - touch
 answer: pwd
 explanation: ls papka ichidagi fayllar ro‘yxatini ko‘rsatadi, clear ekranni tozalaydi, touch esa bo‘sh fayl yaratadi. Hozir turgan katalogning to‘liq yo‘lini (Print Working Directory) ko‘rsatadigan buyruq — pwd.
@@ -151,7 +151,7 @@ Fayllarni tartibda saqlash uchun yangi [[papka|papkalar]] yaratish va ular ichig
 
 Katalogdan katalogga o‘tish uchun `cd` (change directory) buyrug‘i ishlatiladi. `cd mashq` sizni `mashq` papkasi ichiga olib kiradi. Orqaga, ya'ni bir pog‘ona yuqori papkaga qaytish uchun `cd ..` yoziladi. Qayerda yurgan bo‘lsangiz ham bir zumda shaxsiy uy papkangizga (`/home/ali`) qaytish uchun `cd ~` yoki shunchaki `cd` yozish kifoya.
 
-Yangi o‘rganuvchilar ko‘pincha `cd` bilan ichki papkaga kirib ketib, keyin o‘sha yerda ekanini unutib qo‘yishadi va uy papkasidagi faylni topolmay qolishadi. Buni oldini olish uchun terminal satri boshidagi ko‘rsatkichga (prompt) qarang yoki `pwd` yozib qayerda turganingizni tekshiring.
+Yangi o‘rganuvchilar ko‘pincha `cd` bilan ichki papkaga kirib ketib, keyin o‘sha yerda ekanini unutib qo‘yishadi va uy papkasidagi faylni topolmay qolishadi. Buning oldini olish uchun terminal satri boshidagi ko‘rsatkichga (prompt) qarang yoki `pwd` yozib qayerda turganingizni tekshiring.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -187,7 +187,7 @@ Bo‘sh fayl yaratishni o‘rgandingiz, endi uning ichiga matn yozish va o‘qis
 
 Fayl ichidagi matnni ekranga chiqarish uchun `cat` (concatenate) buyrug‘i ishlatiladi. Masalan, `cat mashq/eslatma.txt` fayl mazmunini darhol ko‘rsatadi. Agar qator raqamlari ham kerak bo‘lsa, `cat -n` yoziladi.
 
-Kiberxavfsizlikda `cat` juda foydali odat beradi: notanish skript yoki matnli faylni ishga tushirmasdan avval `cat` orqali ichida nima yozilganini xavfsiz ko‘rib chiqish mumkin. Lekin bitta keng tarqalgan xatodan ehtiyot bo‘ling: bitta `>` belgisi mavjud faylning **eski mazmunini to‘liq o‘chirib**, ustidan yangisini yozadi! Agar eski qatorlarni saqlab, pastidan yangi qator qo‘shmoqchi bo‘lsangiz, albatta ikkita `>>` belgisidan foydalaning.
+Kiberxavfsizlikda `cat` juda foydali odat beradi: notanish skript yoki matnli faylni ishga tushirmasdan avval `cat` orqali ichida nima yozilganini xavfsiz ko‘rib chiqish mumkin. Lekin bitta keng tarqalgan xatodan ehtiyot bo‘ling: bitta `>` belgisi mavjud faylning **eski mazmunini to‘liq o‘chirib**, ustidan yangisini yozadi. Agar eski qatorlarni saqlab, pastidan yangi qator qo‘shmoqchi bo‘lsangiz, albatta ikkita `>>` belgisidan foydalaning.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -205,7 +205,7 @@ lines:
 :::
 
 :::terminal-task
-instruction: Terminalda `echo "dars tayyor" > mashq/eslatma.txt` deb faylga yozing, keyin `cat mashq/eslatma.txt` bilan uni o‘qing.
+instruction: Terminalda `echo "1-dars tayyor" > mashq/eslatma.txt` deb faylga yozing, keyin `cat mashq/eslatma.txt` bilan uni o‘qing.
 matchCommand: ^cat\s+(?:-n\s+)?['"]?mashq/eslatma\.txt['"]?$
 checkFile: ~/mashq/eslatma.txt
 :::
@@ -216,7 +216,7 @@ Kundalik ishda fayllardan nusxa olish, nomini o‘zgartirish va keraksizlarini o
 
 `cp mashq/eslatma.txt mashq/nusxa.txt` buyrug‘i asl faylni qoldirib, yonida uning aniq nusxasini yaratadi. `mv mashq/nusxa.txt mashq/reja.txt` esa fayl nomini `reja.txt` ga almashtiradi (agar ikkinchi argument boshqa papka bo‘lsa, faylni o‘sha papkaga ko‘chiradi). `rm mashq/reja.txt` esa faylni o‘chiradi.
 
-Bu yerda eng muhim xavfsizlik ogohlantirishi bor: **Linux terminalidagi `rm` buyrug‘ida «Savat» (Recycle Bin / Trash) yo‘q!** O‘chirilgan fayl darhol va qaytmas bo‘lib yo‘qoladi. Ayniqsa `rm -r` (papkani ichidagi hamma narsasi bilan o‘chirish) buyrug‘i juda ehtiyotkorlik talab qiladi. Yangi boshlovchilar ko‘pincha noto‘g‘ri papkada turib `rm` berib muhim loyihasini yo‘qotib qo‘yishadi. O‘zingizni himoya qilish uchun `rm` ishlatishdan oldin doim `pwd` va `ls` bilan aniq nima o‘chirilishini tekshiring, muhim fayllardan esa oldindan [[zaxira-nusxa]] oling.
+Bu yerda eng muhim xavfsizlik ogohlantirishi bor: **Linux terminalidagi `rm` buyrug‘ida «Savat» (Recycle Bin / Trash) yo‘q.** O‘chirilgan fayl darhol va qaytmas bo‘lib yo‘qoladi. Ayniqsa `rm -r` (papkani ichidagi hamma narsasi bilan o‘chirish) buyrug‘i juda ehtiyotkorlik talab qiladi. Yangi boshlovchilar ko‘pincha noto‘g‘ri papkada turib `rm` berib muhim loyihasini yo‘qotib qo‘yishadi. O‘zingizni himoya qilish uchun `rm` ishlatishdan oldin doim `pwd` va `ls` bilan aniq nima o‘chirilishini tekshiring, muhim fayllardan esa oldindan [[zaxira-nusxa]] oling.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -250,22 +250,22 @@ rows:
     diff: true
   - label: rm fayl
     left: Faylni darhol o‘chiradi (papka uchun -r)
-    right: Savat yo‘q! Avval pwd va ls bilan tekshiring
+    right: Savat yo‘q — avval pwd va ls bilan tekshiring
     diff: true
 ::end
 
 :::simpler
-`cp` — qog‘ozdan kserokopiya olish. `mv` — qog‘ozni boshqa papkaga solish yoki sarlavhasini almashtirish. `rm` esa qog‘ozni maydalagichga tashlash — keyin qayta tiklab bo‘lmaydi.
+`cp` — qog‘ozdan nusxa olish. `mv` — qog‘ozni boshqa papkaga solish yoki sarlavhasini almashtirish. `rm` esa qog‘ozni maydalagichga tashlash — keyin qayta tiklab bo‘lmaydi.
 :::
 
 :::question
 prompt: Linux terminalida `rm` buyrug‘i bilan fayl o‘chirilganda nima uchun alohida ehtiyot bo‘lish kerak?
 options:
-  - Chunki `rm` o‘chirilgan faylni Savatga (Trash) emas, darhol va qaytmas qilib o‘chiradi
   - Chunki `rm` faqat rasm fayllarini o‘chiradi va matnlarga ta'sir qilmaydi
+  - Chunki `rm` faylni Savatga emas, darhol va qaytmas qilib o‘chiradi
   - Chunki `rm` buyrug‘i kompyuterni har safar qayta ishga tushirib yuboradi
   - Chunki `rm` faylni o‘chirmaydi, shunchaki uni yashirin faylga aylantiradi
-answer: Chunki `rm` o‘chirilgan faylni Savatga (Trash) emas, darhol va qaytmas qilib o‘chiradi
+answer: Chunki `rm` faylni Savatga emas, darhol va qaytmas qilib o‘chiradi
 explanation: "`rm` barcha turdagi fayllarni o‘chiradi, kompyuterni qayta yuklamaydi va faylni shunchaki yashirib qo‘ymaydi. U Savatsiz to‘g‘ridan-to‘g‘ri o‘chirgani uchun oldin `pwd` va `ls` bilan tekshirish shart."
 :::
 
@@ -298,7 +298,7 @@ checkFile: ~/loyiha/hisobot.txt
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
-Tabriklaymiz — siz Linux [[terminal|terminalida]] ishlashning eng muhim asosiy buyruqlarini o‘z qo‘lingiz bilan sinab ko‘rdingiz. Endi siz tizimda o‘zingizni (`whoami`) va joyingizni (`pwd`) aniqlaysiz, papka tarkibini (`ls`, `ls -a`) tekshirasiz, kataloglar yaratib (`mkdir`) ular aro harakatlanasiz (`cd`) hamda fayllarni yaratish (`touch`, `echo`), o‘qish (`cat`), nusxalash (`cp`), ko‘chirish (`mv`) va ehtiyotkor o‘chirish (`rm`) amallarini bilasiz.
+Siz Linux [[terminal|terminalida]] ishlashning eng muhim asosiy buyruqlarini o‘z qo‘lingiz bilan sinab ko‘rdingiz. Endi siz tizimda o‘zingizni (`whoami`) va joyingizni (`pwd`) aniqlaysiz, papka tarkibini (`ls`, `ls -a`) tekshirasiz, kataloglar yaratib (`mkdir`) ular aro harakatlanasiz (`cd`) hamda fayllarni yaratish (`touch`, `echo`), o‘qish (`cat`), nusxalash (`cp`), ko‘chirish (`mv`) va ehtiyotkor o‘chirish (`rm`) amallarini bilasiz.
 
 Terminal bilan do‘stlashish kiberxavfsizlikdagi barcha keyingi bosqichlar — loglarni o‘qish, yashirin fayllarni qidirish, quvurlar tuzish va forensika tahlili uchun mustahkam poydevor bo‘ladi. Har safar xato chiqsa qo‘rqmang: xato xabarini diqqat bilan o‘qing, ko‘pincha bitta bo‘sh joy, katta harf yoki noto‘g‘ri katalog sabab bo‘ladi.
 

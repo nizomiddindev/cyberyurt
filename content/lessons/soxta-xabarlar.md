@@ -30,7 +30,7 @@ messages:
     text: Rostdanmi?! Hozir qo‘shni sinf guruhiga ham yuboraman!
   - from: Siz
     me: true
-    text: Shoshmanglar! Rasmiy vazirlik saytida bunday xabar yo‘q. Fayl esa .apk — bu qaror emas, dastur!
+    text: Shoshmanglar, rasmiy vazirlik saytida bunday xabar yo‘q. Fayl esa .apk — bu qaror emas, dastur.
     mark: .apk
 ::end
 
@@ -67,11 +67,11 @@ Dezinformatsiya — bu chiroyli qutiga solingan bo‘sh sovg‘a yoki ko‘chada
 :::question
 prompt: Nima uchun soxta xabarlar ko‘pincha haqiqiy yangiliklardan ko‘ra tezroq tarqaladi?
 options:
-  - Chunki internet serverlari soxta xabarlarga yuqori tezlik ajratadi
-  - Chunki ular ataylab qo‘rquv, g‘azab yoki shov-shuv uyg‘otib, tekshirmay ulashishga undaydi
-  - Chunki soxta xabarlarning fayl hajmi doimo 1 baytdan kichik bo‘ladi
-  - Chunki rasmiy saytlar kuniga faqat bitta xabar chiqarishi mumkin
-answer: Chunki ular ataylab qo‘rquv, g‘azab yoki shov-shuv uyg‘otib, tekshirmay ulashishga undaydi
+  - Ular ataylab qo‘rquv yoki shov-shuv uyg‘otib, tekshirmay ulashishga undaydi
+  - Internet serverlari shov-shuvli xabarlarga odatdagidan yuqori tezlik ajratadi
+  - Soxta xabarlarning fayl hajmi doimo juda kichik bo‘lib, tezroq yuklanadi
+  - Rasmiy axborot saytlari kuniga faqat bitta yangilik chiqarish huquqiga ega
+answer: Ular ataylab qo‘rquv yoki shov-shuv uyg‘otib, tekshirmay ulashishga undaydi
 explanation: Serverlar soxta xabarlarga alohida tezlik bermaydi, fayl hajmi ham bunga sabab emas, rasmiy saytlarga esa kunlik cheklov qo‘yilmagan. Odamlar kuchli hissiyot ta'sirida xabarni tekshirishga ulgurmay boshqalarga yuborib yuborishadi.
 :::
 
@@ -134,17 +134,17 @@ Teskari rasm qidiruvi — bu topib olingan suratni kutubxonachiga ko‘rsatib, �
 :::question
 prompt: «Bugun qo‘shni shaharda ulkan meteorit tushdi» degan xabarga ilova qilingan suratning eski yoki soxta ekanini aniqlash uchun qaysi usul eng foydali?
 options:
-  - Suratning piksel o‘lchamini ikki barobar kattalashtirish
+  - Suratning piksel o‘lchamini muharrirda ikki barobar kattalashtirib qarash
+  - Surat faylining nomini «haqiqiy.jpg» deb qayta nomlab, qayta ochib ko‘rish
+  - Xabarni ijtimoiy tarmoqda nechta odam yoqtirganini (layk) sanab chiqish
   - Teskari rasm qidiruvi orqali surat ilgari qachon va qayerda chiqqanini tekshirish
-  - Surat nomini «haqiqiy.jpg» deb qayta nomlash
-  - Xabarni nechta odam «layk» bosganini sanash
 answer: Teskari rasm qidiruvi orqali surat ilgari qachon va qayerda chiqqanini tekshirish
 explanation: Rasm o‘lchamini o‘zgartirish, fayl nomini almashtirish yoki layklar sonini sanash suratning asl manbasini ko‘rsatmaydi. Teskari rasm qidiruvi aynan shu tasvir ilgari boshqa voqeada ishlatilgan-ishlatilmaganini tezda fosh etadi.
 :::
 
 ## Vazifa 4: Soxta yangilik saytlarini haqiqiysidan ajratish
 
-Firibgarlar ko‘pincha mashhur axborot portallarining dizaynini to‘liq ko‘chirib, unga o‘xshash nomli soxta sayt ochishadi. Bunday saytlarda yolg‘on maqola chiqariladi va o‘quvchilar «axir saytda yozilgan-ku!» deb ishonishadi.
+Firibgarlar ko‘pincha mashhur axborot portallarining dizaynini to‘liq ko‘chirib, unga o‘xshash nomli soxta sayt ochishadi. Bunday saytlarda yolg‘on maqola chiqariladi va o‘quvchilar «axir saytda yozilgan-ku» deb ishonishadi.
 
 Haqiqiy yangilik saytini soxtasidan ajratish uchun to‘rtta belgini tekshiring. Birinchidan, brauzer satridagi [[url]] va [[domen|domenga]] diqqat bilan qarang: masalan, `yangiliklar.example` o‘rniga `yangiliklar-tez.example` yoki `yangilik1ar.example` turgan bo‘lishi mumkin. Ikkinchidan, «Biz haqimizda» va «Aloqa» sahifalarini oching: haqiqiy ommaviy axborot vositasining tahririyat manzili, mas'ul muharriri va rasmiy bog‘lanish ma'lumotlari bo‘ladi. Uchinchidan, maqolada muallif ismi, aniq sana va birlamchi manbaga havola bor-yo‘qligini tekshiring. To‘rtinchidan, sahifa haddan tashqari ko‘p aldovchi reklamalar va «yutdingiz» bannerlari bilan to‘lib ketmaganiga qarang.
 
@@ -179,11 +179,11 @@ Soxta sayt — bu mashhur gazetaning muqovasiga o‘xshatib bosilgan, lekin ichi
 :::question
 prompt: Yangilik saytining manzil satrida HTTPS qulf belgisi ko‘rinib turgani nimani anglatadi?
 options:
-  - Saytdagi barcha maqolalar davlat tomonidan faktcheking qilinganini
-  - Brauzeringiz va sayt serveri o‘rtasidagi aloqa shifrlanganini, lekin xabar rostligini emas
-  - Saytda hech qachon fishing havolasi bo‘lmasligini
-  - Sayt kamida 10 yildan beri ishlayotganini
-answer: Brauzeringiz va sayt serveri o‘rtasidagi aloqa shifrlanganini, lekin xabar rostligini emas
+  - Saytdagi barcha maqolalar tahririyat va rasmiy idora tomonidan tekshirilganini
+  - Brauzer va server orasidagi aloqa shifrlanganini, lekin xabar rostligini emas
+  - Sayt ichida hech qachon fishing havolasi yoki soxta e'lon bo‘lmasligini
+  - Mazkur axborot portali internetda kamida o‘n yildan beri ishlayotganini
+answer: Brauzer va server orasidagi aloqa shifrlanganini, lekin xabar rostligini emas
 explanation: HTTPS sertifikati sayt mazmunining rostligini, yoshini yoki halolligini tekshirmaydi. U faqat tarmoq bo‘ylab uzatilayotgan trafikni shifrlaydi; soxta saytlar ham HTTPS dan bemalol foydalana oladi.
 :::
 
@@ -213,10 +213,10 @@ Manbasiz raqam — bu sinfdoshingiz «hamma shunday deyapti» deb aytishiga o‘
 :::question
 prompt: Quyidagi jumlalardan qaysi biri ishonchli va tekshirish mumkin bo‘lgan xabar uslubiga eng yaqin?
 options:
-  - "Maxfiy manbalar aytishicha, ertaga hamma telefondagi ma'lumotlar o‘chib ketadi!"
   - "Shahardagi 12-maktab rasmiy sayti 15-oktabr kuni dars jadvali o‘zgarganini e'lon qildi."
-  - "Olimlar 100 foiz kafolatli sirli usulni topdi, tez bosing!"
-  - "Bir tanishimning qarindoshi aytdi, buni hamma guruhga yuboring!"
+  - "Maxfiy manbalar aytishicha, ertaga hamma telefondagi ma'lumotlar o‘chib ketar ekan."
+  - "Nomini aytmagan olimlar hamma bilishi shart bo‘lgan sirli usulni topgani aytilmoqda."
+  - "Bir tanishimning qarindoshi eshitibdi, ertaga hamma maktablar yopilar ekan, tarqating."
 answer: "Shahardagi 12-maktab rasmiy sayti 15-oktabr kuni dars jadvali o‘zgarganini e'lon qildi."
 explanation: Qolgan uchta jumlada na aniq manba, na tekshirish mumkin bo‘lgan sana bor; ularda faqat vahima va mavhum havolalar ishlatilgan. Aniq tashkilot va sana ko‘rsatilgan xabarni esa o‘zingiz rasmiy sahifadan tekshira olasiz.
 :::
@@ -286,16 +286,16 @@ rows:
 Bu yerda [[dezinformatsiya]] va [[skam]] birlashgan: eski rasm bilan ishonch uyg‘otilib, kichik «yetkazish to‘lovi» bahonasida karta ma'lumotlari yig‘ilmoqda. Firibgarlar aynan 15 000 so‘m kabi kichik summani tanlashadi, chunki odamlar «arzimas pul-ku» deb shubhalanmaydi va ota-onasining karta raqami hamda CVV kodini kiritib yuboradi. Sizning to‘g‘ri harakatingiz — havolani ochmaslik, mahalla guruhida muloyimlik bilan rasm eski ekanini va rasmiy saytda bunday aksiya yo‘qligini yozib ogohlantirish, hamda guruh adminiga xabarni o‘chirtirishdir.
 
 :::simpler
-Chiroyli va'da, eski rasm va begona saytda karta so‘rash — bu uch belgi bir joyda yig‘ilsa, oldingizda yuz foiz firibgarlik turibdi.
+Chiroyli va'da, eski rasm va begona saytda karta so‘rash — bu uch belgi bir joyda yig‘ilsa, oldingizda aniq firibgarlik turibdi.
 :::
 
 :::question
 prompt: Yuqoridagi kichik ishda «yetkazish uchun 15 000 so‘m karta orqali to‘lang» degan talab nimani ko‘rsatadi?
 options:
-  - Aksiya haqiqiy ekanini, chunki pochta xizmati arzon narx so‘rayapti
+  - Aksiya haqiqiy ekanini, chunki pochta xizmati arzon yetkazish haqi so‘rayapti
+  - Saytda HTTPS qulf belgisi bo‘lgani uchun karta to‘lovi mutlaqo xavfsiz ekanini
+  - Surat 4 yil oldin olingan bo‘lsa ham, planshetlar baribir tarqatilishini
   - Kichik summa bahonasida bank kartasi ma'lumotlarini o‘g‘irlashga urinilayotganini
-  - Saytda HTTPS bo‘lgani uchun to‘lov mutlaqo xavfsiz ekanini
-  - Surat 4 yil oldingi bo‘lsa ham planshet berilishini
 answer: Kichik summa bahonasida bank kartasi ma'lumotlarini o‘g‘irlashga urinilayotganini
 explanation: Rasmiy saytda tasdiqlanmagan aksiya, eski o‘g‘irlangan surat va begona domen bu sahifa soxta ekanini isbotlaydi. Firibgarlar kichik summa yozib odamni shubhalantirmaydi, aslida esa kiritilgan karta raqami va CVV kodini o‘g‘irlashni ko‘zlaydi.
 :::
@@ -327,10 +327,10 @@ Soxta xabarga qarshi eng kuchli qalqon — besh soniya to‘xtab, «Buni kim yoz
 :::question
 prompt: Faktcheking qoidalariga ko‘ra, shov-shuvli yangilikni guruhga ulashishdan oldin eng to‘g‘ri qadam qaysi?
 options:
-  - Xabarni nechta kanal qayta chiqarganini ko‘rib, darhol uzatish
-  - Xabardagi asosiy da'voni kamida bitta rasmiy yoki ikki mustaqil ishonchli manbadan tekshirish
-  - Faqat sarlavhani o‘qib, matn ichini ochmasdan yuborish
-  - Xabar ostiga «rostmi-yo‘qmi bilmadim» deb yozib tarqataverish
-answer: Xabardagi asosiy da'voni kamida bitta rasmiy yoki ikki mustaqil ishonchli manbadan tekshirish
+  - Xabarni nechta kanal qayta chiqarganini ko‘rib, guruhga darhol uzatish
+  - Asosiy da'voni rasmiy sayt yoki ikki mustaqil ishonchli manbadan tekshirish
+  - Faqat shov-shuvli sarlavhani o‘qib, matn ichini ochmasdan tez yuborish
+  - Xabar ostiga «rostmi-yo‘qmi bilmadim» deb izoh yozib, tarqatib qo‘yish
+answer: Asosiy da'voni rasmiy sayt yoki ikki mustaqil ishonchli manbadan tekshirish
 explanation: Ko‘p kanalda chiqishi, faqat sarlavhani o‘qish yoki «bilmadim» deb tarqataverish yolg‘onning yanada keng yoyilishiga xizmat qiladi. Faqat ishonchli manbadan tasdiqlangandan keyin ulashish to‘g‘ri yo‘ldir.
 :::

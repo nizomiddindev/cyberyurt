@@ -39,7 +39,7 @@ Sayt yoki ilovaga kirganingizda tizim «bu chindan ham sizmisiz?» degan savolni
 
 [[ikki-bosqichli-himoya|Ikki bosqichli himoya]] (2FA) esa kirish uchun bitta emas, **ikki xil turdagi omil** orqali tasdiqlashni talab qiladi. Kiberxavfsizlikda barcha tasdiqlash omillari uchta asosiy guruhga bo‘linadi: biladigan narsangiz (parol, PIN), sizda bor narsa (telefon, autentifikator ilovasi, apparat kaliti) va sizning jismoniy belgingiz (barmoq izi, yuz tuzilishi).
 
-Yangi o‘rganuvchilar ko‘pincha bitta xato tushunchaga ega bo‘lishadi: «ikkita har xil parol qo‘ysam yoki parol yoniga maxfiy savol qo‘shsam, bu ham ikki bosqichli himoya bo‘ladi». Yo‘q! Ikkala parol ham bitta omil — «biladigan narsangiz» guruhiga kiradi. Haqiqiy 2FA uchun turli guruhdan kamida ikkita omil (masalan, parol + qo‘lingizdagi telefondan olingan kod) birgalikda ishlatilishi kerak. Har bir kartani bosib ko‘ring:
+Yangi o‘rganuvchilar ko‘pincha bitta xato tushunchaga ega bo‘lishadi: «ikkita har xil parol qo‘ysam yoki parol yoniga maxfiy savol qo‘shsam, bu ham ikki bosqichli himoya bo‘ladi». Yo‘q. Ikkala parol ham bitta omil — «biladigan narsangiz» guruhiga kiradi. Haqiqiy 2FA uchun turli guruhdan kamida ikkita omil (masalan, parol + qo‘lingizdagi telefondan olingan kod) birgalikda ishlatilishi kerak. Har bir kartani bosib ko‘ring:
 
 ::diagram tree
 id: omillar
@@ -117,9 +117,9 @@ explanation: Autentifikator kodi bir yil turmaydi (har 30 soniyada almashadi), p
 
 2FA yoqayotganingizda deyarli har bir sayt sizga 8–10 ta [[zaxira-kod]] (backup / recovery codes) ko‘rsatadi. Bu kodlar favqulodda vaziyat uchun beriladi: agar telefoningiz yo‘qolsa, sinib qolsa yoki tasodifan o‘chib ketsa, hisobingizga aynan shu zaxira kodlardan biri bilan kirishingiz mumkin. Har bir zaxira kod faqat bir marta ishlaydi.
 
-Yangi o‘rganuvchilar ko‘pincha «keyin ko‘raman» deb bu oynani yopib ketishadi yoki zaxira kodlarni telefonning o‘zidagi rasm galereyasida saqlashadi. Agar telefon yo‘qolsa, o‘sha galereya ham telefon bilan birga ketadi! Eng to‘g‘ri usul — zaxira kodlarni qog‘ozga yozib, uyda xavfsiz joyda (yoki boshqa qurilmadagi parol menejerida) saqlashdir.
+Yangi o‘rganuvchilar ko‘pincha «keyin ko‘raman» deb bu oynani yopib ketishadi yoki zaxira kodlarni telefonning o‘zidagi rasm galereyasida saqlashadi. Agar telefon yo‘qolsa, o‘sha galereya ham telefon bilan birga ketadi. Eng to‘g‘ri usul — zaxira kodlarni qog‘ozga yozib, uyda xavfsiz joyda (yoki boshqa qurilmadagi parol menejerida) saqlashdir.
 
-Ikkinchi oltin qoida: [[fishing]] hujumchilari ko‘pincha o‘zini texnik yordam, pochta xodimi yoki sinfdosh deb tanishtirib, sizga kelgan 6 raqamli kodni so‘rashadi. Bu kodni hech qachon, hech kimga bermang! Agar siz kirmagan paytda tasdiqlash kodi kelsa, demak kimdir parolingizni bilib olgan — darhol parolni yangilang.
+Ikkinchi oltin qoida: [[fishing]] hujumchilari ko‘pincha o‘zini texnik yordam, pochta xodimi yoki sinfdosh deb tanishtirib, sizga kelgan 6 raqamli kodni so‘rashadi. Bu kodni hech qachon, hech kimga bermang. Agar siz kirmagan paytda tasdiqlash kodi kelsa, demak kimdir parolingizni bilib olgan — darhol parolni yangilang.
 
 ::scene monitor
 title: Video-klub kirish nazorati
@@ -153,7 +153,7 @@ Ko‘pchilik o‘quvchilar hayron qolishadi: «Telefonimda internet ham, mobil a
 
 2FA ni birinchi marta yoqqaningizda sayt ekranda QR kod ko‘rsatadi. O‘sha QR kod ichida faqat sayt va sizning telefoningiz biladigan maxfiy [[kalit]] yashiringan bo‘ladi. Siz QR kodni skaner qilganingizda bu maxfiy kalit telefoningizga saqlanadi.
 
-Shundan so‘ng har 30 soniyada ikkala tomon — sayt [[server|serveri]] ham, sizning telefoningiz ham — bir-biriga ulanmasdan turib bitta formulani hisoblaydi: `maxfiy kalit + hozirgi aniq vaqt = 6 raqamli kod`. Ikkalasida kalit ham, soat vaqti ham bir xil bo‘lgani uchun bir xil 6 raqamli kod chiqadi! Yangi boshlovchilar ko‘pincha bitta texnik muammoga duch kelishadi: agar telefon soati noto‘g‘ri (masalan, 3 daqiqa oldinda yoki orqada) qo‘yilgan bo‘lsa, kodlar mos kelmay qoladi. Shuning uchun telefon sozlamasida «Vaqtni tarmoqdan avtomatik olish» yoqilgan bo‘lishi kerak. Yana bir muhim himoya: 2FA yoqayotganda chiqqan QR kodni hech kimga ko‘rsatmang va skrinshotini ochiq joyda saqlamang, chunki kimda o‘sha QR kod bo‘lsa, u ham xuddi shunday kodlar yarata oladi.
+Shundan so‘ng har 30 soniyada ikkala tomon — sayt [[server|serveri]] ham, sizning telefoningiz ham — bir-biriga ulanmasdan turib bitta formulani hisoblaydi: `maxfiy kalit + hozirgi aniq vaqt = 6 raqamli kod`. Ikkalasida kalit ham, soat vaqti ham bir xil bo‘lgani uchun bir xil 6 raqamli kod chiqadi. Yangi boshlovchilar ko‘pincha bitta texnik muammoga duch kelishadi: agar telefon soati noto‘g‘ri (masalan, 3 daqiqa oldinda yoki orqada) qo‘yilgan bo‘lsa, kodlar mos kelmay qoladi. Shuning uchun telefon sozlamasida «Vaqtni tarmoqdan avtomatik olish» yoqilgan bo‘lishi kerak. Yana bir muhim himoya: 2FA yoqayotganda chiqqan QR kodni hech kimga ko‘rsatmang va skrinshotini ochiq joyda saqlamang, chunki kimda o‘sha QR kod bo‘lsa, u ham xuddi shunday kodlar yarata oladi.
 
 ::diagram flow
 - 2FA yoqilganda QR kod orqali maxfiy kalit telefonga o‘tadi
@@ -169,11 +169,11 @@ Siz va do‘stingiz bir xil retsept kitobini bo‘lishib olib, har soatda o‘sh
 :::question
 prompt: Nima uchun autentifikator ilovasi telefon «Parvoz rejimi»da (internetsiz) turganda ham saytga mos keladigan 6 raqamli kodni chiqara oladi?
 options:
-  - Chunki telefon va server bir xil maxfiy kalit hamda joriy vaqt asosida bir xil formulani alohida hisoblaydi
-  - Chunki sayt har 30 soniyada Bluetooth orqali yashirincha xabar yuboradi
-  - Chunki autentifikator barcha kelajakdagi parollarni taxmin qilib topadi
-  - Chunki telefon batareyasi ichida yashirin SIM karta bor
-answer: Chunki telefon va server bir xil maxfiy kalit hamda joriy vaqt asosida bir xil formulani alohida hisoblaydi
+  - Sayt har 30 soniyada yaqin Bluetooth signali orqali yashirincha xabar yuboradi
+  - Autentifikator ilovasi kelajakdagi barcha parollarni tasodifiy taxmin qilib topadi
+  - Telefon batareyasi ichiga oldindan o‘rnatilgan yashirin SIM karta orqali bog‘lanadi
+  - Telefon va server bir xil maxfiy kalit hamda joriy vaqtdan bir xil kod hisoblaydi
+answer: Telefon va server bir xil maxfiy kalit hamda joriy vaqtdan bir xil kod hisoblaydi
 explanation: Autentifikator Bluetooth ishlatmaydi, kodlarni taxmin qilmaydi va yashirin SIM kartaga ega emas. U dastlab QR kod orqali olingan umumiy maxfiy kalit va aniq vaqt asosida server bilan bir xil natijani mustaqil hisoblaydi.
 :::
 
@@ -181,9 +181,9 @@ explanation: Autentifikator Bluetooth ishlatmaydi, kodlarni taxmin qilmaydi va y
 
 Ba'zi yirik ilovalar 6 raqamli kod kiritish o‘rniga telefonga qulay bildirishnoma (push) yuboradi: *«Kirishga ruxsat berasizmi? [Ha] / [Yo‘q]»*. Bu juda qulay, ammo hujumchilar bunga qarshi **2FA charchatish hujumi (MFA fatigue)** degan ayyor usulni o‘ylab topishgan.
 
-Bu hujum qanday ishlaydi? Hujumchi sizning parolingizni allaqachon bilib olgan bo‘ladi (masalan, eski [[malumotlar-sizishi|ma'lumotlar sizishidan]]). Keyin u tungi soat 02:00 da hisobingizga ketma-ket 15–20 marta kirishga urinadi. Telefoningiz tinimsiz jiringlab, «Kirishga ruxsat berasizmi?» oynasini chiqaraveradi. Uyqusiragan yoki asabiylashgan odam «ovozini o‘chiray» deb tasodifan **«Ha»** tugmasini bosib qo‘yadi — va hujumchi darhol hisobga kiradi!
+Bu hujum qanday ishlaydi? Hujumchi sizning parolingizni allaqachon bilib olgan bo‘ladi (masalan, eski [[malumotlar-sizishi|ma'lumotlar sizishidan]]). Keyin u tungi soat 02:00 da hisobingizga ketma-ket 15–20 marta kirishga urinadi. Telefoningiz tinimsiz jiringlab, «Kirishga ruxsat berasizmi?» oynasini chiqaraveradi. Uyqusiragan yoki asabiylashgan odam «ovozini o‘chiray» deb tasodifan **«Ha»** tugmasini bosib qo‘yadi — va hujumchi darhol hisobga kiradi.
 
-Yangi boshlovchilar ko‘pincha «ehtimol ilova o‘zi xato qilib so‘rayapti, Ha bosib qo‘ysam to‘xtaydi» deb katta xato qilishadi. Qat'iy qoida: agar siz aynan o‘sha soniyada hisobingizga kirmayotgan bo‘lsangiz, **hech qachon «Ha» tugmasini bosmang!** Har safar **«Yo‘q / Bu men emasman»** tugmasini bosing va darhol parolingizni almashtiring, chunki bildirishnoma kelgani parolingiz fosh bo‘lganini bildiradi.
+Yangi boshlovchilar ko‘pincha «ehtimol ilova o‘zi xato qilib so‘rayapti, Ha bosib qo‘ysam to‘xtaydi» deb katta xato qilishadi. Qat'iy qoida: agar siz aynan o‘sha soniyada hisobingizga kirmayotgan bo‘lsangiz, **hech qachon «Ha» tugmasini bosmang**. Har safar **«Yo‘q / Bu men emasman»** tugmasini bosing va darhol parolingizni almashtiring, chunki bildirishnoma kelgani parolingiz fosh bo‘lganini bildiradi.
 
 ::scene chat
 title: Hisob xavfsizlik oynasi
@@ -198,7 +198,7 @@ messages:
     text: "Yangi qurilmadan kirish so‘rovi (203.0.113.91). Ruxsat berasizmi?"
   - from: Siz
     me: true
-    text: Men hozir kirmayapman! «Yo‘q, bu men emasman» ni bosaman va darhol parolni almashtiraman.
+    text: Men hozir kirmayapman. «Yo‘q, bu men emasman» ni bosaman va darhol parolni almashtiraman.
 ::end
 
 :::simpler
@@ -209,10 +209,10 @@ Tunda eshigingizni noma'lum odam ketma-ket taqillatsa, «ovozini o‘chiray» de
 prompt: Kechasi uxlayotganingizda telefoningizga «Hisobingizga kirishga ruxsat berasizmi?» degan bildirishnomalar ketma-ket kelaversa, nima qilishingiz kerak?
 options:
   - Bildirishnomalar to‘xtashi uchun bir marta «Ha» tugmasini bosib qo‘yasiz
-  - «Yo‘q, bu men emasman» tugmasini bosasiz va zudlik bilan hisob parolini yangilaysiz
-  - 2FA himoyasini butunlay o‘chirib qo‘yasiz
-  - Telefonni ovozsiz qilib, parolni o‘zgartirmasdan uxlayverasiz
-answer: «Yo‘q, bu men emasman» tugmasini bosasiz va zudlik bilan hisob parolini yangilaysiz
+  - Hisob sozlamasidan 2FA himoyasini vaqtincha butunlay o‘chirib qo‘yasiz
+  - «Yo‘q, bu men emasman» ni bosib, zudlik bilan hisob parolini yangilaysiz
+  - Telefon ovozini o‘chirib, parolni o‘zgartirmasdan uxlashda davom etasiz
+answer: «Yo‘q, bu men emasman» ni bosib, zudlik bilan hisob parolini yangilaysiz
 explanation: «Ha» bosish hujumchini hisobingizga kiritib yuboradi, 2FA ni o‘chirish esa uni yanada osonlashtiradi, parolni o‘zgartirmaslik esa fosh bo‘lgan parolni ochiq qoldiradi. To‘g‘ri chora — so‘rovni rad etib darhol parolni almashtirishdir.
 :::
 
@@ -240,11 +240,11 @@ Avval barcha kalitlar turadigan bosh eshikni (elektron pochtani) qulflang. Telef
 :::question
 prompt: Yangi telefon sotib oldingiz va eski telefoningizni tozalab topshirmoqchisiz. 2FA autentifikator ilovasi bilan bog‘liq eng muhim ehtiyot chorasi qaysi?
 options:
-  - Eski telefonni darhol tozalab yuborish, chunki yangi telefonda kodlar o‘zi paydo bo‘ladi
-  - Avval autentifikator hisoblarini yangi telefonga ko‘chirib ishlashini tekshirish va zaxira kodlar mavjudligiga ishonch hosil qilish
-  - Barcha hisoblardan 2FA ni butunlay o‘chirib, boshqa hech qachon yoqmaslik
-  - Autentifikator ilovasining QR kodini sinf guruhiga yuborib saqlab qo‘yish
-answer: Avval autentifikator hisoblarini yangi telefonga ko‘chirib ishlashini tekshirish va zaxira kodlar mavjudligiga ishonch hosil qilish
+  - Avval autentifikatorni yangi telefonga ko‘chirib tekshirish va zaxira kodlarni saqlash
+  - Eski telefonni darhol tozalab yuborish, chunki kodlar yangi telefonda o‘zi paydo bo‘ladi
+  - Barcha hisoblardan 2FA himoyasini butunlay o‘chirib, boshqa hech qachon yoqmaslik
+  - Autentifikatorning maxfiy QR kodini sinf chat guruhiga yuborib, u yerda saqlab qo‘yish
+answer: Avval autentifikatorni yangi telefonga ko‘chirib tekshirish va zaxira kodlarni saqlash
 explanation: Kodlar yangi telefonda o‘zidan-o‘zi paydo bo‘lmaydi, 2FA ni butunlay o‘chirish himoyani yo‘qotadi, QR kodni guruhga yuborish esa maxfiy kalitni hammaga ochadi. Eski telefonni tozalashdan oldin yangi telefonda 2FA ishlashini tekshirish shart.
 :::
 
@@ -254,7 +254,7 @@ Tasavvur qiling, tungi soat 01:30 da telefoningizda ikkita voqea ketma-ket sodir
 1. O‘yin platformasi ilovasidan 4 marta ketma-ket bildirishnoma keldi: *«203.0.113.45 manzilidan kirish so‘rovi. Tasdiqlaysizmi?»*.
 2. Bir daqiqadan so‘ng messenjeringizga noma'lum raqamdan `"O‘yin yordam markazi"` nomi bilan xabar keldi: *«Hisobingizga hujum bo‘layotganini ko‘rdik! Hujumni to‘xtatish uchun ilovada chiqqan 6 raqamli kodni bizga tezda yuboring!»*.
 
-Keling, dalillarni tahlil qilaylik. Hujumchi sizning parolingizni bilib olgani uchun tizim sizga 2FA bildirishnomalarini yuboryapti (MFA charchatish urinishi). Siz «Ha» bosmaganingizni ko‘rib, endi u ikkinchi hiylaga — o‘zini «yordam markazi» qilib ko‘rsatib [[fishing]] orqali kodni qo‘lga kiritishga o‘tdi!
+Keling, dalillarni tahlil qilaylik. Hujumchi sizning parolingizni bilib olgani uchun tizim sizga 2FA bildirishnomalarini yuboryapti (MFA charchatish urinishi). Siz «Ha» bosmaganingizni ko‘rib, endi u ikkinchi hiylaga — o‘zini «yordam markazi» qilib ko‘rsatib [[fishing]] orqali kodni qo‘lga kiritishga o‘tdi.
 
 Bu yerda ikkita qadam sizni to‘liq himoya qiladi: (1) barcha kutilmagan kirish so‘rovlariga **«Yo‘q»** deb javob berish va «yordam markazi» chatiga hech qanday kod yubormasdan uni bloklash; (2) rasmiy o‘yin ilovasini o‘zingiz ochib, parolni darhol yangi noyob parol iborasiga almashtirish va boshqa qurilmalardagi seanslarni yopish.
 
@@ -283,11 +283,11 @@ Hujumchi avval bildirishnoma bilan charchatadi, o‘xshamasa o‘zini «yordamch
 :::question
 prompt: Yuqoridagi tungi voqeada hisobingizni to‘liq himoya qilish uchun qaysi harakatlar ketma-ketligi TO‘G‘RI?
 options:
-  - «Yordam markazi»ga 6 raqamli kodni yuborish, shunda ular hujumni to‘xtatadi
-  - Push so‘rovlarni rad etish, soxta yordam chatini bloklash va rasmiy ilovada parolni darhol yangilash
-  - Faqat «yordam markazi»ni bloklash, parolni esa o‘zgartirmaslik
-  - Push so‘rovlardan birini tasdiqlab, kim kirayotganini tekshirib ko‘rish
-answer: Push so‘rovlarni rad etish, soxta yordam chatini bloklash va rasmiy ilovada parolni darhol yangilash
+  - «Yordam markazi»ga 6 raqamli kodni yuborib, hujumni o‘sha yerda to‘xtatishni so‘rash
+  - Faqat «yordam markazi» chatini bloklab qo‘yib, hisob parolini o‘zgarishsiz qoldirish
+  - Push so‘rovlardan birini tasdiqlab, hisobga qaysi qurilma kirayotganini tekshirish
+  - Push so‘rovlarni rad etish, chatni bloklash va rasmiy ilovada parolni yangilash
+answer: Push so‘rovlarni rad etish, chatni bloklash va rasmiy ilovada parolni yangilash
 explanation: Kodni yuborish yoki so‘rovni tasdiqlash hujumchiga darhol eshikni ochadi, parolni o‘zgartirmaslik esa fosh bo‘lgan parolni ochiq qoldiradi. Faqat so‘rovlarni rad etib, firibgarni bloklab, darhol parolni almashtirish to‘liq himoya beradi.
 :::
 

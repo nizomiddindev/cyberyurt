@@ -39,7 +39,7 @@ Hujumchi shoshiltirib qo‘rquv uyg‘otdi va telefon dasturini oddiy pochta che
 
 ## Vazifa 1: Fishing nima va nega odamlar ishonadi?
 
-[[fishing|Fishing]] (inglizcha «baliq ovlash» so‘zidan) — bu kompyuterdagi dasturiy xatoni emas, insonning ishonuvchanligi va hissiyotlarini nishonga oladigan hujum turi. Hujumchi texnik buzish bilan ovora bo‘lish o‘rniga [[ijtimoiy-muhandislik]] usullari bilan odamni o‘z qo‘li bilan [[parol]], karta ma'lumoti yoki [[bir-martalik-kod|tasdiqlash kodini]] berishga ko‘ndiradi.
+[[fishing|Fishing]] (inglizcha *phishing* — «baliq ovlash» so‘zidan olingan) — bu kompyuterdagi dasturiy xatoni emas, insonning ishonuvchanligi va hissiyotlarini nishonga oladigan hujum turi. Hujumchi texnik buzish bilan ovora bo‘lish o‘rniga [[ijtimoiy-muhandislik]] usullari bilan odamni o‘z qo‘li bilan [[parol]], karta ma'lumoti yoki [[bir-martalik-kod|tasdiqlash kodini]] berishga ko‘ndiradi.
 
 Nega hatto aqlli va tajribali odamlar ham ba'zan fishingga tushib qolishadi? Chunki hujumchilar miyamizning tezkor reaksiya qismiga ta'sir qilishadi: ular sun'iy shoshilinchlik («10 daqiqada hisobingiz o‘chadi!»), qo‘rquv («Jarima yozildi!») yoki kutilmagan quvonch («Yangi telefon yutdingiz!») uyg‘otishadi. Odam kuchli hissiyot paytida tanqidiy fikrlashni va havolani tekshirishni unutadi.
 
@@ -68,10 +68,10 @@ Fishing tizimni emas, odamni aldaydi. Vahima, shoshilish yoki bepul sovg‘a va'
 :::question
 prompt: Fishing xabarlarida hujumchilar nima uchun doim tezroq harakat qilishni talab qiladi?
 options:
-  - Chunki internet aloqasi 10 daqiqadan keyin avtomatik o‘chib qoladi
+  - Mobil internet aloqasi 10 daqiqadan so‘ng avtomatik o‘chib qolgani uchun
+  - Qisqa va shoshilinch yozilgan xabarlar telefonda kamroq xotira egallagani uchun
   - Odam vahimaga tushib, xabar va havolani xotirjam tekshirishga ulgurmasligi uchun
-  - Chunki shoshilinch xabarlar telefonda kamroq xotira egallaydi
-  - Chunki rasmiy banklar faqat 5 daqiqalik muddat bilan ishlaydi
+  - Rasmiy bank va pochta xizmatlari faqat 5 daqiqalik muddat bilan ishlagani uchun
 answer: Odam vahimaga tushib, xabar va havolani xotirjam tekshirishga ulgurmasligi uchun
 explanation: Internet aloqasi bunday xabardan o‘chmaydi, matn ohangi xotira hajmiga ta'sir qilmaydi va rasmiy tashkilotlar chatda 5 daqiqada parol so‘ramaydi. Shoshiltirishning yagona maqsadi — odamning tekshirishiga yo‘l qo‘ymaslikdir.
 :::
@@ -143,11 +143,11 @@ Hujjat yoki rasm deb yuborilgan fayl oxiri `.apk` yoki `.exe` bilan tugasa, u ch
 :::question
 prompt: Noma'lum raqamdan kelgan `posilka_chek.pdf.apk` fayli aslida nima va uning asosiy xavfi nimada?
 options:
-  - Telefonga o‘rnatiladigan dastur fayli bo‘lib, SMS kodlar va ma'lumotlarni o‘g‘irlashi mumkin
-  - Faqat matn ko‘rsatadigan oddiy pochta cheki, zarari yo‘q
-  - Telefon ekranini bezaydigan yuqori sifatli rasm fayli
-  - Pochta xizmatining rasmiy manzil xaritasi
-answer: Telefonga o‘rnatiladigan dastur fayli bo‘lib, SMS kodlar va ma'lumotlarni o‘g‘irlashi mumkin
+  - Faqat matn va chek raqamini ko‘rsatadigan, qurilmaga zarari yo‘q oddiy hujjat
+  - Telefon ekranini bezash uchun mo‘ljallangan yuqori sifatli rasm va qog‘oz nusxasi
+  - Pochta xizmatining rasmiy bo‘limlari va yetkazib berish xaritasi saqlangan fayl
+  - Telefonga o‘rnatiladigan dastur bo‘lib, SMS kodlar va ma'lumotlarni o‘g‘irlashi mumkin
+answer: Telefonga o‘rnatiladigan dastur bo‘lib, SMS kodlar va ma'lumotlarni o‘g‘irlashi mumkin
 explanation: Fayl nomidagi birinchi `.pdf` qismi faqat chalg‘itish uchun qo‘yilgan; bu oddiy chek ham, rasm ham, xarita ham emas. Eng oxirgi `.apk` kengaytmasi Android dasturini bildiradi va zararli ilova qurilmadagi SMS va ma'lumotlarni o‘g‘irlashi mumkin.
 :::
 
@@ -155,7 +155,7 @@ explanation: Fayl nomidagi birinchi `.pdf` qismi faqat chalg‘itish uchun qo‘
 
 Fishingga tushmaslikning eng kuchli himoya vositasi — murakkab dastur emas, balki **besh soniya to‘xtab o‘ylash** odatidir. Xabar sizni qanchalik shoshiltirmasin, uning ichidagi havolaga ham, faylga ham tegmang. Agar xabar bank, maktab yoki pochta nomidan kelgan bo‘lsa, o‘sha xabardan chiqib, rasmiy ilovani yoki saytni o‘zingiz alohida ochib tekshiring.
 
-Yana bir juda muhim haqiqat: agar siz yoki yaqiningiz tasodifan soxta sahifaga parol kiritib qo‘ysa yoki shubhali faylni ochib yuborsa, **hech qachon qo‘rqib yashirmang!** Ko‘pchilik o‘smirlar «uyalib qolaman» yoki «ota-onam urishadi» deb jim o‘tirishadi, shu orada esa hujumchi hisobni to‘liq egallab oladi. Darhol to‘g‘ri choralar ko‘rilsa, zararni to‘xtatish yoki kamaytirish mumkin.
+Yana bir juda muhim haqiqat: agar siz yoki yaqiningiz tasodifan soxta sahifaga parol kiritib qo‘ysa yoki shubhali faylni ochib yuborsa, **hech qachon qo‘rqib yashirmang**. Ko‘pchilik o‘smirlar «uyalib qolaman» yoki «ota-onam urishadi» deb jim o‘tirishadi, shu orada esa hujumchi hisobni to‘liq egallab oladi. Darhol to‘g‘ri choralar ko‘rilsa, zararni to‘xtatish yoki kamaytirish mumkin.
 
 Agar parol kiritilgan bo‘lsa: darhol haqiqiy saytga kirib parolni almashtiring, agar o‘sha parol boshqa saytlarda ham ishlatilgan bo‘lsa ularning hammasida yangilang, faol seanslarni («Boshqa qurilmalardan chiqish») yoping va ota-onangiz yoki ustozingizga xabar bering.
 
@@ -177,11 +177,11 @@ Shubhali xabar kelsa, hech narsani bosmang va rasmiy ilovani o‘zingiz ochib te
 :::question
 prompt: Do‘stingiz tasodifan fishing saytiga parolini kiritib qo‘ysa, birinchi bo‘lib nima qilishi kerak?
 options:
-  - Telefonni o‘chirib, ertagacha hech narsa qilmaslik
-  - Haqiqiy rasmiy saytga kirib parolni darhol yangilash va begona seanslarni yopish
-  - O‘sha havolani sinfdoshlarga yuborib, ulardan ham tekshirishni so‘rash
-  - Xatoni hech kimga aytmay, fishing xabarini shunchaki o‘chirib qo‘yish
-answer: Haqiqiy rasmiy saytga kirib parolni darhol yangilash va begona seanslarni yopish
+  - Haqiqiy saytga kirib parolni darhol yangilash va begona seanslarni yopish
+  - Telefonni butunlay o‘chirib qo‘yib, ertagacha hech qanday harakat qilmaslik
+  - O‘sha havolani sinfdoshlarga yuborib, ular ham ochib tekshirishini so‘rash
+  - Xatoni hech kimga aytmasdan, kelgan fishing xabarini chatdan o‘chirib qo‘yish
+answer: Haqiqiy saytga kirib parolni darhol yangilash va begona seanslarni yopish
 explanation: Kutib o‘tirish yoki faqat xabarni o‘chirish hujumchiga allaqachon olingan parol bilan hisobga kirish uchun vaqt beradi, havolani tarqatish esa do‘stlarni ham tuzoqqa tushiradi. Eng tezkor himoya — haqiqiy saytda parolni darhol o‘zgartirib, faol seanslarni uzishdir.
 :::
 
@@ -218,21 +218,21 @@ Konvert ustiga istalgan odam «Direktordan» deb yozishi mumkin. Haqiqiy jo‘na
 :::question
 prompt: Sizga `"Maktab ma'muriyati" <hisob@bepul-bonus.example>` manzilidan «Kundalik parolingizni tasdiqlang» degan xat keldi. Nimaga qarab bu xat soxta ekanini darhol bilasiz?
 options:
-  - Xatda o‘zbek tilida yozilgani uchun
-  - Haqiqiy pochta domenining maktabga emas, `bepul-bonus.example` ga tegishli ekani va parol so‘ralgani uchun
-  - Elektron pochtada burchakli qavslar ishlatilgani uchun
-  - Xat kechqurun yuborilgani uchun
-answer: Haqiqiy pochta domenining maktabga emas, `bepul-bonus.example` ga tegishli ekani va parol so‘ralgani uchun
+  - Xat matni ingliz tilida emas, balki o‘zbek tilida yozilgani uchun
+  - Haqiqiy domen maktabga tegishli emasligi va parol so‘ralgani uchun
+  - Pochta manzili standart burchakli qavslar ichida ko‘rsatilgani uchun
+  - Xat kunduzi emas, balki kechqurun soat sakkizda yuborilgani uchun
+answer: Haqiqiy domen maktabga tegishli emasligi va parol so‘ralgani uchun
 explanation: Xat tili, yuborilgan soati yoki standart burchakli qavs formati soxtalik belgisi emas. Asosiy dalil — `@` dan keyingi domen begona (`bepul-bonus.example`) va xat sizdan parol tasdiqlashni so‘ramoqda.
 :::
 
 ## Vazifa 6: Do‘st akkauntidan keladigan fishing va ovozli qo‘ng‘iroqlar
 
-Fishing har doim ham notanish raqamdan kelavermaydi. Eng makkor va ko‘p uchraydigan usullardan biri — **do‘stingiz yoki sinfdoshingizning buzilgan akkauntidan yozish**. Firibgar avval bir o‘quvchining hisobini egallab oladi, keyin uning barcha kontaktlariga shunday xabar tarqatadi: *«Salom, tanlovda qatnashyapman, menga ovoz berib yubor, mana havola!»* yoki *«Shoshilinch 100 ming so‘m kerak, ertaga qaytaraman»*.
+Fishing har doim ham notanish raqamdan kelavermaydi. Eng makkor va ko‘p uchraydigan usullardan biri — **do‘stingiz yoki sinfdoshingizning buzilgan akkauntidan yozish**. Firibgar avval bir o‘quvchining hisobini egallab oladi, keyin uning barcha kontaktlariga shunday xabar tarqatadi: *«Salom, tanlovda qatnashyapman, menga ovoz berib yubor, mana havola»* yoki *«Shoshilinch 100 ming so‘m kerak, ertaga qaytaraman»*.
 
 Odam yaqin do‘stining ismini va profil rasmini ko‘rib, hushyorligini yo‘qotadi va havolani bosib o‘zining ham parolini kiritib qo‘yadi. Shunday qilib hujum bitta sinfda zanjir kabi tarqaladi.
 
-Shunga o‘xshash usul telefon qo‘ng‘irog‘i orqali ham bo‘ladi (buni **vishing** — ovozli fishing deyishadi): kimdir qo‘ng‘iroq qilib, o‘zini uyali aloqa operatori yoki bank xodimi deb tanishtiradi va «raqamingizni saqlab qolish uchun hozir kelgan SMS kodni ayting» deydi. Himoya qoidasi bitta: do‘stingiz pul yoki shubhali havolada ovoz so‘rasa, o‘sha chatda javob bermang — **boshqa kanaldan** (oddiy telefon qo‘ng‘irog‘i orqali yoki yuzma-yuz) uning o‘zidan so‘rab aniqlashtiring!
+Shunga o‘xshash usul telefon qo‘ng‘irog‘i orqali ham bo‘ladi (buni **vishing** — ovozli fishing deyishadi): kimdir qo‘ng‘iroq qilib, o‘zini uyali aloqa operatori yoki bank xodimi deb tanishtiradi va «raqamingizni saqlab qolish uchun hozir kelgan SMS kodni ayting» deydi. Himoya qoidasi bitta: do‘stingiz pul yoki shubhali havolada ovoz so‘rasa, o‘sha chatda javob bermang — **boshqa kanaldan** (oddiy telefon qo‘ng‘irog‘i orqali yoki yuzma-yuz) uning o‘zidan so‘rab aniqlashtiring.
 
 ::scene chat
 title: Jasur (sinfdosh)
@@ -245,7 +245,7 @@ messages:
     text: Tezroq, 15 daqiqada tugaydi! Kirishda telefon raqam va kelgan kodni yozsang bo‘ldi
   - from: Siz
     me: true
-    text: Jasurga telefon qilib so‘rayman — bu uning yozish uslubiga o‘xshamaydi va kod so‘rayapti!
+    text: Jasurga telefon qilib so‘rayman — bu uning yozish uslubiga o‘xshamaydi va kod so‘rayapti.
 ::end
 
 :::simpler
@@ -255,11 +255,11 @@ Do‘stingizning chatidan shoshilinch pul yoki «kirib ovoz ber» degan havola k
 :::question
 prompt: Sinfdoshingizning messenjer profilidan kutilmaganda «Tanlovda menga ovoz ber, kirishda telefon raqaming va SMS kodni yoz» degan xabar keldi. Eng to‘g‘ri harakat qaysi?
 options:
-  - Yaqin do‘stingiz bo‘lgani uchun darhol havolaga kirib SMS kodni kiritasiz
-  - Havolaga kirmaysiz va boshqa kanal orqali (masalan, telefon qo‘ng‘irog‘i bilan) sinfdoshingizning o‘zidan hisobi buzilmaganini tekshirasiz
-  - O‘sha havolani butun sinf guruhiga ham tarqatasiz
-  - Chatda «Bu rostdan ham senmisan?» deb so‘rab, «Ha» desa kodni yuborasiz
-answer: Havolaga kirmaysiz va boshqa kanal orqali (masalan, telefon qo‘ng‘irog‘i bilan) sinfdoshingizning o‘zidan hisobi buzilmaganini tekshirasiz
+  - Yaqin sinfdoshingiz bo‘lgani uchun havolaga kirib, kelgan SMS kodni tezda kiritasiz
+  - O‘sha ovoz berish havolasini yordam sifatida butun sinf guruhiga tarqatasiz
+  - O‘sha chatda «Bu rostdan senmisan?» deb so‘rab, «Ha» desa kodni yuborasiz
+  - Havolaga kirmaysiz va telefon qo‘ng‘irog‘i orqali sinfdoshingizdan tekshirasiz
+answer: Havolaga kirmaysiz va telefon qo‘ng‘irog‘i orqali sinfdoshingizdan tekshirasiz
 explanation: Agar hisob buzilgan bo‘lsa, o‘sha chat ichida «Ha, bu menman» deb firibgarning o‘zi javob yozadi. Havolani tarqatish sinfdoshlarni xavfga qo‘yadi, SMS kod kiritish esa sizning hisobingizni ham qo‘ldan chiqaradi. Faqat boshqa kanaldan (qo‘ng‘iroq/yuzma-yuz) tasdiqlash xavfsizdir.
 :::
 
@@ -287,17 +287,17 @@ Bunday xatda birorta ham havolani bosish, faylni yuklash yoki javob yozish kerak
 ::end
 
 :::simpler
-Bitta xatda shoshiltirish, begona pochta domeni, soxta havola, parol so‘rash va `.pdf.exe` fayl birga kelsa — bu 100 foiz fishing. Ochmang va darhol o‘chiring.
+Bitta xatda shoshiltirish, begona pochta domeni, soxta havola, parol so‘rash va `.pdf.exe` fayl birga kelsa — bu aniq fishing. Ochmang va darhol o‘chiring.
 :::
 
 :::question
 prompt: Yuqoridagi «Olimpiada mukofoti» xatiga nisbatan qaysi tahlil va qaror to‘g‘ri?
 options:
-  - Ilova fayl `.pdf` bilan boshlangani uchun avval faqat faylni ochib ko‘rish xavfsiz
+  - Ilova fayl `.pdf` bilan boshlangani uchun avval faqat faylni ochib tekshirish xavfsiz
   - Xatda ko‘rinadigan ism «Olimpiada komissiyasi» bo‘lgani uchun unga ishonish mumkin
-  - Xat begona domen, soxta subdomen, parol/kod talabi va `.exe` ilovasi tufayli fishingdir — hech narsani ochmay o‘chirish kerak
-  - Xatga javob yozib «men rostdan yutdimmi?» deb so‘rash eng xavfsiz yo‘l
-answer: Xat begona domen, soxta subdomen, parol/kod talabi va `.exe` ilovasi tufayli fishingdir — hech narsani ochmay o‘chirish kerak
+  - Bu aniq fishing — hech bir havola yoki faylni ochmasdan xatni belgilab o‘chirish kerak
+  - Xatga javob yozib «men rostdan yutdimmi?» deb aniqlashtirib olish eng xavfsiz yo‘l
+answer: Bu aniq fishing — hech bir havola yoki faylni ochmasdan xatni belgilab o‘chirish kerak
 explanation: "`.pdf.exe` hujjat emas, ko‘rinadigan ismni istalgan odam yozishi mumkin, firibgarga javob yozish esa pochtangiz faol ekanini tasdiqlaydi va yangi hujumlarga sabab bo‘ladi. To‘g‘ri qaror — hech narsani ochmasdan xatni fishing deb belgilab o‘chirishdir."
 :::
 
@@ -321,10 +321,10 @@ Fishingdan eng yaxshi qalqon — shoshilmaslik. Hech bir rasmiy tashkilot chatda
 :::question
 prompt: Quyidagi qoidalardan qaysi biri barcha turdagi fishing hujumlariga qarshi eng ishonchli himoya hisoblanadi?
 options:
-  - Faqat imlo xatolari bor xabarlardan ehtiyot bo‘lib, chiroyli yozilganlariga ishonish
-  - Har qanday shoshilinch so‘rovda to‘xtash, havola va faylga tegmasdan rasmiy ilova yoki boshqa kanal orqali mustaqil tekshirish
-  - Do‘stingiz akkauntidan kelgan barcha havolalarni tekshirmasdan ochaverish
-  - SMS kod so‘ralganda xavfsizlik uchun faqat birinchi 3 ta raqamini aytish
-answer: Har qanday shoshilinch so‘rovda to‘xtash, havola va faylga tegmasdan rasmiy ilova yoki boshqa kanal orqali mustaqil tekshirish
+  - Shoshilinch so‘rovda to‘xtab, rasmiy ilova yoki boshqa kanal orqali mustaqil tekshirish
+  - Faqat imlo xatolari ko‘p xabarlardan ehtiyot bo‘lib, chiroyli yozilganlariga ishonish
+  - Do‘stingiz akkauntidan kelgan barcha havolalarni ortiqcha tekshirmasdan ochaverish
+  - SMS kod so‘ralganda xavfsizlik uchun faqat birinchi uchta raqamini aytib qo‘yish
+answer: Shoshilinch so‘rovda to‘xtab, rasmiy ilova yoki boshqa kanal orqali mustaqil tekshirish
 explanation: Zamonaviy fishing xabarlari bexato yozilishi mumkin, do‘stingizning akkaunti buzilgan bo‘lishi ehtimoldan xoli emas, SMS kodning hatto bir qismini ham hech kimga berish mumkin emas. Har doim mustaqil rasmiy kanaldan tekshirish eng ishonchli qoidadir.
 :::
