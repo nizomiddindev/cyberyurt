@@ -702,7 +702,7 @@
     - text: " Holatni "
     - text: "rasmiy ilovani o‘zingiz ochib yoki karta orqasidagi raqamga qo‘ng‘iroq qilib tekshiring."
       clue: Mijozni rasmiy va xavfsiz kanal orqali o‘zi tekshirishga yo‘naltirmoqda.
-  explain: Xabar xavotirli eshitilsa-da, u xavfsiz rasmiy ogohlantirish: havola yo‘q, ma'lumot so‘ralmagan, aksincha ilovani o‘zingiz ochish tavsiya qilingan. Endi ilovangizga o‘zingiz kirib kartani tekshirishingiz kerak.
+  explain: "Xabar xavotirli eshitilsa-da, u xavfsiz rasmiy ogohlantirish: havola yo‘q, ma'lumot so‘ralmagan, aksincha ilovani o‘zingiz ochish tavsiya qilingan. Endi ilovangizga o‘zingiz kirib kartani tekshirishingiz kerak."
 
 - id: parol-tiklash-ozingiz
   kind: email
@@ -735,7 +735,7 @@
       clue: Ma'lumot, havola yoki ilova so‘ralmayapti — faqat xabardor qilish.
     - text: " Savollar uchun maktab ma'muriyatiga murojaat qiling."
       clue: Begona chatga yoki tashqi saytga yo‘naltirmayapti.
-  explain: «Diqqat» so‘zi ko‘zga keskin ko‘rinsa ham, xat faqat rejalashtirilgan tungi ish haqida ma'lumot beradi: na havola, na fayl, na parol talabi bor.
+  explain: "«Diqqat» so‘zi ko‘zga keskin ko‘rinsa ham, xat faqat rejalashtirilgan tungi ish haqida ma'lumot beradi: na havola, na fayl, na parol talabi bor."
 
 - id: dost-shoshilinch-qongiroq
   kind: chat
@@ -798,7 +798,7 @@
     - text: ". "
     - text: "Bu sahifada parol, karta raqami yoki tashqi fayl yuklab olish talab qilinmaydi."
       clue: Hech qanday login formasi, karta so‘rovi yoki .exe/.apk yuklab olish yo‘q.
-  explain: «Bepul nishon» so‘zi ehtiyotkorlik talab qilsa ham, bu rasmiy saytning oddiy yangilik sahifasi: parol ham, to‘lov ham, begona yuklama ham so‘ralmayapti.
+  explain: "«Bepul nishon» so‘zi ehtiyotkorlik talab qilsa ham, bu rasmiy saytning oddiy yangilik sahifasi: parol ham, to‘lov ham, begona yuklama ham so‘ralmayapti."
 
 - id: olimpiada-ariza-tasdiq
   kind: email
