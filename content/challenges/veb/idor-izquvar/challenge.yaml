@@ -14,5 +14,5 @@ hints:
     text: "grep '\"r-073\"' javoblar.json | cut -d '\"' -f 14 | base64 -d | tr J-ZA-Ij-za-i A-Za-z"
 takeaway:
   what: "Audit jurnalida foydalanuvchi o‘zidan boshqa ID ga 200 javob bilan kirgani (IDOR) topildi va fosh bo‘lgan eksport yozuvi ikki qatlamdan ochildi."
-  life: "IDOR (Insecure Direct Object Reference) veb ilovalardagi eng ko‘p uchraydigan kirish nazorati zaifliklaridan biridir: faqat raqamni o‘zgartirib begona ma'lumotni olish mumkin bo‘lib qoladi."
+  life: "IDOR (Insecure Direct Object Reference) veb-ilovalardagi eng ko‘p uchraydigan kirish nazorati zaifliklaridan biridir: faqat raqamni o‘zgartirib begona ma'lumotni olish mumkin bo‘lib qoladi."
   defend: "Har bir so‘rovda serverning o‘zi joriy sessiya egasi so‘ralayotgan obyektga haqiqatan ruxsatga ega ekanini tekshirishi shart."

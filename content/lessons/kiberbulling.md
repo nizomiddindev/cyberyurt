@@ -70,12 +70,12 @@ Ikkala odamga ham yoqadigan kulgi — hazil. Bitta odamni ranjitib, to‘xtatish
 :::question
 prompt: Oddiy bahs yoki do‘stona hazilni kiberbullingdan ajratib turadigan asosiy belgi qaysi?
 options:
-  - Xabarning kechqurun yoki kunduzi yuborilgani
-  - Kamsitish, qo‘rqitish yoki shaxsiy ma'lumotlarni tarqatishning ataylab va takroriy davom etishi
-  - Suhbatda kamida uchta odam ishtirok etishi
-  - Xabarlarning o‘zbek tilida yozilgani
-answer: Kamsitish, qo‘rqitish yoki shaxsiy ma'lumotlarni tarqatishning ataylab va takroriy davom etishi
-explanation: Vaqt, qatnashchilar soni yoki til kiberbullingni belgilamaydi. Asosiy mezon — boshqa insonga ataylab ruhiy ozor yetkazish, kamsitish va u norozi bo‘lganda ham buni davom ettirishdir.
+  - Xabar kechqurun emas, balki maktab soatlaridan keyin yuborilgani
+  - Suhbatda kamida uchta yoki undan ko‘p foydalanuvchi qatnashgani
+  - Kamsitish, qo‘rqitish yoki ma'lumot tarqatishning ataylab davom etishi
+  - Guruhdagi xabarlarning barchasi faqat matn shaklida yozilgani
+answer: Kamsitish, qo‘rqitish yoki ma'lumot tarqatishning ataylab davom etishi
+explanation: Vaqt, qatnashchilar soni yoki xabar shakli kiberbullingni belgilamaydi. Asosiy mezon — boshqa insonga ataylab ruhiy ozor yetkazish, kamsitish va u norozi bo‘lganda ham buni davom ettirishdir.
 :::
 
 ## Vazifa 2: Nima uchun javob qaytarib janjallashmaslik kerak?
@@ -101,11 +101,11 @@ Olovga quruq o‘tin tashlasangiz, u yanada baland yonadi. Kiberbullingga jahl b
 :::question
 prompt: Chatda noma'lum odam sizni ataylab haqorat qilib janjalga tortayotgan bo‘lsa, nima uchun keskin javob yozmaslik ma'qul?
 options:
-  - Chunki javob yozsangiz telefoningiz zaryadi bir soniyada tugab qoladi
-  - Chunki jahl bilan yozilgan javob ozor beruvchiga e'tibor beradi va sizga qarshi skrinshot sifatida ishlatilishi mumkin
-  - Chunki messenjerlar uzun xabarlarni yuborishga ruxsat bermaydi
-  - Chunki bloklash tugmasi faqat hech narsa yozmagan odamlardagina ko‘rinadi
-answer: Chunki jahl bilan yozilgan javob ozor beruvchiga e'tibor beradi va sizga qarshi skrinshot sifatida ishlatilishi mumkin
+  - Jahl bilan yozilgan javob ozor beruvchini rag‘batlantiradi va sizga qarshi ishlatilishi mumkin
+  - Chatda keskin javob yozilsa, telefon batareyasi va xotirasi bir necha soniyada tugab qoladi
+  - Zamonaviy messenjerlar uzoq bahsli xabarlarni yuborishga texnik jihatdan ruxsat bermaydi
+  - Foydalanuvchini bloklash tugmasi faqat chatda birorta ham xabar yozmaganlarga ko‘rinadi
+answer: Jahl bilan yozilgan javob ozor beruvchini rag‘batlantiradi va sizga qarshi ishlatilishi mumkin
 explanation: Javob yozish zaryadga yoki bloklash tugmasining ko‘rinishiga ta'sir qilmaydi. Muhimi — hissiyotli javob ozor beruvchini rag‘batlantiradi va jahl ustida aytilgan gaplar keyinchalik kontekstdan uzib sizga qarshi ishlatilishi mumkin.
 :::
 
@@ -139,11 +139,11 @@ Dalil saqlash — yomg‘ir izi qurib ketmasidan suratga olib qo‘yishga o‘xs
 :::question
 prompt: Kiberbulling dalilini skrinshot qilayotganda nima uchun yuboruvchining profili va @username qismini ham saqlab qo‘yish muhim?
 options:
-  - Chunki ozor beruvchi keyin ko‘rinadigan ismini va profil rasmini o‘zgartirib, xabarlarni o‘chirib yuborishi mumkin
-  - Chunki profil rasmi bo‘lmasa telefon skrinshotni saqlamaydi
-  - Chunki skrinshotni do‘stlarga kulish uchun yuborish osonlashadi
-  - Chunki @username skrinshot hajmini kichraytiradi
-answer: Chunki ozor beruvchi keyin ko‘rinadigan ismini va profil rasmini o‘zgartirib, xabarlarni o‘chirib yuborishi mumkin
+  - Profil rasmi ko‘rinib turmasa, telefon skrinshot faylini galereyaga saqlamaydi
+  - Ozor beruvchi keyin ismini va rasmini almashtirib, xabarlarini o‘chirib yuborishi mumkin
+  - Skrinshotni keyinchalik boshqa do‘stlarga ko‘rsatib kulish ancha osonlashadi
+  - Profil havolasi va @username qismi skrinshot rasm hajmini ikki barobar kamaytiradi
+answer: Ozor beruvchi keyin ismini va rasmini almashtirib, xabarlarini o‘chirib yuborishi mumkin
 explanation: Telefon har qanday skrinshotni saqlaydi va dalillar kulish uchun tarqatilmaydi. Profil sahifasi hamda taxallusni saqlash ozor beruvchi izlarini yashirishga uringanda ham uning haqiqiy akkauntini aniqlashga yordam beradi.
 :::
 
@@ -184,11 +184,11 @@ Bloklash va maxfiylik sozlamalari — bu uyingiz eshigini yopib, faqat o‘zingi
 :::question
 prompt: Ozor beruvchi yangi soxta akkauntlar ochib sizga qayta-qayta yozishining oldini olish uchun qaysi sozlama eng samarali?
 options:
-  - Profil rasmingizni har soatda almashtirib turish
-  - Shaxsiy xabarlar va guruhga qo‘shish ruxsatini faqat kontaktlar uchun ochiq qoldirish
-  - Telefon ekranini o‘chirib, bir oy yoqmaslik
-  - Hamma yangi akkauntlar bilan alohida bahslashib chiqish
-answer: Shaxsiy xabarlar va guruhga qo‘shish ruxsatini faqat kontaktlar uchun ochiq qoldirish
+  - Profil rasmingiz va ko‘rinadigan ismingizni har soatda almashtirib turish
+  - Telefonni butunlay o‘chirib qo‘yib, bir oy davomida hech kimga aloqaga chiqmaslik
+  - Har bir yangi ochilgan soxta akkaunt bilan alohida bahslashib, tushuntirib chiqish
+  - Xabar yozish va guruhga qo‘shish ruxsatini faqat kontaktlar uchun ochiq qoldirish
+answer: Xabar yozish va guruhga qo‘shish ruxsatini faqat kontaktlar uchun ochiq qoldirish
 explanation: Rasm almashtirish xabar kelishini to‘xtatmaydi, bahslashish vaziyatni kuchaytiradi, telefonni butunlay o‘chirish esa sizni foydali aloqalardan uzadi. Maxfiylik sozlamalarida begonalar xabarini yopish har qanday yangi soxta akkaunt yo‘lini to‘sadi.
 :::
 
@@ -218,11 +218,11 @@ Kiberbulling haqida ota-ona yoki ustozga aytish — tishingiz og‘riganda shifo
 :::question
 prompt: Kiberbullingga uchragan o‘quvchi nima uchun buni yashirmasdan ishonchli katta odamga aytishi kerak?
 options:
-  - Chunki o‘smirlar yolg‘iz holda hech qanday bloklash tugmasini bosa olmaydi
-  - Chunki xavfsizlik va ruhiy xotirjamlikni himoya qilish chaqimchilik emas, kattalar esa vaziyatni to‘xtatishda amaliy yordam bera oladi
-  - Chunki internetdagi barcha xabarlar faqat kattalar telefonida o‘qiladi
-  - Chunki kiberbulling faqat maktab darsliklarida uchraydi
-answer: Chunki xavfsizlik va ruhiy xotirjamlikni himoya qilish chaqimchilik emas, kattalar esa vaziyatni to‘xtatishda amaliy yordam bera oladi
+  - O‘smirlar telefonda yolg‘iz holda hech qanday bloklash tugmasini bosa olmaydi
+  - Internetdagi barcha xabarlar va shikoyatlar faqat kattalar telefonida o‘qiladi
+  - Yordam so‘rash chaqimchilik emas, kattalar esa vaziyatni to‘xtatishda yordam beradi
+  - Kiberbulling faqat darslikda uchraydigan, real hayotda bo‘lmaydigan hodisa
+answer: Yordam so‘rash chaqimchilik emas, kattalar esa vaziyatni to‘xtatishda yordam beradi
 explanation: Bloklashni o‘quvchi ham bosa oladi, lekin takroriy tahdid yoki maktab ichidagi kiberbullingni butunlay to‘xtatish uchun ota-ona, ustoz yoki psixologning qo‘llab-quvvatlashi juda muhim. Yordam so‘rash — o‘zini himoya qilish huquqidir.
 :::
 
@@ -259,11 +259,11 @@ Guruhda bir kishining ustidan kulishayotganda bitta do‘st uning yoniga turib �
 :::question
 prompt: Sinf guruhida bir o‘quvchining noqulay surati ruxsatsiz joylanib masxara qilinayotgan bo‘lsa, sizning eng to‘g‘ri harakatingiz qaysi?
 options:
-  - Suratni kulgili deb o‘ylab boshqa do‘stlaringizga ham uzatish
-  - Suratga reaksiya bosmaslik, guruh admini va ustozga xabar berish hamda o‘sha o‘quvchiga dalda berish
-  - Suratni joylagan odamni haqoratli so‘zlar bilan urishib ketish
-  - O‘sha o‘quvchiga «nega bunday rasmga tushgansan» deb tanbeh berish
-answer: Suratga reaksiya bosmaslik, guruh admini va ustozga xabar berish hamda o‘sha o‘quvchiga dalda berish
+  - Reaksiya bosmaslik, admin va ustozga aytish hamda o‘quvchiga dalda berish
+  - Suratni kulgili hazil deb o‘ylab, boshqa do‘stlaringizga ham uzatib yuborish
+  - Suratni joylagan foydalanuvchini guruhda haqoratli so‘zlar bilan urishib ketish
+  - Jabrlangan o‘quvchiga «nega bunday rasmga tushgansan» deb tanbeh berish
+answer: Reaksiya bosmaslik, admin va ustozga aytish hamda o‘quvchiga dalda berish
 explanation: Suratni uzatish zararni ko‘paytiradi, haqorat qilish janjalni kuchaytiradi, jabrlangan o‘quvchini ayblash esa unga yanada og‘ir botadi. Tarqatmaslik, kattalar/admin orqali o‘chirtirish va do‘stga ruhiy dalda berish eng to‘g‘ri yo‘ldir.
 :::
 
@@ -302,11 +302,11 @@ Do‘stingiz og‘ir vaziyatga tushganda to‘rt qadam ishlaydi: tinchlantirish,
 :::question
 prompt: Yuqoridagi kichik ishda Bekzodning telefon raqamini ruxsatsiz guruhga tarqatish qanday ataladi va birinchi qadam nima bo‘lishi kerak?
 options:
-  - Bu faktcheking deb ataladi; birinchi qadam — guruhda uzoq bahslashish
-  - Bu doksing deb ataladi; birinchi qadam — janjalga kirmasdan dalillarni skrinshot qilish va admin orqali o‘chirtirish
-  - Bu biometriya deb ataladi; birinchi qadam — telefonni sindirib tashlash
-  - Bu kodlash deb ataladi; birinchi qadam — hech kimga aytmasdan kutish
-answer: Bu doksing deb ataladi; birinchi qadam — janjalga kirmasdan dalillarni skrinshot qilish va admin orqali o‘chirtirish
+  - Bu faktlarni tekshirish deyiladi; avval guruhda uzoq bahslashib chiqish kerak
+  - Bu biometriya deyiladi; avval telefonni o‘chirib, kartani sindirish kerak
+  - Bu kodlash deyiladi; avval hech kimga aytmasdan bir necha hafta kutish kerak
+  - Bu doksing deyiladi; avval dalilni skrinshot qilib, adminga o‘chirtirish kerak
+answer: Bu doksing deyiladi; avval dalilni skrinshot qilib, adminga o‘chirtirish kerak
 explanation: Shaxsiy telefon raqamini ruxsatsiz tarqatish doksing (doxxing) deyiladi. Bahslashish vaziyatni yomonlashtiradi, telefonni sindirish yoki jim kutish esa muammoni hal qilmaydi; dalil saqlash, o‘chirtirish, bloklash va kattalarga xabar berish to‘g‘ri yechimdir.
 :::
 
@@ -339,10 +339,10 @@ Kiberbullingga qarshi to‘rt so‘zli reja: javob bermang, saqlang, bloklang, a
 :::question
 prompt: Kiberbullingga duch kelganda bajariladigan to‘g‘ri harakatlar ketma-ketligi qaysi javobda to‘liq ko‘rsatilgan?
 options:
-  - Javob qaytarib urishish -> xabarlarni darhol o‘chirish -> hech kimga aytmaslik
-  - Janjalga kirmaslik -> skrinshot bilan dalil saqlash -> bloklash va shikoyat qilish -> ishonchli katta odamga aytish
-  - Ozor beruvchiga uy manzilingizni yozib qo‘rqitish -> telefonni o‘chirish -> kutish
+  - Javob qaytarib urishish -> xabarlarni darhol o‘chirish -> buni hech kimga aytmaslik
+  - Janjalga kirmaslik -> dalilni skrinshot qilish -> bloklash va shikoyat -> kattaga aytish
+  - Ozor beruvchiga uy manzilingizni yozib qo‘rqitish -> telefonni o‘chirib qo‘yish -> kutish
   - Haqoratli xabarlarni barcha sinf guruhlariga tarqatish -> kulish -> e'tiborsiz qoldirish
-answer: Janjalga kirmaslik -> skrinshot bilan dalil saqlash -> bloklash va shikoyat qilish -> ishonchli katta odamga aytish
+answer: Janjalga kirmaslik -> dalilni skrinshot qilish -> bloklash va shikoyat -> kattaga aytish
 explanation: Urishish, dalillarni o‘chirib yuborish, shaxsiy manzil berish yoki haqoratni tarqatish vaziyatni yanada og‘irlashtiradi. Xotirjam dalil saqlash, bloklash, shikoyat qilish va kattalarga murojaat qilish eng xavfsiz va samarali ketma-ketlikdir.
 :::

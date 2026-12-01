@@ -70,18 +70,18 @@ Linuxning `/var/log/` papkasi maktab qorovulining daftarchalar javoniga o‘xsha
 prompt: Linux serverida SSH orqali noto‘g‘ri parol terish (brute-force) va `sudo` ishlatilishi odatda qaysi log faylida qayd etiladi?
 options:
   - /home/ali/rasmlar.txt
-  - /var/log/auth.log
   - /tmp/ekran.png
+  - /var/log/auth.log
   - /etc/wallpaper.jpg
 answer: /var/log/auth.log
-explanation: Kirish, autentifikatsiya va administrator huquqlari (sudo) Linux tizimida `/var/log/auth.log` (yoki RedHat tizimlarida `/var/log/secure`) jurnalida saqlanadi.
+explanation: Kirish, autentifikatsiya va administrator huquqlari (sudo) Linux tizimida `/var/log/auth.log` (yoki ba'zi Linux tizimlarida `/var/log/secure`) jurnalida saqlanadi.
 :::
 
 ## Vazifa 2: Linux auth.log qatorlarini terminalda filtrlash
 
 Haqiqiy Linux serverida `auth.log` fayli kuniga minglab qator bilan to‘lishi mumkin. Izquvar undan avval `Failed` (muvaffaqiyatsiz kirish) va `Accepted` (muvaffaqiyatli kirish) qatorlarini ajratib oladi.
 
-Agar bitta IP manzildan bir necha soniya ichida o‘nlab `Failed` qatori kelib, ketidan aynan o‘sha IP dan `Accepted` qatori chiqsa — bu eng xavfli holat: hujumchi parolni topishga muvaffaq bo‘lgan! Agar faqat `Failed` qatorlari bo‘lib, `Accepted` boshqa ishonchli IP dan bo‘lsa, demak hujum to‘xtatilgan, lekin o‘sha hujumchi IP ni bloklash va parol siyosatini tekshirish kerak.
+Agar bitta IP manzildan bir necha soniya ichida o‘nlab `Failed` qatori kelib, ketidan aynan o‘sha IP dan `Accepted` qatori chiqsa — bu eng xavfli holat: hujumchi parolni topishga muvaffaq bo‘lgan. Agar faqat `Failed` qatorlari bo‘lib, `Accepted` boshqa ishonchli IP dan bo‘lsa, demak hujum to‘xtatilgan, lekin o‘sha hujumchi IP ni bloklash va parol siyosatini tekshirish kerak.
 
 Keling, o‘ng tomondagi terminalda soddalashtirilgan `auth.log` faylini yaratib, `grep` yordamida xato kirish qatorlarini ajratib ko‘ramiz:
 
@@ -102,7 +102,7 @@ lines:
     note: faqat muvaffaqiyatsiz urinishlar ajratildi
 ::end
 
-Boshlovchilarning odatiy xatosi — katta-kichik harfga e'tibor bermasdan `grep failed auth.log` deb yozishdir. Standart `grep` harf registrini farqlaydi (`Failed` != `failed`), shuning uchun ishonchli qidirishda `-i` bayrog‘ini (`grep -i failed auth.log`) ishlatish foydali. Shuningdek, natijada chiqqan qatorlarni `-n` bayrog‘i bilan qator raqami bilan birga ko‘rsangiz, keyinchalik o‘sha qatorning atrofidagi voqealarni topish ancha osonlashadi. Himoyalanish uchun takroriy `Failed` urinishlar kelgan tashqi IP manzillarni bloklash va SSH da oddiy parol o‘rniga kalitli kirishdan foydalanish tavsiya etiladi. Endi amaliyotda buni o‘zingiz bajarib ko‘ring.
+Boshlovchilarning odatiy xatosi — katta-kichik harfga e'tibor bermasdan `grep failed auth.log` deb yozishdir. Standart `grep` katta-kichik harflarni farqlaydi (`Failed` != `failed`), shuning uchun ishonchli qidirishda `-i` bayrog‘ini (`grep -i failed auth.log`) ishlatish foydali. Shuningdek, natijada chiqqan qatorlarni `-n` bayrog‘i bilan qator raqami bilan birga ko‘rsangiz, keyinchalik o‘sha qatorning atrofidagi voqealarni topish ancha osonlashadi. Himoyalanish uchun takroriy `Failed` urinishlar kelgan tashqi IP manzillarni bloklash va SSH da oddiy parol o‘rniga kalitli kirishdan foydalanish tavsiya etiladi. Endi amaliyotda buni o‘zingiz bajarib ko‘ring.
 
 :::simpler
 `grep Failed auth.log` minglab yozuvlar ichidan faqat «eshikni noto‘g‘ri kalit bilan ochishga urindi» degan qatorlarni bir zumda chiqarib beradi.
@@ -123,9 +123,9 @@ Windows loglarining o‘ziga xosligi — har bir hodisa turiga aniq raqamli [[vo
 - **4625** — Muvaffaqiyatsiz kirish urinishi (Account failed to log on) — brute-force hujumida yuzlab marta takrorlanadi.
 - **4672** — Administrator kabi maxsus huquqlar berilgan kirish (Special privileges assigned).
 - **4688** — Yangi jarayon (dastur) ishga tushirildi (A new process has been created) — masalan, `cmd.exe` yoki noma'lum dastur.
-- **4720** — Yangi foydalanuvchi hisobi yaratildi (A user account was created) — hujumchi o‘ziga yashirin zaxira hisob ochganda ko‘rinadi!
+- **4720** — Yangi foydalanuvchi hisobi yaratildi (A user account was created) — hujumchi o‘ziga yashirin zaxira hisob ochganda ko‘rinadi.
 
-Yangi boshlovchilar ko‘p qiladigan xato — `4624` (kirish) yoki `4688` (jarayon) kodini ko‘rishi bilan «hujum bo‘libdi!» deb vahimaga tushishdir. Oddiy foydalanuvchi ertalab ishga kelib kompyuterini yoqqanda ham `4624` va `4688` yoziladi. Uni xavfli qiladigan narsa — **kontekst**: tungi soat 03:00 da, o‘nlab `4625` dan keyin, begona IP dan kirish yoki g‘alati papkadan ishga tushgan dastur!
+Yangi boshlovchilar ko‘p qiladigan xato — `4624` (kirish) yoki `4688` (jarayon) kodini ko‘rishi bilan «hujum bo‘libdi» deb vahimaga tushishdir. Oddiy foydalanuvchi ertalab ishga kelib kompyuterini yoqqanda ham `4624` va `4688` yoziladi. Uni xavfli qiladigan narsa — **kontekst**: tungi soat 03:00 da, o‘nlab `4625` dan keyin, begona IP dan kirish yoki g‘alati papkadan ishga tushgan dastur.
 
 ::compare
 leftTitle: Windows Security Event ID
@@ -156,11 +156,11 @@ Windows Event ID raqamlari pochta indekslariga o‘xshaydi: uzun matnni o‘qib 
 :::question
 prompt: Windows Security jurnalida bir necha daqiqa ichida yuzlab marta takrorlangan `4625` Event ID va undan keyin paydo bo‘lgan `4720` Event ID nimadan darak berishi mumkin?
 options:
-  - Kompyuter ekrani yorug‘ligi pasayib, keyin oshganidan
-  - Ko‘plab xato parol urinishlaridan so‘ng tizimda yangi (ehtimol ruxsatsiz) foydalanuvchi hisobi yaratilganidan
-  - Printer qog‘ozi tugab, keyin qog‘oz solinganidan
-  - Klaviatura tili o‘zgartirilganidan
-answer: Ko‘plab xato parol urinishlaridan so‘ng tizimda yangi (ehtimol ruxsatsiz) foydalanuvchi hisobi yaratilganidan
+  - Kompyuter ekranining yorug‘ligi pasayib, keyin o‘z-o‘zidan yana oshganidan
+  - Ko‘plab xato parollardan so‘ng yangi foydalanuvchi hisobi yaratilganidan
+  - Tarmoqdagi printer qog‘ozi tugab qolib, keyin qayta qog‘oz solinganidan
+  - Foydalanuvchi tizimdagi klaviatura tilini bir necha marta almashtirganidan
+answer: Ko‘plab xato parollardan so‘ng yangi foydalanuvchi hisobi yaratilganidan
 explanation: 4625 — muvaffaqiyatsiz kirish urinishi, 4720 esa yangi foydalanuvchi hisobi yaratilishini bildiradi. Bunday ketma-ketlik hujumchi parol topib kirgani va tizimda qolish uchun o‘ziga yangi hisob ochganini ko‘rsatishi mumkin.
 :::
 
@@ -240,7 +240,7 @@ Izquvarning mahorati — normal holatni g‘ayritabiiy hodisadan ajratishdir. Bu
 - **Chastota (soni)**: bir foydalanuvchi 2 marta parolda adashishi normal; 1 daqiqada 150 marta `Failed password` yoki `4625` chiqishi — [[brute-force]] hujumi.
 - **Vaqt**: maktab xodimi kunduzi 10:00 da kirishi normal; o‘sha hisobga tungi soat 03:30 da xorijiy IP dan kirish — shubhali.
 - **Ketma-ketlik**: ko‘p `4625` -> bitta `4624` -> darhol `4688` (`cmd.exe` yoki skript) -> `4720` (yangi hisob). Bu zanjir deyarli har doim haqiqiy buzilishni bildiradi.
-- **Loglarning to‘satdan o‘chirilishi**: Windowsda `1102` (Audit log cleared) yoki Linuxda `auth.log` ning birdan bo‘shab qolishi hujumchi o‘z izini yashirishga uringanini ko‘rsatadi!
+- **Loglarning to‘satdan o‘chirilishi**: Windowsda `1102` (Audit log cleared) yoki Linuxda `auth.log` ning birdan bo‘shab qolishi hujumchi o‘z izini yashirishga uringanini ko‘rsatadi.
 
 Yangi boshlovchilar ko‘pincha bitta xato qatorni ko‘rib vahima qilishadi yoki aksincha, log bo‘sh ekan deb xotirjam bo‘lishadi. Bo‘shab qolgan log fayli ham o‘ziga xos muhim [[buzilish-belgisi|buzilish belgisidir]].
 
@@ -258,11 +258,11 @@ Bir kishi kalitini bir marta adashtirib solsa — bu oddiy holat. Yarim tunda 10
 :::question
 prompt: Windows Security jurnalida `1102` (Audit log was cleared — xavfsizlik jurnali tozalandi) hodisasi kutilmaganda paydo bo‘lsa, bu izquvar uchun nimani anglatadi?
 options:
-  - Tizimda hech qanday xavf yo‘qligi va hamma narsa toza ekanini
-  - Hujumchi o‘z harakatlarining izini yashirish uchun loglarni ataylab o‘chirgan bo‘lishi mumkinligini
-  - Kompyuterda yangi o‘yin o‘rnatilganini
-  - Internet tezligi oshganini
-answer: Hujumchi o‘z harakatlarining izini yashirish uchun loglarni ataylab o‘chirgan bo‘lishi mumkinligini
+  - Tizimda hech qanday xavf yo‘qligi va kompyuter to‘liq toza ekanini
+  - Foydalanuvchi kompyuterga yangi o‘yin yoki grafik dastur o‘rnatganini
+  - Tarmoq kartasi tezligi oshib, eski yozuvlar o‘z-o‘zidan siqilganini
+  - Hujumchi o‘z izini yashirish uchun loglarni o‘chirgan bo‘lishi mumkinligini
+answer: Hujumchi o‘z izini yashirish uchun loglarni o‘chirgan bo‘lishi mumkinligini
 explanation: Xavfsizlik jurnalining kutilmaganda tozalanishi normal holat emas. Hujumchilar ko‘pincha tizimga kirgach o‘z izlarini yo‘qotish uchun loglarni o‘chirishadi, shuning uchun `1102` hodisasi jiddiy ogohlantirish sifatida tekshiriladi.
 :::
 
@@ -309,11 +309,11 @@ Bu kichik ishda Linux va Windows loglari bir-birini to‘ldirdi: hujumchi bitta 
 :::question
 prompt: Yuqoridagi kichik ishda `ustoz_test` hisobining parolini almashtirishning o‘zi nima uchun yetarli emas?
 options:
-  - Chunki Linux serverida `root` hisobi ham parolini unutgan
-  - Chunki hujumchi Windowsda 4720 hodisasi orqali o‘zi uchun `backup_hidden` nomli yangi hisob yaratib qo‘ygan
-  - Chunki 02:14 da internet aloqasi o‘chib qolgan
-  - Chunki 4625 kodi parolni avtomatik qaytarib qo‘yadi
-answer: Chunki hujumchi Windowsda 4720 hodisasi orqali o‘zi uchun `backup_hidden` nomli yangi hisob yaratib qo‘ygan
+  - Hujumchi 4720 orqali `backup_hidden` nomli yangi hisob ochib qo‘ygan
+  - Chunki Linux serverida `root` hisobining paroli ham o‘z-o‘zidan o‘chib ketgan
+  - Chunki tungi soat 02:14 da maktab tarmog‘ida internet aloqasi butunlay uzilgan
+  - Chunki Windowsdagi 4625 kodi eski parolni avtomatik qayta tiklab qo‘yadi
+answer: Hujumchi 4720 orqali `backup_hidden` nomli yangi hisob ochib qo‘ygan
 explanation: Faqat `ustoz_test` parolini o‘zgartirsangiz, hujumchi o‘zi yaratgan `backup_hidden` hisobi orqali tizimga bemalol qayta kirishi mumkin. Yo‘qotish (Eradication) bosqichida bu ruxsatsiz hisobni ham albatta o‘chirish kerak.
 :::
 
@@ -354,10 +354,10 @@ Linux loglari oddiy matnli kundalik, Windows loglari esa raqamli kodlar (4624, 4
 :::question
 prompt: Windows va Linux loglarini o‘qish bo‘yicha quyidagi juftliklardan qaysi biri to‘g‘ri mos keladi?
 options:
-  - "Linux Failed password = Windows Event ID 4625; Linux Accepted password = Windows Event ID 4624"
-  - "Linux Failed password = Windows Event ID 4720; Linux Accepted password = Windows Event ID 1102"
-  - "Linux auth.log = faqat rasmlar papkasi; Windows Event ID 4688 = parol o‘chirish"
-  - "Linux syslog = Windows antivirus litsenziyasi"
-answer: "Linux Failed password = Windows Event ID 4625; Linux Accepted password = Windows Event ID 4624"
+  - "Linux Failed password = Windows 4720; Linux Accepted password = Windows 1102"
+  - "Linux auth.log = rasmlar papkasi; Windows 4688 = parolni qayta tiklash"
+  - "Linux Failed password = Windows 4625; Linux Accepted password = Windows 4624"
+  - "Linux syslog = Windows antivirus litsenziyasi; Windows 4625 = dastur yangilash"
+answer: "Linux Failed password = Windows 4625; Linux Accepted password = Windows 4624"
 explanation: 4625 — muvaffaqiyatsiz kirish (`Failed password`), 4624 — muvaffaqiyatli kirish (`Accepted password`). 4720 yangi hisob yaratish, 4688 yangi jarayon ishga tushirish, 1102 esa jurnal tozalanganini bildiradi.
 :::

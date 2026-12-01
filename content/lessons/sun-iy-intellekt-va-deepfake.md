@@ -29,7 +29,7 @@ messages:
     text: Ovoz akamnikiga juda o‘xshaydi, lekin ohangi bir tekis va g‘alati. Avval akamning o‘z raqamiga qo‘ng‘iroq qilib tekshiraman.
   - from: Siz
     me: true
-    text: Akam bilan gaplashdim — u uyda, telefoni ham joyida ekan. Bu sun'iy intellekt bilan yasab olingan soxta ovoz!
+    text: Akam bilan gaplashdim — u uyda, telefoni ham joyida ekan. Bu sun'iy intellekt bilan yasab olingan soxta ovoz.
 ::end
 
 Ilgari yaqin odamingizning ovozini eshitsangiz yoki videoda yuzini ko‘rsangiz, bunga to‘liq ishonar edingiz. Bugun esa [[sun-iy-intellekt]] qisqa audio parchasidan ham odamning ovozini nusxalay oladi. Bu darsda soxta ovoz, video va matnlarni qanday tanishni hamda ularni xotirjam tekshirish usullarini o‘rganasiz.
@@ -40,7 +40,7 @@ Ilgari yaqin odamingizning ovozini eshitsangiz yoki videoda yuzini ko‘rsangiz,
 
 Jarayon bosqichma-bosqich sodir bo‘ladi. Avval hujumchi ijtimoiy tarmoqdagi ochiq sahifalardan biror kishining qisqa videosi, ovozli xabari yoki bir nechta suratini yig‘adi. Keyin bu materiallarni maxsus dasturga kiritadi. Dastur insonning yuz tuzilishi, lab harakati va ovoz tembrini tahlil qilib, o‘sha odam aslida hech qachon aytmagan gapni gapirayotgandek yangi fayl yaratadi. Masalan, ochiq kanalga joylangan 20 soniyalik tabrik videosi firibgarga sizning ovozingizga o‘xshash namuna tayyorlash uchun yetarli bo‘lishi mumkin.
 
-Yangi boshlovchilar ko‘p qiladigan xato — «agar ko‘zim bilan videoda ko‘rsam yoki qulog‘im bilan ovozini eshitsam, demak bu 100 foiz haqiqat» deb o‘ylashdir. Hozirgi texnologiyalar sharoitida bu qoida endi yetarli emas. Himoyalanishning birinchi qadami — ochiq profillarda o‘zingiz va yaqinlaringizning ortiqcha video hamda ovozli yozuvlarini begonalarga ochiq qoldirmaslik va kutilmagan shoshilinch iltimoslarga darhol ishonmaslikdir.
+Yangi boshlovchilar ko‘p qiladigan xato — «agar ko‘zim bilan videoda ko‘rsam yoki qulog‘im bilan ovozini eshitsam, demak bu mutlaq haqiqat» deb o‘ylashdir. Hozirgi texnologiyalar sharoitida bu qoida endi yetarli emas. Himoyalanishning birinchi qadami — ochiq profillarda o‘zingiz va yaqinlaringizning ortiqcha video hamda ovozli yozuvlarini begonalarga ochiq qoldirmaslik va kutilmagan shoshilinch iltimoslarga darhol ishonmaslikdir.
 
 ::diagram flow
 - Ochiq profildan video yoki ovoz namunasi olinadi
@@ -58,10 +58,10 @@ Deepfake — bu rassom sizning suratingizga qarab niqob yasab, boshqa odamga kiy
 prompt: Firibgar deepfake yoki ovoz klonini yaratish uchun dastlabki materialni ko‘pincha qayerdan oladi?
 options:
   - Faqat telefonning SIM-kartasini jismonan chiqarib olish orqali
-  - Ochiq ijtimoiy tarmoq profillariga joylangan video, rasm va ovozli yozuvlardan
-  - Kompyuter monitorining yorug‘lik sozlamalaridan
-  - Internet provayderining elektr hisoblagichidan
-answer: Ochiq ijtimoiy tarmoq profillariga joylangan video, rasm va ovozli yozuvlardan
+  - Kompyuter monitorining rang va yorug‘lik sozlamalaridan
+  - Ochiq ijtimoiy tarmoq profillaridagi video, rasm va ovozli yozuvlardan
+  - Internet provayderining tarmoq quvvati va elektr hisoblagichidan
+answer: Ochiq ijtimoiy tarmoq profillaridagi video, rasm va ovozli yozuvlardan
 explanation: SIM-kartani qo‘lga kiritish shart emas, monitor yorug‘ligi yoki elektr hisoblagichi esa ovoz va yuz ma'lumotlarini saqlamaydi. Hujumchilar ko‘pincha ochiq kanallar, storislar va profillarga joylangan oddiy video hamda audio yozuvlarni yig‘ib dasturga berishadi.
 :::
 
@@ -78,7 +78,7 @@ leftTitle: Haqiqiy yaqin odam ovozi
 rightTitle: Klonlangan soxta ovoz
 rows:
   - label: Talaffuz va nafas
-    left: Tabiiy pauza, nafas va tanish ohang
+    left: Tabiiy to‘xtalish, nafas va tanish ohang
     right: Bir tekis ohang, ayrim so‘zlarda g‘alati urg‘u
     diff: true
   - label: Suhbat davomiyligi
@@ -102,8 +102,8 @@ Ovoz kloni xuddi yozib olingan magnitofon kabi: oldindan tayyorlangan qisqa gapn
 :::question
 prompt: Noma'lum raqamdan do‘stingizning ovoziga juda o‘xshash ovozli xabar kelib, zudlik bilan pul so‘rasa, qaysi harakat eng xavfsiz?
 options:
-  - O‘sha noma'lum raqamga javob yozib, «Bu rostdan senmisan?» deb so‘rash
   - Do‘stingizning o‘zingizda saqlangan haqiqiy raqamiga qo‘ng‘iroq qilib tekshirish
+  - O‘sha noma'lum raqamga javob yozib, «Bu rostdan senmisan?» deb so‘rash
   - Ovoz tanish bo‘lgani uchun so‘ralgan pulning yarmini o‘tkazib ko‘rish
   - Xabarni boshqa guruhlarga tarqatib, do‘stlaringizdan ovozni baholashni so‘rash
 answer: Do‘stingizning o‘zingizda saqlangan haqiqiy raqamiga qo‘ng‘iroq qilib tekshirish
@@ -142,9 +142,9 @@ Soxta rasm va video — bu shoshilinch chizilgan rasmga o‘xshaydi: uzoqdan chi
 prompt: Sun'iy intellekt yaratgan surat yoki deepfake videoni tekshirayotganda qaysi yondashuv eng to‘g‘ri?
 options:
   - Videodagi odam ko‘zini pirpiratayotgan bo‘lsa, uni darhol haqiqiy deb hisoblash
-  - Lab harakati, yorug‘lik, fondagi yozuvlar va video manbasini birgalikda tekshirish
   - Faqat videoning davomiyligi bir daqiqadan uzunligiga qarab baho berish
   - Surat chiroyli va tiniq bo‘lsa, uni hech qachon sun'iy emas deb qabul qilish
+  - Lab harakati, yorug‘lik, fondagi yozuvlar va video manbasini birgalikda tekshirish
 answer: Lab harakati, yorug‘lik, fondagi yozuvlar va video manbasini birgalikda tekshirish
 explanation: Zamonaviy dasturlar ko‘z pirpirashini, uzun videolarni ham, juda tiniq suratlarni ham yarata oladi. Shuning uchun faqat bitta belgiga emas, bir nechta vizual tafsilot va ishonchli manba tekshiruviga birgalikda tayanish kerak.
 :::
@@ -198,7 +198,7 @@ explanation: Rasmiy tashkilotlar ataylab xato yozmaydi, brauzer ham kiruvchi xat
 
 Sun'iy intellekt ovozni ham, yuzni ham, matnni ham ishonarli qilib yarata olsa, eng ishonchli himoya nima? Javob juda oddiy va texnologiyaga bog‘liq emas: [[qayta-aloqa-tekshiruvi]] (out-of-band verification) va oldindan kelishilgan oilaviy maxfiy so‘z.
 
-Qayta aloqa tekshiruvi quyidagicha ishlaydi: agar sizga chat, SMS yoki notanish raqamdan shoshilinch pul, kod yoki maxfiy ma'lumot so‘rab murojaat qilinsa, siz o‘sha aloqa kanalini darhol yopasiz. Keyin o‘sha odam yoki tashkilot bilan avvaldan o‘zingiz bilgan, ishonchli boshqa yo‘l orqali bog‘lanasiz. Masalan, Telegramda amakingiz pul so‘rasa, Telegramda emas, oddiy uyali aloqa orqali uning kontaktlar ro‘yxatingizdagi raqamiga qo‘ng‘iroq qilasiz.
+Qayta aloqa tekshiruvi quyidagicha ishlaydi: agar sizga chat, SMS yoki notanish raqamdan shoshilinch pul, kod yoki maxfiy ma'lumot so‘rab murojaat qilinsa, siz o‘sha aloqa kanalini darhol yopasiz. Keyin o‘sha odam yoki tashkilot bilan avvaldan o‘zingiz bilgan, ishonchli boshqa yo‘l orqali bog‘lanasiz. Masalan, messenjerda amakingiz pul so‘rasa, o‘sha chatda emas, oddiy uyali aloqa orqali uning kontaktlar ro‘yxatingizdagi raqamiga qo‘ng‘iroq qilasiz.
 
 Oilaviy maxfiy so‘z esa kutilmagan ovozli qo‘ng‘iroqlarda ham yordam beradi. Ota-onangiz va aka-ukalaringiz bilan oldindan faqat oilangiz biladigan, internetda hech qayerda yozilmagan oddiy bir so‘z yoki savol-javob kelishib oling (masalan, «Sariq choynak» yoki «Buvimizning eski mushugining laqabi nima edi?»). Agar kimdir yaqiningiz ovozi bilan shoshilinch yordam so‘rasa, xotirjam shu savolni bering. [[ovoz-klonlash]] dasturi ham, firibgar ham bu javobni bila olmaydi.
 
@@ -223,10 +223,10 @@ Oilaviy maxfiy so‘z — bu qorong‘ida eshik taqillaganda faqat uydagilar bil
 prompt: Oilaviy maxfiy so‘z tanlash va saqlashda qaysi qoida eng muhim?
 options:
   - Uni barcha qarindoshlar ko‘rishi uchun ochiq ijtimoiy tarmoq profiliga yozib qo‘yish
-  - Oila a'zolari bilan yuzma-yuz kelishib olish va messenjer chatlarida yozib qoldirmaslik
-  - Uni o‘zingizning tug‘ilgan sanangiz bilan bir xil qilib qo‘yish
-  - Faqat bank xodimlariga oldindan aytib qo‘yish
-answer: Oila a'zolari bilan yuzma-yuz kelishib olish va messenjer chatlarida yozib qoldirmaslik
+  - Uni o‘zingizning tug‘ilgan sanangiz yoki maktabingiz raqami bilan bir xil qilish
+  - Oila a'zolari bilan yuzma-yuz kelishib olish va messenjer chatlarida yozmaslik
+  - Uni xavfsizlik uchun faqat bank xodimlariga oldindan aytib qo‘yish
+answer: Oila a'zolari bilan yuzma-yuz kelishib olish va messenjer chatlarida yozmaslik
 explanation: Ochiq profilga yozish yoki tug‘ilgan sanani tanlash so‘zni firibgarlarga oson topiladigan qiladi, bank xodimlariga esa oilaviy parolingiz kerak emas. Yuzma-yuz kelishib, chatlarda yozmaslik akkaunt buzilganda ham sirni saqlaydi.
 :::
 
@@ -256,11 +256,11 @@ O‘zingizning video va ovozingizni begonalarga ochiq qoldirmaslik — uyingiz k
 :::question
 prompt: O‘zingizni kelajakda deepfake va ovoz klonlashdan himoyalash uchun qaysi odat eng foydali?
 options:
+  - Profilni yopiq qilib, yuzingiz va ovozingiz aks etgan videolarni ochiq qoldirmaslik
   - Har qanday noma'lum ko‘ngilochar saytga o‘z suratingizni yuklab sinab ko‘rish
-  - Profilni yopiq qilib, yuzingiz va ovozingiz aks etgan videolarni begonalarga ochiq qoldirmaslik
-  - Telefon kamerasini doimiy yopishtirib, hech qachon rasmga tushmaslik
+  - Telefon kamerasini doimiy yopishtirib, hech qachon rasm va videoga tushmaslik
   - Barcha do‘stlaringiz bilan faqat ovozli xabarlar orqali pul oldi-berdisini kelishish
-answer: Profilni yopiq qilib, yuzingiz va ovozingiz aks etgan videolarni begonalarga ochiq qoldirmaslik
+answer: Profilni yopiq qilib, yuzingiz va ovozingiz aks etgan videolarni ochiq qoldirmaslik
 explanation: Noma'lum saytlarga surat yuklash xavfni oshiradi, faqat ovozli xabarda pul kelishish ham xavfli, kamerani butunlay ishlatmaslik esa keraksiz chora. Eng amaliy himoya — profil maxfiyligini sozlab, ochiq namunalar hajmini kamaytirishdir.
 :::
 
@@ -286,7 +286,7 @@ messages:
     text: Voy, bu rostdan ham direktorimizning ovozi-ku! Hozir kiritaman...
   - from: Siz
     me: true
-    text: Shoshma, Sardor! Lab harakati mos emas, domen begona va karta so‘ralyapti. Bu deepfake tuzoq!
+    text: Shoshma, Sardor. Lab harakati mos emas, domen begona va karta so‘ralyapti. Bu deepfake tuzoq.
 ::end
 
 Bu yerda [[deepfake]], [[ijtimoiy-muhandislik]] (shoshirish va rahbar obro‘sidan foydalanish) hamda [[fishing]] birgalikda qo‘llanilgan. Bunday paytda sizning to‘g‘ri harakatingiz — havolani bosmaslik, sinfdoshlarni xotirjam ogohlantirish va sinf rahbari bilan rasmiy telefon orqali bog‘lanib tekshirishdir. Shuningdek, guruh adminiga soxta videoni o‘chirishni va noma'lum profilni chiqarib yuborishni aytish kerak.
@@ -298,10 +298,10 @@ Bu kichik ishda uchta qizil chiroq birga yondi: g‘alati video sifati, begona s
 :::question
 prompt: Yuqoridagi kichik ishda videoning soxta ekanini isbotlaydigan eng kuchli dalillar majmui qaysi?
 options:
-  - Video kechqurun yuborilgani va uzunligi 25 soniya ekani
-  - Lab harakati mos kelmasligi, begona domen va parol hamda karta talab qilinishi
+  - Video kechqurun soat to‘qqizda yuborilgani va davomiyligi 25 soniya ekani
   - Videoni yuborgan akkaunt sinfdoshlarga «Aziz o‘quvchilar» deb murojaat qilgani
-  - Sinfdoshingiz Sardor videoga ishongani
+  - Sinfdoshingiz Sardor videodagi ovozni eshitib, unga tezda ishonib qolgani
+  - Lab harakati mos kelmasligi, begona domen va parol hamda karta talab qilinishi
 answer: Lab harakati mos kelmasligi, begona domen va parol hamda karta talab qilinishi
 explanation: Kechqurun yuborilishi, 25 soniya davomiyligi yoki rasmiy murojaat shakli o‘z-o‘zidan firibgarlik dalili emas. Haqiqiy hal qiluvchi dalillar — deepfake vizual xatosi, begona domen va maktab hech qachon talab qilmaydigan parol hamda karta ma'lumotlarining so‘ralishidir.
 :::

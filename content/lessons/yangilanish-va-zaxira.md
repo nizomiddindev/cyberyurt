@@ -58,10 +58,10 @@ Yangilanish faqat yangi bezak qo‘shish uchun emas. Eng muhimi, u dasturdagi to
 :::question
 prompt: Telefon va kompyuterda xavfsizlik yangilanishlarini vaqtida o‘rnatish nima uchun muhim?
 options:
-  - Qurilmaning plastik korpusini jismonan mustahkamlash uchun
   - Dastur va tizimda topilgan xavfsizlik zaifliklarini yopish uchun
-  - Barcha saqlangan rasmlarni avtomatik o‘chirib yuborish uchun
-  - Internet provayderini bepul almashtirish uchun
+  - Qurilmaning plastik korpusini va ekranini mustahkamlash uchun
+  - Telefondagi barcha saqlangan rasmlarni avtomatik o‘chirish uchun
+  - Internet provayderini va tarif rejasini bepul almashtirish uchun
 answer: Dastur va tizimda topilgan xavfsizlik zaifliklarini yopish uchun
 explanation: Dastur yangilanishi qurilmaning jismoniy korpusiga ta'sir qilmaydi, rasmlaringizni o‘chirmaydi va internet provayderini almashtirmaydi. Uning asosiy vazifasi topilgan xavfsizlik xato va zaifliklarini tuzatishdir.
 :::
@@ -88,11 +88,11 @@ Notanish saytda «dasturingiz eskirgan, mana buni yuklang» degan oyna chiqsa, d
 :::question
 prompt: Film yoki yangiliklar saytida «Brauzeringiz eskirgan, `yangila.exe` faylini yuklang» degan oyna chiqsa nima qilasiz?
 options:
-  - Faylni darhol yuklab olib, ishga tushirasiz
-  - Havolani do‘stlaringizga yuborib, ularga ham yangilatirasiz
-  - Soxta oynani yopib, brauzerning o‘z rasmiy sozlamalaridan yangilanish bor-yo‘qligini tekshirasiz
-  - Fayl nomini `yangila.pdf` deb o‘zgartirib ochib ko‘rasiz
-answer: Soxta oynani yopib, brauzerning o‘z rasmiy sozlamalaridan yangilanish bor-yo‘qligini tekshirasiz
+  - Faylni darhol yuklab olib, administrator huquqi bilan ishga tushirasiz
+  - Havolani do‘stlaringizga yuborib, ular ham tezda yangilashini aytasiz
+  - Fayl nomini `yangila.pdf` deb o‘zgartirib, hujjat sifatida ochib ko‘rasiz
+  - Soxta oynani yopib, brauzerning rasmiy sozlamasidan tekshirasiz
+answer: Soxta oynani yopib, brauzerning rasmiy sozlamasidan tekshirasiz
 explanation: Begona saytdan `.exe` yuklash zararli dastur olib kiradi, havolani tarqatish do‘stlarni xavfga qo‘yadi, fayl nomini `.pdf` qilish esa uning ichki kodini zararsizlantirmaydi. Yangilanish faqat rasmiy sozlamadan tekshiriladi.
 :::
 
@@ -102,7 +102,7 @@ Hatto eng ehtiyotkor odamning ham qattiq diski kutilmaganda ishdan chiqishi, nou
 
 Dunyo bo‘yicha xavfsizlik mutaxassislari eng sodda va ishonchli qoidani — **3-2-1 qoidasini** qo‘llashadi. Bu qoida uchta raqamdan iborat: muhim [[fayl|fayllaringizning]] kamida **3 ta** nusxasi bo‘lsin (asl fayl + 2 ta zaxira); ular kamida **2 xil** saqlash vositasida tursin (masalan, noutbuk diski va tashqi fleshka/disk yoki ishonchli bulut); va kamida **1 ta** nusxa kompyuterdan **alohida uzilgan (oflayn)** yoki boshqa joyda saqlansin.
 
-Nima uchun kamida bitta nusxa kompyuterga doimiy ulanib turmasligi kerak? Chunki agar kompyuterga tovlamachi dastur tushsa, u kompyuterdagi fayllarni ham, unga o‘sha paytda ulangan fleshka va avtomatik sinxronlanadigan papkalarni ham [[shifrlash|shifrlab]] qulflab qo‘yadi. Kompyuterdan chiqarib qo‘yilgan fleshkaga esa hech qanday zararli dastur yeta olmaydi!
+Nima uchun kamida bitta nusxa kompyuterga doimiy ulanib turmasligi kerak? Chunki agar kompyuterga tovlamachi dastur tushsa, u kompyuterdagi fayllarni ham, unga o‘sha paytda ulangan fleshka va avtomatik sinxronlanadigan papkalarni ham [[shifrlash|shifrlab]] qulflab qo‘yadi. Kompyuterdan chiqarib qo‘yilgan fleshkaga esa hech qanday zararli dastur yeta olmaydi.
 
 ::steps
 - title: 1. Uchta nusxa (3)
@@ -120,17 +120,17 @@ Muhim loyiha va rasmlarni bitta joyda qoldirmang. Nusxasini fleshkaga ko‘chiri
 :::question
 prompt: 3-2-1 qoidasiga ko‘ra nima uchun zaxira nusxaning kamida bittasi kompyuterga doimiy ulanmagan (oflayn) holda saqlanishi kerak?
 options:
-  - Tovlamachi dastur kompyuterga tushsa, uzilgan zaxira nusxa shifrlanmasdan omon qoladi
-  - Fleshka doim ulanib tursa, barcha o‘zbekcha matnlar o‘zgarib ketadi
-  - Uzilgan fleshka ichidagi fayllar hajmi o‘n barobar kichrayadi
-  - Internetga ulangan fleshkalar avtomatik yangilanish o‘rnatadi
-answer: Tovlamachi dastur kompyuterga tushsa, uzilgan zaxira nusxa shifrlanmasdan omon qoladi
+  - Fleshka doim ulanib tursa, barcha o‘zbekcha hujjat matnlari buzilib ketadi
+  - Uzilgan oflayn nusxa tovlamachi dastur tushganda shifrlanmay omon qoladi
+  - Uzilgan tashqi fleshka ichidagi barcha fayllar hajmi keskin kichrayib boradi
+  - Kompyuterga doimiy ulangan fleshkalar tizimga avtomatik yangilanish o‘rnatadi
+answer: Uzilgan oflayn nusxa tovlamachi dastur tushganda shifrlanmay omon qoladi
 explanation: Fleshkani uzish fayl tilini ham, hajmini ham o‘zgartirmaydi va yangilanish o‘rnatmaydi. Tovlamachi dastur ulangan barcha disklarni qulflay olgani uchun uzilgan oflayn nusxa yagona kafolatlangan najotdir.
 :::
 
 ## Vazifa 4: Oddiy ko‘chirish va haqiqiy zaxira farqi
 
-Yangi o‘rganuvchilar juda tez-tez bitta xato qilishadi: muhim `loyiha.pptx` faylini o‘sha kompyuterning o‘zida «Hujjatlar» papkasidan «Ish stoli» papkasiga nusxalab qo‘yib, «mana, zaxira qildim!» deyishadi. Yoki bitta qattiq diskni `C:` va `D:` qismlariga bo‘lib, ikkinchisiga nusxalashadi.
+Yangi o‘rganuvchilar juda tez-tez bitta xato qilishadi: muhim `loyiha.pptx` faylini o‘sha kompyuterning o‘zida «Hujjatlar» papkasidan «Ish stoli» papkasiga nusxalab qo‘yib, «mana, zaxira qildim» deyishadi. Yoki bitta qattiq diskni `C:` va `D:` qismlariga bo‘lib, ikkinchisiga nusxalashadi.
 
 Bu **haqiqiy zaxira nusxa emas**. Nega? Chunki ikkala papka ham bitta jismoniy diskda va bitta kompyuter ichida turibdi. Agar disk kuysa, noutbuk o‘g‘irlansa yoki tizimga tovlamachi dastur kirsa, «Hujjatlar» ham, «Ish stoli» ham, `D:` diski ham bir soniyada birga yo‘qoladi.
 
@@ -161,11 +161,11 @@ Bitta ryukzakning ikki cho‘ntagiga nusxa solish xavfsiz emas — ryukzak yo‘
 :::question
 prompt: Quyidagilardan qaysi biri maktab loyihasi uchun haqiqiy zaxira nusxa hisoblanadi?
 options:
-  - Faylni o‘sha noutbukning Ish stoli papkasiga qayta nusxalash
-  - Faylni tashqi fleshkaga ko‘chirib, so‘ng fleshkani kompyuterdan uzib xavfsiz joyda saqlash
-  - Fayl nomini `loyiha_muhim_ochirma.pptx` deb o‘zgartirib qo‘yish
-  - Faylni xuddi shu diskdagi `D:` bo‘limiga ko‘chirib qo‘yish
-answer: Faylni tashqi fleshkaga ko‘chirib, so‘ng fleshkani kompyuterdan uzib xavfsiz joyda saqlash
+  - Faylni o‘sha noutbukning Ish stoli papkasiga qayta nusxalab saqlash
+  - Fayl nomini `loyiha_muhim_ochirma.pptx` deb o‘zgartirib, papkada qoldirish
+  - Faylni tashqi fleshkaga ko‘chirib, uni kompyuterdan uzib saqlash
+  - Faylni xuddi shu qattiq diskdagi `D:` bo‘limiga ko‘chirib qo‘yish
+answer: Faylni tashqi fleshkaga ko‘chirib, uni kompyuterdan uzib saqlash
 explanation: Xuddi shu diskdagi boshqa papka yoki `D:` bo‘limiga ko‘chirish va nomini o‘zgartirish disk buzilganda yoki tovlamachi dastur tushganda yordam bermaydi. Haqiqiy zaxira alohida va uzilgan tashuvchida saqlanadi.
 :::
 
@@ -175,7 +175,7 @@ Senariyda Farruxning barcha hujjatlari kutilmaganda qulflanib qoldi. Bunga sabab
 
 Avval tovlamachi dastur qurilmaga biror zaif eshikdan kiradi — ko‘pincha yangilanmagan eski dasturdagi [[zaiflik]] orqali, [[fishing]] xatidagi `.pdf.exe` ilovasi orqali yoki norasmiy saytdan yuklangan «bepul buzilgan» dastur orqali. Ishga tushgach, u kompyuterdagi hujjatlar, rasmlar, taqdimotlar va ulangan barcha fleshka/tarmoq papkalarini qidirib topadi.
 
-So‘ng u kuchli [[shifrlash]] yordamida har bir faylni yashirin kalit bilan qulflaydi (ko‘pincha fayl oxiriga g‘alati `.locked` kabi qo‘shimcha qo‘shadi) va ekranga pul talab qiluvchi oyna chiqaradi. Eng muhim qoida: **jinoyatchilarga hech qachon pul to‘lamang!** To‘lov qilsangiz ham ular fayllarni qaytarib ochib berishiga hech qanday kafolat yo‘q — aksincha, ular sizni yana pul beradigan nishon deb belgilab qo‘yishadi. Tovlamachi dasturga qarshi yagona haqiqiy davo — oldindan **yangilanish + oflayn zaxira nusxa**dir.
+So‘ng u kuchli [[shifrlash]] yordamida har bir faylni yashirin kalit bilan qulflaydi (ko‘pincha fayl oxiriga g‘alati `.locked` kabi qo‘shimcha qo‘shadi) va ekranga pul talab qiluvchi oyna chiqaradi. Eng muhim qoida: **jinoyatchilarga hech qachon pul to‘lamang.** To‘lov qilsangiz ham ular fayllarni qaytarib ochib berishiga hech qanday kafolat yo‘q — aksincha, ular sizni yana pul beradigan nishon deb belgilab qo‘yishadi. Tovlamachi dasturga qarshi yagona haqiqiy davo — oldindan **yangilanish + oflayn zaxira nusxa**dir.
 
 ::diagram flow
 - Soxta fayl yoki yangilanmagan zaiflik orqali tizimga kiradi
@@ -191,11 +191,11 @@ Tovlamachi dastur — bu xonangizga kirib hamma daftarlaringizni qulfli sandiqqa
 :::question
 prompt: Tovlamachi dastur (ransomware) kompyuterdagi fayllarni qulflab pul talab qilganda nima uchun pul to‘lash noto‘g‘ri qaror hisoblanadi?
 options:
-  - Pul to‘lasangiz ham jinoyatchilar fayllarni qaytarib berishiga hech qanday kafolat yo‘q va bu yangi hujumlarni rag‘batlantiradi
-  - Chunki tovlamachi dastur pul olgach internet tezligini pasaytirib qo‘yadi
-  - Chunki banklar faqat tungi soatlarda ishlaydi
-  - Chunki qulflangan faylning kengaytmasini `.txt` qilib o‘zgartirsangiz o‘zi ochilib ketadi
-answer: Pul to‘lasangiz ham jinoyatchilar fayllarni qaytarib berishiga hech qanday kafolat yo‘q va bu yangi hujumlarni rag‘batlantiradi
+  - Chunki tovlamachi dastur pul olgach internet tezligini keskin pasaytirib qo‘yadi
+  - Chunki bank o‘tkazmalari va to‘lov tizimlari faqat tungi soatlarda ishlaydi
+  - Chunki qulflangan faylning kengaytmasini `.txt` qilib o‘zgartirsangiz o‘zi ochiladi
+  - Fayllar qaytishiga kafolat yo‘q va to‘lov yangi hujumlarni rag‘batlantiradi
+answer: Fayllar qaytishiga kafolat yo‘q va to‘lov yangi hujumlarni rag‘batlantiradi
 explanation: Fayl kengaytmasini o‘zgartirish shifrlangan faylni ochmaydi, internet tezligi yoki bank vaqti ham sabab emas. Jinoyatchilarga pul to‘lash fayllar qaytishini kafolatlamaydi — haqiqiy himoya oldindan olingan oflayn zaxira nusxadir.
 :::
 
@@ -228,11 +228,11 @@ Zaxira qutisiga hujjat solib qo‘yishning o‘zi yetmaydi — vaqti-vaqti bilan
 :::question
 prompt: Nima uchun mutaxassislar «tekshirilmagan zaxira nusxa — haqiqiy zaxira emas» deyishadi?
 options:
-  - Chunki fleshka yoki bulutdagi nusxa chala ko‘chgan yoki buzilgan bo‘lishi mumkin va buni faqat oldindan ochib sinab ko‘rish orqali bilasiz
-  - Chunki har bir zaxira fayli har kuni o‘zidan-o‘zi parolga aylanib qoladi
-  - Chunki zaxira nusxani ochmasangiz, kompyuter uni virus deb o‘chirib yuboradi
-  - Chunki zaxira nusxa faqat bitta kun davomida ishlaydi
-answer: Chunki fleshka yoki bulutdagi nusxa chala ko‘chgan yoki buzilgan bo‘lishi mumkin va buni faqat oldindan ochib sinab ko‘rish orqali bilasiz
+  - Nusxa buzilgan yoki chala ko‘chgan bo‘lishi mumkin — ochib sinash zarur
+  - Chunki har bir zaxira fayli ertasi kuni o‘zidan-o‘zi parolga aylanib qoladi
+  - Chunki zaxira nusxani ochmasangiz, tizim uni virus deb o‘chirib yuboradi
+  - Chunki tashqi fleshkadagi zaxira nusxa faqat bitta kun davomida ishlaydi
+answer: Nusxa buzilgan yoki chala ko‘chgan bo‘lishi mumkin — ochib sinash zarur
 explanation: Zaxira fayllari o‘zidan-o‘zi parolga aylanmaydi, virus deb o‘chirilmaydi va bir kunda eskirib qolmaydi. Asosiy sabab — ko‘chirishda xato bo‘lgan yoki fleshka shikastlangan bo‘lsa, buni falokatdan oldin sinab ko‘rib aniqlash zarur.
 :::
 
@@ -251,7 +251,7 @@ action: Wi-Fi o‘chirildi va tashqi fleshka darhol ajratildi
 result: Tarmoqdagi boshqa kompyuterlar zararlanishdan saqlab qolindi.
 ::end
 
-Bu vaziyatda har bir soniya muhim! Yangi o‘rganuvchilar vahimaga tushib, ekran ko‘rsatmasiga binoan pul yuborish yo‘lini qidirishadi yoki zararlangan fleshkani boshqa kompyuterga ulab tekshirib ko‘rmoqchi bo‘lishadi — bu esa zararli dasturni boshqa kompyuterlarga ham tarqatadi.
+Bu vaziyatda har bir soniya muhim. Yangi o‘rganuvchilar vahimaga tushib, ekran ko‘rsatmasiga binoan pul yuborish yo‘lini qidirishadi yoki zararlangan fleshkani boshqa kompyuterga ulab tekshirib ko‘rmoqchi bo‘lishadi — bu esa zararli dasturni boshqa kompyuterlarga ham tarqatadi.
 
 To‘g‘ri mudofaa ketma-ketligi: (1) darhol internet/Wi-Fi ni o‘chiring va tarmoq kabelini uzing (hujum boshqa kompyuterlarga va bulutga o‘tmasin); (2) ulangan tashqi fleshkani ehtiyotkorlik bilan ajrating va uni tozalanmaguncha boshqa sog‘lom kompyuterga ulamang; (3) hech qachon pul to‘lamang; (4) darhol informatika ustoziga yoki ota-onangizga xabar bering; (5) mutaxassis yordamida tizimni to‘liq tozalab qayta o‘rnating va so‘nggi toza oflayn zaxira nusxadan fayllarni tiklang.
 
@@ -273,11 +273,11 @@ Yong‘in chiqqanda avval eshikni yopib olov boshqa xonaga o‘tishini to‘xtat
 :::question
 prompt: Kompyuterda tovlamachi dastur fayllarni qulflayotganini sezgan zahoti ENG BIRINCHI qaysi chora ko‘rilishi kerak?
 options:
-  - Zarar boshqa kompyuterlar va bulutga tarqalmasligi uchun Wi-Fi va tarmoqni darhol uzish
-  - Ulangan fleshkani olib, boshqa sinfdoshning noutbugiga ulab fayllarni tekshirish
-  - Shantaj oynasidagi hisob raqamiga tezda pul o‘tkazish
-  - Oynani yashirib qo‘yib, hech kimga aytmasdan kompyuterda ishlashda davom etish
-answer: Zarar boshqa kompyuterlar va bulutga tarqalmasligi uchun Wi-Fi va tarmoqni darhol uzish
+  - Ulangan fleshkani olib, boshqa sinfdoshning noutbugiga ulab tekshirish
+  - Shantaj oynasidagi hisob raqamiga vaqt tugamasdan tezda pul o‘tkazish
+  - Zarar tarqalmasligi uchun Wi-Fi va tarmoqni darhol uzish
+  - Oynani yashirib qo‘yib, hech kimga aytmay ishlashda davom etish
+answer: Zarar tarqalmasligi uchun Wi-Fi va tarmoqni darhol uzish
 explanation: Fleshkani sog‘lom kompyuterga ulash zararli dasturni tarqatadi, pul o‘tkazish fayllar qaytishini kafolatlamaydi, yashirish esa zararni kattalashtiradi. Eng birinchi qadam — tarmoqdan uzib cheklash (containment) va kattalarga xabar berishdir.
 :::
 
@@ -285,7 +285,14 @@ explanation: Fleshkani sog‘lom kompyuterga ulash zararli dasturni tarqatadi, p
 
 Yangilanish va zaxira nusxa — kiberxavfsizlikdagi ikkita bir-birini to‘ldiruvchi qalqon: **[[yangilanish]]** [[zaiflik|zaifliklarni]] yopib hujumning oldini oladi, **[[zaxira-nusxa]]** esa hatto disk buzilsa yoki [[tovlamachi-dastur]] tushsa ham mehnatingizni saqlab qoladi.
 
-Esda tuting: yangilanishlarni faqat rasmiy sozlamalar va rasmiy ilovalar do‘konidan o‘rnating, begona saytlardagi «brauzeringiz eskirgan» oynalariga ishonmang. Muhim fayllaringiz uchun 3-2-1 qoidasiga amal qiling — kamida bitta nusxa uzilgan oflayn tashuvchida tursin va uni vaqti-vaqti bilan ochib sinab ko‘ring. Shu bilan siz 0-daraja yo‘lining barcha asosiy ko‘nikmalarini egalladingiz!
+Esda tuting: yangilanishlarni faqat rasmiy sozlamalar va rasmiy ilovalar do‘konidan o‘rnating, begona saytlardagi «brauzeringiz eskirgan» oynalariga ishonmang. Muhim fayllaringiz uchun 3-2-1 qoidasiga amal qiling — kamida bitta nusxa uzilgan oflayn tashuvchida tursin va uni vaqti-vaqti bilan ochib sinab ko‘ring.
+
+Bugun bajarish uchun qisqa reja:
+- Telefon, brauzer va kompyuter sozlamalarida avtomatik xavfsizlik yangilanishlari yoqilganini tekshiring.
+- Qayta tiklab bo‘lmaydigan loyihalar va oilaviy rasmlarni ham 2FA li bulutga, ham ish tugagach uzib qo‘yiladigan fleshkaga ko‘chiring.
+- Oyda bir marta zaxira fleshkasidan bir-ikkita faylni ochib, nusxalar haqiqatan ham buzilmaganini tekshirib turing.
+
+Shu bilan siz 0-daraja yo‘lining barcha asosiy ko‘nikmalarini egalladingiz.
 
 ::compare
 leftTitle: Hujumdan oldingi himoya (Yangilanish)
@@ -312,10 +319,10 @@ Yangilanish — uyingizning singan derazasini vaqtida tuzatish. Zaxira nusxa —
 :::question
 prompt: Quyidagi rejalardan qaysi biri yangilanish va zaxira nusxa qoidalariga TO‘LIQ mos keladi?
 options:
-  - Tizim va brauzerda rasmiy avtomatik yangilanishlarni yoqish, muhim loyihalarni esa ham 2FA li bulutda, ham kompyuterdan uzib saqlanadigan fleshkada zaxiralab, har oy tekshirib turish
   - Yangilanishlarni bir yilga o‘chirib qo‘yish, fayllarni esa Ish stolida ikki marta nusxalab saqlash
+  - Rasmiy avtomatik yangilanish + 2FA li bulut va uzilgan oflayn fleshkada tekshiriladigan zaxira
   - Yangilanishlarni har qanday yangiliklar saytidagi qalqib chiquvchi oynadan yuklab olib o‘rnatish
-  - Zaxira fleshkasini yil bo‘yi noutbukdan chiqarmasdan ulangan holda ushlab turish
-answer: Tizim va brauzerda rasmiy avtomatik yangilanishlarni yoqish, muhim loyihalarni esa ham 2FA li bulutda, ham kompyuterdan uzib saqlanadigan fleshkada zaxiralab, har oy tekshirib turish
+  - Zaxira fleshkasini yil bo‘yi noutbukdan chiqarmasdan ulangan holda ushlab, yangilanishni o‘chirish
+answer: Rasmiy avtomatik yangilanish + 2FA li bulut va uzilgan oflayn fleshkada tekshiriladigan zaxira
 explanation: Yangilanishni kechiktirish va Ish stolida nusxalash himoya bermaydi, begona saytdan yangilanish yuklash zararli dastur keltiradi, doim ulangan fleshka esa tovlamachi dasturda birga shifrlanadi. Faqat rasmiy yangilanish + tekshirilgan 3-2-1 oflayn zaxira to‘liq himoya beradi.
 :::

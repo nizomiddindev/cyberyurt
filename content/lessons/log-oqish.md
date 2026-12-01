@@ -67,7 +67,7 @@ Amaliy mashq qilish uchun o‘ng tomondagi [[terminal|terminalda]] kichik `kiris
 
 Masalan, `echo "08:01 OK 192.0.2.10" > kirish.log` birinchi qatorni yozadi, so‘ng `>>` bilan qolgan qatorlarni qo‘shamiz va `cat kirish.log` bilan hammasini tekshiramiz.
 
-Yangi o‘rganuvchilar bu yerda eng ko‘p qiladigan xato — ikkinchi va uchinchi qatorlarni qo‘shayotganda `>>` o‘rniga adashib bitta `>` yozib qo‘yishdir. Shunday bo‘lsa, oldingi qatorlar o‘chib ketadi va faylda faqat eng oxirgi bitta qator qoladi! Har safar qo‘shib yozgach `cat` bilan tekshirish bu xatoni darhol ko‘rsatadi.
+Yangi o‘rganuvchilar bu yerda eng ko‘p qiladigan xato — ikkinchi va uchinchi qatorlarni qo‘shayotganda `>>` o‘rniga adashib bitta `>` yozib qo‘yishdir. Shunday bo‘lsa, oldingi qatorlar o‘chib ketadi va faylda faqat eng oxirgi bitta qator qoladi. Har safar qo‘shib yozgach `cat` bilan tekshirish bu xatoni darhol ko‘rsatadi.
 
 Quyidagi buyruqlar qanday ishlashini kuzating:
 
@@ -94,7 +94,7 @@ lines:
 :::
 
 :::terminal-task
-instruction: Terminalda `echo "08:02 XATO 192.0.2.55" > kirish.log` buyrug‘ini bajaring, so‘ng `echo "08:01 OK 192.0.2.10" >> kirish.log` va `echo "08:03 XATO 192.0.2.55" >> kirish.log` bilan yana qatorlar qo‘shing.
+instruction: Terminalda `echo "08:01 OK 192.0.2.10" > kirish.log` buyrug‘ini bajaring, so‘ng `echo "08:02 XATO 192.0.2.55" >> kirish.log` va `echo "08:03 XATO 192.0.2.55" >> kirish.log` bilan yana qatorlar qo‘shing.
 checkFile: ~/kirish.log
 :::
 
@@ -104,7 +104,7 @@ Haqiqiy kutubxona yoki bank serverining log faylida 50 000 ta qator bo‘lishi m
 
 `grep XATO kirish.log` buyrug‘i faylni qatorma-qator o‘qiydi va ichida `XATO` uchragan qatorlarnigina ekranga chiqaradi. Agar sizga qatorlarning o‘zi emas, ularning soni kerak bo‘lsa, `-c` (count) bayrog‘i qo‘shiladi: `grep -c XATO kirish.log`.
 
-Yangi boshlovchilar ko‘pincha bitta xato qilishadi: logda `XATO` katta harflar bilan yozilgan bo‘lsa-da, `grep xato kirish.log` deb kichik harfda qidirishadi va hech narsa topilmaydi. Chunki `grep` standart holatda katta-kichik harflarni farqlaydi! Agar harf registrini farqlamasdan qidirmoqchi bo‘lsangiz, `-i` (ignore case) bayrog‘ini qo‘shing: `grep -i xato kirish.log`.
+Yangi boshlovchilar ko‘pincha bitta xato qilishadi: logda `XATO` katta harflar bilan yozilgan bo‘lsa-da, `grep xato kirish.log` deb kichik harfda qidirishadi va hech narsa topilmaydi. Chunki `grep` standart holatda katta-kichik harflarni farqlaydi. Agar katta-kichik harfni farqlamasdan qidirmoqchi bo‘lsangiz, `-i` (ignore case) bayrog‘ini qo‘shing: `grep -i xato kirish.log`.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -133,7 +133,7 @@ matchCommand: ^grep\s+(?:-[incv]+\s+)*['"]?[Xx][Aa][Tt][Oo]['"]?\s+['"]?kirish\.
 
 Linux terminalining eng katta kuchi shundaki, kichik buyruqlarni bir-biriga ulab kuchli zanjir yasash mumkin. Bir buyruqning natijasini ekranga chiqarmasdan, to‘g‘ridan-to‘g‘ri keyingi buyruqqa uzatish [[quvur]] (`|`) deyiladi.
 
-Masalan, `grep XATO kirish.log | wc -l` buyrug‘i ikki qadamda ishlaydi: avval `grep` barcha `XATO` qatorlarini ajratadi, keyin `|` belgisi o‘sha qatorlarni `wc -l` (word count — lines) buyrug‘iga uzatadi va u necha qator kelganini sanab chiqaradi. Nima uchun `grep -c` turib `wc -l` ham kerak? Chunki quvur zanjirida oldin bir nechta filtr qo‘llashingiz mumkin — masalan, avval `XATO` ni ajratib, keyin aniq bir IP ni ajratib, eng oxirida `wc -l` bilan sanaysiz!
+Masalan, `grep XATO kirish.log | wc -l` buyrug‘i ikki qadamda ishlaydi: avval `grep` barcha `XATO` qatorlarini ajratadi, keyin `|` belgisi o‘sha qatorlarni `wc -l` (word count — lines) buyrug‘iga uzatadi va u necha qator kelganini sanab chiqaradi. Nima uchun `grep -c` turib `wc -l` ham kerak? Chunki quvur zanjirida oldin bir nechta filtr qo‘llashingiz mumkin — masalan, avval `XATO` ni ajratib, keyin aniq bir IP ni ajratib, eng oxirida `wc -l` bilan sanaysiz.
 
 Shuningdek, juda katta log fayllarini `cat` bilan ekranga to‘kib yubormaslik kerak. Boshidagi qatorlarni ko‘rish uchun `head`, eng so‘nggi yangi yozuvlarni ko‘rish uchun esa `tail` ishlatiladi. Asosiy himoya odati: `grep` va `wc` faylni hech qachon o‘zgartirmaydi — ular faqat o‘qiydi, shuning uchun dalillarni buzish xavfi yo‘q.
 
@@ -147,7 +147,7 @@ Shuningdek, juda katta log fayllarini `cat` bilan ekranga to‘kib yubormaslik k
 ::end
 
 :::simpler
-`|` belgisi ikkita buyruqni konveyer kabi ulaydi: birinchisi kerakli qatorlarni saralaydi, ikkinchisi (`wc -l`) nechta chiqqanini sanaydi.
+`|` belgisi ikkita buyruqni zanjir kabi ulaydi: birinchisi kerakli qatorlarni saralaydi, ikkinchisi (`wc -l`) nechta chiqqanini sanaydi.
 :::
 
 :::question
@@ -165,7 +165,7 @@ explanation: "`grep` va `wc` faylni o‘zgartirmaydi va yangi fayl yaratmaydi, `
 
 Insident hisobotini yozayotganda tahlilchi ko‘pincha «hujum aynan nechanchi qatordan boshlandi?» degan aniq ma'lumotni ko‘rsatishi kerak bo‘ladi. Buning uchun `grep -n` (line number) bayrog‘i ishlatiladi — u har bir topilgan qatorning oldiga uning fayldagi aniq tartib raqamini qo‘yib beradi (`2:08:02 XATO 192.0.2.55`).
 
-Ba'zan esa sizga biror so‘z **bor** qatorlar emas, aksincha oddiy shovqin (`OK`) **yo‘q** qatorlar kerak bo‘ladi. Buning uchun `grep -v OK kirish.log` (invert match — teskari filtr) ishlatiladi: u `OK` qatnashgan barcha qatorlarni yashirib, qolgan barcha noodatiy hodisalarni (`XATO`, `OGOH`, `BLOK`) ko‘rsatadi!
+Ba'zan esa sizga biror so‘z **bor** qatorlar emas, aksincha oddiy shovqin (`OK`) **yo‘q** qatorlar kerak bo‘ladi. Buning uchun `grep -v OK kirish.log` (invert match — teskari filtr) ishlatiladi: u `OK` qatnashgan barcha qatorlarni yashirib, qolgan barcha noodatiy hodisalarni (`XATO`, `OGOH`, `BLOK`) ko‘rsatadi.
 
 Katta faylning faqat birinchi 2 qatorini ko‘rish uchun `head -n 2 kirish.log`, eng oxirgi qatorini ko‘rish uchun esa `tail -n 1 kirish.log` ishlatiladi. Ko‘p yangi boshlovchilar 100 000 qatorli jurnalda `cat` yozib ekranini to‘ldirib qo‘yishadi — avval `head` va `tail` bilan fayl formatini ko‘rib olish ancha aqlli yondashuvdir.
 
@@ -205,9 +205,9 @@ Har bir qism qanday ishlashini ko‘raylik. `09:02 XATO 198.51.100.7` qatorida b
 1. `grep XATO server.log` — faqat xato urinishlarni qoldiradi.
 2. `cut -d " " -f 3` — har bir qatordan faqat 3-ustunni (IP manzilni) kesib oladi.
 3. `sort` — bir xil IP manzillarni yonma-yon tizadi.
-4. `uniq -c` — har bir IP manzil necha marta takrorlanganini sanab chiqaradi!
+4. `uniq -c` — har bir IP manzil necha marta takrorlanganini sanab chiqaradi.
 
-Yangi boshlovchilar ko‘pincha `sort` ni tashlab to‘g‘ridan-to‘g‘ri `uniq -c` yozishadi. Agar bir xil IP manzil 1-qatorda va 5-qatorda alohida tursa, `uniq` ularni qo‘shib sanamaydi! Shuning uchun `sort | uniq -c` doimo juftlikda ishlatiladi.
+Yangi boshlovchilar ko‘pincha `sort` ni tashlab to‘g‘ridan-to‘g‘ri `uniq -c` yozishadi. Agar bir xil IP manzil 1-qatorda va 5-qatorda alohida tursa, `uniq` ularni qo‘shib sanamaydi. Shuning uchun `sort | uniq -c` doimo juftlikda ishlatiladi.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -238,9 +238,9 @@ checkFile: ~/server.log
 
 Tasavvur qiling, kutubxona serverining tungi jurnalida (`tungi.log`) bir nechta yozuv bor: halol foydalanuvchi (`192.0.2.11`) muvaffaqiyatli kirgan, lekin begona `203.0.113.9` manzili ketma-ket `XATO` kirishlar qilgan.
 
-Sizning vazifangiz — tahlilchi sifatida `tungi.log` faylini tayyorlab, undan faqat hujumga tegishli `XATO` qatorlarini ajratib olish va dalil sifatida `hisobot.txt` fayliga saqlashdir. Bunda asl `tungi.log` fayli o‘zgarmasdan butun qoladi (dalilni buzmaslik qoidasi!), `hisobot.txt` da esa 2-daraja tahlilchi uchun toza xato qatorlar tayyor bo‘ladi.
+Sizning vazifangiz — tahlilchi sifatida `tungi.log` faylini tayyorlab, undan faqat hujumga tegishli `XATO` qatorlarini ajratib olish va dalil sifatida `hisobot.txt` fayliga saqlashdir. Bunda asl `tungi.log` fayli o‘zgarmasdan butun qoladi (dalilni buzmaslik qoidasi), `hisobot.txt` da esa 2-daraja tahlilchi uchun toza xato qatorlar tayyor bo‘ladi.
 
-Buning uchun `grep XATO tungi.log > hisobot.txt` buyrug‘ini ishlatamiz: `grep` kerakli qatorlarni filtrlaydi, `>` esa ularni yangi `hisobot.txt` fayliga yozib qo‘yadi. Oxirida `cat hisobot.txt` bilan hisobotingiz to‘g‘ri saqlanganini tekshiring!
+Buning uchun `grep XATO tungi.log > hisobot.txt` buyrug‘ini ishlatamiz: `grep` kerakli qatorlarni filtrlaydi, `>` esa ularni yangi `hisobot.txt` fayliga yozib qo‘yadi. Oxirida `cat hisobot.txt` bilan hisobotingiz to‘g‘ri saqlanganini va `cat tungi.log` orqali asl jurnal o‘zgarmaganini tekshiring. Haqiqiy tergovda ham dalilni ko‘chirishda asl faylni saqlab qolish juda muhim.
 
 ::steps
 - title: 1. Tungi logni tayyorlash
@@ -265,7 +265,14 @@ checkFile: ~/hisobot.txt
 
 Endi siz haqiqiy [[soc]] tahlilchisining kundalik qurollarini amalda ishlatib ko‘rdingiz. Server [[log]] faylidagi har bir qator vaqt belgisi, holat va manba IP manzilidan iborat. Minglab qator ichidan muammoni ko‘z bilan izlash o‘rniga terminal buyruqlari bir necha soniyada aniq javob beradi.
 
-Esda tuting: tahlil paytida asl log faylini hech qachon o‘zgartirmang yoki o‘chirmang — `grep`, `head`, `tail`, `cut`, `sort`, `uniq` va `wc` faqat o‘qiydi va kerak bo‘lsa natijani `>` bilan alohida hisobot fayliga yozadi. Keyingi modulda kriptografiya asoslarini — kodlash, shifrlash va xeshlashni o‘rganasiz.
+Esda tuting: tahlil paytida asl log faylini hech qachon o‘zgartirmang yoki o‘chirmang — `grep`, `head`, `tail`, `cut`, `sort`, `uniq` va `wc` faqat o‘qiydi va kerak bo‘lsa natijani `>` bilan alohida hisobot fayliga yozadi.
+
+Log tahlilida amaliy ketma-ketlik:
+- Avval `head -n 5` yoki `tail -n 5` bilan fayl ustunlari qaysi tartibda joylashganini ko‘rib oling.
+- Keyin `grep -in` bilan xato yoki ogohlantirish qatorlarini aniq raqami bilan ajrating (`grep -v OK` esa oddiy qatorlarni chetga suradi).
+- Oxirida `cut | sort | uniq -c` quvuri orqali qaysi IP manzil eng ko‘p xato urinish qilganini sanab, natijani alohida hisobotga yozing.
+
+Keyingi modulda kriptografiya asoslarini — kodlash, shifrlash va xeshlashni o‘rganasiz.
 
 ::compare
 leftTitle: Buyruq

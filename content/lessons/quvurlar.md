@@ -36,7 +36,7 @@ Linuxda ishga tushgan har bir buyruq [[standart-oqim]] (standard streams) bilan 
 
 [[yonaltirish|Yo‘naltirish]] (redirection) bu standart chiqishni ekrandan faylga burib yuborish imkonini beradi: bitta `>` belgisi natijani yangi faylga yozadi (agar fayl avval bo‘lsa, eski matnini o‘chirib ustidan yozadi), ikkita `>>` belgisi esa eski mazmunni saqlab, fayl oxiridan yangi qatorlar qo‘shadi.
 
-[[quvur|Quvur]] (`|`) esa bundan ham kuchliroq: u oraliq fayl yaratmasdan, birinchi buyruqning standart chiqishini to‘g‘ridan-to‘g‘ri ikkinchi buyruqning standart kirishiga ulaydi! Yangi o‘rganuvchilar ko‘pincha `>` va `|` ni aralashtirib yuborishadi: agar `sort iz.txt > uniq` deb yozsangiz, `uniq` buyrug‘i ishga tushmaydi — aksincha, joriy papkada `uniq` nomli oddiy matn fayli yaratilib qoladi! Eslab qoling: `>` dan keyin har doim **fayl nomi**, `|` dan keyin esa har doim **buyruq nomi** yoziladi.
+[[quvur|Quvur]] (`|`) esa bundan ham kuchliroq: u oraliq fayl yaratmasdan, birinchi buyruqning standart chiqishini to‘g‘ridan-to‘g‘ri ikkinchi buyruqning standart kirishiga ulaydi. Yangi o‘rganuvchilar ko‘pincha `>` va `|` ni aralashtirib yuborishadi: agar `sort iz.txt > uniq` deb yozsangiz, `uniq` buyrug‘i ishga tushmaydi — aksincha, joriy papkada `uniq` nomli oddiy matn fayli yaratilib qoladi. Eslab qoling: `>` dan keyin har doim **fayl nomi**, `|` dan keyin esa har doim **buyruq nomi** yoziladi.
 
 ::diagram flow
 - Birinchi buyruq natijani stdout ga chiqaradi
@@ -52,11 +52,11 @@ Linuxda ishga tushgan har bir buyruq [[standart-oqim]] (standard streams) bilan 
 :::question
 prompt: "Terminalda `>` va `>>` belgilari o‘rtasidagi asosiy farq nima?"
 options:
-  - Ikkalasi ham fayldagi eski matnni butunlay o‘chirib yuboradi
-  - "`>` faylni yangidan yozadi (eskisini almashtiradi), `>>` esa eski matn oxiriga qo‘shadi"
-  - "`>>` faqat rasm fayllarini yozish uchun ishlatiladi"
-  - "`>` buyruqlarni quvur qilib ulaydi, `>>` esa papka yaratadi"
-answer: "`>` faylni yangidan yozadi (eskisini almashtiradi), `>>` esa eski matn oxiriga qo‘shadi"
+  - "`>` faylni yangidan yozadi (eskisini almashtiradi), `>>` esa oxiriga qo‘shadi"
+  - Ikkala belgi ham mavjud fayldagi eski matnni butunlay o‘chirib qayta yozadi
+  - "`>>` belgisi faqat rasm va video kabi ikkilik fayllarni yozishda ishlatiladi"
+  - "`>` ikki buyruqni quvur bilan ulaydi, `>>` esa ichma-ich papka yaratadi"
+answer: "`>` faylni yangidan yozadi (eskisini almashtiradi), `>>` esa oxiriga qo‘shadi"
 explanation: Ikkalasi ham matn bilan ishlaydi, papka yaratmaydi va buyruqlarni quvur qilib ulamaydi (quvur bu `|`). Bitta `>` eski mazmunni almashtiradi, `>>` esa eski qatorlarni saqlab pastidan qo‘shadi.
 :::
 
@@ -66,7 +66,7 @@ Jurnal va jadval fayllari ko‘pincha vergul (CSV), bo‘sh joy yoki ikki nuqta 
 
 `cut -d , -f 1 iz.txt` buyrug‘ida `-d ,` (delimiter) ustunlarni ajratuvchi belgi vergul ekanini, `-f 1` (field) esa 1-ustunni (foydalanuvchi ismlarini) olish kerakligini aytadi. Agar sizga 2-ustun (`XATO`/`OK`) kerak bo‘lsa `-f 2` yoziladi.
 
-Keyin bu natijani `|` orqali `sort` buyrug‘iga uzatsangiz, barcha qatorlar alifbo tartibida tiziladi va bir xil nomlar yonma-yon kelib qoladi! Yangi o‘rganuvchilar ko‘pincha `-d` belgisini noto‘g‘ri ko‘rsatishadi: masalan, faylda ustunlar bo‘sh joy bilan ajratilgan bo‘lsa `-d " "` yozish kerak, vergul bilan ajratilgan bo‘lsa `-d ,`. Aks holda `cut` butun qatorni bitta ustun deb qaytaradi.
+Keyin bu natijani `|` orqali `sort` buyrug‘iga uzatsangiz, barcha qatorlar alifbo tartibida tiziladi va bir xil nomlar yonma-yon kelib qoladi. Yangi o‘rganuvchilar ko‘pincha `-d` belgisini noto‘g‘ri ko‘rsatishadi: masalan, faylda ustunlar bo‘sh joy bilan ajratilgan bo‘lsa `-d " "` yozish kerak, vergul bilan ajratilgan bo‘lsa `-d ,`. Aks holda `cut` butun qatorni bitta ustun deb qaytaradi.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -104,9 +104,9 @@ checkFile: ~/iz.txt
 - `uniq` — takrorlangan qatorlardan bittadan qoldirib tozalaydi;
 - `uniq -c` (count) — har bir qator necha marta takrorlanganini oldiga yozib sanaydi;
 - `uniq -d` (duplicates) — faqat 2 yoki undan ko‘p marta takrorlangan qatorlarni chiqaradi;
-- `uniq -u` (unique only) — faqat bir marta uchragan yagona qatorni topib beradi (ko‘plab CTF masalalarida yagona noyob satrni topish uchun eng yaxshi usul!).
+- `uniq -u` (unique only) — faqat bir marta uchragan yagona qatorni topib beradi (ko‘plab CTF masalalarida yagona noyob satrni topish uchun eng qulay usul).
 
-Yana bir zarur buyruq — `wc -l`: u quvurdan o‘tgan jami qatorlar sonini sanaydi. Yangi o‘rganuvchilarning eng mashhur xatosi — `sort` qilmasdan to‘g‘ridan-to‘g‘ri `uniq` yozishdir! `iz.txt` da `ali` 1-qatorda va 3-qatorda turibdi; orasida `vali` borligi uchun `sort` siz `uniq` ikkala `ali` ni birlashtira olmaydi.
+Yana bir zarur buyruq — `wc -l`: u quvurdan o‘tgan jami qatorlar sonini sanaydi. Yangi o‘rganuvchilarning eng mashhur xatosi — `sort` qilmasdan to‘g‘ridan-to‘g‘ri `uniq` yozishdir. `iz.txt` da `ali` 1-qatorda va 3-qatorda turibdi; orasida `vali` borligi uchun `sort` siz `uniq` ikkala `ali` ni birlashtira olmaydi.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -139,7 +139,7 @@ checkFile: ~/iz.txt
 
 Terminalda buyruqlarni bir qatorda yozishning yana bir usuli — `&&` bilan [[zanjir]] tuzishdir. Yangi boshlovchilar ba'zan `|` bilan `&&` ni adashtirishadi, lekin ular butunlay boshqa mantiqda ishlaydi.
 
-Quvur (`|`) **ma'lumotni uzatadi**: 1-buyruqning chiqishi 2-buyruqning kirishiga aylanadi (`sort iz.txt | uniq`). Zanjir (`&&`) esa **tartibni boshqaradi**: 1-buyruq ma'lumotini 2-buyruqqa bermaydi, faqat «1-buyruq xatosiz (exit code 0) tugasa, keyin 2-buyruqni bajar» degan shartni qo‘yadi. Masalan, `mkdir test && cd test`: agar `mkdir test` muvaffaqiyatli papka yaratsa, keyin `cd test` ichiga kiradi; agar papka yaratishda xato chiqsa, `cd test` bajarilmaydi va siz noto‘g‘ri joyda qolib ketmaysiz!
+Quvur (`|`) **ma'lumotni uzatadi**: 1-buyruqning chiqishi 2-buyruqning kirishiga aylanadi (`sort iz.txt | uniq`). Zanjir (`&&`) esa **tartibni boshqaradi**: 1-buyruq ma'lumotini 2-buyruqqa bermaydi, faqat «1-buyruq xatosiz (exit code 0) tugasa, keyin 2-buyruqni bajar» degan shartni qo‘yadi. Masalan, `mkdir test && cd test`: agar `mkdir test` muvaffaqiyatli papka yaratsa, keyin `cd test` ichiga kiradi; agar papka yaratishda xato chiqsa, `cd test` bajarilmaydi va siz noto‘g‘ri joyda qolib ketmaysiz.
 
 Xavfsizlik odati: fayl yaratish va ustida amal bajarishda `;` (xato bo‘lsa ham keyingisini bajaraveradi) o‘rniga `&&` ishlatish ancha xavfsiz, chunki birinchi qadam xato bersa, keyingi qadamlar darhol to‘xtaydi.
 
@@ -168,21 +168,21 @@ rows:
 :::question
 prompt: Nima uchun `uniq` buyrug‘idan oldin odatda `sort` ishlatiladi?
 options:
-  - Chunki `sort` fayldagi barcha raqamlarni harflarga aylantiradi
-  - Chunki `uniq` faqat bitta qatorli bo‘sh fayllarda ishlaydi
-  - Chunki `uniq` faqat yonma-yon turgan bir xil qatorlarni ko‘radi va birlashtiradi
-  - Chunki `uniq` buyrug‘i `sort` siz faylni o‘chirib yuboradi
-answer: Chunki `uniq` faqat yonma-yon turgan bir xil qatorlarni ko‘radi va birlashtiradi
+  - "`sort` fayldagi barcha raqamli ustunlarni kichik harflarga aylantirib beradi"
+  - "`uniq` faqat bitta qatorli kichik yoki bo‘sh fayllar bilan ishlay oladi"
+  - "`uniq` faqat yonma-yon turgan bir xil qatorlarni ko‘rib, birlashtiradi"
+  - "`uniq` buyrug‘i oldidan `sort` yozilmasa, asl faylni diskdan o‘chiradi"
+answer: "`uniq` faqat yonma-yon turgan bir xil qatorlarni ko‘rib, birlashtiradi"
 explanation: "`sort` raqamlarni harfga aylantirmaydi, `uniq` faylni o‘chirmaydi va ko‘p qatorli matnlar uchun yaratilgan. U faqat qo‘shni takrorlarni ko‘rgani uchun avval `sort` bilan bir xil qatorlar yonma-yon keltiriladi."
 :::
 
 ## Vazifa 5: Eng ko‘p takrorlanganlarni yuqoriga chiqarish (`uniq -c | sort -rn`)
 
-SOC tahlilchisi 50 000 qatorli jurnaldan «eng ko‘p xato qilgan 5 ta hisob yoki IP qaysi?» degan savolga bitta quvur bilan javob topadi. Buning siri — `uniq -c` dan keyin yana bir marta **`sort -rn`** ishlatishdir!
+SOC tahlilchisi 50 000 qatorli jurnaldan «eng ko‘p xato qilgan 5 ta hisob yoki IP qaysi?» degan savolga bitta quvur bilan javob topadi. Buning siri — `uniq -c` dan keyin yana bir marta **`sort -rn`** ishlatishdir.
 
-Nima uchun oddiy `sort` emas, aynan `-rn`? Chunki `-n` (numeric) sonlarni matn sifatida emas, **haqiqiy son sifatida** tartiblaydi (aks holda matn tartibida `"10"` soni `"2"` dan kichik bo‘lib qoladi!). `-r` (reverse) esa eng katta sonni eng tepaga (kamayish tartibida) chiqaradi.
+Nima uchun oddiy `sort` emas, aynan `-rn`? Chunki `-n` (numeric) sonlarni matn sifatida emas, **haqiqiy son sifatida** tartiblaydi (aks holda matn tartibida `"10"` soni `"2"` dan kichik bo‘lib qoladi). `-r` (reverse) esa eng katta sonni eng tepaga (kamayish tartibida) chiqaradi.
 
-Oxirida `| head -n 1` qo‘shsangiz, minglab foydalanuvchi orasidan eng faol bitta shubhali nom darhol ekraningizda turadi! Mana shunday: `cut -d , -f 1 iz.txt | sort | uniq -c | sort -rn`.
+Oxirida `| head -n 1` qo‘shsangiz, minglab foydalanuvchi orasidan eng faol bitta shubhali nom darhol ekraningizda turadi. Mana shunday: `cut -d , -f 1 iz.txt | sort | uniq -c | sort -rn`.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -205,9 +205,9 @@ checkFile: ~/iz.txt
 
 ## Vazifa 6: `tee` va `sed` bilan oqimni saqlash va matnni tozalash
 
-Ba'zan quvur o‘rtasidagi natijani **ham ekranda ko‘rish, ham bir vaqtda faylga yozib qo‘yish** kerak bo‘ladi. Oddiy `>` faylga yozganda ekran bo‘sh qoladi. Buning uchun `tee` buyrug‘i (santexnikadagi T-shaklli uchlik quvur nomidan) ishlatiladi: `grep XATO iz.txt | tee xatolar.txt` natijani ham ekranga chiqaradi, ham `xatolar.txt` fayliga saqlaydi!
+Ba'zan quvur o‘rtasidagi natijani **ham ekranda ko‘rish, ham bir vaqtda faylga yozib qo‘yish** kerak bo‘ladi. Oddiy `>` faylga yozganda ekran bo‘sh qoladi. Buning uchun `tee` buyrug‘i (santexnikadagi T-shaklli uchlik quvur nomidan) ishlatiladi: `grep XATO iz.txt | tee xatolar.txt` natijani ham ekranga chiqaradi, ham `xatolar.txt` fayliga saqlaydi.
 
-Yana bir foydali quvur buyrug‘i — `sed` (stream editor). U oqim ichidagi matnni asl faylga tegmasdan almashtirib beradi. Masalan, hisobot chiqarishdan oldin `XATO` so‘zini `OGOH` so‘ziga almashtirish uchun `sed 's/XATO/OGOH/' iz.txt` yoziladi (`s` — substitute, ya'ni almashtirish). Asl `iz.txt` fayli butunlay o‘zgarishsiz qoladi!
+Yana bir foydali quvur buyrug‘i — `sed` (stream editor). U oqim ichidagi matnni asl faylga tegmasdan almashtirib beradi. Masalan, hisobot chiqarishdan oldin `XATO` so‘zini `OGOH` so‘ziga almashtirish uchun `sed 's/XATO/OGOH/' iz.txt` yoziladi (`s` — substitute, ya'ni almashtirish). Asl `iz.txt` fayli butunlay o‘zgarishsiz qoladi. Shuningdek, agar bir qatorda bir so‘z bir necha marta uchrasa va hammasini almashtirish kerak bo‘lsa, oxiriga `g` (global) belgisi qo‘shiladi: `sed "s/eski/yangi/g"`. `tee` va `sed` birga ishlatilganda, hisobotlarni ham tozalab, ham zudlik bilan faylga saqlash mumkin.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -240,9 +240,9 @@ checkFile: ~/xatolar.txt
 Tasavvur qiling, dasturlash klubi serverining kirish jurnalida (`klub.csv`) quyidagi to‘rtta yozuv bor:
 `sardor,XATO`, `malika,OK`, `sardor,XATO`, `temur,XATO`.
 
-Sizning vazifangiz — bitta haqiqiy tahlil konveyeri qurib, faqat `XATO` qatorlarini ajratish, 1-ustundan ismlarni kesish (`cut -d , -f 1`), tartiblash (`sort`), har bir ism necha marta xato qilganini sanash (`uniq -c`), eng ko‘p xato qilganni tepaga chiqarish (`sort -rn`) va natijani `top.txt` fayliga saqlash!
+Sizning vazifangiz — bitta haqiqiy tahlil zanjiri qurib, faqat `XATO` qatorlarini ajratish, 1-ustundan ismlarni kesish (`cut -d , -f 1`), tartiblash (`sort`), har bir ism necha marta xato qilganini sanash (`uniq -c`), eng ko‘p xato qilganni tepaga chiqarish (`sort -rn`) va natijani `top.txt` fayliga saqlash.
 
-Bunda `malika` chiqib ketadi (chunki u `OK`), `sardor` 2 marta va `temur` 1 marta bo‘lgani uchun `top.txt` ning birinchi qatorida `2 sardor` turadi. O‘ng tomondagi terminalda shu to‘liq quvurni o‘zingiz ishga tushiring!
+Bunda `malika` chiqib ketadi (chunki u `OK`), `sardor` 2 marta va `temur` 1 marta bo‘lgani uchun `top.txt` ning birinchi qatorida `2 sardor` turadi. E'tibor bering: agar bu yerda `sort` ni tushirib qoldirsangiz, turli qatorlarda tarqoq turgan bir xil ismlar `uniq -c` tomonidan bitta guruhga jamlanmay qoladi. O‘ng tomondagi terminalda shu to‘liq quvurni o‘zingiz ishga tushiring va `cat top.txt` bilan yakuniy natijani tekshiring.
 
 ::steps
 - title: 1. Jurnal faylini yarating
@@ -267,7 +267,14 @@ checkFile: ~/top.txt
 
 Endi siz Linux terminalining eng kuchli ko‘nikmalaridan biri — [[quvur|quvurlar]] va [[yonaltirish]] bilan ishlashni bilasiz. Bitta murakkab dastur yozib o‘tirish o‘rniga kichik buyruqlarni `|` bilan zanjirlab, log va CSV fayllardan kerakli dalillarni soniyalar ichida ajratib olasiz.
 
-Har doim uchta qoidani yodda tuting: `>` faylga yozadi, `|` esa keyingi buyruqqa uzatadi; `uniq` dan oldin doim `sort` keladi; raqamlarni kamayish tartibida saralash uchun `sort -rn` ishlatiladi. Keyingi modulda raqamli [[forensika]] olamiga — faylning sehrli baytlari va metama'lumotlarini tekshirishga o‘tasiz!
+Har doim uchta qoidani yodda tuting: `>` faylga yozadi, `|` esa keyingi buyruqqa uzatadi; `uniq` dan oldin doim `sort` keladi; raqamlarni kamayish tartibida saralash uchun `sort -rn` ishlatiladi.
+
+Murakkab quvurni xatosiz qurish odati:
+- Uzun quvurni birato‘la yozib yubormang — avval `grep` natijasini ko‘ring, keyin `| cut` qo‘shing, keyin `| sort | uniq -c` ni tekshiring.
+- Har bir bosqich kutilgan ustunni chiqarayotganiga ishonch hosil qilgach, oxiriga `| sort -rn > hisobot.txt` yoki `| tee hisobot.txt` qo‘shing.
+- Asl log fayliga `>` bilan qayta yozib yubormang — natijani doim yangi fayl nomiga yo‘naltiring.
+
+Keyingi modulda raqamli [[forensika]] olamiga — faylning sehrli baytlari va metama'lumotlarini tekshirishga o‘tasiz.
 
 ::diagram tree
 id: quvur-vositalari
@@ -286,16 +293,16 @@ children:
 ::end
 
 :::simpler
-Quvur — buyruqlar konstruktori: har bir detal bitta sodda ishni qiladi, `|` bilan ulanganda esa katta jurnalni bir soniyada tahlil qiladi.
+Quvur — buyruqlar zanjiri: har bir qism bitta sodda ishni qiladi, `|` bilan ulanganda esa katta jurnalni bir soniyada tahlil qiladi.
 :::
 
 :::question
 prompt: "Quyidagi buyruq qaysi vazifani bajaradi: `grep XATO log.txt | cut -d \" \" -f 3 | sort | uniq -c | sort -rn | head -n 1`?"
 options:
-  - "`log.txt` faylidagi barcha `XATO` qatorlarini o‘chirib tashlaydi"
-  - "`XATO` qatorlaridagi 3-ustun (masalan, IP manzil) bo‘yicha eng ko‘p xato qilgan bitta manzilni soni bilan birga topib chiqaradi"
-  - Faqat `log.txt` ning birinchi qatorini katta harflarga o‘giradi
-  - "`log.txt` ichidagi barcha fayllarni bitta yangi papkaga ko‘chiradi"
-answer: "`XATO` qatorlaridagi 3-ustun (masalan, IP manzil) bo‘yicha eng ko‘p xato qilgan bitta manzilni soni bilan birga topib chiqaradi"
+  - "`log.txt` faylidagi barcha `XATO` qatorlarini butunlay o‘chirib tozalaydi"
+  - Faqat `log.txt` ning birinchi qatoridagi matnni katta harflarga o‘giradi
+  - "`log.txt` ichida nomi yozilgan fayllarni bitta yangi papkaga ko‘chiradi"
+  - "`XATO` qatorlaridagi 3-ustun bo‘yicha eng ko‘p xato qilgan manzilni topadi"
+answer: "`XATO` qatorlaridagi 3-ustun bo‘yicha eng ko‘p xato qilgan manzilni topadi"
 explanation: Bu quvurdagi birorta buyruq asl faylni o‘zgartirmaydi, harflarni kattalashtirmaydi va fayl ko‘chirmaydi. U `XATO` qatorlarini filtrlab, 3-ustunni ajratib, har bir qiymatni sanaydi va eng katta ko‘rsatkichli 1-qatorni chiqaradi.
 :::

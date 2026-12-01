@@ -40,7 +40,7 @@ Siz brauzerga `fizika-klubi.example` deb yozganingizda, [[dns]] tizimi bir necha
 Siz brauzerga `fizika-klubi.example` nomini kiritganingizda, kompyuteringiz darhol butun internetga murojaat qilmaydi. Avval o‘zining mahalliy [[kesh]] xotirasiga qaraydi: «yaqinda bu saytga kirgan edimmi?» Agar javob keshda bo‘lmasa, so‘rov internet provayderingiz yoki tanlangan **DNS resolver** (hal qiluvchi server) ga yuboriladi. Odatda DNS so‘rovlari [[udp]] orqali **53-portga** ketadi.
 
 Resolver ham keshida topa olmasa, u uch bosqichli rasmiy daraxtdan so‘rab chiqadi:
-1. **Ildiz (Root) server**: `.example` (yoki `.uz`, `.org`) yuqori darajali zonani kim boshqarishini aytadi.
+1. **Ildiz (Root) server**: `.example` kabi yuqori darajali domen zonasini (TLD) kim boshqarishini aytadi.
 2. **TLD server**: `fizika-klubi.example` domeniga qaysi vakolatli server javobgarligini ko‘rsatadi.
 3. **Vakolatli (Authoritative) server**: aynan `fizika-klubi.example` ning haqiqiy IP manzilini (`198.51.100.42`) qaytaradi.
 
@@ -60,12 +60,12 @@ DNS qidiruvi kutubxonada kitob izlashga o‘xshaydi: avval o‘z stoldagi qog‘
 :::question
 prompt: Kompyuteringizning keshida ham, resolver keshida ham yo‘q bo‘lgan yangi domen nomining haqiqiy IP manzilini oxirgi bo‘lib qaysi server aniq aytib beradi?
 options:
-  - Kompyuteringizning monitori
   - Vakolatli (Authoritative) DNS server
-  - Brauzerning kengaytmalari
-  - Wi-Fi parol menejeri
+  - Ildiz (Root) DNS server
+  - Yuqori darajali (TLD) DNS server
+  - Mahalliy tarmoqdagi Wi-Fi router
 answer: Vakolatli (Authoritative) DNS server
-explanation: Monitor, brauzer kengaytmalari va parol menejeri DNS javobi bermaydi. Root va TLD serverlar yo‘l ko‘rsatadi, domenning yakuniy haqiqiy IP manzilini esa o‘sha domenga mas'ul Vakolatli (Authoritative) DNS server beradi.
+explanation: Ildiz (Root) va TLD serverlar faqat keyingi bosqichga yo‘l ko‘rsatadi, router esa so‘rovni resolverga uzatadi. Domenning yakuniy haqiqiy IP manzilini o‘sha domenga mas'ul Vakolatli (Authoritative) DNS server beradi.
 :::
 
 ## Vazifa 2: Asosiy DNS yozuvlari (A, AAAA, CNAME, MX, TXT)
@@ -106,11 +106,11 @@ Domen pasportida har bir ma'lumot o‘z qatorida turadi: `A` — uy manzili, `CN
 prompt: Domen nomidan soxta elektron xat yuborilishining oldini oluvchi SPF va DMARC kabi matnli himoya qoidalari qaysi DNS yozuvida saqlanadi?
 options:
   - A yozuvida
-  - AAAA yozuvida
+  - MX yozuvida
   - TXT yozuvida
-  - Port 22 yozuvida
+  - CNAME yozuvida
 answer: TXT yozuvida
-explanation: A va AAAA yozuvlari faqat IPv4/IPv6 manzillarini saqlaydi, Port 22 esa DNS yozuvi emas. SPF, DKIM va DMARC kabi matnli tasdiqlash qoidalari aynan TXT yozuvida joylashadi.
+explanation: A yozuvi IPv4 manzilini, MX pochta serveri manzilini, CNAME esa domen taxallusini ko‘rsatadi. SPF, DKIM va DMARC kabi matnli tasdiqlash qoidalari aynan TXT yozuvida joylashadi.
 :::
 
 ## Vazifa 3: DNS keshi va TTL qanday ishlaydi?
@@ -139,34 +139,34 @@ TTL — sut qutisidagi yaroqlilik muddati. Muddati tugamaguncha muzlatkichdagida
 :::question
 prompt: Sayt yangi IP manzilga ko‘chirilgandan keyin ba'zi foydalanuvchilarda bir muddat eski sayt ochilib turishining asosiy sababi nima?
 options:
-  - Ularning monitori yangi ranglarni ko‘rsata olmaydi
+  - Yangi server faqat IPv6 manzillaridan kelgan ulanishlarni qabul qiladi
+  - Eski domen nomi 53-port o‘rniga boshqa portga avtomatik ko‘chib qoladi
+  - Brauzer yangi HTTPS sertifikatini bir kun davomida ochmay ushlab turadi
   - DNS keshi eski IP manzilni TTL muddati tugaguncha saqlab turadi
-  - Yangi server faqat kechasi ishlaydi
-  - Brauzer IPv4 manzillarini o‘qishni to‘xtatgan
 answer: DNS keshi eski IP manzilni TTL muddati tugaguncha saqlab turadi
-explanation: Monitor ranglari, kun vaqti yoki IPv4 qo‘llab-quvvatlashi bunga sabab emas. DNS resolver va qurilmalar eski IP javobini belgilangan TTL soniyasi tugamaguncha keshda ushlab turadi.
+explanation: Bu IPv6, port almashishi yoki HTTPS sertifikati bilan bog‘liq emas. DNS resolver va qurilmalar eski IP javobini belgilangan TTL soniyasi tugamaguncha keshda ushlab turadi.
 :::
 
 ## Vazifa 4: Terminalda DNS yozuvlarini o‘qish
 
-Amaliyotda himoyachilar va tizim administratorlari biror domenning DNS sozlamalari to‘g‘ri ekanini tekshirish uchun uning eksport qilingan [[dns-yozuv|DNS yozuvlari]] jadvalini o‘qishadi. Har bir qatorda uchta asosiy qism turadi: domen nomi (`fizika.example`), yozuv turi (`A`, `MX`, `TXT`) va uning qiymati (`198.51.100.42` yoki `v=spf1-all`).
+Amaliyotda himoyachilar va tizim administratorlari biror domenning DNS sozlamalari to‘g‘ri ekanini tekshirish uchun uning eksport qilingan [[dns-yozuv|DNS yozuvlari]] jadvalini o‘qishadi. Har bir qatorda uchta asosiy qism turadi: domen nomi (`fizika-klubi.example`), yozuv turi (`A`, `MX`, `TXT`) va uning qiymati (`198.51.100.42` yoki `v=spf1 -all`).
 
 Ayniqsa `TXT` yozuvi muhim: unda maktab yoki tashkilot nomidan aynan qaysi pochta serveri xat yubora olishini belgilovchi SPF qoidasi turadi. Agar bu yozuv yo‘q bo‘lsa, hujumchilar o‘sha domen nomidan soxta [[fishing]] xatlari jo‘natishi ancha osonlashadi. Yangi o‘rganuvchilar terminalda `grep TXT dns_yozuv.txt` deb bo‘sh joysiz yozib, tasodifan domen nomi ichida `txt` harflari bor boshqa satrlarni ham chiqarib yuborishi mumkin; shuning uchun `grep " TXT "` deb ikki yonidan bo‘sh joy qo‘yib qidirish aniqroq natija beradi.
 
-Keling, terminalda `fizika.example` domenining `dns_yozuv.txt` faylini yaratamiz va undan aynan `TXT` himoya yozuvini ajratib olamiz:
+Keling, terminalda `fizika-klubi.example` domenining `dns_yozuv.txt` faylini yaratamiz va undan aynan `TXT` himoya yozuvini ajratib olamiz:
 
 ::scene terminal
 prompt: ali@yurt:~$
 title: yurt
 lines:
-  - cmd: echo "fizika.example A 198.51.100.42" > dns_yozuv.txt
+  - cmd: echo "fizika-klubi.example A 198.51.100.42" > dns_yozuv.txt
     note: IPv4 manzilini ko‘rsatuvchi A yozuvi
-  - cmd: echo "fizika.example MX mx.fizika.example" >> dns_yozuv.txt
-    note: pochta serverini ko‘rsatuvchi MX yozuvi
-  - cmd: echo "fizika.example TXT v=spf1-all" >> dns_yozuv.txt
+  - cmd: echo "fizika-klubi.example MX mx.pochta.example" >> dns_yozuv.txt
+    note: pochta serveri uchun MX yozuvi
+  - cmd: echo "fizika-klubi.example TXT v=spf1 -all" >> dns_yozuv.txt
     note: soxta pochta himoyasi uchun TXT yozuvi
   - cmd: grep " TXT " dns_yozuv.txt
-    out: fizika.example TXT v=spf1-all
+    out: fizika-klubi.example TXT v=spf1 -all
     note: domenning TXT himoya yozuvi aniq ajraldi
 ::end
 
@@ -175,7 +175,7 @@ lines:
 :::
 
 :::terminal-task
-instruction: Terminalda `echo -e "fizika.example A 198.51.100.42\nfizika.example MX mx.fizika.example\nfizika.example TXT v=spf1-all" > dns_yozuv.txt` buyrug‘ini bajaring, keyin `grep " TXT " dns_yozuv.txt` bilan TXT yozuvini chiqaring.
+instruction: Terminalda `echo -e "fizika-klubi.example A 198.51.100.42\nfizika-klubi.example MX mx.pochta.example\nfizika-klubi.example TXT v=spf1 -all" > dns_yozuv.txt` buyrug‘ini bajaring, keyin `grep " TXT " dns_yozuv.txt` bilan TXT yozuvini chiqaring.
 matchCommand: ^grep\s+['"]?\s*TXT\s*['"]?\s+['"]?dns_yozuv\.txt['"]?(?:\s*\|.*)?$
 checkFile: ~/dns_yozuv.txt
 :::
@@ -224,7 +224,7 @@ lines:
 ::end
 
 :::simpler
-DNS tuneli — «telefon raqamingiz nechchi?» degan savol ichiga maxfiy so‘zlarni yashirib aytib yuborishga o‘xshaydi. Har safar g‘alati uzun subdomen yuborilayotgani logda darhol bilinadi.
+DNS tuneli — «telefon raqamingiz necha?» degan savol ichiga maxfiy so‘zlarni yashirib aytib yuborishga o‘xshaydi. Har safar g‘alati uzun subdomen yuborilayotgani logda darhol bilinadi.
 :::
 
 :::terminal-task
@@ -301,12 +301,12 @@ Eski sahifa bir soatcha turishi oddiy kesh ishi, vahima emas. Ammo bitta kompyut
 :::question
 prompt: Yuqoridagi kichik ishda 2-hodisani (192.168.1.34 dan 40 ta turli hex subdomen so‘rovi) ko‘rgan tarmoq himoyachisi birinchi bo‘lib nima qilishi kerak?
 options:
-  - TTL qiymatini 1 yilga oshirib qo‘yish
-  - "noma-lum.example domenini bloklab, 192.168.1.34 kompyuterini tarmoqdan ajratib tekshirish"
-  - Maktabdagi barcha kompyuterlarning monitorini o‘chirish
-  - "fizika-klubi.example saytini butunlay o‘chirib tashlash"
-answer: "noma-lum.example domenini bloklab, 192.168.1.34 kompyuterini tarmoqdan ajratib tekshirish"
-explanation: TTL ni oshirish ham, monitorni o‘chirish ham, zararsiz maktab saytini o‘chirish ham muammoni hal qilmaydi. DNS tunelini to‘xtatish uchun zararli domenni bloklash va zararlangan qurilmani tarmoqdan ajratib tekshirish shart.
+  - "noma-lum.example domenini bloklab, 192.168.1.34 kompyuterini tarmoqdan ajratish"
+  - "Maktabdagi barcha DNS yozuvlarining TTL qiymatini bir yilga uzaytirib qo‘yish"
+  - "fizika-klubi.example saytining A va MX yozuvlarini serverdan butunlay o‘chirish"
+  - "Hech qanday chora ko‘rmay, DNS keshi o‘z-o‘zidan tozalanishini kutib turish"
+answer: "noma-lum.example domenini bloklab, 192.168.1.34 kompyuterini tarmoqdan ajratish"
+explanation: TTL ni oshirish, zararsiz maktab saytini o‘chirish yoki kutib turish muammoni hal qilmaydi. DNS tunelini to‘xtatish uchun zararli domenni bloklash va zararlangan qurilmani tarmoqdan ajratib tekshirish shart.
 :::
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
@@ -322,10 +322,10 @@ DNS — internetning ko‘p bosqichli manzil kitobi. A/AAAA IP beradi, MX pochta
 :::question
 prompt: Quyidagi DNS yozuvlari va vazifalarining qaysi juftligi TO‘G‘RI?
 options:
-  - A -> elektron pochta serveri; MX -> IPv4 manzil
-  - A -> IPv4 manzil; AAAA -> IPv6 manzil; MX -> pochta serveri; TXT -> matnli tasdiqlash va SPF/DMARC qoidalari
-  - CNAME -> Wi-Fi paroli; TXT -> port raqami
-  - TTL -> foydalanuvchi nomi; AAAA -> HTML izohi
-answer: A -> IPv4 manzil; AAAA -> IPv6 manzil; MX -> pochta serveri; TXT -> matnli tasdiqlash va SPF/DMARC qoidalari
-explanation: "Wi-Fi paroli, port raqami, foydalanuvchi nomi yoki HTML izohi DNS yozuvlari emas; A va MX ning o‘rni ham almashtirilgan variant noto‘g‘ri. To‘g‘ri moslik: A (IPv4), AAAA (IPv6), MX (pochta) va TXT (matnli himoya yozuvlari)."
+  - A -> pochta serveri; AAAA -> domen taxallusi; MX -> IPv4 manzil; TXT -> IPv6 manzil
+  - A -> IPv4 manzil; AAAA -> IPv6 manzil; MX -> pochta serveri; TXT -> matnli SPF/DMARC qoidalari
+  - CNAME -> IPv4 manzil; TXT -> pochta serveri; A -> matnli SPF qoidasi; MX -> IPv6 manzil
+  - AAAA -> pochta serveri; CNAME -> IPv6 manzil; TXT -> domen taxallusi; A -> kesh muddati
+answer: A -> IPv4 manzil; AAAA -> IPv6 manzil; MX -> pochta serveri; TXT -> matnli SPF/DMARC qoidalari
+explanation: "Boshqa variantlarda DNS yozuvlari va ularning vazifalari o‘rni almashtirib yuborilgan. To‘g‘ri moslik: A (IPv4), AAAA (IPv6), MX (pochta serveri) va TXT (matnli himoya yozuvlari)."
 :::

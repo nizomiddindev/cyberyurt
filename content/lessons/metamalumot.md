@@ -65,10 +65,10 @@ Kitobda hikoyadan tashqari orqa muqovada muallif ismi, yil va bosmaxona nomi yoz
 :::question
 prompt: Quyidagilardan qaysi biri rasm faylining metama'lumotiga kiradi?
 options:
-  - Rasmni ochish uchun kerak bo‘ladigan uy Wi-Fi tarmog‘i paroli
   - Surat olingan aniq sana, kamera modeli va GPS koordinatasi
-  - Forumda ro‘yxatdan o‘tgan barcha foydalanuvchilarning to‘liq ro‘yxati
-  - Telefon egasining bank kartasi PIN kodi
+  - Rasmni ochish uchun kerak bo‘ladigan uy Wi-Fi tarmog‘i paroli
+  - Forumda ro‘yxatdan o‘tgan barcha foydalanuvchilar ro‘yxati
+  - Telefon egasining bank kartasi va ilova kirish PIN kodi
 answer: Surat olingan aniq sana, kamera modeli va GPS koordinatasi
 explanation: Rasm faylida Wi-Fi paroli, forum foydalanuvchilari ro‘yxati yoki bank kartasi PIN kodi saqlanmaydi. Metama'lumot surat qachon, qaysi qurilmada va (yoqilgan bo‘lsa) qayerda olinganini saqlaydi.
 :::
@@ -77,7 +77,7 @@ explanation: Rasm faylida Wi-Fi paroli, forum foydalanuvchilari ro‘yxati yoki 
 
 Telefon va raqamli fotoapparatlar suratga olgan soniyada fayl boshiga [[exif]] (Exchangeable Image File Format) deb ataladigan maxsus bo‘lim yozadi. EXIF ichida odatda qurilma ishlab chiqaruvchisi va modeli, suratga olish vaqti (yil-oy-kun soat:daqiqa:soniya) hamda linza sozlamalari turadi.
 
-Eng sezgir maydon esa — **GPS [[geolokatsiya|geolokatsiyasi]]**. Agar kamera ilovasiga «Joylashuv» ruxsati berilgan bo‘lsa, har bir surat ichiga kenglik (latitude) va uzunlik (longitude) koordinatalari bir necha metr aniqlikda yozib qo‘yiladi. Istalgan odam shu ikki sonni xaritaga kiritib, surat aynan qaysi uyning balkonidan yoki qaysi maktab hovlisidan olinganini bir zumda topadi!
+Eng sezgir maydon esa — **GPS [[geolokatsiya|geolokatsiyasi]]**. Agar kamera ilovasiga «Joylashuv» ruxsati berilgan bo‘lsa, har bir surat ichiga kenglik (latitude) va uzunlik (longitude) koordinatalari bir necha metr aniqlikda yozib qo‘yiladi. Istalgan odam shu ikki sonni xaritaga kiritib, surat aynan qaysi uyning balkonidan yoki qaysi maktab hovlisidan olinganini bir zumda topadi.
 
 Raqamli [[forensika]] va [[osint]] mutaxassislari dalil tekshirganda birinchi bo‘lib aynan EXIF maydonlarini ko‘rishadi. Yangi o‘rganuvchilar esa ko‘pincha rasmning o‘zini ko‘rib «bu yerda hech qanday manzil yo‘q» deb xotirjam bo‘lishadi.
 
@@ -112,15 +112,15 @@ prompt: Suratlardagi EXIF ma'lumotlari qanday shaxsiy xavf tug‘dirishi mumkin?
 options:
   - Rasmning barcha ranglarini bir zumda qora-oqqa o‘zgartirib yuboradi
   - Telefon batareyasi va ekranini butunlay ishdan chiqarib qo‘yadi
-  - Surat olingan aniq GPS joylashuvi, uy manzili va kundalik tartibingizni oshkor qiladi
+  - Surat olingan GPS joylashuvi va kundalik tartibingizni oshkor qiladi
   - Telefondagi barcha parollarni internetga avtomatik chiqarib yuboradi
-answer: Surat olingan aniq GPS joylashuvi, uy manzili va kundalik tartibingizni oshkor qiladi
+answer: Surat olingan GPS joylashuvi va kundalik tartibingizni oshkor qiladi
 explanation: EXIF rasm rangiga, batareyaga yoki parollarga ta'sir qilmaydi. Asosiy maxfiylik xavfi — yoqilgan GPS koordinatalari va aniq vaqt belgilari orqali uyingiz, maktabingiz va qachon qayerda bo‘lishingiz begonalarga oshkor bo‘lishidir.
 :::
 
 ## Vazifa 3: Asl fayl yuborilganda nima saqlanib qoladi?
 
-Ko‘p yirik ijtimoiy tarmoqlar va messenjerlar oddiy «Rasm sifatida» yuborilgan suratlarni hajmini kichraytirish (siqish) uchun qayta ishlaydi va shu jarayonda ko‘pincha EXIF metama'lumotini o‘chirib tashlaydi. Lekin **bunga hech qachon ko‘r-ko‘rona ishonib bo‘lmaydi!**
+Ko‘p yirik ijtimoiy tarmoqlar va messenjerlar oddiy «Rasm sifatida» yuborilgan suratlarni hajmini kichraytirish (siqish) uchun qayta ishlaydi va shu jarayonda ko‘pincha EXIF metama'lumotini o‘chirib tashlaydi. Lekin **bunga hech qachon ko‘r-ko‘rona ishonib bo‘lmaydi**.
 
 Nega? Chunki quyidagi to‘rt holatda barcha EXIF va GPS ma'lumotlari **to‘liq saqlanib qoladi**:
 1. Messenjerda rasmni «Siqmasdan / **Fayl sifatida**» yuborganingizda;
@@ -148,11 +148,11 @@ Rasmni «fayl sifatida», pochtada yoki arxivda yuborganingizda uning ichidagi b
 :::question
 prompt: Nima uchun suratni ochiq forumga «asl fayl» ko‘rinishida yoki messenjerda «Fayl sifatida» yuklashdan oldin EXIF ni tekshirish kerak?
 options:
-  - Siqilmagan asl faylda GPS koordinata, vaqt va qurilma ma'lumotlari o‘chmay saqlanib qoladi
-  - Asl fayl ichida doim barcha bank kartalaringiz raqami avtomatik yoziladi
-  - Asl faylni boshqa hech bir kompyuterda ochib bo‘lmaydi
-  - Asl fayl yuborilsa telefon raqamingiz o‘zgarib ketadi
-answer: Siqilmagan asl faylda GPS koordinata, vaqt va qurilma ma'lumotlari o‘chmay saqlanib qoladi
+  - Asl fayl ichida doim barcha bank kartalaringiz raqami avtomatik yozilib qoladi
+  - Siqilmagan asl faylni boshqa hech bir kompyuter va telefonda ochib bo‘lmaydi
+  - Asl surat faylini yuborsangiz, SIM kartangizdagi telefon raqamingiz o‘zgarib ketadi
+  - Siqilmagan asl faylda GPS koordinata, vaqt va qurilma ma'lumoti saqlanib qoladi
+answer: Siqilmagan asl faylda GPS koordinata, vaqt va qurilma ma'lumoti saqlanib qoladi
 explanation: Surat faylida bank kartasi raqami yozilmaydi, asl fayl boshqa qurilmalarda ham ochiladi va telefon raqamini o‘zgartirmaydi. Xavf shundaki, siqilmagan asl faylda EXIF (GPS, vaqt, qurilma modeli) saqlanib qoladi.
 :::
 
@@ -160,7 +160,7 @@ explanation: Surat faylida bank kartasi raqami yozilmaydi, asl fayl boshqa quril
 
 Shaxsiy ma'lumotlaringizni metama'lumot sizishidan himoyalash uchun murakkab dastur sotib olish shart emas. Uchta sodda va samarali kundalik odat deyarli barcha xavfni yo‘qotadi.
 
-Birinchi va eng muhim qadam — **manbada to‘xtatish**: telefon sozlamalariga kirib, Kamera ilovasining «Joylashuv (Location / GPS)» ruxsatini «Hech qachon» holatiga o‘tkazing. Shunda bundan buyon oladigan birorta ham suratingizga uy yoki maktab koordinatasi yozilmaydi!
+Birinchi va eng muhim qadam — **manbada to‘xtatish**: telefon sozlamalariga kirib, Kamera ilovasining «Joylashuv (Location / GPS)» ruxsatini «Hech qachon» holatiga o‘tkazing. Shunda bundan buyon oladigan birorta ham suratingizga uy yoki maktab koordinatasi yozilmaydi.
 
 Ikkinchi qadam — **yuborishdan oldin tozalash**: agar eski suratni ochiq saytga yuklamoqchi bo‘lsangiz, avval telefon galereyasidagi «Joylashuv ma'lumotini olib tashlash» bandidan foydalaning yoki metama'lumot tozalovchi vosita ishlating. Uchinchi qadam — **hujjat xossalarini ko‘rish**: tanlov yoki ochiq forumga PDF/DOCX yuborishdan oldin «Fayl -> Xossalar (Properties)» bo‘limidagi muallif nomini tekshiring.
 
@@ -180,21 +180,21 @@ Eng oson himoya — telefon kamera sozlamasida joylashuvni bir marta o‘chirib 
 :::question
 prompt: Yangi olinadigan suratlarga GPS manzilingiz yozilib qolmasligi uchun eng samarali birinchi qadam qaysi?
 options:
-  - Har safar rasm nomini inglizcha so‘zlarga almashtirish
-  - Telefon sozlamalarida Kamera ilovasi uchun joylashuv (GPS) yozishni o‘chirish
-  - Telefon ekranining yorug‘ligini eng past darajaga tushirish
-  - Rasmni ZIP arxiv ichiga solib yuborish
-answer: Telefon sozlamalarida Kamera ilovasi uchun joylashuv (GPS) yozishni o‘chirish
+  - Har safar surat faylining nomini boshqa inglizcha so‘zlarga almashtirish
+  - Telefon sozlamasida Kamera ilovasi uchun GPS joylashuvni o‘chirish
+  - Telefon ekranining yorug‘ligini doimiy eng past darajaga tushirib qo‘yish
+  - Suratni yuborishdan oldin oddiy ZIP arxiv ichiga solib siqib qo‘yish
+answer: Telefon sozlamasida Kamera ilovasi uchun GPS joylashuvni o‘chirish
 explanation: Fayl nomini o‘zgartirish, ekran yorug‘ligini pasaytirish yoki ZIP ga solish EXIF baytlarini o‘chirmaydi (ZIP asl faylni EXIF bilan birga saqlaydi). Kamera sozlamasida GPS ni o‘chirish muammoni ildizidan hal qiladi.
 :::
 
 ## Vazifa 5: Ofis hujjatlari (PDF, DOCX, PPTX) ichidagi yashirin izlar
 
-Ko‘pchilik o‘quvchilar metama'lumot faqat suratlarda bo‘ladi deb o‘ylashadi. Aslida **ofis hujjatlari** — `.docx`, `.pptx`, `.xlsx` va `.pdf` fayllari — ba'zan suratlardan ham ko‘proq shaxsiy ma'lumot saqlaydi!
+Ko‘pchilik o‘quvchilar metama'lumot faqat suratlarda bo‘ladi deb o‘ylashadi. Aslida **ofis hujjatlari** — `.docx`, `.pptx`, `.xlsx` va `.pdf` fayllari — ba'zan suratlardan ham ko‘proq shaxsiy ma'lumot saqlaydi.
 
-Siz Word, LibreOffice yoki taqdimot dasturida yangi fayl saqlaganingizda, dastur faylning xossalariga avtomatik ravishda kompyuterdagi foydalanuvchi hisobi nomini (masalan, `Muallif: Karimov_Ali`), tashkilot nomini, oxirgi tahrirlagan odam ismini, hujjat ustida necha daqiqa ishlanganini va qaysi dastur versiyasida yaratilganini yozib qo‘yadi. Ba'zan hujjat ichida o‘chirilgan izohlar (comments) yoki eski tahrir tarixi ham qolib ketishi mumkin.
+Siz matn muharriri yoki taqdimot dasturida yangi fayl saqlaganingizda, dastur faylning xossalariga avtomatik ravishda kompyuterdagi foydalanuvchi hisobi nomini (masalan, `Muallif: Karimov_Ali`), tashkilot nomini, oxirgi tahrirlagan odam ismini, hujjat ustida necha daqiqa ishlanganini va qaysi dastur versiyasida yaratilganini yozib qo‘yadi. Ba'zan hujjat ichida o‘chirilgan izohlar (comments) yoki eski tahrir tarixi ham qolib ketishi mumkin.
 
-Masalan, anonim tarzda qatnashiladigan onlayn insho tanloviga `insho_42.pdf` faylini yubordingiz, matn ichida ismingizni yozmadingiz — ammo PDF xossalarida `Author: Laylo_14maktab` turgan bo‘lsa, anonimlik darhol buziladi! Shu sababli har qanday ochiq hujjatni ulashishdan oldin dasturning «Hujjatni tekshirish / Shaxsiy ma'lumotlarni tozalash» (Inspect Document / Properties) bo‘limini ko‘zdan kechirish foydali odatdir.
+Masalan, anonim tarzda qatnashiladigan onlayn insho tanloviga `insho_42.pdf` faylini yubordingiz, matn ichida ismingizni yozmadingiz — ammo PDF xossalarida `Author: Laylo_14maktab` turgan bo‘lsa, anonimlik darhol buziladi. Shu sababli har qanday ochiq hujjatni ulashishdan oldin dasturning «Hujjatni tekshirish / Shaxsiy ma'lumotlarni tozalash» (Inspect Document / Properties) bo‘limini ko‘zdan kechirish foydali odatdir.
 
 ::compare
 leftTitle: Hujjatning ko‘rinadigan matni
@@ -221,21 +221,21 @@ Hujjat varag‘iga ismingizni yozmasangiz ham, matn muharriri faylning orqa muqo
 :::question
 prompt: Ochiq onlayn tanlovga anonim insho yuborish uchun `.docx` yoki `.pdf` tayyorladingiz va matn ichida ismingizni yozmadingiz. Shunga qaramay shaxsingiz qayerdan oshkor bo‘lib qolishi mumkin?
 options:
-  - Hujjat faylining yashirin metama'lumotidagi «Muallif» (Author) va kompyuter foydalanuvchi nomi maydonidan
-  - Hujjatda qora rangli shrift ishlatilganidan
-  - Fayl hajmi 100 kilobaytdan kam bo‘lganidan
-  - Matn o‘zbek lotin alifbosida yozilganidan
-answer: Hujjat faylining yashirin metama'lumotidagi «Muallif» (Author) va kompyuter foydalanuvchi nomi maydonidan
+  - Hujjatda oddiy qora rangli va standart o‘lchamli shrift ishlatilganidan
+  - Hujjat metama'lumotidagi «Muallif» (Author) va kompyuter hisobi nomidan
+  - Saqlangan PDF faylning umumiy hajmi 100 kilobaytdan kam bo‘lganidan
+  - Insho matni kirill emas, o‘zbek lotin alifbosida yozilganidan
+answer: Hujjat metama'lumotidagi «Muallif» (Author) va kompyuter hisobi nomidan
 explanation: Shrift rangi, fayl hajmi va alifbo shaxsingizni oshkor qilmaydi. Ofis dasturlari avtomatik yozib qo‘yadigan «Muallif» va foydalanuvchi hisobi metama'lumotlari esa anonim hujjatda ham egasini bildirib qo‘yishi mumkin.
 :::
 
 ## Vazifa 6: Metama'lumotni soxtalashtirish mumkin — tahlilchilar qanday tekshiradi?
 
-Raqamli [[forensika]] bo‘yicha yana bir muhim haqiqatni bilishingiz kerak: metama'lumot juda foydali dalil, lekin u **100 foiz o‘zgarmas haqiqat emas**!
+Raqamli [[forensika]] bo‘yicha yana bir muhim haqiqatni bilishingiz kerak: metama'lumot juda foydali dalil, lekin u **mutlaqo o‘zgarmas haqiqat emas**.
 
 Oddiy foydalanuvchi ham maxsus dastur orqali suratning EXIF sanasini 2020-yilga o‘zgartirib qo‘yishi, GPS koordinatasiga boshqa shahar nuqtasini yozib qo‘yishi yoki PDF muallifini boshqa ismga almashtirishi mumkin. Buni **metama'lumotni soxtalashtirish (metadata spoofing)** deyishadi.
 
-Shuning uchun tajribali forensika va [[osint]] mutaxassislari hech qachon faqat bitta EXIF qatoriga ko‘r-ko‘rona ishonmaydi. Ular metama'lumotni boshqa mustaqil dalillar bilan solishtirishadi: masalan, EXIF da «qish, soat 12:00» yozilgan bo‘lsa-yu, suratda daraxtlar yashil va soyalar uzun kechki paytnikidek tushgan bo‘lsa — demak EXIF sanasi soxtalashtirilgan yoki kamera soati noto‘g‘ri bo‘lgan! Xuddi shuningdek, server loglari va [[xesh]] qiymatlari bilan o‘zaro tekshiruv o‘tkaziladi.
+Shuning uchun tajribali forensika va [[osint]] mutaxassislari hech qachon faqat bitta EXIF qatoriga ko‘r-ko‘rona ishonmaydi. Ular metama'lumotni boshqa mustaqil dalillar bilan solishtirishadi: masalan, EXIF da «qish, soat 12:00» yozilgan bo‘lsa-yu, suratda daraxtlar yashil va soyalar uzun kechki paytnikidek tushgan bo‘lsa — demak EXIF sanasi soxtalashtirilgan yoki kamera soati noto‘g‘ri bo‘lgan. Xuddi shuningdek, server loglari va [[xesh]] qiymatlari bilan o‘zaro tekshiruv o‘tkaziladi.
 
 ::diagram flow
 - Surat yoki hujjatdan EXIF / metama'lumot o‘qiladi
@@ -251,28 +251,28 @@ Kitob muqovasidagi yilni qalam bilan o‘zgartirib yozish mumkin, lekin ichidagi
 :::question
 prompt: "Forensika tahlilchisi suratning EXIF maydonida `Date: 2026-01-15 13:00` yozilganini ko‘rdi, lekin suratda qalin yozgi barglar va tungi ko‘cha chiroqlari ko‘rinib turibdi. Bundan qanday to‘g‘ri xulosa chiqariladi?"
 options:
-  - EXIF har doim 100 foiz to‘g‘ri bo‘ladi, demak suratdagi manzara noto‘g‘ri
-  - EXIF vaqti kamera soati noto‘g‘ri bo‘lgani yoki qasddan soxtalashtirilgani uchun ishonchsiz — boshqa dalillar bilan tekshirish kerak
-  - Surat aslida PDF hujjat ekanini bildiradi
-  - Telefonda GPS avtomatik o‘chib qolgan
-answer: EXIF vaqti kamera soati noto‘g‘ri bo‘lgani yoki qasddan soxtalashtirilgani uchun ishonchsiz — boshqa dalillar bilan tekshirish kerak
+  - EXIF har doim mutlaqo aniq bo‘ladi, demak suratdagi manzara noto‘g‘ri
+  - Bu holat surat fayli aslida PDF hujjat ekanini isbotlaydi
+  - EXIF vaqti kamera soati xatosi yoki soxtalashtirish tufayli ishonchsiz
+  - Surat olinayotganda telefonda GPS joylashuv avtomatik o‘chib qolgan
+answer: EXIF vaqti kamera soati xatosi yoki soxtalashtirish tufayli ishonchsiz
 explanation: EXIF yozuvlarini o‘zgartirish mumkin va kamera soati ham adashgan bo‘lishi ehtimoldan xoli emas. Suratdagi vizual dalil bilan ziddiyat chiqqanda, tahlilchi EXIF ni ishonchsiz deb bilib boshqa manbalar bilan tekshiradi.
 :::
 
-## Vazifa 7: Kichik ish: Ochiq tanlovga yuklanadigan ikkita faylni audit qilish
+## Vazifa 7: Kichik ish: Ochiq tanlovga yuklanadigan ikkita faylni tekshirish
 
 Tasavvur qiling, do‘stingiz ochiq foto va insho tanlovining veb-saytiga ikkita asl faylni yuklamoqchi: `tonggi_bog.jpg` va `mening_inshom.pdf`. Yuklashdan oldin siz ularning metama'lumotlarini tekshirib chiqdingiz va quyidagilarni topdingiz:
 
 1. **`tonggi_bog.jpg`** (asl surat fayli):
    - `Camera`: `Smartfon-Pro 12`
    - `DateTime`: `2026-11-28 07:12:44`
-   - `GPSPosition`: `40.4897 N, 68.7842 E` (do‘stingizning uyi yonidagi bog‘ nuqtasi!)
+   - `GPSPosition`: `40.4897 N, 68.7842 E` (do‘stingizning uyi yonidagi bog‘ nuqtasi)
 2. **`mening_inshom.pdf`** (matnda faqat taxallus yozilgan):
    - `Author`: `Dilshod_9B_21maktab`
    - `Creator`: `Ofis-Muharrir 7.4`
    - `SourcePath`: `C:\Users\Dilshod_Uy\Desktop\tanlov\`
 
-Ko‘rib turganingizdek, do‘stingiz matnda haqiqiy ismini ham, uy manzilini ham yozmagan, lekin ikkala faylning yashirin metama'lumoti uning uyi joylashuvini, maktabini, sinfini va to‘liq ismini ochiq internetga chiqarib yuborishi mumkin edi!
+Ko‘rib turganingizdek, do‘stingiz matnda haqiqiy ismini ham, uy manzilini ham yozmagan, lekin ikkala faylning yashirin metama'lumoti uning uyi joylashuvini, maktabini, sinfini va to‘liq ismini ochiq internetga chiqarib yuborishi mumkin edi.
 
 To‘g‘ri himoya qarori: (1) `tonggi_bog.jpg` dan barcha EXIF/GPS maydonlarini tozalab (yoki joylashuvsiz toza nusxasini eksport qilib) yuklash va telefonda Kamera GPS ruxsatini o‘chirish; (2) `mening_inshom.pdf` ning xossalaridan `Author` va `SourcePath` maydonlarini olib tashlab qayta saqlash.
 
@@ -297,11 +297,11 @@ Ochiq saytga rasm ham, PDF ham yuklashdan oldin «ichki pasportini» tekshiring:
 :::question
 prompt: Do‘stingizning yuqoridagi ikkita faylini ochiq tanlov saytiga xavfsiz yuklash uchun qaysi harakat TO‘LIQ to‘g‘ri?
 options:
-  - Faqat `tonggi_bog.jpg` ning nomini `rasm1.jpg` ga o‘zgartirish va ikkalasini yuklab yuborish
-  - Suratdan EXIF/GPS metama'lumotini tozalash hamda PDF hujjat xossalaridan muallif va kompyuter yo‘li ma'lumotlarini o‘chirib qayta saqlash
+  - Suratdan EXIF/GPS ni, PDF xossalaridan esa muallif va yo‘lni tozalab saqlash
+  - Faqat `tonggi_bog.jpg` nomini `rasm1.jpg` ga o‘zgartirib, ikkalasini yuklash
   - Ikkala faylni bitta ZIP arxivga solib yuklash, shunda metama'lumot o‘zi yo‘qoladi
-  - Faqat PDF faylini tekshirish, chunki rasmlarda hech qachon joylashuv saqlanmaydi
-answer: Suratdan EXIF/GPS metama'lumotini tozalash hamda PDF hujjat xossalaridan muallif va kompyuter yo‘li ma'lumotlarini o‘chirib qayta saqlash
+  - Faqat PDF faylini tekshirish, chunki rasmlarda joylashuv koordinatasi saqlanmaydi
+answer: Suratdan EXIF/GPS ni, PDF xossalaridan esa muallif va yo‘lni tozalab saqlash
 explanation: Fayl nomini o‘zgartirish yoki ZIP arxivga solish ichki metama'lumotlarni o‘chirmaydi, suratlarda esa GPS EXIF saqlanishi mumkin. Faqat surat EXIF/GPS ini ham, PDF muallif/yo‘l xossalarini ham tozalash to‘liq himoya beradi.
 :::
 
@@ -309,7 +309,14 @@ explanation: Fayl nomini o‘zgartirish yoki ZIP arxivga solish ichki metama'lum
 
 [[metamalumot|Metama'lumot]] — raqamli dunyoning ko‘rinmas izidir. U suratlarda [[exif]] (kamera, vaqt, [[geolokatsiya]]), hujjatlarda esa muallif nomi, dastur va kompyuter yo‘li ko‘rinishida yashiringan bo‘ladi.
 
-Raqamli [[forensika]] va [[osint]] mutaxassisi uchun bu qimmatli dalil (lekin doim boshqa dalillar bilan solishtirilishi kerak, chunki uni soxtalashtirish mumkin). O‘z [[maxfiylik|maxfiyligingiz]] uchun esa uchta oltin odat yetarli: kamerada GPS ni o‘chiring, asl fayllarni yuborishdan oldin EXIF ni tozalang va ochiq PDF/DOCX hujjatlardagi «Muallif» maydonini tekshiring. Tabriklaymiz — siz Kiberxavfsizlik asoslari yo‘lining barcha darslarini chuqur o‘zlashtirdingiz!
+Raqamli [[forensika]] va [[osint]] mutaxassisi uchun bu qimmatli dalil (lekin doim boshqa dalillar bilan solishtirilishi kerak, chunki uni soxtalashtirish mumkin). O‘z [[maxfiylik|maxfiyligingiz]] uchun esa uchta oltin odat yetarli: kamerada GPS ni o‘chiring, asl fayllarni yuborishdan oldin EXIF ni tozalang va ochiq PDF/DOCX hujjatlardagi «Muallif» maydonini tekshiring.
+
+Fayl ulashishdan oldin qisqa tekshiruv ro‘yxati:
+- Telefon sozlamasidan Kamera ilovasining joylashuv (GPS) ruxsatini o‘chirib qo‘ying — shunda uyda va maktabda olingan suratlarga koordinata yozilmaydi.
+- Tanlov, forum yoki notanish odamga rasm yuborishda uni «Fayl sifatida» jo‘natmang, yuborishdan oldin EXIF ni tozalang.
+- Ochiq PDF yoki DOCX topshirishdan avval hujjat xossalarini ochib, to‘liq ismingiz va kompyuter foydalanuvchi yo‘li qolib ketmaganini tekshiring.
+
+Shu bilan siz Kiberxavfsizlik asoslari yo‘lining barcha darslarini yakunladingiz.
 
 ::steps
 - title: 1. Kamerada GPS ni o‘chiring
@@ -327,10 +334,10 @@ Metama'lumot — fayl ichidagi ko‘rinmas pasport. O‘zingizni asrash uchun ka
 :::question
 prompt: Metama'lumotlar va ularning xavfsizligi haqidagi quyidagi fikrlardan qaysi biri TO‘G‘RI?
 options:
-  - Metama'lumot faqat `.jpg` suratlarda bo‘ladi, `.pdf` va `.docx` hujjatlarda hech qachon bo‘lmaydi
-  - Rasmni messenjerda «Fayl sifatida» yuborganda barcha EXIF va GPS ma'lumotlari avtomatik o‘chib ketadi
-  - Ham suratlarda (EXIF/GPS), ham ofis hujjatlarida (muallif, kompyuter nomi) yashirin metama'lumot saqlanishi mumkin va tahlilda uni boshqa dalillar bilan solishtirish kerak
-  - Fayl ichidagi EXIF sanasini hech qanday dastur bilan o‘zgartirib yoki soxtalashtirib bo‘lmaydi
-answer: Ham suratlarda (EXIF/GPS), ham ofis hujjatlarida (muallif, kompyuter nomi) yashirin metama'lumot saqlanishi mumkin va tahlilda uni boshqa dalillar bilan solishtirish kerak
+  - Metama'lumot faqat `.jpg` suratlarda bo‘ladi, `.pdf` va `.docx` hujjatlarda bo‘lmaydi
+  - Rasmni messenjerda «Fayl sifatida» yuborganda EXIF va GPS yozuvlari o‘zi o‘chadi
+  - Fayl ichidagi EXIF sanasini hech qanday dastur bilan o‘zgartirib bo‘lmaydi
+  - Surat va hujjatlarda ham metama'lumot bo‘ladi, tahlilda uni boshqa dalillar bilan tekshirish kerak
+answer: Surat va hujjatlarda ham metama'lumot bo‘ladi, tahlilda uni boshqa dalillar bilan tekshirish kerak
 explanation: Ofis hujjatlarida ham metama'lumot bo‘ladi, «Fayl sifatida» yuborilganda EXIF saqlanib qoladi, EXIF sanasini esa maxsus dastur bilan soxtalashtirish mumkin. To‘g‘ri fikr — metama'lumot suratda ham, hujjatda ham mavjud va tahlilda boshqa dalillar bilan tekshiriladi.
 :::

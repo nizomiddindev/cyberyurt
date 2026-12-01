@@ -66,8 +66,8 @@ Ochiq profil shisha devorli xonaga o‘xshaydi. Devorga osib qo‘ygan har bir r
 prompt: Begona odam ochiq profil va rasmlaringizdan maktabingiz hamda yoshingizni bilib olishi qanday usulga misol?
 options:
   - Telefon xotirasini masofadan butunlay o‘chirish
-  - Ochiq manbalardan ma'lumot yig‘ish (OSINT)
   - Hisob parolini brute-force dasturi bilan topish
+  - Ochiq manbalardan ma'lumot yig‘ish (OSINT)
   - Qurilmaga zararli yangilanish o‘rnatish
 answer: Ochiq manbalardan ma'lumot yig‘ish (OSINT)
 explanation: Bu yerda na telefon xotirasi o‘chirilgan, na parol taxmin qilingan va na zararli dastur o‘rnatilgan. Begona odam faqat hammaga ko‘rinib turgan ochiq ma'lumotlarni (OSINT) birlashtirib foydalangan.
@@ -122,7 +122,7 @@ explanation: Telefon raqami va geolokatsiyani ochiq qoldirish ham, notanishlarni
 
 Ba'zan o‘smirlar «mening yashiradigan sirim yo‘q, maktabim va tug‘ilgan kunimni bilishsa nima bo‘libdi?» deyishadi. Aslida ochiq shaxsiy tafsilotlar firibgarlar uchun **maqsadli fishing** (spear phishing) quroliga aylanadi.
 
-Tasavvur qiling, oddiy noma'lum xabar kelsa, siz unga shubha bilan qaraysiz. Lekin xabarda *«Salom Laylo, 14-maktab 8-A sinf uchun olimpiada ro‘yxati chiqdi, sinf rahbaringiz yubordi»* deb yozilgan bo‘lsa, odam bir soniyada ishonib qolishi mumkin! Hujumchi bu tafsilotlarni aynan sizning ochiq bio va rasmlaringizdan olgan bo‘ladi va [[ijtimoiy-muhandislik]] orqali [[fishing]] tuzog‘ini ancha ishonarli qiladi.
+Tasavvur qiling, oddiy noma'lum xabar kelsa, siz unga shubha bilan qaraysiz. Lekin xabarda *«Salom Laylo, 14-maktab 8-A sinf uchun olimpiada ro‘yxati chiqdi, sinf rahbaringiz yubordi»* deb yozilgan bo‘lsa, odam bir soniyada ishonib qolishi mumkin. Hujumchi bu tafsilotlarni aynan sizning ochiq bio va rasmlaringizdan olgan bo‘ladi va [[ijtimoiy-muhandislik]] orqali [[fishing]] tuzog‘ini ancha ishonarli qiladi.
 
 Bundan tashqari, tug‘ilgan sana, uy hayvoni ismi va maktab raqami ochiq tursa, zaif [[parol|parollarni]] hamda hisobni tiklashdagi «maxfiy savollar»ni taxmin qilish ham keskin osonlashadi. Ochiq ma'lumotni kamaytirish — hujumchining qo‘lidan qurolini tortib olish demakdir.
 
@@ -144,11 +144,11 @@ Begona odam siz haqingizda qancha ko‘p bilsa, o‘zini sinfdosh, ustoz yoki ma
 :::question
 prompt: Ochiq profilda maktab nomi, sinfingiz va tug‘ilgan sanangizni yozib qo‘yish qanday real xavf tug‘diradi?
 options:
-  - Hujumchi sizga mo‘ljallangan ishonarli fishing xabari tuzishi va maxfiy savollarni topishi osonlashadi
-  - Telefoningizning ekran yorug‘ligi va ovozi keskin pasayib ketadi
-  - Internet provayderingiz tezlikni ikki barobar kamaytiradi
-  - Telefoningizdagi barcha ilovalar avtomatik o‘chib ketadi
-answer: Hujumchi sizga mo‘ljallangan ishonarli fishing xabari tuzishi va maxfiy savollarni topishi osonlashadi
+  - Hujumchi ishonarli fishing xabari tuzishi va tiklash savollarini topishi osonlashadi
+  - Telefoningizning ekran yorug‘ligi, batareya quvvati va ovozi keskin pasayib ketadi
+  - Internet provayderingiz aloqa tezligini avtomatik ikki barobar kamaytirib qo‘yadi
+  - Qurilmangizga o‘rnatilgan barcha ilovalar xavfsizlik sababli o‘z-o‘zidan o‘chib ketadi
+answer: Hujumchi ishonarli fishing xabari tuzishi va tiklash savollarini topishi osonlashadi
 explanation: Profil matni telefon ekraniga, internet tezligiga yoki ilovalarga ta'sir qilmaydi. Ochiq shaxsiy tafsilotlar firibgarlarga ishonarli maqsadli fishing xabarlari yozish va maxfiy tiklash savollarini topishda qo‘l keladi.
 :::
 
@@ -156,7 +156,7 @@ explanation: Profil matni telefon ekraniga, internet tezligiga yoki ilovalarga t
 
 Internetda muhim haqiqat bor: bir marta ochiq joylangan rasm yoki xabarni butunlay o‘chirib tashlash deyarli imkonsiz. Siz uni bir daqiqadan keyin o‘chirsangiz ham, kimdir skrinshot olib yoki faylni saqlab ulgurgan bo‘lishi mumkin.
 
-Shuning uchun «Joylash» (Post) tugmasini bosishdan oldin **5 soniya qoidasini** odat qiling: suratning nafaqat markaziga, balki **orqa foniga va chetlariga** qarang. Ko‘pincha surat burchagida uy raqami, mashina davlat raqami, maktab belgisi, o‘quvchi guvohnomasi yoki devordagi Wi-Fi paroli yozilgan qog‘oz ko‘rinib qoladi!
+Shuning uchun «Joylash» (Post) tugmasini bosishdan oldin **5 soniya qoidasini** odat qiling: suratning nafaqat markaziga, balki **orqa foniga va chetlariga** qarang. Ko‘pincha surat burchagida uy raqami, mashina davlat raqami, maktab belgisi, o‘quvchi guvohnomasi yoki devordagi Wi-Fi paroli yozilgan qog‘oz ko‘rinib qoladi.
 
 Yana bir keng tarqalgan xato — hozir qayerda ekaningizni jonli (real vaqtda) joylash, masalan *«Oilamiz bilan bir haftaga sayohatga ketdik, uy bo‘sh!»*. Bunday postlar uyingizda hech kim yo‘qligini begonalarga ma'lum qiladi. Safar rasmlarini uyga eson-omon qaytgandan keyin joylash ancha xavfsiz.
 
@@ -190,7 +190,7 @@ explanation: Oddiy tabiat manzarasi, mavhum rasm yoki umumiy kitoblar shaxsiy ma
 
 Maxfiyligingizga faqat ochiq postlar emas, telefoningizga o‘rnatilgan ilovalar ham ta'sir qiladi. Har bir ilova o‘rnatilganda telefon sizdan turli ruxsatlar so‘raydi: kamera, mikrofon, kontaktlar ro‘yxati, joylashuv (GPS), fayllar xotirasi.
 
-Bu yerda oltin mezon — **«Mantiqqa to‘g‘ri keladimi?»**. Masalan, navigatsiya xaritasi joylashuvni so‘rashi tabiiy, kamera ilovasi esa kamerani so‘raydi. Ammo oddiy fonar, fon rasmlari yoki kalkulyator ilovasi sizning kontaktlaringizni, SMS laringizni va doimiy joylashuvingizni so‘rasa — bu jiddiy xavf belgisi! Bunday ilovalar shaxsiy ma'lumotlaringizni yashirincha yig‘ib sotishi yoki [[zararli-dastur]] bo‘lishi mumkin.
+Bu yerda oltin mezon — **«Mantiqqa to‘g‘ri keladimi?»**. Masalan, navigatsiya xaritasi joylashuvni so‘rashi tabiiy, kamera ilovasi esa kamerani so‘raydi. Ammo oddiy fonar, fon rasmlari yoki kalkulyator ilovasi sizning kontaktlaringizni, SMS laringizni va doimiy joylashuvingizni so‘rasa — bu jiddiy xavf belgisi. Bunday ilovalar shaxsiy ma'lumotlaringizni yashirincha yig‘ib sotishi yoki [[zararli-dastur]] bo‘lishi mumkin.
 
 Xuddi shunday tuzoq ijtimoiy tarmoqlardagi ko‘ngilochar ilovalar va soxta testlarda uchraydi: *«20 yildan keyin qanday ko‘rinasiz?»* yoki *«Qaysi qahramonga o‘xshaysiz? Hisobingiz bilan kiring!»*. Bunday sahifalarga profilingiz orqali kirganingizda, ko‘pincha do‘stlaringiz ro‘yxati, pochtangiz va shaxsiy ma'lumotlaringizga ruxsat berib qo‘yasiz. Oyda bir marta telefon sozlamalaridan «Ilova ruxsatlari»ni ko‘rib chiqib, ortiqcha ruxsatlarni o‘chirib turing.
 
@@ -219,11 +219,11 @@ Ilova so‘ragan ruxsatni xuddi ustaning talabidek tekshiring: chiroq tuzatadiga
 :::question
 prompt: Telefoningizga oddiy «Rasm fonlari» ilovasini o‘rnatayotganda u sizdan «Kontaktlar», «Mikrofon» va «Doimiy joylashuv» ruxsatlarini so‘radi. Nima qilishingiz kerak?
 options:
-  - Tezroq ochilishi uchun barcha ruxsatlarga «Ha» deb rozilik berasiz
-  - Bu ruxsatlar ilova vazifasiga mos kelmagani uchun rad etasiz va shubhali ilovani o‘chirib tashlaysiz
-  - Faqat «Kontaktlar»ga ruxsat berib, qolganini qoldirasiz
-  - Ilovani do‘stlaringizga ham tavsiya qilasiz
-answer: Bu ruxsatlar ilova vazifasiga mos kelmagani uchun rad etasiz va shubhali ilovani o‘chirib tashlaysiz
+  - Ilova tezroq ochilishi va ishlashi uchun barcha so‘ralgan ruxsatlarga rozilik berasiz
+  - Faqat «Kontaktlar» bo‘limiga ruxsat berib, qolgan ikkita ruxsatni rad qilasiz
+  - Chiroyli fonlar borligini ko‘rib, ilovani sinfdoshlaringizga ham tavsiya qilasiz
+  - Ruxsatlar ilova vazifasiga mos kelmagani uchun rad etasiz va ilovani o‘chirasiz
+answer: Ruxsatlar ilova vazifasiga mos kelmagani uchun rad etasiz va ilovani o‘chirasiz
 explanation: Fon rasmlari ilovasi ishlashi uchun na kontaktlar, na mikrofon, na doimiy GPS kerak. Ortiqcha ruxsatlarga rozilik berish shaxsiy ma'lumotlaringizni begonalarga ochib beradi; bunday shubhali ilovani o‘chirish eng xavfsiz qarordir.
 :::
 
@@ -231,7 +231,7 @@ explanation: Fon rasmlari ilovasi ishlashi uchun na kontaktlar, na mikrofon, na 
 
 Ko‘p o‘smirlar bitta noyob taxallus o‘ylab topishadi (masalan, `bekzod_guliston_2011`) va uni hamma joyda — o‘yinlarda, forumlarda, video kanalida va sinf chatida bir xil ishlatishadi. Buning xavfi nimada?
 
-Agar birorta o‘yin forumida sizning shaxsiy ma'lumotingiz bo‘lmasa ham, boshqa bir saytda o‘sha aynan bir xil taxallus yonida shahringiz, maktabingiz yoki haqiqiy ismingiz turgan bo‘lishi mumkin. [[osint]] bilan shug‘ullanadigan begona odam bitta taxallusni qidiruvga yozib, bir daqiqa ichida sizning barcha platformalardagi hisoblaringizni bir-biriga bog‘lab chiqadi!
+Agar birorta o‘yin forumida sizning shaxsiy ma'lumotingiz bo‘lmasa ham, boshqa bir saytda o‘sha aynan bir xil taxallus yonida shahringiz, maktabingiz yoki haqiqiy ismingiz turgan bo‘lishi mumkin. [[osint]] bilan shug‘ullanadigan begona odam bitta taxallusni qidiruvga yozib, bir daqiqa ichida sizning barcha platformalardagi hisoblaringizni bir-biriga bog‘lab chiqadi.
 
 Yana bir unutiladigan muammo — **eski tashlab ketilgan hisoblar**. Ikki-uch yil avval ro‘yxatdan o‘tgan, hozir ishlatmaydigan eski profillaringizda hamon eski rasmlaringiz, telefon raqamingiz yoki zaif parolingiz turgan bo‘lishi mumkin. Himoya odati: ochiq o‘yinlar va forumlar uchun haqiqiy ismingiz va yilingiz qatnashmagan alohida taxallus ishlating, ishlatmaydigan eski profillarni esa tozalab o‘chirib qo‘ying.
 
@@ -250,10 +250,10 @@ Hamma joyda bir xil yorqin taxallus ishlatish — har bir borgan joyingizda bir 
 prompt: Ochiq o‘yinlar va forumlarda ro‘yxatdan o‘tish uchun quyidagi taxalluslardan qaysi biri maxfiylik jihatidan eng xavfsiz?
 options:
   - bekzod_2011_14maktab
-  - yashil_kometalar (haqiqiy ism, yil va maktab yo‘q, boshqa shaxsiy hisoblardan alohida)
   - bekzod_karimov_toshkent
-  - telefon raqamingizning oxirgi 7 ta raqami
-answer: yashil_kometalar (haqiqiy ism, yil va maktab yo‘q, boshqa shaxsiy hisoblardan alohida)
+  - yashil_kometalar (shaxsiy ma'lumotsiz, alohida taxallus)
+  - telefon raqamingizning oxirgi yettita raqami
+answer: yashil_kometalar (shaxsiy ma'lumotsiz, alohida taxallus)
 explanation: Ism-familiya, tug‘ilgan yil, maktab raqami, shahar yoki telefon raqami qatnashgan taxalluslar shaxsingizni darhol oshkor qiladi. Shaxsiy ma'lumotsiz, boshqa hisoblardan ajratilgan neytral taxallus eng xavfsiz tanlovdir.
 :::
 
@@ -267,7 +267,7 @@ Sinfdoshingiz Timur yangi ijtimoiy tarmoq profilini ochdi va sizdan «mening pro
 4. **Ilova ulanishi**: yaqinda «Qaysi futbolchiga o‘xshaysiz?» degan begona test saytiga profili orqali to‘liq ruxsat berib kirgan.
 5. **Do‘stlar ro‘yxati**: 120 ta obunachidan yarmidan ko‘pi Timur real hayotda tanimaydigan notanish akkauntlar.
 
-Bu yerda birorta xaker tizimni buzmadi, ammo Timur begonalarga o‘zining qayerda yashashi, qayerda o‘qishi, soat nechada qayerda bo‘lishi va telefon raqamini o‘z qo‘li bilan ochib qo‘ygan! To‘g‘ri reja: (1) bio dagi maktab, tug‘ilgan sana va kundalik jadvalni o‘chirish; (2) telefon raqamini «Hech kim»ga o‘tkazish va profilni yopiq qilish; (3) uy raqami va geolokatsiya ko‘ringan suratni o‘chirish; (4) begona test ilovasining ruxsatini uzish; (5) notanish akkauntlarni do‘stlar ro‘yxatidan chiqarish.
+Bu yerda birorta xaker tizimni buzmadi, ammo Timur begonalarga o‘zining qayerda yashashi, qayerda o‘qishi, soat nechada qayerda bo‘lishi va telefon raqamini o‘z qo‘li bilan ochib qo‘ygan. To‘g‘ri reja: (1) bio dagi maktab, tug‘ilgan sana va kundalik jadvalni o‘chirish; (2) telefon raqamini «Hech kim»ga o‘tkazish va profilni yopiq qilish; (3) uy raqami va geolokatsiya ko‘ringan suratni o‘chirish; (4) begona test ilovasining ruxsatini uzish; (5) notanish akkauntlarni do‘stlar ro‘yxatidan chiqarish.
 
 ::compare
 leftTitle: Topilgan muammo
@@ -308,9 +308,16 @@ explanation: Qolgan uchta variant aniq xavflarni bartaraf etadi. Faqat profil ra
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
-Ijtimoiy tarmoq [[maxfiylik|maxfiyligi]] — internetdan voz kechish emas, balki shaxsiy chegarangizni oqilona boshqarishdir. Siz ochiq qoldirgan har bir kichik detal [[raqamli-iz]] bo‘lib qoladi va [[osint]] orqali birlashib [[fishing]] yoki bezovta qilish uchun ishlatilishi mumkin.
+Ijtimoiy tarmoq [[maxfiylik|maxfiyligi]] — internetdan voz kechish emas, balki shaxsiy chegarangizni oqilona boshqarishdir. Siz ochiq qoldirgan har bir kichik tafsilot [[raqamli-iz]] bo‘lib qoladi va [[osint]] orqali birlashib [[fishing]] yoki bezovta qilish uchun ishlatilishi mumkin.
 
-Bugunoq o‘z profillaringizda kichik tekshiruv o‘tkazing: telefon raqamingiz yopiqmi, [[geolokatsiya]] o‘chirilganmi, ilova ruxsatlarida ortiqcha narsa yo‘qmi va har bir suratdan oldin 5 soniya qoidasiga amal qilyapsizmi? Keyingi darsda qurilmalaringizni dasturiy zaifliklardan asrash (yangilanishlar) va fayllaringizni yo‘qotmaslik (zaxira nusxa) qoidalarini o‘rganasiz.
+Bugunoq o‘z profillaringizda kichik tekshiruv o‘tkazing: telefon raqamingiz yopiqmi, [[geolokatsiya]] o‘chirilganmi, ilova ruxsatlarida ortiqcha narsa yo‘qmi va har bir suratdan oldin 5 soniya qoidasiga amal qilyapsizmi?
+
+Har oy bajariladigan qisqa maxfiylik tekshiruvi:
+- Profil tavsifidan (bio) maktab raqami, tug‘ilgan sana, uy manzili va kundalik dars yoki mashg‘ulot jadvalini olib tashlang.
+- «Ulangan ilovalar» ro‘yxatini ochib, eski test saytlari yoki foydalanmayotgan uchinchi tomon ilovalarining kirish ruxsatini uzing.
+- Do‘stlar ro‘yxatini ko‘zdan kechiring va real hayotda tanimaydigan shubhali akkauntlarni chiqarib tashlang; har bir yangi sayt uchun alohida neytral taxallus tanlang.
+
+Keyingi darsda qurilmalaringizni dasturiy zaifliklardan asrash (yangilanishlar) va fayllaringizni yo‘qotmaslik (zaxira nusxa) qoidalarini o‘rganasiz.
 
 ::steps
 - title: 1. Profil sozlamalarini yoping
@@ -328,10 +335,10 @@ Internetda siz haqingizda faqat o‘zingiz ruxsat bergan narsagina ko‘rinsin: 
 :::question
 prompt: Ijtimoiy tarmoq maxfiyligi bo‘yicha quyidagi fikrlardan qaysi biri TO‘G‘RI?
 options:
-  - Ochiq profilga qo‘yilgan rasmni 10 daqiqadan keyin o‘chirsangiz, uni hech kim saqlab ulgurmaganiga 100 foiz kafolat bor
-  - Profil sozlamalarini yopish, geolokatsiyani o‘chirish, ortiqcha ilova ruxsatlarini rad etish va surat fonini tekshirish raqamli izingizni sezilarli kamaytiradi
-  - Ochiq profilda tug‘ilgan sana va maktabni yozib qo‘yishning fishingga hech qanday aloqasi yo‘q
-  - Barcha saytlarda bitta haqiqiy ismli taxallus ishlatish maxfiylikni oshiradi
-answer: Profil sozlamalarini yopish, geolokatsiyani o‘chirish, ortiqcha ilova ruxsatlarini rad etish va surat fonini tekshirish raqamli izingizni sezilarli kamaytiradi
-explanation: Ochiq rasmni soniyalar ichida skrinshot qilish mumkin, ochiq shaxsiy tafsilotlar maqsadli fishingni kuchaytiradi, bitta ismli taxallus esa turli saytlardagi profillarni bog‘lashni osonlashtiradi. Faqat kompleks maxfiylik odatlari raqamli izingizni himoya qiladi.
+  - Ochiq profilga qo‘yilgan rasmni 10 daqiqada o‘chirsangiz, uni hech kim saqlamaganiga to‘liq kafolat bor
+  - Ochiq profilda tug‘ilgan sana, manzil va maktabni yozib qo‘yishning fishing hujumlariga aloqasi yo‘q
+  - Barcha sayt va forumlarda bitta haqiqiy ismli taxallus ishlatish shaxsiy maxfiylikni oshiradi
+  - Profilni yopish, geolokatsiyani o‘chirish va ortiqcha ruxsatlarni rad etish raqamli izni kamaytiradi
+answer: Profilni yopish, geolokatsiyani o‘chirish va ortiqcha ruxsatlarni rad etish raqamli izni kamaytiradi
+explanation: Ochiq rasmni soniyalar ichida skrinshot qilish mumkin, ochiq shaxsiy tafsilotlar maqsadli fishingni kuchaytiradi, bitta ismli taxallus esa turli saytlardagi profillarni bog‘lashni osonlashtiradi. Faqat birgalikdagi maxfiylik odatlari raqamli izingizni himoya qiladi.
 :::

@@ -3,7 +3,7 @@ title: Brauzer tarixi
 category: Forensika
 difficulty: medium
 points: 200
-description: "Kompyuter sinfidagi noutbukda darsdan keyin shubhali sahifalar ochilgani aniqlandi. Brauzer tarixi tarix.log fayliga eksport qilingan: o‘nlab oddiy ta'limiy sahifalar orasida iz-uzat.example domening 4 ta so‘rovi tartibsiz joylashgan. Shu domenning satrlarini vaqt bo‘yicha tartiblang, q= parametridagi hex bo‘laklarini yig‘ib oching."
+description: "Kompyuter sinfidagi noutbukda darsdan keyin shubhali sahifalar ochilgani aniqlandi. Brauzer tarixi tarix.log fayliga eksport qilingan: o‘nlab oddiy ta'limiy sahifalar orasida iz-uzat.example domenining 4 ta so‘rovi tartibsiz joylashgan. Shu domenning satrlarini vaqt bo‘yicha tartiblang, q= parametridagi hex bo‘laklarini yig‘ib oching."
 flag_sha256: e393336075242acfc97f4d3797c5c70798bfb6168451bf11ed7e98f932b8d162
 hints:
   - id: h1

@@ -68,11 +68,11 @@ Ijtimoiy muhandislik — bu qulfni buzmasdan turib, chiroyli gap va vahima bilan
 :::question
 prompt: Nima uchun ijtimoiy muhandislik hatto kuchli paroli va antivirus dasturi bor foydalanuvchi uchun ham xavfli hisoblanadi?
 options:
-  - Chunki u telefon ekranini fizik jihatdan sindiradi
-  - Chunki u texnik himoyani chetlab o‘tib, foydalanuvchining o‘zini parol yoki kodni berishga ko‘ndiradi
-  - Chunki antivirus faqat kechasi ishlaydi
-  - Chunki kuchli parollar 10 daqiqadan keyin o‘z-o‘zidan o‘chib ketadi
-answer: Chunki u texnik himoyani chetlab o‘tib, foydalanuvchining o‘zini parol yoki kodni berishga ko‘ndiradi
+  - U telefon ekranini va xotirasini jismonan ishdan chiqaradi
+  - Antivirus dasturi faqat tungi soatlarda avtomatik ishlaydi
+  - U texnik himoyani chetlab, odamning o‘zidan parol yoki kod oladi
+  - Kuchli parollar o‘n daqiqadan keyin o‘z-o‘zidan o‘chib ketadi
+answer: U texnik himoyani chetlab, odamning o‘zidan parol yoki kod oladi
 explanation: Antivirus dasturi ham, uzun parol ham begona odamning tizimga bostirib kirishini to‘sadi, lekin foydalanuvchi o‘z qo‘li bilan maxfiy kodni aytib bersa, tizim uni haqiqiy egasi deb o‘ylaydi.
 :::
 
@@ -108,11 +108,11 @@ Preteksting — bu aktyor kiyimini kiyib, o‘zini maktab xodimi yoki aloqa usta
 :::question
 prompt: Telefon qilgan notanish kishi sizning ismingiz va maktabingizni aniq aytib, «hisobni saqlash uchun SMS kodni ayting» desa, nega unga ishonmaslik kerak?
 options:
-  - Chunki ismingiz va maktabingiz ochiq manbalardan topilishi mumkin, rasmiy xodim esa hech qachon SMS kod so‘ramaydi
-  - Chunki haqiqiy xodimlar hech qachon telefon orqali salomlashmaydi
-  - Chunki SMS kod faqat 10 soniyadan keyin paydo bo‘ladi
-  - Chunki maktab nomi faqat pasportda yoziladi
-answer: Chunki ismingiz va maktabingiz ochiq manbalardan topilishi mumkin, rasmiy xodim esa hech qachon SMS kod so‘ramaydi
+  - Ism va maktab ochiq manbadan topilishi mumkin, rasmiy xodim esa SMS kod so‘ramaydi
+  - Haqiqiy texnik xodimlar telefon orqali qo‘ng‘iroq qilganda hech qachon salomlashmaydi
+  - Telefonga kelgan SMS tasdiqlash kodi faqat bir soatdan keyin ko‘rinadi
+  - O‘quvchining maktab raqami faqat qog‘oz hujjatda bo‘lib, internetda uchramaydi
+answer: Ism va maktab ochiq manbadan topilishi mumkin, rasmiy xodim esa SMS kod so‘ramaydi
 explanation: Ism va maktab kabi ma'lumotlar ochiq profillar yoki sizib chiqqan bazalardan olinishi mumkin, shuning uchun ular shaxsni tasdiqlamaydi. SMS tasdiqlash kodini so‘rash esa firibgarlikning aniq belgisidir.
 :::
 
@@ -122,7 +122,7 @@ Inson miyasi xotirjam holatda mantiqiy o‘ylaydi: manzilni tekshiradi, savol be
 
 Shoshirish xabarlari odatda ikki xil qolipda keladi. Birinchisi — **yo‘qotish qo‘rquvi**: «15 daqiqa ichida tasdiqlamasangiz, barcha fayllaringiz o‘chadi», «Hisobingizdan hozir pul yechilmoqda!». Ikkinchisi — **imkoniyatni boy berish qo‘rquvi**: «Faqat birinchi 5 kishiga bepul sovg‘a, 3 daqiqa qoldi!». Ikkala holatda ham maqsad bitta — sizni ota-onangizdan maslahat so‘rashga yoki rasmiy saytni ochib tekshirishga ulgurtirmaslik.
 
-Yangi boshlovchilar ko‘p qiladigan xato — shoshilinch xabarga darhol, bir necha soniya ichida munosabat bildirishdir. O‘zingizga oddiy «30 soniya qoidasi»ni odat qiling: kimdir «hoziroq, zudlik bilan, o‘ylamay bajar» desa, siz aksincha telefonni 30 soniyaga stolga qo‘ying, chuqur nafas oling va «Agar haqiqatan ham muhim bo‘lsa, 2 daqiqa tekshirishga ham vaqt topiladi» deb o‘ylang. Shu qisqa pauza vahimani tarqatadi va firibgarlik belgilarini ko‘rishga yordam beradi.
+Yangi boshlovchilar ko‘p qiladigan xato — shoshilinch xabarga darhol, bir necha soniya ichida munosabat bildirishdir. O‘zingizga oddiy «30 soniya qoidasi»ni odat qiling: kimdir «hoziroq, zudlik bilan, o‘ylamay bajar» desa, siz aksincha telefonni 30 soniyaga stolga qo‘ying, chuqur nafas oling va «Agar haqiqatan ham muhim bo‘lsa, 2 daqiqa tekshirishga ham vaqt topiladi» deb o‘ylang. Shu qisqa tanaffus vahimani tarqatadi va firibgarlik belgilarini ko‘rishga yordam beradi.
 
 ::compare
 leftTitle: Haqiqiy rasmiy bildirishnoma
@@ -149,11 +149,11 @@ Firibgar shoshirayotgan bo‘lsa, u sizning foydangiz uchun emas, siz tekshirish
 :::question
 prompt: Ijtimoiy muhandislar suhbatda «faqat 5 daqiqa vaqtingiz bor, hech kimga aytmang» deyishining asosiy sababi nima?
 options:
-  - Ularning telefon batareyasi 5 daqiqada tugashi
-  - Sizga vaziyatni o‘ylab ko‘rish va kattalar bilan maslahatlashish uchun vaqt qoldirmaslik
-  - Bank serverlari har 5 daqiqada qayta yuklanishi
-  - Qisqa suhbatlarda internet trafigi arzonroq bo‘lishi
-answer: Sizga vaziyatni o‘ylab ko‘rish va kattalar bilan maslahatlashish uchun vaqt qoldirmaslik
+  - Ularning telefon batareyasi 5 daqiqa ichida butunlay tugab qolishi
+  - Bank va pochta serverlari har 5 daqiqada o‘chib, qayta ishga tushishi
+  - Qisqa davom etadigan qo‘ng‘iroqlarda internet trafigi ancha arzonroq bo‘lishi
+  - Sizga o‘ylab ko‘rish va kattalar bilan maslahatlashishga vaqt qoldirmaslik
+answer: Sizga o‘ylab ko‘rish va kattalar bilan maslahatlashishga vaqt qoldirmaslik
 explanation: Batareya, server yoki trafik bu gapning asl sababi emas. Vaqt bosimi va sir saqlash talabi sizning tanqidiy fikrlashingizni o‘chirish hamda boshqalar sizni to‘xtatib qolishiga yo‘l qo‘ymaslik uchun qo‘llanadi.
 :::
 
@@ -163,7 +163,7 @@ O‘smirlar yoshlikdan kattalarni, o‘qituvchilarni va rasmiy xodimlarni hurmat
 
 Ikkinchi yumshoqroq, lekin juda ta'sirchan usul — **o‘zaro yaxshilik (reciprocity)**. Odam tabiatiga ko‘ra, kimdir unga yaxshilik yoki sovg‘a qilsa, javoban unga yordam bergisi keladi. Firibgar avval sizga kichik foyda taklif qiladi: «Senga dars tayyorlash uchun bepul konspekt topib berdim» yoki «O‘yinda jamoangni yutqazishdan qutqardim, endi sen ham menga kichkina yordam ber — mana bu havolada ovoz berib, kelgan kodni yozib yubor.»
 
-Boshlovchilarning odatiy xatosi — «u menga yaxshilik qildi, endi rad etsam odobsizlik bo‘ladi» deb xavfli iltimosga rozi bo‘lishdir. Eslab qoling: xavfsizlik qoidasini himoya qilish hech qachon odobsizlik emas! Hatto haqiqiy ustoz yoki direktor ham sizdan shaxsiy parolingizni, SMS kodingizni yoki ota-onangizning karta raqamini so‘ramaydi.
+Boshlovchilarning odatiy xatosi — «u menga yaxshilik qildi, endi rad etsam odobsizlik bo‘ladi» deb xavfli iltimosga rozi bo‘lishdir. Eslab qoling: xavfsizlik qoidasini himoya qilish hech qachon odobsizlik emas. Hatto haqiqiy ustoz yoki direktor ham sizdan shaxsiy parolingizni, SMS kodingizni yoki ota-onangizning karta raqamini so‘ramaydi.
 
 ::diagram flow
 - Firibgar avval kichik «yordam» yoki rasmiy unvon ko‘rsatadi
@@ -180,11 +180,11 @@ Hurmatli odam nomidan yozilgan xabar darhol uning o‘zi degani emas, bepul yaxs
 :::question
 prompt: Chatda o‘zini maktab direktori deb tanishtirgan akkaunt «tezda elektron kundalik parolingni yubor, jurnaldagi xatoni tuzataman» deb yozsa, qanday javob eng to‘g‘ri?
 options:
-  - Direktor buyrug‘ini tezda bajarib, parolni yuborish
-  - Parolni bermaslik, chunki maktab ma'muriyati chatda parol so‘ramaydi, va buni sinf rahbari orqali tekshirish
-  - Parolning faqat birinchi yarmini yuborish
-  - Unga boshqa sinfdoshingizning parolini yuborish
-answer: Parolni bermaslik, chunki maktab ma'muriyati chatda parol so‘ramaydi, va buni sinf rahbari orqali tekshirish
+  - Rahbar topshirig‘ini kechiktirmasdan parolni o‘sha chatda yuborish
+  - Parolni bermaslik va buni sinf rahbari orqali alohida tekshirish
+  - Xavfsizlik uchun parolning faqat birinchi yarmini yozib yuborish
+  - O‘z parolingiz o‘rniga boshqa sinfdoshingizning parolini yuborish
+answer: Parolni bermaslik va buni sinf rahbari orqali alohida tekshirish
 explanation: Haqiqiy maktab rahbariyati yoki texnik xodimlar o‘quvchilarning shaxsiy parolini hech qachon chat orqali so‘ramaydi. Parolning yarmini yoki birovning parolini berish ham xavfsizlikni buzadi; to‘g‘ri yo‘l — rad etib, rasmiy kanaldan tekshirishdir.
 :::
 
@@ -225,11 +225,11 @@ Vishing — telefonda qo‘ng‘iroq qilib aldash, smishing — SMS yozib aldash
 :::question
 prompt: Telefon qilgan odam o‘zini bank xavfsizlik xodimi deb tanishtirib, «hisobingizga hujum bo‘lyapti, pulni zudlik bilan xavfsiz hisobga o‘tkazing» desa, nima qilishingiz kerak?
 options:
-  - Zudlik bilan uning aytgan karta raqamiga pul o‘tkazish
-  - Suhbatni darhol tugatish, ota-onangizga aytish va bank kartasi orqasidagi rasmiy raqamga o‘zingiz qo‘ng‘iroq qilish
-  - Unga bank ilovangiz parolini aytib, o‘zi himoya qilishini so‘rash
-  - Uning ismini so‘rab, ofis shovqini borligiga qarab ishonish
-answer: Suhbatni darhol tugatish, ota-onangizga aytish va bank kartasi orqasidagi rasmiy raqamga o‘zingiz qo‘ng‘iroq qilish
+  - Vaqtni boy bermasdan u aytgan «xavfsiz» karta raqamiga pul o‘tkazish
+  - Unga bank ilovangiz parolini aytib, hisobni o‘zi himoya qilishini so‘rash
+  - Go‘shakni qo‘yib, ota-onangiz bilan kartadagi rasmiy raqamga qo‘ng‘iroq qilish
+  - Qo‘ng‘iroqchining ismini so‘rab, orqa fonda ofis shovqini bo‘lsa ishonish
+answer: Go‘shakni qo‘yib, ota-onangiz bilan kartadagi rasmiy raqamga qo‘ng‘iroq qilish
 explanation: Banklarda mijoz pulini o‘tkazadigan «xavfsiz hisob» tushunchasi yo‘q, ofis shovqini esa oddiy yozuv bo‘lishi mumkin. Parol berish va pul o‘tkazish mablag‘ni yo‘qotishga olib keladi; go‘shakni qo‘yib rasmiy raqamdan tekshirish eng xavfsiz chora.
 :::
 
@@ -240,7 +240,7 @@ Ijtimoiy muhandislikka qarshi eng kuchli qurol — tayyor javob iboralari va xot
 - «Hozir ota-onam bilan maslahatlashib, tashkilotning rasmiy raqamiga o‘zim qo‘ng‘iroq qilaman.»
 - «Men notanish havolalarni ochmayman, rahmat.»
 
-Esda tuting: haqiqiy bank xodimi, ustoz yoki mijozlarga xizmat ko‘rsatish markazi sizning «men hozir rasmiy raqamga qayta qo‘ng‘iroq qilib tekshiraman» degan gapingizdan **hech qachon jahli chiqmaydi**. Aksincha, haqiqiy xodim sizning ehtiyotkorligingizni qo‘llab-quvvatlaydi. Agar suhbatdosh «qo‘ng‘iroqni uzmang, yo‘qsa pulingiz kuyadi!» deb bosim o‘tkaza boshlasa, bu uning firibgar ekaniga 100 foiz dalildir.
+Esda tuting: haqiqiy bank xodimi, ustoz yoki mijozlarga xizmat ko‘rsatish markazi sizning «men hozir rasmiy raqamga qayta qo‘ng‘iroq qilib tekshiraman» degan gapingizdan **hech qachon jahli chiqmaydi**. Aksincha, haqiqiy xodim sizning ehtiyotkorligingizni qo‘llab-quvvatlaydi. Agar suhbatdosh «qo‘ng‘iroqni uzmang, yo‘qsa pulingiz kuyadi!» deb bosim o‘tkaza boshlasa, bu uning firibgar ekaniga aniq dalildir.
 
 Boshlovchilarning yana bir xatosi — firibgar bilan «hazillashib gaplashib turay» deb uzoq suhbatlashishdir. Bunga hojat yo‘q: uzoq suhbat paytida beixtiyor shaxsiy ma'lumot aytib qo‘yishingiz yoki [[ovoz-klonlash]] uchun ovoz namunasi qoldirishingiz mumkin. Shubha tug‘ildimi — darhol suhbatni to‘xtating.
 
@@ -262,10 +262,10 @@ Haqiqiy xodim sizning tekshirishingizdan qo‘rqmaydi, faqat firibgar qo‘ng‘
 :::question
 prompt: Suhbatdoshga «Hozir qo‘ng‘iroqni tugatib, bankning rasmiy raqamiga o‘zim qayta qo‘ng‘iroq qilaman» deganingizda u «Yo‘q, uzsangiz hozir pulingiz ketadi!» deb baqira boshlasa, bu nimani bildiradi?
 options:
-  - U sizga haqiqatan ham yordam berishga shoshilayotgan halol bank xodimi ekanini
   - U qayta aloqa tekshiruvidan qo‘rqayotgan firibgar ekanini
+  - U sizga haqiqatan yordam berishga shoshayotgan bank xodimi ekanini
   - Bankning telefon liniyasi faqat bir tomonlama ishlashini
-  - Sizning telefoningizda qo‘ng‘iroq qilish funksiyasi buzilganini
+  - Telefoningizda qayta qo‘ng‘iroq qilish funksiyasi buzilganini
 answer: U qayta aloqa tekshiruvidan qo‘rqayotgan firibgar ekanini
 explanation: Haqiqiy bank xodimi mijoz rasmiy raqamga qayta qo‘ng‘iroq qilishini har doim ma'qullaydi. Qo‘ng‘iroqni uzmaslikka majburlash va qo‘rqitish — firibgar mijoz haqiqatni bilib qolishidan qo‘rqayotganining yaqqol belgisidir.
 :::
@@ -287,7 +287,7 @@ messages:
     text: "Tezda maktab portali logining, paroling va telefoningga keladigan 6 xonali kodni yubor, o‘zim senga yordam berib kiritib qo‘yaman."
   - from: Siz
     me: true
-    text: Bu yerda preteksting, sovg‘a va'dasi, avtoritet va shoshirish hammasi bor. Hech qanday parol va kod bermayman!
+    text: Bu yerda preteksting, sovg‘a va'dasi, avtoritet va shoshirish hammasi bor. Hech qanday parol va kod bermayman.
 ::end
 
 Bu qisqa suhbatda hujumchi barcha asosiy [[ijtimoiy-muhandislik]] usullarini bitta qopqonga jamlagan:
@@ -299,18 +299,18 @@ Bu qisqa suhbatda hujumchi barcha asosiy [[ijtimoiy-muhandislik]] usullarini bit
 Agar Kamola vahimaga tushib parol va 6 xonali kodni yuborsa, firibgar uning maktab portali hisobini egallaydi va u yerdan sinfdoshlariga ham soxta xabarlar tarqata boshlaydi. Bunday vaziyatda eng keng tarqalgan xato — «olimpiadadan chiqarib yuborishmasin» deb tekshirmasdan kodni aytib qo‘yishdir. To‘g‘ri qaror: hech qanday parol va kod yubormaslik, profilni bloklash, skrinshot olish va matematika o‘qituvchisidan olimpiada natijalarini rasmiy telefon orqali so‘rashdir.
 
 :::simpler
-Bir xabarda ham sovg‘a va'dasi, ham «rahbar buyurdi», ham «20 daqiqa qoldi», ham parol so‘rash jamlangan bo‘lsa — bu ijtimoiy muhandislikning klassik darslik namunasidir.
+Bir xabarda ham sovg‘a va'dasi, ham «rahbar buyurdi», ham «20 daqiqa qoldi», ham parol so‘rash jamlangan bo‘lsa — bu ijtimoiy muhandislikning yorqin namunasidir.
 :::
 
 :::question
 prompt: Yuqoridagi kichik ishda «Hakamlar hay'ati raisi buyurdi» va «20:00 gacha ulgurmasang ro‘yxatdan chiqarishadi» jumlalari mos ravishda qaysi ikki usulga kiradi?
 options:
-  - Shifrlash va xeshlash
-  - Avtoritet (obro‘dan foydalanish) va shoshirish (vaqt bosimi)
-  - Zaxira nusxa va yangilanish
-  - Teskari rasm qidiruvi va faktcheking
-answer: Avtoritet (obro‘dan foydalanish) va shoshirish (vaqt bosimi)
-explanation: Shifrlash, zaxira nusxa va faktcheking texnik yoki tekshiruv tushunchalaridir. Rahbar nomidan buyruq berish — avtoritet usuli, qisqa muddat qo‘yib yo‘qotish bilan qo‘rqitish esa shoshirish (urgency) usulidir.
+  - Ma'lumotni shifrlash va xeshlash usullari
+  - Avtoritet (obro‘ bosimi) va shoshirish (vaqt bosimi)
+  - Zaxira nusxa olish va tizimni yangilash
+  - Teskari rasm qidiruvi va faktlarni tekshirish
+answer: Avtoritet (obro‘ bosimi) va shoshirish (vaqt bosimi)
+explanation: Shifrlash, zaxira nusxa va faktlarni tekshirish texnik yoki tekshiruv tushunchalaridir. Rahbar nomidan buyruq berish — avtoritet usuli, qisqa muddat qo‘yib yo‘qotish bilan qo‘rqitish esa shoshirish (urgency) usulidir.
 :::
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
@@ -319,7 +319,7 @@ Siz endi [[ijtimoiy-muhandislik]] hujumlari qanday ishlashini ichkaridan tushuna
 
 Kundalik himoya qoidalari:
 - **Tafsilotlar shaxsni isbotlamaydi**: kimdir ismingiz, sinfingiz yoki maktabingizni bilishi uni rasmiy xodim qilib qo‘ymaydi ([[preteksting]]).
-- **Bosimni ko‘rsangiz sekinlashing**: shoshirish, qo‘rquv, «5 daqiqa qoldi» va «hech kimga aytma» — eng katta ogohlantirish signali; 30 soniya pauza qiling.
+- **Bosimni ko‘rsangiz sekinlashing**: shoshirish, qo‘rquv, «5 daqiqa qoldi» va «hech kimga aytma» — eng katta ogohlantirish signali; 30 soniya tanaffus qiling.
 - **Obro‘ va sovg‘aga aldanmang**: na direktor, na bank, na o‘yin ma'muriyati chatda parol va [[bir-martalik-kod]] so‘ramaydi.
 - **[[vishing]] va [[smishing]]da aloqani uzing**: go‘shakni qo‘ying yoki SMS ni yoping va o‘zingiz bilgan rasmiy raqam yoki ilova orqali [[qayta-aloqa-tekshiruvi]] qiling.
 - **Muloyim va qat'iy rad eting**: «Parol va kod bermayman» deyish odobsizlik emas, balki sog‘lom raqamli savodxonlik va o‘zini himoya qilish odatidir.
@@ -332,7 +332,7 @@ title: Ijtimoiy muhandislikka qarshi uch qalqon
 description: Har qanday shubhali suhbatda shu uch qadamni eslang.
 children:
   - id: toxtash
-    title: 1. 30 soniya pauza
+    title: 1. 30 soniya tanaffus
     description: Vahima yoki shoshilish hissini sovutib, mantiqni ishga tushiring.
   - id: tekshirish
     title: 2. Qayta aloqa
@@ -349,10 +349,10 @@ Ijtimoiy muhandislik qoidasi bitta jumlaga sig‘adi: kim bo‘lishidan qat'i na
 :::question
 prompt: Quyidagi tamoyillardan qaysi biri ijtimoiy muhandislikning barcha turlariga (preteksting, vishing, smishing) qarshi eng ishonchli umumiy himoya hisoblanadi?
 options:
-  - Telefon ovozini doimiy o‘chirib qo‘yish
-  - Shoshilinch so‘rovga bo‘ysunmaslik, parol va SMS kodni bermaslik hamda rasmiy kanal orqali qayta tekshirish
-  - Faqat profilida chiroyli rasmi bor odamlarga javob yozish
-  - Har bir notanish qo‘ng‘iroqchi bilan 10 daqiqa gaplashib, ovozini baholash
-answer: Shoshilinch so‘rovga bo‘ysunmaslik, parol va SMS kodni bermaslik hamda rasmiy kanal orqali qayta tekshirish
+  - Telefon ovozini va bildirishnomalarini doimiy o‘chirib qo‘yish
+  - Faqat profilida chiroyli va rasmiy rasmi bor odamlarga javob yozish
+  - Har bir notanish qo‘ng‘iroqchi bilan 10 daqiqa gaplashib, ovozini tekshirish
+  - Shoshirmay, parol va SMS kod bermaslik hamda rasmiy kanaldan qayta tekshirish
+answer: Shoshirmay, parol va SMS kod bermaslik hamda rasmiy kanaldan qayta tekshirish
 explanation: Ovozni o‘chirish noqulay, profil rasmini istalgan odam ko‘chirib qo‘yishi mumkin, uzoq suhbatlashish esa xavfni oshiradi. Qat'iy kod bermaslik qoidasi va qayta aloqa tekshiruvi barcha ijtimoiy muhandislik usullarini puchga chiqaradi.
 :::

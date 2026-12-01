@@ -37,7 +37,7 @@ HTTP protokoli tabiatan «xotirasiz» ishlaydi: har bir yangi [[sorov]] server u
 
 ## Vazifa 1: HTTP nima uchun xotirasiz va sessiya nima?
 
-[[http]] protokoli shunday loyihalangan-ki, server oldingi sahifani kim so‘raganini avtomatik eslab qolmaydi. Agar maxsus mexanizm bo‘lmasa, siz profilga o‘tganingizda ham, dars ochganingizda ham, har bir tugmani bosishda login va parolingizni qayta-qayta kiritishingizga to‘g‘ri kelar edi. Ana shu muammoni hal qilish uchun [[sessiya]] tushunchasi o‘ylab topilgan.
+[[http]] protokoli shunday loyihalanganki, server oldingi sahifani kim so‘raganini avtomatik eslab qolmaydi. Agar maxsus mexanizm bo‘lmasa, siz profilga o‘tganingizda ham, dars ochganingizda ham, har bir tugmani bosishda login va parolingizni qayta-qayta kiritishingizga to‘g‘ri kelar edi. Ana shu muammoni hal qilish uchun [[sessiya]] tushunchasi o‘ylab topilgan.
 
 Siz `POST /kirish` orqali login va parolingizni to‘g‘ri yuborganingizda (bu [[autentifikatsiya]] bosqichi), server o‘z xotirasida siz uchun yangi sessiya ochadi va unga tasodifiy, taxmin qilib bo‘lmaydigan uzun identifikator beradi (masalan, `sid=9f3a8c...`). So‘ng server HTTP [[javob]] ichida `Set-Cookie` sarlavhasi bilan shu identifikatorni brauzeringizga yuboradi. [[brauzer]] uni saqlab qo‘yadi va keyingi har bir so‘rovda `Cookie` sarlavhasi ichida serverga qayta uzatib turadi.
 
@@ -58,8 +58,8 @@ Sessiya bog‘dagi kirish bilaguzugiga o‘xshaydi. Kiraverishda chiptangizni (p
 prompt: Foydalanuvchi muvaffaqiyatli kirgandan keyin server brauzerga sessiya cookie saqlashni qaysi HTTP javob sarlavhasi orqali buyuradi?
 options:
   - User-Agent
-  - Set-Cookie
   - Host
+  - Set-Cookie
   - Content-Length
 answer: Set-Cookie
 explanation: User-Agent brauzer nomini bildiradi, Host so‘ralgan domenni ko‘rsatadi, Content-Length esa javob hajmini aytadi. Brauzerga yangi cookie yozib qo‘yishni buyuradigan javob sarlavhasi aynan Set-Cookie hisoblanadi.
@@ -99,10 +99,10 @@ Cookie — bu uy kaliti. `HttpOnly` kalitni ko‘rinadigan ilgichdan olib cho‘
 :::question
 prompt: Sessiya cookieda HttpOnly bayrog‘i yoqilgan bo‘lsa, bu qaysi harakatni to‘sadi?
 options:
-  - Brauzerning o‘sha cookieni serverga yuborishini
   - Sahifadagi JavaScript kodining document.cookie orqali cookieni o‘qishini
-  - Foydalanuvchining HTTPS orqali saytga kirishini
-  - Serverning yangi sessiya yaratishini
+  - Brauzerning o‘sha cookieni HTTP so‘rov bilan serverga yuborishini
+  - Foydalanuvchining shifrlangan HTTPS aloqasi orqali saytga kirishini
+  - Serverning kirish vaqtida yangi sessiya identifikatori yaratishini
 answer: Sahifadagi JavaScript kodining document.cookie orqali cookieni o‘qishini
 explanation: HttpOnly brauzerning serverga cookie yuborishiga ham, HTTPS ga ham, serverda sessiya ochishga ham xalaqit bermaydi. U faqat sahifa ichidagi JavaScript kodiga cookieni o‘qishni taqiqlaydi.
 :::
@@ -152,7 +152,7 @@ Hamma saytlar ham sessiyani bir xil saqlamaydi. An'anaviy usulda brauzerga faqat
 
 Ikkinchi keng tarqalgan usul — [[jwt]] (JSON Web Token). JWT nuqtalar bilan ajratilgan uchta qismdan iborat: `sarlavha.yuklama.imzo` (`header.payload.signature`). Uning o‘rta qismida (payload) foydalanuvchi nomi, roli va muddati kabi ma'lumotlar [[base64]] (aniqrog‘i Base64URL) ko‘rinishida yoziladi. Oxirgi qismda esa serverning maxfiy kaliti bilan qo‘yilgan raqamli imzo turadi.
 
-Bu yerda yangi boshlovchilar eng ko‘p tushadigan tuzoq bor: ko‘pchilik JWT ni shifrlangan deb o‘ylaydi! Aslida esa [[kodlash]] (Base64) [[shifrlash]] emas — JWT ning birinchi va ikkinchi qismini istalgan odam bir soniyada ochib o‘qiy oladi. Imzo faqat ma'lumotni o‘zgartirib soxtalashtirishdan himoyalaydi. Shuning uchun JWT yuklamasiga hech qachon parol, shaxsiy telefon raqami yoki maxfiy kalit joylashtirmaslik kerak.
+Bu yerda yangi boshlovchilar eng ko‘p tushadigan tuzoq bor: ko‘pchilik JWT ni shifrlangan deb o‘ylaydi. Aslida esa [[kodlash]] (Base64) [[shifrlash]] emas — JWT ning birinchi va ikkinchi qismini istalgan odam bir soniyada ochib o‘qiy oladi. Imzo faqat ma'lumotni o‘zgartirib soxtalashtirishdan himoyalaydi. Shuning uchun JWT yuklamasiga hech qachon parol, shaxsiy telefon raqami yoki maxfiy kalit joylashtirmaslik kerak.
 
 ::compare
 leftTitle: Oddiy sessiya ID
@@ -183,11 +183,11 @@ Oddiy sessiya ID — garderobdagi raqamli jeton (kiyim garderobda qoladi). JWT e
 :::question
 prompt: JWT tokenning ikkinchi qismi (payload) haqida qaysi fikr to‘g‘ri?
 options:
-  - U kuchli shifrlangan bo‘ladi va uni hech kim o‘qiy olmaydi
-  - U Base64 bilan kodlangan, shuning uchun istalgan kishi uni dekodlab o‘qiy oladi
-  - Unda foydalanuvchi parolini saqlash mutlaqo xavfsiz
-  - U har doim faqat raqamlardan iborat bo‘ladi
-answer: U Base64 bilan kodlangan, shuning uchun istalgan kishi uni dekodlab o‘qiy oladi
+  - U kuchli kalit bilan shifrlangan bo‘ladi va uni hech kim ochib o‘qiy olmaydi
+  - Unda foydalanuvchi paroli va maxfiy kalitlarni saqlash mutlaqo xavfsiz
+  - U faqat tasodifiy butun raqamlardan iborat bo‘lib, matn saqlay olmaydi
+  - U Base64URL bilan kodlangan bo‘ladi va istalgan kishi uni dekodlab o‘qiy oladi
+answer: U Base64URL bilan kodlangan bo‘ladi va istalgan kishi uni dekodlab o‘qiy oladi
 explanation: JWT payload shifrlanmagan, balki Base64URL da kodlangan bo‘ladi, shuning uchun uni o‘qish oson. Aynan shu sababli unga parol yoki maxfiy ma'lumot qo‘yish xavfli; shuningdek u matnli JSON tuzilmasidir, faqat raqam emas.
 :::
 
@@ -278,11 +278,11 @@ Ketma-ket raqamli sessiya (4101, 4102) qo‘shni qutining kalitini bir ko‘rish
 :::question
 prompt: "Sport klubi saytidagi Set-Cookie: klub_sid=4102 sarlavhasida eng jiddiy kamchiliklar qaysilar?"
 options:
-  - Cookie nomi o‘zbek tilida yozilgani
-  - ID ning osongina taxmin qilinadigan ketma-ket raqam ekani hamda HttpOnly va Secure bayroqlari yo‘qligi
-  - Sarlavha ichida nuqtali vergul borligi
-  - Cookie faqat bitta domen uchun ishlashi
-answer: ID ning osongina taxmin qilinadigan ketma-ket raqam ekani hamda HttpOnly va Secure bayroqlari yo‘qligi
+  - Cookie nomi ingliz tilida emas, balki o‘zbekcha so‘z bilan yozilgani
+  - ID taxmin qilinadigan ketma-ket raqam ekani hamda HttpOnly va Secure yo‘qligi
+  - Sarlavha ichida bayroqlar vergul o‘rniga nuqtali vergul bilan ajratilgani
+  - Cookie faqat bitta asosiy domen doirasida yuboriladigan qilib cheklangani
+answer: ID taxmin qilinadigan ketma-ket raqam ekani hamda HttpOnly va Secure yo‘qligi
 explanation: Cookie nomi tili, nuqtali vergul ajratuvchisi va bitta domen bilan cheklanishi normal holat. Haqiqiy zaiflik — taxmin qilinadigan 4102 identifikatori hamda HttpOnly va Secure himoya bayroqlarining yo‘qligidir.
 :::
 
@@ -300,8 +300,8 @@ Cookie — kirgan hisobingizning vaqtinchalik guvohnomasi. Uni tasodifiy va uzun
 prompt: Umumiy kompyuterda saytdan foydalanib bo‘lgach, hisobingizni himoya qilish uchun qaysi amal eng to‘g‘ri?
 options:
   - Faqat brauzer yorlig‘ini (tab) yopib chiqib ketish
-  - Saytdagi Chiqish (Logout) tugmasini bosib, sessiyani yopish
   - Sahifani bir marta yangilab (Refresh) qoldirish
+  - Saytdagi Chiqish (Logout) tugmasini bosib, sessiyani yopish
   - Manzil satridan https:// so‘zini o‘chirib qo‘yish
 answer: Saytdagi Chiqish (Logout) tugmasini bosib, sessiyani yopish
 explanation: Yorliqni yopish yoki sahifani yangilash uzoq muddatli sessiya cookieni o‘chirmaydi, https:// ni o‘chirish esa aloqani xavfli qiladi. Chiqish tugmasi serverdagi sessiyani bekor qiladi va cookieni tozalaydi.

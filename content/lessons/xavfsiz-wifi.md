@@ -41,7 +41,7 @@ Parolsiz ochiq [[wi-fi]] tarmog‘iga ulanganingizda, telefoningiz va ulanish nu
 
 Zamonaviy himoyalangan tarmoqlar [[wpa3|WPA2 yoki WPA3]] standartidan foydalanadi. Ular sizning qurilmangiz va marshrutizator o‘rtasidagi simsiz trafikni kuchli shifrlaydi. Ayniqsa **WPA3** eng zamonaviy standart bo‘lib, parolni oflayn taxmin qilishga ([[brute-force]]) qarshi ancha chidamli va har bir qurilma uchun alohida shifrlash kalitini yaratadi. Eski **WEP** va **WPA** standartlari esa allaqachon eskirgan va ular bir necha daqiqada buzilishi mumkin, shuning uchun ulardan hech qachon foydalanmaslik kerak.
 
-Yangi o‘rganuvchilar ko‘pincha «kafedagi Wi-Fi da parol bor ekan, demak u yerda hamma narsa 100% xavfsiz» deb o‘ylashadi. Aslida umumiy kafe paroli hamma mehmonlarga ma'lum bo‘lgani uchun, xuddi shu tarmoq ichidagi boshqa qurilma baribir tarmoq darajasida xavf tug‘dirishi mumkin. Shuning uchun jamoat joyida ham har doim [[https]] ([[tls]]) ga e'tibor bering.
+Yangi o‘rganuvchilar ko‘pincha «kafedagi Wi-Fi da parol bor ekan, demak u yerda hamma narsa butunlay xavfsiz» deb o‘ylashadi. Aslida umumiy kafe paroli hamma mehmonlarga ma'lum bo‘lgani uchun, xuddi shu tarmoq ichidagi boshqa qurilma baribir tarmoq darajasida xavf tug‘dirishi mumkin. Shuning uchun jamoat joyida ham har doim [[https]] ([[tls]]) ga e'tibor bering.
 
 ::compare
 leftTitle: Ochiq (parolsiz) Wi-Fi
@@ -72,11 +72,11 @@ Ochiq Wi-Fi — gavjum zalda baland ovozda gaplashishga o‘xshaydi, yaqindagila
 :::question
 prompt: Uy Wi-Fi marshrutizatorini sozlashda quyidagi himoya standartlaridan qaysi biri eng ishonchli hisoblanadi?
 options:
+  - WPA3 (yoki WPA2/WPA3)
   - Ochiq (parolsiz) tarmoq
-  - WEP
-  - WPA3 (yoki WPA2/WPA3 aralash rejimi)
-  - Faqat tarmoq nomini qisqartirish
-answer: WPA3 (yoki WPA2/WPA3 aralash rejimi)
+  - Eskirgan WEP shifrlash
+  - Tarmoq nomini qisqartirish
+answer: WPA3 (yoki WPA2/WPA3)
 explanation: Parolsiz tarmoq trafikingizni shifrlamaydi, WEP esa eskirgan va oson buziladi, tarmoq nomini qisqartirish esa shifrlash bermaydi. Eng zamonaviy va ishonchli standart WPA3 hisoblanadi.
 :::
 
@@ -86,7 +86,7 @@ Dars boshidagi qahvaxona voqeasiga qaytaylik: `Kitob_Kafe_FREE` nima edi? Kiberx
 
 Agar foydalanuvchi bilmasdan shu soxta nuqtaga ulansa, uning barcha trafigi hujumchining qurilmasi orqali o‘tadi — mana shu [[ortadagi-hujum]] (Man-in-the-Middle, MITM) deyiladi. Hujumchi ochiq [[http]] sahifalarni o‘qishi, soxta «Wi-Fi ga kirish uchun parolingizni tasdiqlang» sahifasini chiqarishi yoki shifrlanmagan [[dns]] so‘rovlarini boshqa manzilga burib yuborishi mumkin.
 
-Yangi o‘rganuvchilar ko‘pincha telefonda «Avtomatik ulanish» (Auto-connect) yoqiq turgani uchun telefon oldingi ochiq kafe tarmog‘iga o‘zi ulanib qolganini sezmay qolishadi. Himoyalanish juda oson: birinchidan, Wi-Fi nomini xodimdan aniq so‘rang; ikkinchidan, telefonda ochiq tarmoqlarga avtomatik ulanishni o‘chiring; uchinchidan, agar brauzer «Ulanish xavfsiz emas / Sertifikat noto‘g‘ri» deb qizil ogohlantirish chiqarsa, hech qachon «Baribir davom etish» tugmasini bosmang!
+Yangi o‘rganuvchilar ko‘pincha telefonda «Avtomatik ulanish» (Auto-connect) yoqiq turgani uchun telefon oldingi ochiq kafe tarmog‘iga o‘zi ulanib qolganini sezmay qolishadi. Himoyalanish juda oson: birinchidan, Wi-Fi nomini xodimdan aniq so‘rang; ikkinchidan, telefonda ochiq tarmoqlarga avtomatik ulanishni o‘chiring; uchinchidan, agar brauzer «Ulanish xavfsiz emas / Sertifikat noto‘g‘ri» deb qizil ogohlantirish chiqarsa, hech qachon «Baribir davom etish» tugmasini bosmang.
 
 ::diagram flow
 - Foydalanuvchi telefonini soxta parolsiz Wi-Fi nuqtasiga ulaydi
@@ -102,11 +102,11 @@ O‘rtadagi hujum — xatingizni pochta bo‘limi o‘rniga pochta kiyimini kiyi
 :::question
 prompt: Jamoat Wi-Fi tarmog‘iga ulanganingizda brauzer tanish saytda «Ulanish xavfsiz emas — sertifikat tasdiqlanmadi» degan ogohlantirish chiqarsa, nima qilishingiz kerak?
 options:
-  - Darhol «Baribir davom etish» tugmasini bosib, parol kiritish
-  - Sahifaga kirmasdan, o‘sha Wi-Fi tarmog‘idan uzilish va parol kiritmaslik
-  - Brauzer tilini o‘zgartirib qayta urinish
-  - Telefon yorqinligini pasaytirish
-answer: Sahifaga kirmasdan, o‘sha Wi-Fi tarmog‘idan uzilish va parol kiritmaslik
+  - Darhol «Baribir davom etish» tugmasini bosib, hisobingizga parol kiritish
+  - Brauzer interfeys tilini boshqa tilga o‘zgartirib, sahifani qayta ochish
+  - Sahifaga kirmasdan, o‘sha Wi-Fi dan uzilish va parol kiritmaslik
+  - Telefon ekrani yorqinligini pasaytirib, sahifani yana bir marta yangilash
+answer: Sahifaga kirmasdan, o‘sha Wi-Fi dan uzilish va parol kiritmaslik
 explanation: Brauzer tili yoki ekran yorqinligi sertifikat xatosiga aloqador emas; «Baribir davom etish» esa sizni to‘g‘ridan-to‘g‘ri MITM tuzog‘iga tushiradi. Bunday ogohlantirishda darhol tarmoqdan uzilish eng xavfsiz qarordir.
 :::
 
@@ -114,9 +114,9 @@ explanation: Brauzer tili yoki ekran yorqinligi sertifikat xatosiga aloqador ema
 
 Bir xil [[mahalliy-tarmoq]] (LAN) ichidagi qurilmalar bir-birini topishda faqat IP manzilga emas, balki [[mac-manzil|MAC manziliga]] ham tayanadi. MAC manzil — har bir tarmoq kartasining `aa:bb:cc:11:22:33` ko‘rinishidagi apparat manzilidir.
 
-Kompyuteringiz uy [[marshrutizator|marshrutizatoriga]] (`192.168.1.1`) paket yubormoqchi bo‘lganda, uning MAC manzilini bilish uchun [[arp]] (Address Resolution Protocol) so‘rovini butun mahalliy tarmoqqa yuboradi: «`192.168.1.1` kim? Menga MAC manzilingizni ayting!» Haqiqiy marshrutizator javob beradi va kompyuteringiz bu juftlikni o‘zining **ARP jadvaliga** yozib qo‘yadi.
+Kompyuteringiz uy [[marshrutizator|marshrutizatoriga]] (`192.168.1.1`) paket yubormoqchi bo‘lganda, uning MAC manzilini bilish uchun [[arp]] (Address Resolution Protocol) so‘rovini butun mahalliy tarmoqqa yuboradi: «`192.168.1.1` kim? Menga MAC manzilingizni ayting.» Haqiqiy marshrutizator javob beradi va kompyuteringiz bu juftlikni o‘zining **ARP jadvaliga** yozib qo‘yadi.
 
-Muammo shundaki, klassik ARP protokoli javobning haqiqiyligini tekshirmaydi. Agar o‘sha Wi-Fi ga ulangan g‘arazli qurilma «`192.168.1.1` — bu MENMAN!» deb soxta ARP javobi yuborsa (ARP soxtalashtirish), boshqa qurilmalar trafikni marshrutizator o‘rniga unga yo‘naltira boshlaydi. Buning eng yaqqol izi ARP jadvalida paydo bo‘ladi: **ikki xil IP manzil bitta bir xil MAC manzilga bog‘lanib qoladi**!
+Muammo shundaki, oddiy ARP protokoli javobning haqiqiyligini tekshirmaydi. Agar o‘sha Wi-Fi ga ulangan g‘arazli qurilma «`192.168.1.1` — bu menman» deb soxta ARP javobi yuborsa (ARP soxtalashtirish), boshqa qurilmalar trafikni marshrutizator o‘rniga unga yo‘naltira boshlaydi. Buning eng yaqqol izi ARP jadvalida paydo bo‘ladi: **ikki xil IP manzil bitta bir xil MAC manzilga bog‘lanib qoladi**.
 
 ::steps
 - title: 1. Oddiy ARP so‘rovi
@@ -130,23 +130,23 @@ Muammo shundaki, klassik ARP protokoli javobning haqiqiyligini tekshirmaydi. Aga
 ::end
 
 :::simpler
-ARP — qorong‘i sinfxonada «Sardor kim?» deb so‘rashga o‘xshaydi. Agar ikki xil ism aytilganda ham bitta ovoz «menman!» deb javob bersa, demak kimdir o‘zini boshqa birov qilib ko‘rsatyapti.
+ARP — qorong‘i sinfxonada «Sardor kim?» deb so‘rashga o‘xshaydi. Agar ikki xil ism aytilganda ham bitta ovoz «menman» deb javob bersa, demak kimdir o‘zini boshqa birov qilib ko‘rsatyapti.
 :::
 
 :::question
 prompt: Mahalliy tarmoqdagi ARP jadvalida marshrutizator (`192.168.1.1`) ham, boshqa qurilma (`192.168.1.44`) ham bir xil MAC manzilga bog‘lanib qolgani nimadan darak beradi?
 options:
-  - Internet tezligi ikki barobar oshganidan
-  - Tarmoqda ARP soxtalashtirish (kimdir o‘zini marshrutizator qilib ko‘rsatish) urinishi borligidan
-  - DNS keshi muvaffaqiyatli tozalanganidan
-  - Barcha qurilmalar IPv6 ga o‘tganidan
-answer: Tarmoqda ARP soxtalashtirish (kimdir o‘zini marshrutizator qilib ko‘rsatish) urinishi borligidan
-explanation: Har bir alohida tarmoq qurilmasining o‘z noyob MAC manzili bo‘ladi. Marshrutizator IP si boshqa qurilmaning MAC manzili bilan bir xil bo‘lib qolishi ARP soxtalashtirish orqali trafikni o‘zi orqali o‘tkazish urinishining tipik belgisidir.
+  - Mahalliy tarmoqdagi internet tezligi ikki barobar oshib ketganidan
+  - Tarmoqda ARP soxtalashtirish urinishi yuz berayotganidan
+  - Marshrutizatordagi DNS keshi muvaffaqiyatli tozalanganidan
+  - Tarmoqdagi barcha qurilmalar avtomatik IPv6 ga o‘tib qolganidan
+answer: Tarmoqda ARP soxtalashtirish urinishi yuz berayotganidan
+explanation: Har bir alohida tarmoq qurilmasining o‘z noyob MAC manzili bo‘ladi. Marshrutizator IP si boshqa qurilmaning MAC manzili bilan bir xil bo‘lib qolishi ARP soxtalashtirish orqali trafikni o‘zi orqali o‘tkazish urinishining odatiy belgisidir.
 :::
 
 ## Vazifa 4: Terminalda ARP jadvalidan takrorlangan MAC ni topish
 
-Keling, haqiqiy tarmoq himoyachisi kabi [[arp]] jadvali (`arp_jadval.txt`) ichidan takrorlangan [[mac-manzil|MAC manzilni]] terminalda bitta quvur bilan topamiz! Normal mahalliy tarmoqda har bir qurilmaning o‘z alohida MAC manzili bo‘ladi, shuning uchun bitta MAC manzil ikki xil IP qarshisida chiqib qolishi ARP soxtalashtirishning bevosita izidir.
+Keling, haqiqiy tarmoq himoyachisi kabi [[arp]] jadvali (`arp_jadval.txt`) ichidan takrorlangan [[mac-manzil|MAC manzilni]] terminalda bitta quvur bilan topamiz. Normal mahalliy tarmoqda har bir qurilmaning o‘z alohida MAC manzili bo‘ladi, shuning uchun bitta MAC manzil ikki xil IP qarshisida chiqib qolishi ARP soxtalashtirishning bevosita izidir.
 
 `arp_jadval.txt` faylida 1-ustun — IP manzil (`192.168.1.1`), 2-ustun — MAC manzil (`aa:bb:cc:11:22:33`). Bu yerda `uniq -d` (faqat 2 marta va undan ko‘p takrorlangan qatorlarni chiqarish) bayrog‘i ayni muddao. Yangi o‘rganuvchilar ko‘pincha `uniq -u` (yagona qatorlar) bilan `uniq -d` (takrorlangan qatorlar) ni adashtirib yuborishadi va `sort` ni tushirib qoldirishadi.
 
@@ -168,7 +168,7 @@ lines:
 ::end
 
 :::simpler
-`uniq -d` («duplicates» — takrorlar) faqat ikki yoki undan ko‘p marta uchragan MAC manzilni ko‘rsatadi. Oddiy jadvalda bu buyruq bo‘sh chiqishi kerak; nimadir chiqsa — darhol tekshiring!
+`uniq -d` («duplicates» — takrorlar) faqat ikki yoki undan ko‘p marta uchragan MAC manzilni ko‘rsatadi. Oddiy jadvalda bu buyruq bo‘sh chiqishi kerak; nimadir chiqsa — darhol tekshiring.
 :::
 
 :::terminal-task
@@ -184,7 +184,7 @@ Takrorlangan MAC manzilni (`aa:bb:cc:11:22:33`) topganimizdan so‘ng, tekshiruv
 
 Natijada ikki qator chiqadi: birinchisi tarmoq darvozasi bo‘lgan [[marshrutizator]] (`192.168.1.1`), ikkinchisi esa o‘zini marshrutizator qilib ko‘rsatishga urinayotgan begona qurilma (`192.168.1.44`). Yangi o‘rganuvchilar ba'zan ikkala IP ni ham adashib bloklab qo‘yishadi — aslida `192.168.1.1` asosiy marshrutizator, muammoli manba esa aynan `192.168.1.44` dir.
 
-Bu dalil asosida tarmoq boshqaruvchisi `192.168.1.44` qurilmasini mahalliy tarmoqdan uzadi va boshqariladigan svitchlarda ARP tekshiruvini (Dynamic ARP Inspection) yoqadi. Oddiy foydalanuvchi sifatida esa siz shunday jamoat tarmoqlarida hech qachon shifrlanmagan `http://` saytlarga parol kiritmasligingiz va HTTPS sertifikat ogohlantirishlariga hushyor bo‘lishingiz lozim.
+Bu dalil asosida tarmoq boshqaruvchisi `192.168.1.44` qurilmasini mahalliy tarmoqdan uzadi va boshqariladigan tarmoq kalitlarida (switch) ARP tekshiruvini (Dynamic ARP Inspection) yoqadi. Oddiy foydalanuvchi sifatida esa siz shunday jamoat tarmoqlarida hech qachon shifrlanmagan `http://` saytlarga parol kiritmasligingiz va HTTPS sertifikat ogohlantirishlariga hushyor bo‘lishingiz lozim.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -211,7 +211,7 @@ checkFile: ~/arp_jadval.txt
 
 Uy tarmog‘ingizni ham, jamoat joyidagi aloqangizni ham xavfsiz qilish uchun to‘rtta amaliy qoida yetarli. Birinchidan, uy [[marshrutizator|marshrutizatoringizda]] zavoddan kelgan standart admin parolini (`admin/admin`) albatta kuchli [[parol]] bilan almashtiring va Wi-Fi shifrlashini **WPA3** (yoki WPA2-AES) ga qo‘ying. Ikkinchidan, marshrutizator dasturiy ta'minotini (firmware) muntazam [[yangilanish|yangilab]] turing va keraksiz «tashqi boshqaruv» (Remote Management) funksiyasini o‘chirib qo‘ying.
 
-Uchinchidan, jamoat Wi-Fi da har bir saytda [[https]] borligini tekshiring; agar shoshilinch bank yoki muhim hisobga kirish kerak bo‘lsa, notanish Wi-Fi o‘rniga telefoningizning mobil internetidan (4G/5G) foydalaning. To‘rtinchidan, ishonchli [[vpn]] (Virtual Private Network) qurilmangiz bilan VPN serveri o‘rtasida shifrlangan tunel yaratadi, shuning uchun kafe Wi-Fi egasi yoki tarmoqni tinglayotgan begona sizning DNS so‘rovlaringiz va trafikingizni ko‘ra olmaydi. Lekin ehtiyot bo‘ling: noma'lum «bepul» shubhali VPN ilovalarini o‘rnatmang, chunki ularning o‘zi trafikingizni kuzatishi mumkin!
+Uchinchidan, jamoat Wi-Fi da har bir saytda [[https]] borligini tekshiring; agar shoshilinch bank yoki muhim hisobga kirish kerak bo‘lsa, notanish Wi-Fi o‘rniga telefoningizning mobil internetidan (4G/5G) foydalaning. To‘rtinchidan, ishonchli [[vpn]] (Virtual Private Network) qurilmangiz bilan VPN serveri o‘rtasida shifrlangan tunel yaratadi, shuning uchun kafe Wi-Fi egasi yoki tarmoqni tinglayotgan begona sizning DNS so‘rovlaringiz va trafikingizni ko‘ra olmaydi. Lekin ehtiyot bo‘ling: noma'lum «bepul» shubhali VPN ilovalarini o‘rnatmang, chunki ularning o‘zi trafikingizni kuzatishi mumkin.
 
 ::diagram tree
 id: wifi-defense
@@ -236,11 +236,11 @@ Uy eshigiga mustahkam qulf qo‘yish — WPA3 va kuchli admin paroli. Ko‘chada
 :::question
 prompt: Jamoat kafe Wi-Fi tarmog‘ida ishonchli VPN yoqilganda u sizga qanday himoya beradi?
 options:
-  - Kompyuteringizdagi barcha viruslarni o‘zi topib o‘chiradi
-  - Qurilmangiz va VPN serveri o‘rtasida shifrlangan tunel yaratib, mahalliy Wi-Fi dagi begonalardan trafikingizni yashiradi
-  - Har qanday fishing saytini avtomatik haqiqiy saytga aylantiradi
-  - Wi-Fi parolini butunlay o‘chirib yuboradi
-answer: Qurilmangiz va VPN serveri o‘rtasida shifrlangan tunel yaratib, mahalliy Wi-Fi dagi begonalardan trafikingizni yashiradi
+  - Kompyuteringizdagi barcha virus va troyanlarni avtomatik topib o‘chiradi
+  - Har qanday soxta fishing saytini avtomatik haqiqiy rasmiy saytga aylantiradi
+  - Kafe marshrutizatoridagi Wi-Fi parolini butunlay o‘chirib qayta sozlaydi
+  - Shifrlangan tunel orqali mahalliy Wi-Fi dagi begonalardan trafikni yashiradi
+answer: Shifrlangan tunel orqali mahalliy Wi-Fi dagi begonalardan trafikni yashiradi
 explanation: VPN antivirus emas va fishing havolasidan o‘zi qutqarmaydi, Wi-Fi parolini ham o‘chirmaydi. U qurilmangizdan chiqadigan trafikni shifrlangan tunel orqali o‘tkazib, mahalliy tarmoqdagi kuzatuvchilardan himoyalaydi.
 :::
 
@@ -271,11 +271,11 @@ Begona parolsiz Wi-Fi ga ulanmang, mobil internet bor joyda muhim parolni o‘sh
 :::question
 prompt: Qahvaxonada maktab portaliga login va parol bilan kirish uchun quyidagi variantlardan qaysi biri ENG xavfsiz?
 options:
-  - Parolsiz Kitob_Kafe_FREE tarmog‘iga ulanib, http:// orqali kirish
-  - O‘z telefonining mobil internetidan (4G/5G) foydalanib, https://portal.maktab.example manziliga kirish
-  - Sertifikat ogohlantirishini o‘tkazib yuborib, parolni kiritish
+  - Parolsiz Kitob_Kafe_FREE tarmog‘iga ulanib, ochiq http:// orqali kirish
+  - Brauzerning qizil sertifikat ogohlantirishini o‘tkazib yuborib, parol kiritish
+  - Mobil internetda https://portal.maktab.example manziliga kirish
   - Boshqa mijozning noutbukida hisobga kirib, Chiqish bosmasdan ketish
-answer: O‘z telefonining mobil internetidan (4G/5G) foydalanib, https://portal.maktab.example manziliga kirish
+answer: Mobil internetda https://portal.maktab.example manziliga kirish
 explanation: Parolsiz soxta nuqta, sertifikat ogohlantirishini e'tiborsiz qoldirish va begona qurilmada hisobni ochiq qoldirish katta xavf tug‘diradi. Shaxsiy mobil internet va rasmiy HTTPS manzil umumiy Wi-Fi xavflarini butunlay chetlab o‘tadi.
 :::
 
@@ -293,9 +293,9 @@ Uyda WPA3 va kuchli admin paroli; ko‘chada soxta parolsiz Wi-Fi dan uzoq turin
 prompt: Uy Wi-Fi marshrutizatorini xavfsiz qilishda qaysi amallar to‘plami to‘g‘ri?
 options:
   - WEP yoqish, zavod admin parolini qoldirish va yangilanishlarni o‘chirish
-  - WPA3 yoqish, zavod admin parolini kuchli parolga almashtirish va dasturiy ta'minotni yangilab turish
   - Parolni butunlay olib tashlab, barcha portlarni tashqi internetga ochish
-  - Faqat marshrutizator ustiga qog‘oz yopib qo‘yish
-answer: WPA3 yoqish, zavod admin parolini kuchli parolga almashtirish va dasturiy ta'minotni yangilab turish
-explanation: WEP eskirgan, parolsiz tarmoq va zavod admin paroli esa himoyani yo‘qqa chiqaradi. Zamonaviy WPA3 shifrlash, noyob kuchli parol va muntazam firmware yangilanishlari uy tarmog‘ini ishonchli himoyalaydi.
+  - Marshrutizator ustiga qog‘oz yopib, tarmoq nomini inglizchaga o‘zgartirish
+  - WPA3 yoqish, admin parolini almashtirish va dasturiy ta'minotni yangilash
+answer: WPA3 yoqish, admin parolini almashtirish va dasturiy ta'minotni yangilash
+explanation: WEP eskirgan, parolsiz tarmoq va zavod admin paroli esa himoyani yo‘qqa chiqaradi. Zamonaviy WPA3 shifrlash, noyob kuchli parol va muntazam dasturiy ta'minot (firmware) yangilanishlari uy tarmog‘ini ishonchli himoyalaydi.
 :::

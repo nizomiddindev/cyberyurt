@@ -69,7 +69,7 @@ Sayt egasi o‘z asosiy domenining **chap tomoniga** nuqta bilan istalgancha [[s
 
 Hujumchilar aynan shu qoidani teskari ishlatib chalg‘itishadi. Ular o‘zlari uchun `soxta-aksiya.example` domenini ro‘yxatdan o‘tkazib, uning chap tomoniga tanish do‘kon nomini subdomen qilib qo‘yishadi: `kitob-dokon.example.soxta-aksiya.example`. Ko‘p foydalanuvchilar chapdan o‘ngga o‘qib, boshidagi `kitob-dokon.example` ni ko‘rgach, davomini o‘qimay bosib yuborishadi.
 
-Asl domenni xatosiz topish qoidasi oddiy: `https://` dan keyin keladigan **birinchi yakka `/` belgisini** toping (agar `/` bo‘lmasa, manzil oxirini oling). O‘sha belgidan chapdagi **oxirgi ikki qism** (nuqta bilan ajratilgan) asl domendir. Faqat `gov.uz`, `edu.uz`, `co.uk` kabi umumiy ikki qismli davlat oxirlarida oxirgi uch qismga qaraladi (masalan, `maktab.edu.uz`).
+Asl domenni xatosiz topish qoidasi oddiy: `https://` dan keyin keladigan **birinchi yakka `/` belgisini** toping (agar `/` bo‘lmasa, manzil oxirini oling). O‘sha belgidan chapdagi **oxirgi ikki qism** (nuqta bilan ajratilgan) asl domendir. Faqat ikki qismli davlat yoki ta'lim zonalari (masalan, `maktab.edu.example` kabi tuzilmada) ishlatilganda oxirgi uch qismga qaraladi.
 
 ::compare
 leftTitle: Haqiqiy do‘kon
@@ -138,11 +138,11 @@ explanation: Noma'lum havolani bosish sizni zararli yoki fishing sahifaga olib b
 
 ## Vazifa 4: Qulf belgisi hamma narsani kafolatlamaydi
 
-Ko‘pchilik foydalanuvchilar orasida keng tarqalgan xato tushuncha bor: «Brauzer satrida `https://` va qulf belgisi tursa, demak bu sayt albatta halol va xavfsiz!». Aslida bu mutlaqo noto‘g‘ri.
+Ko‘pchilik foydalanuvchilar orasida keng tarqalgan xato tushuncha bor: «Brauzer satrida `https://` va qulf belgisi tursa, demak bu sayt albatta halol va xavfsiz». Aslida bu mutlaqo noto‘g‘ri.
 
 Qulf belgisi faqat bitta narsani bildiradi: sizning brauzeringiz va o‘sha [[server]] orasidagi aloqa [[https]] yordamida [[shifrlash|shifrlangan]]. Bugungi kunda istalgan odam, jumladan [[fishing]] saytini ochgan firibgar ham bir necha daqiqada bepul HTTPS sertifikati olib, o‘zining `soxta-aksiya.example` saytiga qulf belgisini yoqib qo‘ya oladi.
 
-Bunday holda sizning parolingiz yo‘lda begona Wi-Fi tinglovchisidan himoyalangan bo‘ladi, lekin to‘g‘ridan-to‘g‘ri firibgarning serveriga yetib boradi! Shuning uchun qulf belgisi havola tekshiruvining birinchi emas, **oxirgi** qadami bo‘lishi kerak. Avval har doim asl domenni va harflarni tekshiring, shundan keyingina HTTPS borligiga qarang.
+Bunday holda sizning parolingiz yo‘lda begona Wi-Fi tinglovchisidan himoyalangan bo‘ladi, lekin to‘g‘ridan-to‘g‘ri firibgarning serveriga yetib boradi. Shuning uchun qulf belgisi havola tekshiruvining birinchi emas, **oxirgi** qadami bo‘lishi kerak. Avval har doim asl domenni va harflarni tekshiring, shundan keyingina HTTPS borligiga qarang.
 
 ::steps
 - title: 1. Asl domenni toping
@@ -161,9 +161,9 @@ Qulflangan quti ichida ham soxta buyum bo‘lishi mumkin. Qulf faqat yo‘lda he
 prompt: "Sayt manzili https:// bilan boshlansa, bu nimani kafolatlaydi?"
 options:
   - Sayt egasi albatta rasmiy va halol tashkilot ekanini
-  - Faqat brauzer va o‘sha server orasidagi aloqa yo‘lda shifrlanganini
   - Saytdagi barcha yuklab olinadigan fayllar butunlay zararsiz ekanini
-  - Parolingizni har qanday fishing hujumidan 100 foiz himoyalashini
+  - Faqat brauzer va o‘sha server orasidagi aloqa yo‘lda shifrlanganini
+  - Parolingizni har qanday fishing hujumidan to‘liq himoyalashini
 answer: Faqat brauzer va o‘sha server orasidagi aloqa yo‘lda shifrlanganini
 explanation: Soxta fishing saytlari ham osonlikcha `https://` yoqishi va zararli fayl tarqatishi mumkin. HTTPS faqat tarmoq yo‘lidagi shifrlashni kafolatlaydi, sayt egasining halolligini emas.
 :::
@@ -201,8 +201,8 @@ rows:
 :::question
 prompt: "`https://bepul-bonus.example/sahifa?rasmiy=maktab.example` havolasini ochsangiz, ma'lumotlaringiz qaysi serverga yuboriladi?"
 options:
-  - maktab.example serveriga
   - bepul-bonus.example serveriga
+  - maktab.example serveriga
   - Ikkala serverga teng bo‘linib yuboriladi
   - Hech qaysi serverga yuborilmaydi
 answer: bepul-bonus.example serveriga
@@ -213,7 +213,7 @@ explanation: "`?rasmiy=maktab.example` qismi shunchaki parametr bo‘lib, u sayt
 
 URL standartida eski texnik qoida bor: `https://foydalanuvchi@server.example/sahifa` ko‘rinishida `@` belgisidan oldingi qism foydalanuvchi nomi, **`@` dan keyingi qism** esa haqiqiy server domeni sifatida talqin qilinadi. Firibgarlar bundan juda makkorona foydalanishadi: `https://kitob-dokon.example@aldov-sayt.example/tolov`.
 
-Bunday havolani ko‘rgan odam boshida `https://kitob-dokon.example` turganiga ishonadi. Holbuki brauzer `@` belgisigacha bo‘lgan qismni shunchaki foydalanuvchi nomi deb tashlab ketadi va sizni to‘g‘ridan-to‘g‘ri `aldov-sayt.example` domeniga ulaydi! Zamonaviy brauzerlar ko‘pincha bu haqda ogohlantirish chiqaradi, ammo buni o‘zingiz oldindan ko‘ra bilishingiz kerak.
+Bunday havolani ko‘rgan odam boshida `https://kitob-dokon.example` turganiga ishonadi. Holbuki brauzer `@` belgisigacha bo‘lgan qismni shunchaki foydalanuvchi nomi deb tashlab ketadi va sizni to‘g‘ridan-to‘g‘ri `aldov-sayt.example` domeniga ulaydi. Zamonaviy brauzerlar ko‘pincha bu haqda ogohlantirish chiqaradi, ammo buni o‘zingiz oldindan ko‘ra bilishingiz kerak.
 
 Shunga o‘xshash yana bir xavf — **QR kodlar**. Ko‘chada, e'lonlar taxtasida yoki chatdagi rasmda turgan QR kod aslida ichiga havola yashirilgan tasvirdir. Uni skaner qilganingizda telefon darhol ochib yuborishidan oldin ekranda ko‘rinadigan to‘liq URL manzilini tekshiring. Agar domen shubhali yoki qisqartirilgan bo‘lsa, sahifaga o‘tmang.
 
@@ -244,8 +244,8 @@ URL ichida `@` belgisini ko‘rsangiz, undan chapdagi hamma narsani chalg‘itis
 prompt: "`https://maktab.example@tekshiruv-sovga.example/kirish` havolasida brauzer qaysi domenga ulanishga harakat qiladi?"
 options:
   - maktab.example domeniga
-  - tekshiruv-sovga.example domeniga
   - kirish.example domeniga
+  - tekshiruv-sovga.example domeniga
   - Bu elektron pochta manzili, brauzer uni ochmaydi
 answer: tekshiruv-sovga.example domeniga
 explanation: "`https://` bilan boshlangani uchun bu elektron pochta emas, veb-havoladir. URL qoidasiga ko‘ra `@` dan oldingi `maktab.example` foydalanuvchi nomi sifatida qaraladi, haqiqiy server esa `@` dan keyingi `tekshiruv-sovga.example` bo‘ladi."
@@ -257,7 +257,7 @@ Maktabingizda «Yosh dasturchilar olimpiadasi» bo‘lib o‘tdi va uning rasmiy
 
 1-havola: `https://olimpiada.example.tez-natija.example/2026` — birinchi yakka `/` dan chapdagi oxirgi ikki qism `tez-natija.example`. Demak bu soxta subdomen tuzog‘i.
 
-2-havola: `https://0limpiada.example/2026` — boshidagi harf `o` emas, `0` (nol) raqami! Bu o‘xshash harflar hiylasi.
+2-havola: `https://0limpiada.example/2026` — boshidagi harf `o` emas, `0` (nol) raqami. Bu o‘xshash harflar hiylasi.
 
 3-havola: `https://olimpiada.example@sovga-markaz.example/kirish` — ichida `@` belgisi bor, brauzer sizni `sovga-markaz.example` ga olib boradi.
 
@@ -271,19 +271,19 @@ rightTitle: Tekshiruv natijasi
 rows:
   - label: 1-havola (subdomen)
     left: olimpiada.example.tez-natija.example/2026
-    right: Soxta! Asl domen — tez-natija.example
+    right: Soxta — asl domen tez-natija.example
     diff: true
   - label: 2-havola (o‘xshash harf)
     left: 0limpiada.example/2026
-    right: Soxta! "o" o‘rniga "0" raqami yozilgan
+    right: Soxta — "o" o‘rniga "0" raqami yozilgan
     diff: true
   - label: 3-havola (@ hiylasi)
     left: olimpiada.example@sovga-markaz.example/kirish
-    right: Soxta! @ dan keyingi domen — sovga-markaz.example
+    right: Soxta — @ dan keyingi domen sovga-markaz.example
     diff: true
   - label: 4-havola (rasmiy)
     left: natija.olimpiada.example/2026?sinf=9
-    right: To‘g‘ri! Asl domen — olimpiada.example
+    right: To‘g‘ri — asl domen olimpiada.example
     diff: false
 ::end
 
@@ -306,13 +306,17 @@ explanation: Birinchi havolaning asl domeni `tez-natija.example`, ikkinchisida `
 
 Endi siz istalgan [[url|havolani]] qo‘rqmasdan, xuddi xavfsizlik tahlilchisidek qismlarga ajratib o‘qiy olasiz. Havolaning ko‘rinishi qanchalik uzun va ishonarli bo‘lmasin, uning haqiqiy egasini faqat bitta joy — `https://` va birinchi yakka `/` (yoki `@` bo‘lsa undan keyingi qism) orasidagi **asl domen** belgilaydi.
 
-Kundalik hayotda shoshilinch xabar, chegirma yoki sovg‘a va'dasi bilan kelgan havolalarga hech qachon darhol bosmang. Quyidagi 4 qadamni odat qilib olsangiz, [[fishing]] saytlarining aksariyatini bir necha soniyada fosh qilasiz.
+Kundalik hayotda shoshilinch xabar, chegirma yoki sovg‘a va'dasi bilan kelgan havolalarga hech qachon darhol bosmang. Quyidagi 4 qadamni odat qilib olsangiz, [[fishing]] saytlarining aksariyatini bir necha soniyada fosh qilasiz:
+- Avval havolada `@` belgisi yo‘qligiga qarang — agar bor bo‘lsa, brauzer `@` dan oldingi emas, undan o‘ngdagi domenga o‘tadi.
+- Keyin birinchi yakka `/` belgisidan chapdagi oxirgi ikki qismni o‘qing (`olimpiada.example.tez-natija.example` da haqiqiy egasi `tez-natija.example`).
+- Domen ichida o‘xshash harflar (`0` va `o`, `rn` va `m`, `1` va `l`) yo‘qligini tekshiring va faqat shundan so‘ng `https://` borligiga e'tibor bering.
+- Qisqartirilgan havola yoki notanish QR kodga duch kelsangiz, ularni ochishdan oldin asl manzilini tekshiring yoki rasmiy saytga manzilni qo‘lda yozib kiring.
 
 ::steps
 - title: 1. @ belgisi va qisqartmani tekshiring
   body: Havolada `@` belgisi bo‘lsa undan o‘ngdagi qismga qarang; noma'lum qisqa havola yoki shubhali QR kodni ochmang.
 - title: 2. Asl domenni ajrating
-  body: Birinchi yakka `/` dan chapdagi oxirgi ikki qismni (yoki `.edu.uz` / `.gov.uz` da uch qismni) o‘qing.
+  body: Birinchi yakka `/` dan chapdagi oxirgi ikki qismni (ikki qismli davlat yoki ta'lim zonalarida esa oxirgi uch qismni) o‘qing.
 - title: 3. Harflarni sinchiklab solishtiring
   body: "`0`/`o`, `l`/`I`, `rn`/`m` kabi almashtirilgan belgilar va ortiqcha chiziqchalar yo‘qligini tekshiring."
 - title: 4. Protokol va yakuniy manzilni tasdiqlang

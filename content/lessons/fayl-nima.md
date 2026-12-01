@@ -14,7 +14,7 @@ hasTerminal: false
 
 ## Senariy
 
-Kechqurun sinfingizning Telegram guruhida shunday voqea bo‘ldi:
+Kechqurun sinfingizning chat guruhida shunday voqea bo‘ldi:
 
 ::scene chat
 title: 9-B sinf
@@ -51,7 +51,7 @@ notes:
   /: Ildiz papka. Kompyuterdagi hamma narsa shu yerdan boshlanadi
   home: Barcha foydalanuvchilarning uy papkalari shu yerda turadi
   ali: Ali ismli foydalanuvchining shaxsiy uy papkasi
-  dars.txt: Biz qidirgan fayl. To‘liq yo‘l tayyor!
+  dars.txt: Biz qidirgan fayl. To‘liq yo‘l tayyor.
 ::end
 
 ::diagram flow
@@ -68,12 +68,12 @@ Fayl — bu kompyuter ichidagi bitta alohida hujjat yoki rasm. Papka esa shu huj
 :::question
 prompt: Kompyuterda faylning aniq manzilini ko‘rsatuvchi yozuv (masalan, /home/ali/dars.txt) nima deb ataladi?
 options:
-  - Yo‘l (Path)
   - Parol
-  - Ekran
+  - Katalog
+  - Yo‘l (Path)
   - Kengaytma
 answer: Yo‘l (Path)
-explanation: Parol hisobga kirish kaliti, ekran tasvir ko‘rsatuvchi qurilma, kengaytma esa fayl nomining oxirgi nuqtadan keyingi turi. Fayl qaysi papkalar ichida joylashganini ko‘rsatadigan to‘liq manzil "Yo‘l (Path)" deb ataladi.
+explanation: Parol hisobga kirish kaliti, katalog fayllar saqlanadigan papka, kengaytma esa fayl nomining oxirgi nuqtadan keyingi turi. Fayl qaysi papkalar ichida joylashganini ko‘rsatadigan to‘liq manzil "Yo‘l (Path)" deb ataladi.
 :::
 
 ## Vazifa 2: Kengaytma va soxta fayllarni ajratish
@@ -118,10 +118,10 @@ prompt: '"imtihon.pdf.exe" fayli aslida qanday fayl?'
 options:
   - Oddiy PDF hujjat
   - Ishga tushadigan dastur
-  - Rasm yoki musiqa fayli
-  - Bo‘sh papka
+  - Rasm yoki audio fayli
+  - Siqilgan ZIP arxiv
 answer: Ishga tushadigan dastur
-explanation: Tizim fayl nomidagi birinchi nuqtani (.pdf) emas, faqat eng oxirgi nuqtadan keyingi kengaytmani (.exe) hisobga oladi. Bu rasm ham, bo‘sh papka ham emas — foydalanuvchini chalg‘itish uchun ".pdf" qo‘shilgan dastur faylidir.
+explanation: Tizim fayl nomidagi birinchi nuqtani (.pdf) emas, faqat eng oxirgi nuqtadan keyingi kengaytmani (.exe) hisobga oladi. Bu hujjat, rasm yoki arxiv emas — foydalanuvchini chalg‘itish uchun ".pdf" qo‘shilgan dastur faylidir.
 :::
 
 ## Vazifa 3: Matnli va ikkilik fayllar qanday farq qiladi?
@@ -158,9 +158,9 @@ Matnli fayl — bu oddiy o‘zbek tilida yozilgan xat, uni hamma ochib o‘qiy o
 prompt: Agar siz "dastur.exe" faylining nomini qo‘lda "dastur.txt" deb o‘zgartirsangiz, uning ichidagi baytlar bilan nima sodir bo‘ladi?
 options:
   - Fayl ichidagi barcha baytlar avtomatik o‘qiladigan matnga aylanadi
-  - Fayl ichidagi baytlar umuman o‘zgarmaydi, faqat nomi almashadi
   - Operatsion tizim fayl ichidagi zararli qismni o‘chirib tashlaydi
-  - Fayl hajmi ikki barobar kichrayib qoladi
+  - Faylning umumiy hajmi siqilib, ikki barobar kichrayib qoladi
+  - Fayl ichidagi baytlar umuman o‘zgarmaydi, faqat nomi almashadi
 answer: Fayl ichidagi baytlar umuman o‘zgarmaydi, faqat nomi almashadi
 explanation: Faylni qayta nomlash na uning ichki baytlarini matnga aylantiradi, na hajmini kamaytiradi va na zararli kodni tozalaydi. Nom faqat tashqi yorliqdir, fayl mazmuni o‘zgarishsiz qoladi.
 :::
@@ -204,9 +204,9 @@ Mutlaq yo‘l — bu pochta konvertidagi to‘liq manzil (mamlakat, shahar, ko�
 :::question
 prompt: Siz hozir /home/ali/maktab papkasida turibsiz. /home/ali/dars.txt fayliga nisbiy yo‘l bilan qanday murojaat qilasiz?
 options:
-  - ../dars.txt
   - /dars.txt
   - maktab/dars.txt
+  - ../dars.txt
   - dars.txt
 answer: ../dars.txt
 explanation: /dars.txt ildiz papkadagi faylni bildiradi, maktab/dars.txt va dars.txt esa joriy papka ichidan qidiradi. Bir pog‘ona yuqoridagi /home/ali papkasiga chiqib faylni olish uchun ../dars.txt yoziladi.
@@ -236,19 +236,19 @@ Yashirin fayl — bu daftarlarni gilam ostiga bekitib qo‘yishga o‘xshaydi. X
 :::question
 prompt: Nima uchun parollarni `.parollar.txt` nomli yashirin faylda saqlash xavfsiz hisoblanmaydi?
 options:
-  - Chunki nuqta bilan boshlangan fayllarni tizim ertasi kuni avtomatik o‘chiradi
-  - Chunki yashirin belgi faylni shifrlamaydi, uni istalgan odam bir buyruq bilan ko‘rib o‘qiy oladi
-  - Chunki `.txt` fayllariga 5 tadan ortiq belgi yozib bo‘lmaydi
-  - Chunki yashirin fayllar faqat internetga ulanganda ochiladi
-answer: Chunki yashirin belgi faylni shifrlamaydi, uni istalgan odam bir buyruq bilan ko‘rib o‘qiy oladi
-explanation: Tizim nuqtali fayllarni o‘chirmaydi, `.txt` faylida uzunlik cheklovi yo‘q va ular internetsiz ham ochiladi. Asosiy muammo — yashirin fayl shifrlanmagan, shuning uchun `ls -a` yoki yashirin fayllarni ko‘rsatish tugmasi bilan osongina topiladi.
+  - Nuqta bilan boshlangan fayllarni tizim ertasi kuni avtomatik o‘chirib tashlaydi
+  - Yashirin belgi faylni shifrlamaydi, uni istalgan odam bir buyruq bilan o‘qiy oladi
+  - Matnli `.txt` fayllarida parol yozish uchun uzunlik cheklovi mavjud bo‘ladi
+  - Yashirin fayllar faqat kompyuter internetga ulangan vaqtda ochiq ko‘rinadi
+answer: Yashirin belgi faylni shifrlamaydi, uni istalgan odam bir buyruq bilan o‘qiy oladi
+explanation: Tizim nuqtali fayllarni o‘chirmaydi, `.txt` faylida bunday cheklov yo‘q va ular internetsiz ham ochiladi. Asosiy muammo — yashirin fayl shifrlanmagan, shuning uchun `ls -a` yoki yashirin fayllarni ko‘rsatish tugmasi bilan osongina topiladi.
 :::
 
 ## Vazifa 6: Yashiringan kengaytmalar tuzog‘i va himoya sozlamasi
 
 Nega 9-B sinf guruhidagi Jasur va Madina `matematika_javoblar.pdf.exe` faylini oddiy PDF deb o‘ylashdi? Buning sababi faqat shoshilish emas. Ko‘pchilik uy kompyuterlarida (ayniqsa Windows tizimida) **«Ma'lum fayl turlarining kengaytmalarini yashirish»** degan sozlama boshidan yoqilgan bo‘ladi.
 
-Bu sozlama yoqilgan paytda tizim eng oxirgi kengaytmani (`.exe` ni) ekranda ko‘rsatmaydi. Natijada `hisobot.docx.exe` nomli zararli dastur papka ichida xuddi `hisobot.docx` deb ko‘rinadi! Agar hujumchi unga Word hujjatining ko‘k piktogrammasini ham qo‘yib qo‘ysa, oddiy foydalanuvchi tuzoqni umuman sezmay qolishi mumkin.
+Bu sozlama yoqilgan paytda tizim eng oxirgi kengaytmani (`.exe` ni) ekranda ko‘rsatmaydi. Natijada `hisobot.docx.exe` nomli zararli dastur papka ichida xuddi `hisobot.docx` deb ko‘rinadi. Agar hujumchi unga Word hujjatining ko‘k piktogrammasini ham qo‘yib qo‘ysa, oddiy foydalanuvchi tuzoqni umuman sezmay qolishi mumkin.
 
 Xuddi shunday hiyla `.scr` (ekran pardasi, lekin aslida `.exe` kabi ishga tushadigan dastur) yoki `.lnk` (yorliq fayli, yashirin buyruq ishga tushirishi mumkin) kengaytmalari bilan ham qilinadi. Himoyalanishning eng samarali usuli — operatsion tizimda fayl kengaytmalarini har doim to‘liq ko‘rsatishni yoqib qo‘yish va shubhali fayllarni yuklab olingan zahoti ochmasdan avval uchta mezonga ko‘ra tekshirishdir: kim yubordi, kengaytmasi nima va haqiqatan ham shu faylni kutayotgan edingizmi?
 
@@ -301,7 +301,7 @@ rows:
     diff: false
   - label: sertifikatlar.pdf.exe
     left: Qo‘shaloq kengaytma, oxiri .exe dastur
-    right: Xavfli! Ochmang, ustozga xabar bering
+    right: Xavfli — ochmang, ustozga xabar bering
     diff: true
   - label: .admin_parol.txt
     left: Yashirin matn fayli (shifrlanmagan)
@@ -320,9 +320,9 @@ Begona fleshkani ochganda avval hamma faylning to‘liq nomiga va yashirin fayll
 :::question
 prompt: Yuqoridagi tanlov fleshkasida eng tezkor xavf tug‘diradigan fayl qaysi va unga nisbatan qanday qaror to‘g‘ri?
 options:
-  - sertifikatlar.pdf.exe — uni ochmasdan, informatika ustoziga xabar berish kerak
   - sahna_rasmi.png — hajmi 3,2 MB bo‘lgani uchun darhol virus deb o‘chirish kerak
   - natijalar.txt — matn fayli bo‘lgani uchun kompyuterni buzishi mumkin
+  - sertifikatlar.pdf.exe — uni ochmasdan, informatika ustoziga xabar berish kerak
   - sertifikatlar.pdf.exe — nomidan .exe qismini o‘chirib, bemalol PDF sifatida ochish kerak
 answer: sertifikatlar.pdf.exe — uni ochmasdan, informatika ustoziga xabar berish kerak
 explanation: Rasmning 3,2 MB bo‘lishi normal holat, oddiy `.txt` fayl ham dastur sifatida ishga tushmaydi. `.exe` qismini o‘chirish esa ichidagi zararli kodni PDF ga aylantirmaydi. To‘g‘ri qaror — qo‘shaloq kengaytmali dasturni ochmaslik va mas'ul ustozni ogohlantirishdir.
@@ -332,7 +332,14 @@ explanation: Rasmning 3,2 MB bo‘lishi normal holat, oddiy `.txt` fayl ham dast
 
 Bu darsda kompyuterdagi har bir narsa aslida [[fayl]] va [[papka]] tizimida yashashini ko‘rdingiz. Endi siz faylning to‘liq manzilini ([[yol|mutlaq va nisbiy yo‘lni]]) o‘qiy olasiz, matnli va [[ikkilik-fayl|ikkilik fayllar]] farqini tushunasiz hamda [[yashirin-fayl|yashirin fayllar]] sirni himoya qilmasligini bilasiz.
 
-Eng muhim amaliy ko‘nikma — fayl [[kengaytma|kengaytmasini]] to‘g‘ri o‘qishdir. Operatsion tizim doimo eng oxirgi nuqtadan keyingi qismga ishonadi. Shu bois begona manbadan kelgan har qanday faylni ochishdan oldin to‘liq nomini tekshirish sizni ko‘plab [[zararli-dastur|zararli dasturlardan]] himoya qiladi. Keyingi darsda shu fayl va papkalarni sichqonchasiz, to‘g‘ridan-to‘g‘ri [[terminal]] orqali boshqarishni boshlaysiz.
+Eng muhim amaliy ko‘nikma — fayl [[kengaytma|kengaytmasini]] to‘g‘ri o‘qishdir. Operatsion tizim doimo eng oxirgi nuqtadan keyingi qismga ishonadi. Shu bois begona manbadan kelgan har qanday faylni ochishdan oldin to‘liq nomini tekshirish sizni ko‘plab [[zararli-dastur|zararli dasturlardan]] himoya qiladi.
+
+Kundalik tekshiruv ro‘yxati:
+- Kompyuteringizda fayl kengaytmalarini ko‘rsatish sozlamasini yoqib qo‘ying — shunda `vazifa.pdf.exe` kabi qo‘shaloq nomlar darhol ko‘rinadi.
+- Notanish chat yoki fleshkadan kelgan faylni ikki marta bosishdan oldin oxirgi nuqtadan keyingi qismga (`.pdf`, `.docx`mi yoki `.exe`, `.scr`, `.apk`mi) qarang.
+- Shaxsiy parol yoki muhim qaydlarni shunchaki nuqta bilan boshlanadigan yashirin faylda saqlamang, chunki uni `ls -a` yoki yashirin fayllarni ko‘rsatish sozlamasi bir soniyada ochib beradi.
+
+Keyingi darsda shu fayl va papkalarni sichqonchasiz, to‘g‘ridan-to‘g‘ri [[terminal]] orqali boshqarishni boshlaysiz.
 
 ::steps
 - title: 1. Yo‘lni aniq biling
@@ -350,10 +357,10 @@ Fayl xavfsizligining oltin qoidasi: kengaytmalarni ko‘rinadigan qiling, fayl n
 :::question
 prompt: Quyidagi fikrlardan qaysi biri fayllar va kengaytmalar haqida TO‘G‘RI?
 options:
-  - Fayl nomining boshiga nuqta qo‘yilsa, u avtomatik shifrlanadi va xavfsiz bo‘ladi
-  - Tizim faylni ochishda eng oxirgi nuqtadan keyingi kengaytmaga qaraydi, lekin nomni o‘zgartirish fayl ichidagi baytlarni o‘zgartirmaydi
-  - PDF piktogrammasiga ega har qanday fayl albatta zararsiz matnli hujjat hisoblanadi
-  - Nisbiy yo‘l har doim `/` ildiz papkasidan boshlanib yoziladi
-answer: Tizim faylni ochishda eng oxirgi nuqtadan keyingi kengaytmaga qaraydi, lekin nomni o‘zgartirish fayl ichidagi baytlarni o‘zgartirmaydi
+  - Fayl nomining boshiga nuqta qo‘yilsa, uning ichki baytlari avtomatik shifrlanadi
+  - PDF piktogrammasiga ega bo‘lgan har qanday fayl albatta zararsiz hujjat hisoblanadi
+  - Nisbiy yo‘l har doim kompyuterning `/` ildiz papkasidan boshlab yoziladi
+  - Tizim oxirgi kengaytmaga qaraydi, lekin nomni o‘zgartirish fayl baytlarini o‘zgartirmaydi
+answer: Tizim oxirgi kengaytmaga qaraydi, lekin nomni o‘zgartirish fayl baytlarini o‘zgartirmaydi
 explanation: Nuqta bilan boshlangan fayl shifrlanmaydi (faqat ko‘zdan yashiriladi), piktogrammani hujumchi soxtalashtirishi mumkin, `/` dan boshlanadigan yo‘l esa nisbiy emas, mutlaq yo‘ldir. Haqiqat shuki, tizim eng oxirgi kengaytmaga tayanadi, ammo faylni qayta nomlash uning ichki baytlarini o‘zgartirmaydi.
 :::

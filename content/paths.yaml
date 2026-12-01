@@ -92,7 +92,8 @@ lessons:
   ikki-bosqichli-himoya:
     summary: "Tasdiqlash omillari, oflayn autentifikator, zaxira kodlar va bildirishnoma hujumlaridan himoyalanish."
     minutes: 25
-    challenges: []
+    challenges:
+      - sessiya-hisobi
   ijtimoiy-tarmoq-maxfiyligi:
     summary: "Raqamli iz, OSINT, yopiq profil sozlamalari, ilova ruxsatlari, taxallus va surat tekshiruvini boshqaring."
     minutes: 25
@@ -138,7 +139,7 @@ lessons:
       - qavatli-papka
       - satr-sanash
   quvurlar:
-    summary: "Standart oqim, >, >>, |, &&, cut, sort -rn, uniq -c, tee va sed bilan tahlil konveyerlari quring."
+    summary: "Standart oqim, >, >>, |, &&, cut, sort -rn, uniq -c, tee va sed bilan tahlil quvurlari quring."
     minutes: 25
     challenges:
       - satr-sanash
@@ -163,38 +164,39 @@ lessons:
     minutes: 25
     challenges:
       - sarlavha-siri
+      - sarlavha-qalqoni
       - http-trafik
-      - robots-yoli
   cookie-va-sessiya:
     summary: "Sessiya qanday saqlanishi, HttpOnly/Secure/SameSite bayroqlari va JWT yuklamasini tekshirish."
     minutes: 25
     challenges:
       - cookie-siri
-      - sarlavha-siri
+      - zaif-kuki
   brauzer-vositalari:
     summary: "DevTools bo‘limlari, HTML izohlari, robots.txt va nima uchun tekshiruv serverda bo‘lishi kerakligi."
     minutes: 25
     challenges:
       - manba-kodi
       - robots-yoli
+      - izohdagi-api
   kiritish-tekshiruvi:
     summary: "SQL inyeksiya nima uchun yuzaga kelishi, uni logda payqash va parametrli so‘rov bilan yopish."
     minutes: 25
     challenges:
       - sqli-izlari
-      - log-ichida
+      - yol-buzilishi
   xss-va-ruxsatlar:
     summary: "XSS turlari, matnni ekranlash, CSP sarlavhasi va serverda IDOR zaifligining oldini olish."
     minutes: 25
     challenges:
-      - cookie-siri
-      - robots-yoli
+      - idor-izquvar
+      - sarlavha-qalqoni
   ip-va-port:
     summary: "Shaxsiy va ommaviy IP manzillar, IPv4/IPv6, asosiy portlar va port skanerlash izlari."
     minutes: 25
     challenges:
       - port-skaner
-      - log-ichida
+      - port-taqillatish
   dns-qanday-ishlaydi:
     summary: "DNS qidiruv zanjiri, A/AAAA/CNAME/MX/TXT yozuvlari, kesh/TTL va DNS tunelini payqash."
     minutes: 25
@@ -206,6 +208,7 @@ lessons:
     summary: "Tarmoq paketi tuzilishi, TCP uch bosqichli ulanishi, UDP bilan farqi va TTL hisoblagichi."
     minutes: 25
     challenges:
+      - ttl-sirli-iz
       - port-skaner
       - http-trafik
   xavfsiz-wifi:
@@ -213,14 +216,15 @@ lessons:
     minutes: 25
     challenges:
       - arp-soxtakor
+      - ochiq-ftp
       - http-trafik
   trafik-tahlili:
     summary: "Matnli trafik yozuvlarini head, grep, cut, sort va uniq quvurlari bilan tahlil qilish."
     minutes: 25
     challenges:
       - port-skaner
-      - noyob-tashrif
       - dns-tunel
+      - mayoq-signali
   sun-iy-intellekt-va-deepfake:
     summary: "Sun'iy intellekt yaratgan soxta ovoz, video va xatosiz fishing matnlarini aniqlash hamda qayta aloqa tekshiruvi."
     minutes: 25
@@ -228,23 +232,25 @@ lessons:
       - soxta-xat
       - aldovchi-havola
   soxta-xabarlar:
-    summary: "Shov-shuvli xabarlar, eski suratlar va soxta yangilik saytlarini besh qadamda faktcheking qilish."
+    summary: "Shov-shuvli xabarlar, eski suratlar va soxta yangilik saytlarida besh qadamda faktlarni tekshirish."
     minutes: 25
     challenges:
       - domen-tarixi
       - exif-izquvar
+      - arxiv-sahifa
   oyin-va-dokon-firibgarligi:
     summary: "Bepul olmos, skin almashish, soxta onlayn do‘kon va kuryer to‘lovi tuzoqlaridan hisob hamda pulni himoyalash."
     minutes: 25
     challenges:
       - aldovchi-havola
-      - subdomen-xaritasi
+      - oxshash-domen
+      - yonaltirish-zanjiri
   kiberbulling:
     summary: "Onlayn ozor berish va doksingni tanish, dalil saqlash, bloklash, kattalarga aytish va do‘stni qo‘llab-quvvatlash."
     minutes: 25
     challenges:
       - foto-manzil
-      - exif-izquvar
+      - taxallus-izidan
   ijtimoiy-muhandislik-darsi:
     summary: "Preteksting, shoshirish, obro‘ va o‘zaro yaxshilik hiylalarini jonli dialoglarda fosh etish."
     minutes: 25
@@ -255,7 +261,8 @@ lessons:
     summary: "Ilova ruxsatlari, rasmiy do‘kon, tizim yangilanishlari, kuchli ekran qulfi va yo‘qolgan telefon rejasi."
     minutes: 25
     challenges:
-      - soxta-pdf
+      - yonaltirish-zanjiri
+      - ikki-kengaytma
       - butunlik-tekshiruvi
   insidentga-javob:
     summary: "Kiberhujum paytida 6 bosqichli javob rejasi, tarmoqdan cheklash va dalil zanjirini SHA-256 bilan muhrlash."
@@ -268,16 +275,16 @@ lessons:
     summary: "Elektron xatning Received, From, Reply-To qatorlari hamda SPF, DKIM va DMARC natijalarini terminalda tahlil qilish."
     minutes: 25
     challenges:
+      - dkim-va-spf
       - soxta-pochta-sarlavha
       - soxta-xat
-      - domen-tarixi
   windows-va-linux-loglari:
     summary: "Linux auth.log va Windows Security Event ID (4624, 4625, 4688, 4720) yozuvlarini o‘qish va grep/cut bilan saralash."
     minutes: 25
     challenges:
       - log-ichida
-      - satr-sanash
-      - sqli-izlari
+      - sessiya-hisobi
+      - yashirin-cron
   zararli-dastur-turlari:
     summary: "Virus, tarmoq qurti, troyan, tovlamachi va josus dasturlarni farqlash hamda file, sha256sum va strings bilan xavfsiz statik tahlil."
     minutes: 25
@@ -289,6 +296,6 @@ lessons:
     summary: "Bir nechta server logini yagona UTC vaqt chizig‘iga birlashtirib, grep, sort va cut bilan hujum zanjirini tiklash."
     minutes: 25
     challenges:
+      - sochilgan-jurnal
+      - brauzer-tarixi
       - log-ichida
-      - noyob-tashrif
-      - satr-kaliti

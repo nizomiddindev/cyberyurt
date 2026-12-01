@@ -66,11 +66,11 @@ Paket — pochta posilkasiga o‘xshaydi. Qutining tashqarisida manzil va raqami
 :::question
 prompt: HTTPS orqali sayt ochganingizda tarmoq paketining qaysi qismi shifrlangan va qaysi qismi marshrutizatorlar uchun ochiq bo‘ladi?
 options:
-  - IP manzillar shifrlanadi, parol esa ochiq ketadi
-  - Yuklama (sahifa va parollar) shifrlanadi, IP manzil va port kabi sarlavha maydonlari yo‘l topish uchun ochiq qoladi
-  - Paketning birorta ham qismi shifrlanmaydi
-  - Faqat TTL raqami shifrlanadi
-answer: Yuklama (sahifa va parollar) shifrlanadi, IP manzil va port kabi sarlavha maydonlari yo‘l topish uchun ochiq qoladi
+  - IP manzil va portlar shifrlanadi, lekin sahifa matni hamda parollar ochiq ketadi
+  - Paketning birorta qismi shifrlanmaydi, faqat serverda parol bilan qulflanadi
+  - Yuklama (sahifa, parollar) shifrlanadi; IP manzil va port sarlavhasi ochiq qoladi
+  - Faqat marshrutizatorlar sanaydigan TTL qadami shifrlanib, yuklama ochiq qoladi
+answer: Yuklama (sahifa, parollar) shifrlanadi; IP manzil va port sarlavhasi ochiq qoladi
 explanation: Marshrutizatorlar paketni qayerga yuborishni bilishi uchun manzil IP va port ko‘rinib turishi shart. HTTPS/TLS esa paket ichidagi yuklamani (so‘rov, parol, sahifa matnini) ishonchli shifrlaydi.
 :::
 
@@ -79,7 +79,7 @@ explanation: Marshrutizatorlar paketni qayerga yuborishni bilishi uchun manzil I
 [[tcp]] (Transmission Control Protocol) — ishonchlilik birinchi o‘rinda turadigan joylar (veb-sahifalar, fayl yuklash, elektron pochta) uchun yaratilgan protokol. U ma'lumot yuborishdan oldin ikkala tomon tayyor ekaniga ishonch hosil qiladi. Bu jarayon [[uch-bosqichli-ulanish]] (Three-Way Handshake) deb ataladi va uchta qisqa xabardan iborat:
 1. **SYN** (Synchronize): sizning kompyuteringiz serverga «ulanishni boshlamoqchiman, tayyormisiz?» deb xabar yuboradi.
 2. **SYN-ACK** (Synchronize-Acknowledge): server «ha, tayyorman, sizning so‘rovingizni oldim, endi siz ham tasdiqlang» deb javob qaytaradi.
-3. **ACK** (Acknowledge): sizning kompyuteringiz «tasdiqladim, ma'lumot almashishni boshlaymiz!» deydi.
+3. **ACK** (Acknowledge): sizning kompyuteringiz «tasdiqladim, ma'lumot almashishni boshlaymiz» deydi.
 
 Shundan keyingina haqiqiy ma'lumot uzatiladi. TCP har bir paketga tartib raqami qo‘yadi; agar yo‘lda 42-paket yo‘qolib qolsa, qabul qiluvchi uni olmaganini bildiradi va jo‘natuvchi 42-paketni qayta yuboradi. Shu sababli dars boshidagi PDF fayl internet qisqa uzilganda ham bitta bayt yo‘qotmasdan to‘liq yuklandi.
 
@@ -101,8 +101,8 @@ TCP uch bosqichli ulanishi telefon qo‘ng‘irog‘iga o‘xshaydi: «Alo, eshi
 :::question
 prompt: TCP uch bosqichli ulanishida (3-Way Handshake) paket bayroqlarining to‘g‘ri ketma-ketligi qaysi?
 options:
-  - ACK -> SYN -> UDP
   - SYN -> SYN-ACK -> ACK
+  - ACK -> SYN -> SYN-ACK
   - GET -> 200 OK -> POST
   - DNS -> TTL -> SYN
 answer: SYN -> SYN-ACK -> ACK
@@ -111,7 +111,7 @@ explanation: GET/200/POST bu HTTP qismi, DNS va TTL esa boshqa qatlam tushunchal
 
 ## Vazifa 3: TCP va UDP qachon qaysi biri ishlatiladi?
 
-Agar TCP shunchalik ishonchli bo‘lsa, nega [[udp]] (User Datagram Protocol) kerak? Chunki ishonchlilikning o‘z narxi bor: uch bosqichli kutish, har bir paketga tasdiq yuborish va yo‘qolgan paketni qayta kutish vaqt oladi. Jonli video darsda yoki onlayn o‘yinda 2 soniya oldingi yo‘qolgan ovoz bo‘lagini qayta kutib o‘tirishdan foyda yo‘q — eng muhimi hozirgi soniyani kechikmasdan eshitishdir!
+Agar TCP shunchalik ishonchli bo‘lsa, nega [[udp]] (User Datagram Protocol) kerak? Chunki ishonchlilikning o‘z narxi bor: uch bosqichli kutish, har bir paketga tasdiq yuborish va yo‘qolgan paketni qayta kutish vaqt oladi. Jonli video darsda yoki onlayn o‘yinda 2 soniya oldingi yo‘qolgan ovoz bo‘lagini qayta kutib o‘tirishdan foyda yo‘q — eng muhimi hozirgi soniyani kechikmasdan eshitishdir.
 
 [[udp]] oldindan ulanish o‘rnatmaydi (`SYN/ACK` yo‘q) va yetib borganini tekshirmaydi: u paketlarni eng yengil sarlavha bilan to‘g‘ridan-to‘g‘ri yuboraveradi. Shuning uchun jonli ovoz, video qo‘ng‘iroqlar, ko‘p o‘yinlar hamda tezkor [[dns]] so‘rovlari UDP dan foydalanadi. Fayl yuklash, sayt ochish, xabar yozish va bank amallari esa albatta [[tcp]] orqali boradi.
 
@@ -130,7 +130,7 @@ rows:
     right: Qayta so‘ralmaydi, o‘tkazib yuboriladi
     diff: true
   - label: Tezlik va yuklama
-    left: Biroz sekinroq, lekin 100% aniq
+    left: Biroz sekinroq, lekin to‘liq aniq
     right: Juda tez va yengil
     diff: true
   - label: Qayerda ishlatiladi
@@ -146,11 +146,11 @@ TCP — imzo qo‘ydirib topshiriladigan buyurtma pochta (hech narsa yo‘qolmay
 :::question
 prompt: Jonli video dars va ovozli qo‘ng‘iroqlarda nima uchun odatda TCP o‘rniga UDP afzal ko‘riladi?
 options:
-  - Chunki UDP video tasvirini avtomatik 4K sifatga oshiradi
-  - Chunki UDP yo‘qolgan eski kadrni kutib o‘tirmaydi va minimal kechikish bilan uzatadi
-  - Chunki TCP faqat matnli fayllarni emas, faqat rasmlarni yubora oladi
-  - Chunki UDP parolsiz Wi-Fi tarmoqlarida ishlamaydi
-answer: Chunki UDP yo‘qolgan eski kadrni kutib o‘tirmaydi va minimal kechikish bilan uzatadi
+  - UDP video tasvir sifatini tarmoqda avtomatik 4K darajaga oshirib beradi
+  - TCP faqat matnli fayllarni emas, faqat statik rasmlarni uzatishga mo‘ljallangan
+  - UDP parolsiz umumiy Wi-Fi tarmoqlarida avtomatik ulanib ishlay oladi
+  - UDP yo‘qolgan eski kadrni kutib o‘tirmay, minimal kechikish bilan uzatadi
+answer: UDP yo‘qolgan eski kadrni kutib o‘tirmay, minimal kechikish bilan uzatadi
 explanation: UDP tasvir sifatini sun'iy oshirmaydi, TCP esa har qanday baytni (video ham, matn ham) uzata oladi. Jonli muloqotda kechikishni kamaytirish muhim bo‘lgani uchun yo‘qolgan kadrni qayta kutmaydigan UDP qulayroqdir.
 :::
 
@@ -158,7 +158,7 @@ explanation: UDP tasvir sifatini sun'iy oshirmaydi, TCP esa har qanday baytni (v
 
 Endi tarmoq devori yozib olgan kichik paket jurnalini (`paket.log`) terminalda ko‘ramiz. Oddiy [[tcp]] ulanishida avval `FLAG=SYN` (boshlash), serverdan `SYN-ACK`, so‘ng mijozdan `FLAG=ACK` (tasdiqlash) qatorlari ketma-ket keladi. Agar bitta tashqi IP manzildan faqat `FLAG=SYN` paketlari yog‘ilib, birorta ham `FLAG=ACK` ko‘rinmasa, bu yarim-ochiq ulanish ([[port-skanerlash]] yoki SYN toshqini urinishi) belgisidir.
 
-Yangi o‘rganuvchilar terminalda ko‘pincha shunchaki `grep SYN paket.log` deb yozib qo‘yishadi. Agar jurnalda `FLAG=SYN-ACK` qatorlari ham bo‘lsa, oddiy `grep SYN` ularni ham aralashtirib chiqarib yuboradi! Aynan toza `SYN` qatorlarini ajratish uchun qator oxirini bildiruvchi `$` belgisidan foydalanamiz: `grep "FLAG=SYN$" paket.log`.
+Yangi o‘rganuvchilar terminalda ko‘pincha shunchaki `grep SYN paket.log` deb yozib qo‘yishadi. Agar jurnalda `FLAG=SYN-ACK` qatorlari ham bo‘lsa, oddiy `grep SYN` ularni ham aralashtirib chiqarib yuboradi. Aynan toza `SYN` qatorlarini ajratish uchun qator oxirini bildiruvchi `$` belgisidan foydalanamiz: `grep "FLAG=SYN$" paket.log`.
 
 Bu usul tahlilchiga faqat boshlangan, lekin yakunlanmagan ulanish urinishlarini aniq ko‘rish imkonini beradi. Keling, `paket.log` faylini yaratib, toza `FLAG=SYN` qatorlarini ajratib ko‘ramiz:
 
@@ -194,7 +194,7 @@ checkFile: ~/paket.log
 
 ## Vazifa 5: Marshrutizatorlar va IP paketidagi TTL hisoblagichi
 
-Oldingi darsda DNS dagi TTL ni (soniyalarda) ko‘rdingiz. IP paketida ham [[ttl]] (Time To Live) maydoni bor, lekin u yerda soniyalar emas, **qadamlar (marshrutizatorlar) soni** sanaladi! Masalan, Linux kompyuteri odatda yangi paketni `TTL=64` bilan, Windows esa `TTL=128` bilan chiqaradi.
+Oldingi darsda DNS dagi TTL ni (soniyalarda) ko‘rdingiz. IP paketida ham [[ttl]] (Time To Live) maydoni bor, lekin u yerda soniyalar emas, **qadamlar (marshrutizatorlar) soni** sanaladi. Masalan, Linux kompyuteri odatda yangi paketni `TTL=64` bilan, Windows esa `TTL=128` bilan chiqaradi.
 
 Paket sizning kompyuteringizdan chiqib serverga borguncha bir nechta [[marshrutizator|marshrutizatordan]] (hop) o‘tadi. Har bir marshrutizator paketni keyingisiga uzatishdan oldin uning TTL qiymatini `1` ga kamaytiradi (`64 -> 63 -> 62 ...`). Nima uchun bu kerak? Agar tarmoqdagi ikkita marshrutizator noto‘g‘ri sozlanib, paketni bir-biriga qayta-qayta o‘tkazib yuborsa (tarmoq halqasi), TTL nolga yetgach paket to‘xtatiladi va tarmoq abadiy tiqilib qolmaydi.
 
@@ -214,11 +214,11 @@ IP paketidagi TTL — metro chiptasidagi ruxsat etilgan bekatlar soniga o‘xsha
 :::question
 prompt: IP paketidagi TTL (Time To Live) hisoblagichining asosiy vazifasi nima?
 options:
-  - Paket ichidagi matnni shifrlash
-  - Har bir marshrutizatorda 1 ga kamayib, paketning tarmoqda abadiy aylanib qolishining oldini olish
-  - Saytning HTML sahifasini brauzerda chizish
-  - Foydalanuvchi parolini bazaga saqlash
-answer: Har bir marshrutizatorda 1 ga kamayib, paketning tarmoqda abadiy aylanib qolishining oldini olish
+  - Paket ichidagi yuklamani tarmoqda o‘qilmasligi uchun shifrlab borish
+  - Har marshrutizatorda 1 ga kamayib, paketning abadiy aylanishini to‘xtatish
+  - Saytning HTML sahifa kodini va uslublarini brauzerda chizib ko‘rsatish
+  - Foydalanuvchi parolini serverdagi ma'lumotlar bazasiga xavfsiz saqlash
+answer: Har marshrutizatorda 1 ga kamayib, paketning abadiy aylanishini to‘xtatish
 explanation: IP paketidagi TTL shifrlash, HTML chizish yoki parol saqlash bilan shug‘ullanmaydi. U har bir marshrutizatordan o‘tganda 1 ga kamayadi va 0 bo‘lganda paketni bekor qilib, cheksiz tarmoq halqalarini to‘xtatadi.
 :::
 
@@ -288,12 +288,12 @@ Ko‘p UDP paketi har doim hujum degani emas — jonli video dars shunday ishlay
 :::question
 prompt: Yuqoridagi kichik ishda Oqim B (900 ta SYN va 0 ta ACK) nima uchun hujum belgisi hisoblanadi?
 options:
-  - Chunki 443-portda TCP dan foydalanish taqiqlangan
-  - Chunki ulanishlar ataylab ACK bilan yakunlanmay, serverning yarim-ochiq ulanish navbatini band qilmoqda
-  - Chunki barcha TCP paketlari 1 baytdan kichik bo‘lishi shart
-  - Chunki o‘qituvchi kompyuteri UDP ishlatayotgani uchun
-answer: Chunki ulanishlar ataylab ACK bilan yakunlanmay, serverning yarim-ochiq ulanish navbatini band qilmoqda
-explanation: 443-port aynan TCP/HTTPS uchun ishlatiladi va o‘qituvchining video darsi bunga aloqador emas. Bitta manzildan yuzlab SYN kelib, birorta ACK kelmasligi server resursini band qiluvchi SYN toshqinining klassik belgisidir.
+  - Ulanishlar ACK bilan tugatilmay, serverning ulanish navbatini band qilmoqda
+  - Veb-serverning 443-portida TCP protokolidan foydalanish qat'iy taqiqlangan
+  - Barcha xavfsiz TCP paketlari hajmi 1 baytdan kichik bo‘lishi talab qilinadi
+  - O‘qituvchi kompyuteri bir vaqtda UDP video dars trafigi yuborayotgani uchun
+answer: Ulanishlar ACK bilan tugatilmay, serverning ulanish navbatini band qilmoqda
+explanation: 443-port aynan TCP/HTTPS uchun ishlatiladi va o‘qituvchining video darsi bunga aloqador emas. Bitta manzildan yuzlab SYN kelib, birorta ACK kelmasligi server resursini band qiluvchi SYN toshqinining odatiy belgisidir.
 :::
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
@@ -309,10 +309,10 @@ TCP — ishonchli yetkazish (SYN, SYN-ACK, ACK), UDP — tezkor oqim, TTL — ma
 :::question
 prompt: Fayl yuklab olish va jonli ovozli suhbat uchun qaysi protokol juftligi eng mos keladi?
 options:
-  - Fayl yuklash -> UDP; jonli ovoz -> HTTP GET
-  - Fayl yuklash -> TCP (bitta bayt ham yo‘qolmasin); jonli ovoz -> UDP (kechikish minimal bo‘lsin)
-  - Ikkalasi uchun ham faqat ARP ishlatiladi
-  - Ikkalasi uchun ham faqat TXT DNS yozuvi ishlatiladi
-answer: Fayl yuklash -> TCP (bitta bayt ham yo‘qolmasin); jonli ovoz -> UDP (kechikish minimal bo‘lsin)
+  - Fayl yuklash -> UDP (tezroq bo‘lsin); jonli ovoz -> HTTP GET (sahifa kabi)
+  - Ikkala vazifa uchun ham faqat mahalliy tarmoq ARP protokoli ishlatiladi
+  - Fayl yuklash -> TCP (bayt yo‘qolmasin); jonli ovoz -> UDP (past kechikish)
+  - Ikkala vazifa uchun ham faqat DNS tizimidagi TXT yozuvi ishlatiladi
+answer: Fayl yuklash -> TCP (bayt yo‘qolmasin); jonli ovoz -> UDP (past kechikish)
 explanation: ARP mahalliy tarmoqda MAC topish uchun, TXT esa DNS yozuvi uchun xizmat qiladi. Fayl yuklashda har bir baytning to‘liqligi muhim (TCP), jonli ovozda esa tezkorlik va past kechikish muhim (UDP).
 :::

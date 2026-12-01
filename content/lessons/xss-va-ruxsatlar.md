@@ -58,9 +58,9 @@ XSS — sinf e'lonlar taxtasiga oddiy xabar o‘rniga bajariladigan buyruq ilib 
 prompt: XSS (Cross-Site Scripting) zaifligida zararli skript aynan qayerda bajariladi?
 options:
   - Ma'lumotlar bazasi serverining qattiq diskida
+  - DNS serverining domen kesh xotirasida
   - Zaif sahifani ochgan foydalanuvchining brauzerida
-  - DNS serverining kesh xotirasida
-  - Uy Wi-Fi marshrutizatorining ichida
+  - Uy Wi-Fi marshrutizatorining ichki xotirasida
 answer: Zaif sahifani ochgan foydalanuvchining brauzerida
 explanation: XSS baza, DNS yoki marshrutizatorda emas, balki aynan zaif sahifani ko‘rayotgan jabrlanuvchining brauzerida bajariladi, chunki brauzer sahifa bilan kelgan JavaScript kodiga ishonadi.
 :::
@@ -96,12 +96,12 @@ Saqlangan XSS — devorga yozib qoldirilgan xavfli yozuv (hamma o‘qiydi). Aks 
 :::question
 prompt: Forum izohi bazada saqlanib, o‘sha mavzuni ochgan har bir o‘quvchining brauzerida skript ishga tushishiga olib keladigan XSS turi qaysi?
 options:
-  - Saqlangan (Stored) XSS
   - Aks ettirilgan (Reflected) XSS
-  - DNS XSS
-  - Firewall XSS
+  - Saqlangan (Stored) XSS
+  - Faqat DOM (Brauzer) XSS
+  - HTTP Sarlavha XSS
 answer: Saqlangan (Stored) XSS
-explanation: DNS XSS va Firewall XSS degan turlar yo‘q. Aks ettirilgan XSS bazada saqlanmaydi, faqat maxsus havola bosilganda ishlaydi. Bazaga yozilib, sahifani ochgan barcha foydalanuvchilarga ta'sir qiladigan tur — Saqlangan (Stored) XSS.
+explanation: HTTP Sarlavha XSS degan tur yo‘q. Aks ettirilgan va DOM XSS bazada saqlanmaydi, faqat maxsus havola yoki brauzer kodi orqali ishlaydi. Bazaga yozilib, sahifani ochgan barcha foydalanuvchilarga ta'sir qiladigan tur — Saqlangan (Stored) XSS.
 :::
 
 ## Vazifa 3: XSS dan himoya — ekranlash, xavfsiz API va CSP
@@ -142,9 +142,9 @@ Ekranlash — qaychini qopqog‘iga solib berishga o‘xshaydi: `<script>` ekran
 prompt: JavaScript orqali foydalanuvchi kiritgan izohni sahifaga xavfsiz chiqarish uchun qaysi usul to‘g‘ri?
 options:
   - element.innerHTML = izoh
-  - element.textContent = izoh
   - Izohni Base64 ga o‘tkazib URL ga qo‘yish
   - Izoh ichidan faqat bo‘sh joylarni o‘chirish
+  - element.textContent = izoh
 answer: element.textContent = izoh
 explanation: innerHTML kiritilgan matnni HTML kodi sifatida tahlil qilib XSS ga yo‘l ochadi; Base64 va bo‘sh joy o‘chirish XSS ni to‘xtatmaydi. textContent esa har qanday belgini faqat oddiy matn sifatida ko‘rsatadi.
 :::
@@ -175,11 +175,11 @@ Autentifikatsiya — maktabga guvohnoma bilan kirish. Avtorizatsiya — faqat o�
 :::question
 prompt: Foydalanuvchi o‘z hisobiga kirib, `/profil?id=14` manzilini `/profil?id=15` ga o‘zgartirganda boshqa foydalanuvchining shaxsiy qaydlarini ko‘ra olsa, serverda qaysi tekshiruv yetishmayapti?
 options:
-  - DNS tarjimasi
-  - Server tomonidagi avtorizatsiya (obyekt egasini tekshirish)
-  - Rasmlarning hajmini kichraytirish
-  - Sahifa shriftini yuklash
-answer: Server tomonidagi avtorizatsiya (obyekt egasini tekshirish)
+  - Serverda avtorizatsiya (egasi tekshiruvi)
+  - Domen nomini IP ga aylantiruvchi DNS tarjimasi
+  - Sahifadagi rasmlarning hajmini kichraytirish
+  - Brauzerda sahifa shriftini to‘liq yuklash
+answer: Serverda avtorizatsiya (egasi tekshiruvi)
 explanation: DNS, rasm hajmi va shriftlar kirish ruxsatiga aloqador emas. Foydalanuvchi tizimga kirgan bo‘lsa ham, server so‘ralgan 15-yozuv unga tegishli ekanini (avtorizatsiyani) tekshirmagani uchun IDOR zaifligi yuzaga kelgan.
 :::
 
@@ -187,7 +187,7 @@ explanation: DNS, rasm hajmi va shriftlar kirish ruxsatiga aloqador emas. Foydal
 
 Endi himoyachi sifatida forum izohlari saqlangan kichik `izohlar.log` faylini tekshirib ko‘ramiz. Sayt ishlab turgan paytda ba'zi foydalanuvchilar yoki avtomatik botlar izoh maydoniga `<script>` kabi [[html]] teglarini yuborib, sayt [[ekranlash]] qilyaptimi-yo‘qmi tekshirishga urinishadi. Agar saytda to‘g‘ri ekranlash va [[csp]] yoqilgan bo‘lsa, bu matn zararsiz harf bo‘lib ko‘rinadi; lekin server [[log]] faylida bunday urinishlar qayd etilganini ko‘rib, sahifani qayta sinovdan o‘tkazish muhimdir.
 
-Yangi o‘rganuvchilar ko‘pincha terminalda `<` va `>` belgilarini qo‘shtirnoqsiz yozib qo‘yishadi (`grep <script> izohlar.log`). Bu jiddiy xato: terminalda `>` belgisi faylga yozish ([[yonaltirish]]) buyrug‘i hisoblanadi! Shuning uchun HTML teglarini `grep` da qidirayotganda ularni albatta qo‘shtirnoq ichiga olib (`grep "<script>" izohlar.log`) yozish shart.
+Yangi o‘rganuvchilar ko‘pincha terminalda `<` va `>` belgilarini qo‘shtirnoqsiz yozib qo‘yishadi (`grep <script> izohlar.log`). Bu jiddiy xato: terminalda `>` belgisi faylga yozish ([[yonaltirish]]) buyrug‘i hisoblanadi. Shuning uchun HTML teglarini `grep` da qidirayotganda ularni albatta qo‘shtirnoq ichiga olib (`grep "<script>" izohlar.log`) yozish shart.
 
 Keling, terminalda `izohlar.log` faylini yaratamiz va qo‘shtirnoq ichidagi `grep "<script>"` yordamida shubhali izoh qatorlarini ajratamiz:
 
@@ -226,7 +226,7 @@ checkFile: ~/izohlar.log
 
 [[idor]] zaifligini izlayotgan shubhali so‘rovlar ham server jurnalida o‘ziga xos aniq iz qoldiradi: oddiy o‘quvchi faqat o‘zining bitta profil sahifasini ochadi, lekin begona ma'lumotlarni yig‘moqchi bo‘lgan skript bitta [[ip-manzil|IP manzildan]] bir necha soniya ichida ketma-ket `/profil?id=101`, `/profil?id=102`, `/profil?id=103` kabi o‘nlab so‘rovlar yuboradi.
 
-Agar serverda [[avtorizatsiya]] to‘g‘ri ishlasa, begona ID larga qilingan barcha so‘rovlar `403` qaytaradi. Ammo jurnalda bitta manzildan ketma-ket turli profil ID lariga `200 OK` qaytganini ko‘rsangiz, bu jiddiy ma'lumot sizishining bevosita dalilidir! Yangi o‘rganuvchilar bu yerda bitta kichik terminal tuzog‘iga tushishadi: `grep` shablonida `?` belgisi maxsus qidiruv belgisi bo‘lgani uchun `grep "/profil?id="` kutilgan natijani bermaydi; shuning uchun `grep "/profil"` deb toza yo‘l bo‘yicha filtrlash ishonchliroq.
+Agar serverda [[avtorizatsiya]] to‘g‘ri ishlasa, begona ID larga qilingan barcha so‘rovlar `403` qaytaradi. Ammo jurnalda bitta manzildan ketma-ket turli profil ID lariga `200 OK` qaytganini ko‘rsangiz, bu jiddiy ma'lumot sizishining bevosita dalilidir. Yangi o‘rganuvchilar bu yerda bitta kichik terminal tuzog‘iga tushishadi: `grep` shablonida `?` belgisi maxsus qidiruv belgisi bo‘lgani uchun `grep "/profil?id="` kutilgan natijani bermaydi; shuning uchun `grep "/profil"` deb toza yo‘l bo‘yicha filtrlash ishonchliroq.
 
 Terminalda `profil.log` faylini yaratib, `grep "/profil"` va `wc -l` quvuri bilan profil so‘rovlari sonini hisoblaymiz:
 
@@ -263,7 +263,7 @@ checkFile: ~/profil.log
 1. Izohlarni ko‘rsatishda: `izohQutisi.innerHTML = foydalanuvchiIzohi;` va saytda `Content-Security-Policy` ham, cookieda `HttpOnly` ham yo‘q.
 2. Shaxsiy qaydlarni ochishda: server `GET /qayd?id=15` kelganda faqat «foydalanuvchi kirganmi?» deb tekshiradi va bazadan `SELECT matn FROM qaydlar WHERE id = ?` bilan 15-qaydni qaytarib beradi (qayd egasi kim ekanini solishtirmaydi).
 
-E'tibor bering: 2-bo‘lakda parametrli so‘rov (`?`) bor, ya'ni SQL inyeksiya yo‘q, **ammo** IDOR zaifligi bor! Chunki so‘rovda `AND egasi_id = ?` (joriy sessiya egasi) sharti yo‘q. 1-bo‘lakda esa `innerHTML` tufayli saqlangan XSS ochiq turibdi.
+E'tibor bering: 2-bo‘lakda parametrli so‘rov (`?`) bor, ya'ni SQL inyeksiya yo‘q, **ammo** IDOR zaifligi bor. Chunki so‘rovda `AND egasi_id = ?` (joriy sessiya egasi) sharti yo‘q. 1-bo‘lakda esa `innerHTML` tufayli saqlangan XSS ochiq turibdi.
 
 To‘liq tuzatish uchun ikki aniq o‘zgarish kerak: birinchidan, `innerHTML` ni `textContent` ga (yoki server tomonida to‘liq HTML ekranlashga) almashtirish, `CSP` va `HttpOnly` ni yoqish; ikkinchidan, qayd so‘roviga `AND egasi_id = ?` shartini qo‘shib, `egasi_id` ni faqat server sessiyasidan olish va mos kelmasa `403` qaytarish.
 
@@ -296,17 +296,17 @@ Parametrli so‘rov SQL inyeksiyani yopadi, lekin «bu qayd haqiqatan siznikimi?
 :::question
 prompt: Forumdagi `SELECT matn FROM qaydlar WHERE id = ?` so‘rovi parametrli bo‘lishiga qaramay nima uchun IDOR zaifligini qoldirmoqda?
 options:
-  - Chunki unda `?` belgisi ikki marta yozilmagan
-  - Chunki server bu qayd joriy kirgan foydalanuvchiga tegishli ekanini (`egasi_id`) tekshirmayapti
-  - Chunki SELECT faqat bitta ustunni o‘qiyapti
-  - Chunki qaydlar jadvali HTML formatida saqlangan
-answer: Chunki server bu qayd joriy kirgan foydalanuvchiga tegishli ekanini (`egasi_id`) tekshirmayapti
+  - Chunki unda `?` belgisi ikki marta ketma-ket yozilmagan va ustun nomi qisqa
+  - Chunki SELECT faqat bitta ustunni o‘qiyapti va qolgan ustunlarni tashlab ketyapti
+  - Chunki server qayd joriy foydalanuvchiga tegishli ekanini (`egasi_id`) tekshirmayapti
+  - Chunki qaydlar jadvali oddiy SQL o‘rniga HTML formatida saqlab qo‘yilgan
+answer: Chunki server qayd joriy foydalanuvchiga tegishli ekanini (`egasi_id`) tekshirmayapti
 explanation: Parametrli so‘rov SQL inyeksiyadan himoyalaydi, lekin ruxsat nazoratini almashtirmaydi. Server sessiyadagi foydalanuvchi ID si bilan yozuvning `egasi_id` ustunini solishtirmasa, boshqa foydalanuvchi qaydlari ochilib qolaveradi.
 :::
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
-Siz «Veb xavfsizligi» yo‘lining barcha besh darsini yakunladingiz! Bu darsda veb-ilovalarni himoyalashning ikki hal qiluvchi yo‘nalishini o‘zlashtirdingiz. Birinchisi — [[xss]] (saqlangan, aks ettirilgan va DOM) zaifligiga qarshi himoya: foydalanuvchi kiritgan hech bir matnni [[ekranlash|ekranlamasdan]] HTML ga joylamang, JavaScript da `innerHTML` o‘rniga doim `textContent` ishlating, hamda [[csp]] sarlavhasi va `HttpOnly` cookie qalqonlarini yoqib qo‘ying.
+Siz «Veb xavfsizligi» yo‘lining barcha besh darsini yakunladingiz. Bu darsda veb-ilovalarni himoyalashning ikki hal qiluvchi yo‘nalishini o‘zlashtirdingiz. Birinchisi — [[xss]] (saqlangan, aks ettirilgan va DOM) zaifligiga qarshi himoya: foydalanuvchi kiritgan hech bir matnni [[ekranlash|ekranlamasdan]] HTML ga joylamang, JavaScript da `innerHTML` o‘rniga doim `textContent` ishlating, hamda [[csp]] sarlavhasi va `HttpOnly` cookie qalqonlarini yoqib qo‘ying.
 
 Ikkinchisi — [[avtorizatsiya]] va [[idor]] ga qarshi himoya: foydalanuvchi hisobga kirgani ([[autentifikatsiya]]) saytdagi hamma yozuvlarni ko‘ra oladi degani emas. Server har bir yopiq yozuv uchun foydalanuvchi ID sini URL dan emas, ishonchli [[sessiya|sessiyadan]] olib, `egasi_id` ustunini solishtirishi va ruxsat bo‘lmasa `403 Forbidden` qaytarishi shart. Endi siz HTTP so‘rovlaridan tortib cookie, DevTools, SQL inyeksiya, XSS va IDOR gacha veb-ilovaning butun himoya xaritasini aniq ko‘ra olasiz.
 
@@ -317,10 +317,10 @@ Veb-ilova himoyasining uch tayanchi: bazada parametrli so‘rov (SQLi ga qarshi)
 :::question
 prompt: Qaysi juftlik har bir zaiflik uchun to‘g‘ri asosiy himoya usulini ko‘rsatadi?
 options:
-  - XSS -> robots.txt yozish; IDOR -> Base64 kodlash
-  - XSS -> matnni ekranlash (textContent) va CSP; IDOR -> serverda egasini tekshirish (avtorizatsiya)
-  - XSS -> GET usulida parol yuborish; IDOR -> HTML izohi qoldirish
-  - XSS -> HttpOnly ni o‘chirish; IDOR -> 403 kodini 200 ga almashtirish
-answer: XSS -> matnni ekranlash (textContent) va CSP; IDOR -> serverda egasini tekshirish (avtorizatsiya)
+  - XSS -> robots.txt fayliga yo‘l yozish; IDOR -> ID ni Base64 da kodlash
+  - XSS -> GET usulida parol yuborish; IDOR -> sahifada HTML izohi qoldirish
+  - XSS -> HttpOnly bayrog‘ini o‘chirish; IDOR -> 403 kodini 200 ga almashtirish
+  - XSS -> ekranlash (textContent) va CSP; IDOR -> serverda egasini tekshirish
+answer: XSS -> ekranlash (textContent) va CSP; IDOR -> serverda egasini tekshirish
 explanation: robots.txt, Base64, GET da parol yuborish yoki HttpOnly ni o‘chirish himoya emas, aksincha xavf tug‘diradi. XSS ning asosiy yechimi ekranlash va CSP, IDOR ning asosiy yechimi esa server tomonidagi avtorizatsiya tekshiruvidir.
 :::

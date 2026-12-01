@@ -37,7 +37,7 @@ Linux tizimida nomi nuqta (`.`) bilan boshlanadigan har qanday fayl yoki katalog
 
 Barcha fayllarni — ham oddiy, ham nuqta bilan boshlangan yashirin fayllarni — ko‘rish uchun `-a` (`all` — hammasi) bayrog‘i qo‘shiladi: `ls -a`. Ekranda har doim ikkita maxsus yozuv ham chiqadi: bitta nuqta `.` (hozirgi papkaning o‘zi) va ikki nuqta `..` (bir pog‘ona yuqoridagi ota papka).
 
-Kiberxavfsizlikda `ls -a` odati nihoyatda muhim: hujumchilar va CTF masalalari mualliflari skriptlar, sozlama fayllari yoki bayroqlarni ko‘pincha `.sir` kabi nuqtali nom ostida qoldirishadi. Yangi o‘rganuvchilar oddiy `ls` yozib «bu papka bo‘sh ekan!» deb o‘tib ketishadi. Har doim shubhali papkada `ls -a` ni ishlatishni odat qiling. [[terminal|Terminalda]] farqni ko‘ring:
+Kiberxavfsizlikda `ls -a` odati nihoyatda muhim: hujumchilar va CTF masalalari mualliflari skriptlar, sozlama fayllari yoki bayroqlarni ko‘pincha `.sir` kabi nuqtali nom ostida qoldirishadi. Yangi o‘rganuvchilar oddiy `ls` yozib «bu papka bo‘sh ekan» deb o‘tib ketishadi. Har doim shubhali papkada `ls -a` ni ishlatishni odat qiling. [[terminal|Terminalda]] farqni ko‘ring:
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -124,9 +124,9 @@ matchCommand: ^grep\s+(?:-[rRincv]*[rR][rRincv]*\s+)+['"]?[Oo][Gg][Oo][Hh]['"]?\
 
 ## Vazifa 4: find va grep -r farqi
 
-Yangi o‘rganuvchilar ko‘pincha `find` va `grep -r` buyruqlarini adashtirib yuborishadi, chunki ikkalasi ham butun katalog daraxtini chuqur aylanib chiqadi. Ammo ular mutlaqo ikki xil narsani qidiradi: `find` **fayl tizimi metadata va nomlarini** (fayl nomi, turi), `grep -r` esa **fayllarning ichki matnini** izlaydi.
+Yangi o‘rganuvchilar ko‘pincha `find` va `grep -r` buyruqlarini adashtirib yuborishadi, chunki ikkalasi ham butun katalog daraxtini chuqur aylanib chiqadi. Ammo ular mutlaqo ikki xil narsani qidiradi: `find` **fayl nomi va turini**, `grep -r` esa **fayllarning ichki matnini** izlaydi.
 
-Masalan, agar `hisobot.txt` fayli ichida `XATO` so‘zi yozilgan bo‘lsa, `find . -name XATO` uni topa olmaydi, chunki faylning nomi `XATO` emas! Aksincha, `xato.log` nomli bo‘sh fayl bor bo‘lsa, `grep -r xato .` uni topa olmaydi, chunki fayl ichida hech qanday matn yo‘q. Ikkalasining farqini aniq bilish sizga har qanday tizimda kerakli dalilni soniyalar ichida topish imkonini beradi.
+Masalan, agar `hisobot.txt` fayli ichida `XATO` so‘zi yozilgan bo‘lsa, `find . -name XATO` uni topa olmaydi, chunki faylning nomi `XATO` emas. Aksincha, `xato.log` nomli bo‘sh fayl bor bo‘lsa, `grep -r xato .` uni topa olmaydi, chunki fayl ichida hech qanday matn yo‘q. Shuning uchun avval o‘zingizga bitta savol bering: «Men qidirayotgan narsa faylning **nomida**mi (`find`) yoki faylning **ichidagi qatorda**mi (`grep -r`)?» Ikkalasining farqini aniq bilish sizga har qanday tizimda kerakli dalilni soniyalar ichida topish imkonini beradi.
 
 ::compare
 leftTitle: find -name
@@ -165,9 +165,9 @@ explanation: "`find . -name XATO` fayl ichidagi matnni emas, faqat nomi `XATO` b
 
 Haqiqiy serverda `find arxiv` desangiz, u ham fayllarni, ham papkalarni aralash chiqarib beradi. Agar sizga **faqat fayllar** kerak bo‘lsa `-type f` (`file`), **faqat kataloglar** kerak bo‘lsa `-type d` (`directory`) qo‘shiladi. Masalan, `find arxiv -type f` barcha papkalarni chetga surib, faqat fayllar ro‘yxatini beradi.
 
-Ikkinchi juda foydali parametr — `-iname` (case-insensitive name). Oddiy `-name "*.log"` faqat kichik harfli `.log` ni topadi va `QAYD.LOG` yoki `Hisobot.Log` kabi fayllarni o‘tkazib yuboradi! Hujumchilar yoki foydalanuvchilar fayllarni katta harflar bilan nomlagan bo‘lsa, `-iname "*.log"` barcha variantlarni (`log`, `LOG`, `Log`) xatosiz topib beradi.
+Ikkinchi juda foydali parametr — `-iname` (case-insensitive name). Oddiy `-name "*.log"` faqat kichik harfli `.log` ni topadi va `QAYD.LOG` yoki `Hisobot.Log` kabi fayllarni o‘tkazib yuboradi. Hujumchilar yoki foydalanuvchilar fayllarni katta harflar bilan nomlagan bo‘lsa, `-iname "*.log"` barcha variantlarni (`log`, `LOG`, `Log`) xatosiz topib beradi.
 
-Yangi o‘rganuvchilar ko‘pincha Windowsdan kelgan odat bilan katta-kichik harf farqsiz deb o‘ylab `-name` ishlatib muhim faylni topolmay qolishadi. Linuxda harf registri aniq bo‘lmagan hamma vaziyatda `-iname` ishlatish ishonchliroqdir.
+Yangi o‘rganuvchilar ko‘pincha Windowsdan kelgan odat bilan katta-kichik harf farqsiz deb o‘ylab `-name` ishlatib muhim faylni topolmay qolishadi. Linuxda katta-kichik harf aniq bo‘lmagan hamma vaziyatda `-iname` ishlatish ishonchliroqdir.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -203,7 +203,7 @@ Katta loyiha yoki log arxivida biror so‘zni izlaganingizda odatda uchta narsa 
 
 Masalan, `grep -rin ogoh arxiv` buyrug‘i ham `ogoh` (kichik harfli), ham `OGOH` (katta harfli) yozuvlarini barcha ichki papkalardan topib, har birining aniq fayl yo‘li va qator raqamini (`arxiv/kun2/xato.log:1:OGOH kirish`) chiqarib beradi.
 
-Bu odat kiberxavfsizlikda ham, dasturlashda ham vaqtingizni o‘n barobar tejaydi. Ayniqsa xavfsizlik tekshiruvida kod ichida `password`, `PASSWORD` yoki `Password` deb qolib ketgan zaif joylarni bitta `grep -rin password .` buyrug‘i darhol aniqlaydi.
+Bu odat kiberxavfsizlikda ham, dasturlashda ham vaqtingizni ancha tejaydi. Ayniqsa xavfsizlik tekshiruvida kod ichida `password`, `PASSWORD` yoki `Password` deb qolib ketgan zaif joylarni bitta `grep -rin password .` buyrug‘i darhol aniqlaydi.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -219,15 +219,15 @@ lines:
 ::end
 
 :::simpler
-`grep -rin` — uchta kuchni birlashtirgan super qidiruv: `-r` hamma papkalarga kiradi, `-i` katta-kichik harfni farqlamaydi, `-n` esa aniq qator raqamini aytadi.
+`grep -rin` — uchta qulaylikni birlashtirgan kuchli qidiruv: `-r` hamma papkalarga kiradi, `-i` katta-kichik harfni farqlamaydi, `-n` esa aniq qator raqamini aytadi.
 :::
 
 :::question
 prompt: Loyiha papkasidagi barcha pastki kataloglardan katta-kichik harfiga qaramay `parol` so‘zini topish va uning qaysi qatorda turganini ko‘rish uchun qaysi buyruq eng qulay?
 options:
-  - grep -rin parol .
   - find . -type d parol
   - ls -a parol
+  - grep -rin parol .
   - cat -n parol
 answer: grep -rin parol .
 explanation: "`find -type d` faqat papkalarni izlaydi, `ls -a` fayl ichini o‘qimaydi, `cat -n` esa faqat `parol` nomli bitta faylni ko‘rsatishga urinadi. `grep -rin parol .` barcha papkalarda katta-kichik harfga qaramay matnni topib qator raqamini chiqaradi."
@@ -237,7 +237,7 @@ explanation: "`find -type d` faqat papkalarni izlaydi, `ls -a` fayl ichini o‘q
 
 Tasavvur qiling, CTF mashqi yoki server tekshiruvida `tekshir` papkasi ichida bir necha pog‘ona pastda yashirin `.kalit` fayli qoldirilgan va uning ichida `TOPILDI=ok` degan yozuv bor.
 
-Bu kichik ishda siz ikki xil qidiruv usulining qanday uyg‘un ishlashini amalda ko‘rasiz: avval `mkdir -p tekshir/ichki` bilan ichma-ich papka oching va `echo "TOPILDI=ok" > tekshir/ichki/.kalit` bilan yashirin faylni yarating. Endi oddiy `ls tekshir/ichki` desangiz, u yer bo‘shdek ko‘rinadi! Ammo `grep -rn TOPILDI tekshir` buyrug‘i yashirin `.kalit` faylining ham ichini o‘qib, uning aniq yo‘li va qator raqamini darhol chiqarib beradi!
+Bu kichik ishda siz ikki xil qidiruv usulining qanday uyg‘un ishlashini amalda ko‘rasiz: avval `mkdir -p tekshir/ichki` bilan ichma-ich papka oching va `echo "TOPILDI=ok" > tekshir/ichki/.kalit` bilan yashirin faylni yarating. Endi oddiy `ls tekshir/ichki` desangiz, u yer bo‘shdek ko‘rinadi. Ammo `grep -rn TOPILDI tekshir` buyrug‘i yashirin `.kalit` faylining ham ichini o‘qib, uning aniq yo‘li va qator raqamini darhol chiqarib beradi.
 
 Bu juda muhim xavfsizlik sabog‘i: nuqta bilan boshlangan fayl oddiy `ls` dan yashirinsa ham, `ls -a`, `find` va `grep -r` uni bir soniyada topadi.
 
@@ -264,7 +264,12 @@ checkFile: ~/tekshir/ichki/.kalit
 
 Endi siz Linux fayl tizimidagi har qanday murakkab papka daraxtida yo‘qolib qolmaysiz. Bitta papkadagi yashirin fayllarni `ls -a`, barcha pastki papkalardagi fayl yoki katalog nomlarini `find` (`-name`, `-iname`, `-type f/d`), fayllar ichidagi aniq so‘zlarni esa `grep -rin` bilan bir necha soniyada topasiz.
 
-Keyingi darsda shu qidiruv va matn buyruqlarini [[quvur]] (`|`) hamda [[yonaltirish]] (`>`, `>>`, `tee`) orqali birlashtirib, haqiqiy tahlil konveyerlari qurishni chuqur o‘rganasiz.
+Amaliyotda qaysi buyruqni tanlash bo‘yicha qisqa tekshiruv:
+- Papkada nuqta bilan boshlanadigan yashirin fayllar (`.env`, `.kalit`) bor-yo‘qligini tekshirish uchun doim `ls -a` ishlating.
+- Kengaytma yoki fayl nomining katta-kichik harfiga ishonchingiz komil bo‘lmasa, `-name` o‘rniga `-iname` yozing (`find . -type f -iname "*.log"`).
+- O‘nlab fayl ichidan ma'lum bir IP, foydalanuvchi yoki xato so‘zini izlaganda `grep -rin` bitta buyruqda ham fayl yo‘lini, ham aniq qator raqamini ko‘rsatib beradi.
+
+Keyingi darsda shu qidiruv va matn buyruqlarini [[quvur]] (`|`) hamda [[yonaltirish]] (`>`, `>>`, `tee`) orqali birlashtirib, haqiqiy tahlil zanjirlari qurishni chuqur o‘rganasiz.
 
 ::steps
 - title: 1. Yashirin fayllarni unutmang

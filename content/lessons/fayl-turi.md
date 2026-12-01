@@ -38,7 +38,7 @@ Fayl nomining oxiriga `.pdf` yoki `.jpg` deb yozib qo‘yish uning ichidagi bayt
 
 [[forensika|Raqamli forensika]] mutaxassislari hech qachon faqat [[fayl]] [[kengaytma|kengaytmasiga]] qarab xulosa chiqarmaydi. Chunki kengaytma — shunchaki foydalanuvchi istagan paytda `mv` bilan o‘zgartira oladigan yorliqdir.
 
-Haqiqiy formatni aniqlash uchun [[terminal|terminalda]] `file` buyrug‘i ishlatiladi. `file` fayl nomiga deyarli qaramaydi — u faylni ochib, uning eng boshidagi baytlarini o‘qiydi va formatlar lug‘ati bilan solishtirib aniq turini aytadi. Masalan, agar oddiy matnni `hisobot.pdf` nomi bilan saqlasak, PDF dasturi uni ocha olmay xato beradi, `file hisobot.pdf` esa bir soniyada `hisobot.pdf: ASCII text` deb haqiqatni fosh qiladi!
+Haqiqiy formatni aniqlash uchun [[terminal|terminalda]] `file` buyrug‘i ishlatiladi. `file` fayl nomiga deyarli qaramaydi — u faylni ochib, uning eng boshidagi baytlarini o‘qiydi va formatlar lug‘ati bilan solishtirib aniq turini aytadi. Masalan, agar oddiy matnni `hisobot.pdf` nomi bilan saqlasak, PDF dasturi uni ocha olmay xato beradi, `file hisobot.pdf` esa bir soniyada `hisobot.pdf: ASCII text` deb haqiqatni fosh qiladi.
 
 Yangi o‘rganuvchilar ko‘pincha shubhali faylning turini bilish uchun uni ikki marta bosib ochib ko‘rishga urinishadi — bu xavfli xato, chunki fayl yashirin dastur bo‘lishi mumkin. `file` buyrug‘i esa faylni **ishga tushirmaydi**, faqat xavfsiz o‘qib tekshiradi.
 
@@ -65,7 +65,7 @@ checkFile: ~/hisobot.pdf
 
 ## Vazifa 2: Sehrli baytlar va xxd bilan tekshirish
 
-`file` buyrug‘i fayl turini qanday qilib shunchalik aniq biladi? Har bir standart fayl formati eng boshidagi birinchi 2–8 baytda maxsus imzo — **[[sehrli-baytlar]] (magic bytes / file signature)** saqlaydi. Masalan, har bir haqiqiy PNG rasmi doimo `89 50 4e 47 0d 0a 1a 0a` baytlari bilan boshlanadi (`50 4e 47` ASCII da `PNG` harflarini beradi!).
+`file` buyrug‘i fayl turini qanday qilib shunchalik aniq biladi? Har bir standart fayl formati eng boshidagi birinchi 2–8 baytda maxsus imzo — **[[sehrli-baytlar]] (magic bytes / file signature)** saqlaydi. Masalan, har bir haqiqiy PNG rasmi doimo `89 50 4e 47 0d 0a 1a 0a` baytlari bilan boshlanadi (`50 4e 47` ASCII da `PNG` harflarini beradi).
 
 Fayl ichidagi xom baytlarni [[hex-korinish|hex ko‘rinishda]] (chapda manzil, o‘rtada 16 lik baytlar, o‘ngda o‘qiladigan ASCII matn) ko‘rish uchun `xxd` [[buyruq|buyrug‘i]] ishlatiladi. Ayniqsa `xxd -r -p` hex qatoridan haqiqiy baytlar yaratishga imkon beradi. Keling, PNG sehrli baytlarini `.pdf` nomi bilan saqlab, `file` va `xxd` uni qanday fosh qilishini ko‘ramiz:
 
@@ -131,7 +131,7 @@ checkFile: ~/namuna.bin
 
 Forensika tahlilchisi eng ko‘p uchraydigan fayl imzolarini ko‘rgan zahoti taniydi. PDF hujjati `%PDF-` (`25 50 44 46 2d`), PNG rasmi `89 50 4e 47` (`.PNG`), JPEG rasmi `ff d8 ff`, GIF rasmi esa `GIF87a` yoki `GIF89a` bilan boshlanadi.
 
-Agar siz `xxd` bilan faylning birinchi satrini ko‘rib, o‘ng tomondagi ASCII ustunida `%PDF-` ni ko‘rsangiz, nomi `.jpg` bo‘lsa ham bu PDF hujjat ekanini bir soniyada bilasiz. Xuddi shunday, fayl nomi `.txt` bo‘lsa-yu, boshida `89 50 4e 47` tursa, u matn emas — PNG rasmdir.
+Agar siz `xxd` bilan faylning birinchi satrini ko‘rib, o‘ng tomondagi ASCII ustunida `%PDF-` ni ko‘rsangiz, nomi `.jpg` bo‘lsa ham bu PDF hujjat ekanini bir soniyada bilasiz. Xuddi shunday, fayl nomi `.txt` bo‘lsa-yu, boshida `89 50 4e 47` tursa, u matn emas — PNG rasmdir. Yangi o‘rganuvchilar ko‘pincha faqat ASCII ustuniga qarab xulosa qilishadi, lekin JPEG (`ff d8 ff`) kabi formatlarning dastlabki baytlari o‘qiladigan harflarga mos kelmagani uchun o‘ng tomonda nuqtalar (`...`) chiqadi. Shu sababli har ikkala ustunni — chapdagi hex qiymatlarni ham, o‘ngdagi matn belgisini ham birgalikda tekshirish eng ishonchli odatdir.
 
 ::compare
 leftTitle: PDF hujjat
@@ -158,11 +158,11 @@ Fayl nomini istagancha almashtirish mumkin, lekin boshidagi sehrli baytlar xuddi
 :::question
 prompt: "`file hujjat.pdf` buyrug‘i `PNG image data` deb javob bersa, bu nimani bildiradi?"
 options:
-  - Fayl ichidagi barcha harf va raqamlar butunlay o‘chib ketganini
-  - Fayl aslida PNG rasm ekanini, faqat nomi `.pdf` deb o‘zgartirilganini
-  - Terminalda `file` buyrug‘i faqat rasm fayllari uchungina ishlashini
-  - Kompyuterda PDF dasturi o‘rnatilmaganini
-answer: Fayl aslida PNG rasm ekanini, faqat nomi `.pdf` deb o‘zgartirilganini
+  - Fayl aslida PNG rasm ekanini, faqat kengaytmasi `.pdf` deb qo‘yilganini
+  - Fayl ichidagi barcha matnli qatorlar buzilib, butunlay o‘chib ketganini
+  - Terminalda `file` buyrug‘i faqat rasm formatlarini tekshirish uchun ishlashini
+  - Kompyuterda PDF hujjatlarni ochuvchi maxsus dastur o‘rnatilmaganini
+answer: Fayl aslida PNG rasm ekanini, faqat kengaytmasi `.pdf` deb qo‘yilganini
 explanation: "`file` buyrug‘i faylni o‘zgartirmaydi, barcha formatlarda ishlaydi va o‘rnatilgan PDF dasturiga bog‘liq emas. `PNG image data` natijasi fayl boshidagi sehrli baytlar PNG rasmiga tegishli ekanini ko‘rsatadi."
 :::
 
@@ -170,9 +170,9 @@ explanation: "`file` buyrug‘i faylni o‘zgartirmaydi, barcha formatlarda ishl
 
 Rasm va PDF dan tashqari yana ikkita juda muhim sehrli bayt imzosini bilish zarur: **ZIP (`50 4b 03 04` — ASCII da `PK..`)** va **ELF (`7f 45 4c 46` — ASCII da `.ELF`)**.
 
-Qiziq fakt: zamonaviy `.docx`, `.xlsx`, `.pptx` ofis hujjatlari hamda Android `.apk` ilovalari ichkarida aslida **ZIP arxiv** hisoblanadi va ularning hammasi `50 4b 03 04` (`PK`) baytlari bilan boshlanadi! Agar kimdir ZIP arxivni `.jpg` rasm deb niqoblasa, `file` uni darhol `Zip archive data` deb fosh qiladi.
+Qiziq fakt: zamonaviy `.docx`, `.xlsx`, `.pptx` ofis hujjatlari hamda Android `.apk` ilovalari ichkarida aslida **ZIP arxiv** hisoblanadi va ularning hammasi `50 4b 03 04` (`PK`) baytlari bilan boshlanadi. Agar kimdir ZIP arxivni `.jpg` rasm deb niqoblasa, `file` uni darhol `Zip archive data` deb fosh qiladi.
 
-`7f 45 4c 46` (`ELF executable`) esa Linuxda ishga tushadigan dastur faylining imzosidir (Windowsda `.exe` fayllari `4d 5a` — `MZ` bilan boshlanadi). Agar oddiy `rasm.txt` faylini tekshirganingizda `ELF executable` chiqsa, bu jiddiy xavf signali — oddiy matn fayli o‘rniga ishga tushuvchi dastur yashirilgan!
+`7f 45 4c 46` (`ELF executable`) esa Linuxda ishga tushadigan dastur faylining imzosidir (Windowsda `.exe` fayllari `4d 5a` — `MZ` bilan boshlanadi). Agar oddiy `rasm.txt` faylini tekshirganingizda `ELF executable` chiqsa, bu jiddiy xavf signali — oddiy matn fayli o‘rniga ishga tushuvchi dastur yashirilgan.
 
 ::scene terminal
 prompt: ali@yurt:~$
@@ -187,11 +187,11 @@ lines:
     note: Linux ELF dastur imzosini .txt qilib yozdik
   - cmd: file rasm.txt
     out: "rasm.txt: ELF executable"
-    note: matn emas, ishga tushadigan dastur fosh bo‘ldi!
+    note: matn emas, ishga tushadigan dastur fosh bo‘ldi
 ::end
 
 :::simpler
-`PK` (`50 4b 03 04`) — bu ZIP arxiv (jumladan DOCX va APK). `.ELF` (`7f 45 4c 46`) yoki `MZ` (`4d 5a`) esa ishga tushadigan dastur — matn yoki rasm ichida buni ko‘rsangiz darhol hushyor bo‘ling!
+`PK` (`50 4b 03 04`) — bu ZIP arxiv (jumladan DOCX va APK). `.ELF` (`7f 45 4c 46`) yoki `MZ` (`4d 5a`) esa ishga tushadigan dastur — matn yoki rasm ichida buni ko‘rsangiz darhol hushyor bo‘ling.
 :::
 
 :::terminal-task
@@ -202,11 +202,11 @@ checkFile: ~/arxiv.jpg
 
 ## Vazifa 6: Buzilgan sarlavha (corrupted header) va `hexdump -C`
 
-Ba'zan CTF forensika masalalarida yoki buzilgan diskdan tiklangan fayllarda `file rasm.png` buyrug‘i `PNG image data` o‘rniga shunchaki `data` (noma'lum ma'lumot) deb javob beradi. Nega? Chunki faylning eng boshidagi 1–2 ta sehrli bayti buzilgan yoki ataylab o‘zgartirib qo‘yilgan bo‘ladi!
+Ba'zan CTF forensika masalalarida yoki buzilgan diskdan tiklangan fayllarda `file rasm.png` buyrug‘i `PNG image data` o‘rniga shunchaki `data` (noma'lum ma'lumot) deb javob beradi. Nega? Chunki faylning eng boshidagi 1–2 ta sehrli bayti buzilgan yoki ataylab o‘zgartirib qo‘yilgan bo‘ladi.
 
-Masalan, haqiqiy PNG `89 50 4e 47 0d 0a 1a 0a` bilan boshlanishi kerak, lekin fayl boshida `00 00 4e 47 0d 0a 1a 0a` turibdi (`89 50` buzilgan, ammo `4e 47` — ya'ni `NG` va keyingi `IHDR` bo‘lagi joyida!). `file` dasturi aniq imzoni topolmagani uchun taslim bo‘ladi va `data` deydi.
+Masalan, haqiqiy PNG `89 50 4e 47 0d 0a 1a 0a` bilan boshlanishi kerak, lekin fayl boshida `00 00 4e 47 0d 0a 1a 0a` turibdi (`89 50` buzilgan, ammo `4e 47` — ya'ni `NG` va keyingi `IHDR` bo‘lagi joyida). `file` dasturi aniq imzoni topolmagani uchun taslim bo‘ladi va `data` deydi.
 
-Aynan shunday paytda tahlilchi `xxd` yoki uning muqobili `hexdump -C` buyrug‘i bilan faylning birinchi 2–3 qatoriga o‘z ko‘zi bilan qaraydi. O‘ng ustundagi `..NG....IHDR` kabi qoldiq belgilarni ko‘rib, fayl aslida PNG ekanini va faqat boshidagi ikki bayt (`89 50`) buzilganini darhol anglaydi! Bu usul `buzuq-sarlavha` kabi amaliy masalalarda asosiy kalitdir.
+Aynan shunday paytda tahlilchi `xxd` yoki uning muqobili `hexdump -C` buyrug‘i bilan faylning birinchi 2–3 qatoriga o‘z ko‘zi bilan qaraydi. O‘ng ustundagi `..NG....IHDR` kabi qoldiq belgilarni ko‘rib, fayl aslida PNG ekanini va faqat boshidagi ikki bayt (`89 50`) buzilganini darhol anglaydi. Bu usul `buzuq-sarlavha` kabi amaliy masalalarda asosiy kalitdir.
 
 ::compare
 leftTitle: Vosita
@@ -233,11 +233,11 @@ Agar `file` buyrug‘i faylni tanimay `data` desa, `xxd` yoki `hexdump -C` bilan
 :::question
 prompt: Sizda `sirli.png` fayli bor, lekin u rasmlar dasturida ochilmayapti va `file sirli.png` buyrug‘i `data` deb javob berdi. Faylning aslida buzilgan sarlavhali PNG ekanini tekshirish uchun keyingi eng to‘g‘ri qadam qaysi?
 options:
-  - Fayl nomini `sirli.txt` qilib o‘zgartirish
-  - "`xxd sirli.png | head -n 5` yoki `hexdump -C sirli.png | head -n 5` bilan boshidagi baytlarni ko‘z bilan tekshirish"
-  - Faylni darhol `rm` bilan o‘chirib tashlash
-  - Faylni ikki marta bosib, qayta-qayta ochishga urinish
-answer: "`xxd sirli.png | head -n 5` yoki `hexdump -C sirli.png | head -n 5` bilan boshidagi baytlarni ko‘z bilan tekshirish"
+  - Fayl nomini `sirli.txt` qilib o‘zgartirish va matn muharririda ochish
+  - Faylni xavfsizlik uchun darhol `rm` buyrug‘i bilan o‘chirib tashlash
+  - "`xxd` yoki `hexdump -C` bilan boshidagi baytlarni ko‘z bilan tekshirish"
+  - Faylni rasm dasturida bir necha marta qayta-qayta ochishga urinish
+answer: "`xxd` yoki `hexdump -C` bilan boshidagi baytlarni ko‘z bilan tekshirish"
 explanation: Nomni `.txt` qilish baytlarni ko‘rsatmaydi, `rm` dalilni yo‘qotadi, qayta-qayta ochish esa natija bermaydi. `xxd` yoki `hexdump -C` orqali birinchi satrlardagi hex baytlarni ko‘rish buzilgan PNG imzosini aniqlashga yordam beradi.
 :::
 
@@ -246,9 +246,9 @@ explanation: Nomni `.txt` qilish baytlarni ko‘rsatmaydi, `rm` dalilni yo‘qot
 Tasavvur qiling, umumiy papkaga `sovga.jpg` degan shubhali fayl kelib tushdi, lekin rasm dasturi uni ochmayapti. Siz raqamli [[forensika]] tahlilchisi sifatida ikki qadamli tekshiruv o‘tkazasiz:
 
 1. Avval faylni xavfsiz tekshirish uchun `file sovga.jpg` buyrug‘ini ishga tushirasiz — u fayl rasm emas, aslida `PDF document` (`%PDF-1.4` imzoli) ekanini fosh qiladi.
-2. Keyin faylni PDF o‘quvchida ochib tavakkal qilish o‘rniga, `strings sovga.jpg | grep MUALLIF` quvuri bilan uning ichidagi yashirin qaydini (`MUALLIF=begona`) xavfsiz ajratib olasiz!
+2. Keyin faylni PDF o‘quvchida ochib tavakkal qilish o‘rniga, `strings sovga.jpg | grep MUALLIF` quvuri bilan uning ichidagi yashirin qaydini (`MUALLIF=begona`) xavfsiz ajratib olasiz.
 
-O‘ng tomondagi terminalda sinov faylini yaratib, ikkala tekshiruvni ketma-ket bajaring.
+Nima uchun aynan shu tartib muhim? Agar `sovga.jpg` ichida zararli skript yoki buzilgan ma'lumot bo‘lganida, uni grafik dasturda ochish xavf tug‘dirishi mumkin edi. Terminalda `file` va `strings` esa faylni umuman ishga tushirmasdan, faqat uning baytlarini passiv o‘qiydi. Agar natijada boshqa shubhali havola yoki muallif izi chiqsa, uni darhol qayd etib, faylni ochmasdan xavfsizlik tekshiruviga topshirish mumkin. O‘ng tomondagi terminalda sinov faylini yaratib, ikkala tekshiruvni ketma-ket bajaring.
 
 ::steps
 - title: 1. Namuna dalil faylini yarating
@@ -271,9 +271,16 @@ checkFile: ~/sovga.jpg
 
 ## Vazifa 8: Xulosa va o‘z-o‘zini tekshirish
 
-Endi siz fayl nomining tashqi yorlig‘iga aldanmaysiz! [[forensika|Raqamli forensikada]] faylning haqiqiy turini uning kengaytmasi emas, boshidagi [[sehrli-baytlar]] belgilaydi.
+Endi siz fayl nomining tashqi yorlig‘iga aldanmaysiz. [[forensika|Raqamli forensikada]] faylning haqiqiy turini uning kengaytmasi emas, boshidagi [[sehrli-baytlar]] belgilaydi.
 
-Shubhali faylga duch kelganingizda uni ishga tushirmasdan, uchta xavfsiz terminal vositasini qo‘llang: `file` — avtomatik format aniqlash uchun; `xxd` yoki `hexdump -C` — boshidagi hex baytlar va buzilgan sarlavhalarni ko‘rish uchun; `strings` — ikkilik fayl ichidan yashirin matn va izohlarni topish uchun. Keyingi so‘nggi darsda esa surat va hujjatlar ichida yashiringan [[metamalumot|metama'lumotlarni]] (EXIF, GPS, muallif) tahlil qilishni o‘rganasiz!
+Shubhali faylga duch kelganingizda uni ishga tushirmasdan, uchta xavfsiz terminal vositasini qo‘llang: `file` — avtomatik format aniqlash uchun; `xxd` yoki `hexdump -C` — boshidagi hex baytlar va buzilgan sarlavhalarni ko‘rish uchun; `strings` — ikkilik fayl ichidan yashirin matn va izohlarni topish uchun.
+
+Tezkor amaliy eslatma:
+- `file` natijasi kengaytmaga mos kelmasa (masalan, `.txt` ichida `ELF executable` yoki `.jpg` ichida `Zip archive data`), faylni ochmang va manbasini tekshiring.
+- `file` javobi `data` chiqsa, darhol voz kechmang: `xxd fayl | head -n 3` orqali boshidagi bir-ikki bayt buzilganini ko‘rib, haqiqiy formatni aniqlashingiz mumkin.
+- `strings` natijasi uzun bo‘lsa, uni `grep` bilan birlashtirib, faqat kerakli kalit so‘z yoki havolani ajratib oling.
+
+Keyingi darsda esa surat va hujjatlar ichida yashiringan [[metamalumot|metama'lumotlarni]] (EXIF, GPS, muallif) tahlil qilishni o‘rganasiz.
 
 ::diagram tree
 id: fayl-tahlil-xulosa
@@ -298,10 +305,10 @@ Kengaytma aldaydi, sehrli baytlar esa rost aytadi: `file` bilan turini toping, `
 :::question
 prompt: Umumiy papkadagi `darslik.txt` faylini `xxd darslik.txt | head -n 1` bilan tekshirganingizda birinchi to‘rtta bayt `7f45 4c46` (o‘ngda `.ELF`) ekani ko‘rindi. Bu fayl aslida nima?
 options:
-  - Oddiy o‘zbekcha matnli darslik
+  - Oddiy o‘zbekcha matnli darslik fayli
+  - Linux tizimidagi ELF dastur fayli
+  - Siqilgan ZIP arxiv yoki ofis hujjati
   - PNG formatidagi rasm fayli
-  - Linux tizimida ishga tushadigan ELF dastur fayli
-  - Bo‘sh papka
-answer: Linux tizimida ishga tushadigan ELF dastur fayli
-explanation: "`89 50 4e 47` PNG rasmi, oddiy matnda esa `7f 45 4c 46` imzosi bo‘lmaydi. `7f 45 4c 46` (`.ELF`) — Linux ishga tushuvchi dastur faylining sehrli baytlaridir, demak u `.txt` nomiga niqoblangan dastur."
+answer: Linux tizimidagi ELF dastur fayli
+explanation: "`89 50 4e 47` PNG rasmi, `50 4b 03 04` ZIP arxiv, oddiy matnda esa `7f 45 4c 46` imzosi bo‘lmaydi. `7f 45 4c 46` (`.ELF`) — Linux ishga tushuvchi dastur faylining sehrli baytlaridir, demak u `.txt` nomiga niqoblangan dastur."
 :::

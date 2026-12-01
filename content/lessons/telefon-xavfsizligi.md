@@ -60,11 +60,11 @@ Ilova ruxsati — bu ustaga uy kalitini berishga o‘xshaydi. Santexnikka faqat 
 :::question
 prompt: Yangi yuklab olgan oddiy krossvord yoki fonarik o‘yini ochilishda «SMS xabarlarni o‘qish va kontaktlarga kirish» ruxsatini so‘rasa, nima qilish kerak?
 options:
-  - O‘yin tezroq ochilishi uchun hamma ruxsatga darhol rozilik berish
-  - Ruxsatni rad etish va bunday shubhali ilovani telefondan o‘chirib tashlash
-  - Telefon tilini inglizchaga o‘zgartirib, keyin ruxsat berish
-  - SMS xabarlarni o‘chirib, keyin ruxsat berish
-answer: Ruxsatni rad etish va bunday shubhali ilovani telefondan o‘chirib tashlash
+  - O‘yin tezroq ochilishi uchun ekranda chiqqan barcha ruxsatlarga darhol rozilik berish
+  - Telefon tilini inglizchaga o‘zgartirib, so‘ng barcha so‘ralgan ruxsatlarni yoqib qo‘yish
+  - Ruxsatni rad etib, shubhali ilovani telefondan o‘chirish
+  - Telefondagi eski SMS xabarlarni o‘chirib chiqib, keyin ilovaga ruxsat berish
+answer: Ruxsatni rad etib, shubhali ilovani telefondan o‘chirish
 explanation: Krossvord yoki fonarikka SMS va kontaktlar mutlaqo kerak emas. Bunday ruxsat orqali ilova kelgusida keladigan 2FA SMS kodlarini va do‘stlaringiz raqamlarini o‘g‘irlashi mumkin, shuning uchun uni rad etish va ilovani o‘chirish eng xavfsiz qarordir.
 :::
 
@@ -72,7 +72,7 @@ explanation: Krossvord yoki fonarikka SMS va kontaktlar mutlaqo kerak emas. Bund
 
 Ilovalarni qayerdan o‘rnatish telefon xavfsizligining eng muhim qismidir. [[rasmiy-dokon]] (masalan, Android yoki iOS tizimining o‘z ilovalar do‘koni) ilovalarni joylashtirishdan oldin avtomatik xavfsizlik tekshiruvidan o‘tkazadi va zararli dastur aniqlansa, ularni do‘kondan olib tashlaydi.
 
-Aksincha, chatlar, Telegram kanallari yoki notanish saytlardan tarqatiladigan «bepul pulli o‘yin», «reklamasiz versiya» yoki «maxsus mod» ko‘rinishidagi `.apk` fayllari hech qanday tekshiruvdan o‘tmaydi. Firibgarlar ko‘pincha mashhur o‘yinning asl faylini ochib, ichiga [[josus-dastur]] yoki [[troyan]] qo‘shib qo‘yishadi. O‘yin tashqaridan oddiy ishlayveradi, lekin orqa fonda telefoningizdagi parollar va yozishmalar o‘g‘irlanadi. Android tizimida «Noma'lum manbalardan o‘rnatish» sozlamasi bejizga o‘chirib qo‘yilmagan — bu sizni aynan shunday tuzoqlardan asraydi.
+Aksincha, chatlar, messenjer kanallari yoki notanish saytlardan tarqatiladigan «bepul pulli o‘yin», «reklamasiz versiya» yoki «maxsus mod» ko‘rinishidagi `.apk` fayllari hech qanday tekshiruvdan o‘tmaydi. Firibgarlar ko‘pincha mashhur o‘yinning asl faylini ochib, ichiga [[josus-dastur]] yoki [[troyan]] qo‘shib qo‘yishadi. O‘yin tashqaridan oddiy ishlayveradi, lekin orqa fonda telefoningizdagi parollar va yozishmalar o‘g‘irlanadi. Android tizimida «Noma'lum manbalardan o‘rnatish» sozlamasi bejizga o‘chirib qo‘yilmagan — bu sizni aynan shunday tuzoqlardan asraydi.
 
 Boshlovchilarning yana bir xatosi — rasmiy do‘konda ham birinchi chiqqan ilovani tekshirmasdan yuklab olishdir. Hatto rasmiy do‘konda ham mashhur ilovaga o‘xshash nomli soxta nusxalar uchrab turishi mumkin. Shuning uchun yuklab olishdan oldin uch narsani ko‘ring: ishlab chiquvchi (developer) nomi haqiqiymi, yuklab olishlar soni va foydalanuvchi izohlari tabiiymi hamda so‘ralayotgan ruxsatlar ilova vazifasiga mosmi? Shuningdek, oyiga bir marta ishlatilmayotgan eski ilovalarni o‘chirib tashlash xavf yuzasini kamaytiradi.
 
@@ -94,11 +94,11 @@ Rasmiy do‘kondan ilova olish tekshirilgan do‘kondan yopiq qadoqli suv sotib 
 :::question
 prompt: Chatda «mashhur o‘yinning barcha narsasi ochilgan bepul mod versiyasi» deb yuborilgan `.apk` faylini o‘rnatishning asosiy xavfi nima?
 options:
-  - Telefon ekrani faqat oq-qora rangda ishlay boshlaydi
-  - Fayl ichiga parol va SMS kodlarni o‘g‘irlaydigan yashirin troyan yoki josus dastur qo‘shilgan bo‘lishi mumkin
-  - O‘yin hajmi 10 baytdan kichik bo‘lib qoladi
-  - Telefoningizning zaryadlash kabeli ishdan chiqadi
-answer: Fayl ichiga parol va SMS kodlarni o‘g‘irlaydigan yashirin troyan yoki josus dastur qo‘shilgan bo‘lishi mumkin
+  - Telefon ekrani ranglarni ko‘rsatmay qolib, faqat oq-qora rejimda ishlay boshlaydi
+  - O‘yin hajmi kichrayib ketadi va telefonda boshqa o‘yinlar ochilmay qoladi
+  - Telefoningizning zaryadlash kabeli va quvvatlash uyasi ishdan chiqadi
+  - Ichiga parol va SMS kodlarni o‘g‘irlovchi troyan yashirilgan bo‘lishi mumkin
+answer: Ichiga parol va SMS kodlarni o‘g‘irlovchi troyan yashirilgan bo‘lishi mumkin
 explanation: Noma'lum manbadan olingan «mod» fayllar ekranni oq-qora qilmaydi yoki kabelni buzmaydi; ularning asosiy xavfi — firibgarlar tomonidan ichiga yashirilgan va orqa fonda ma'lumot o‘g‘irlaydigan zararli dasturlardir.
 :::
 
@@ -124,11 +124,11 @@ Xavfsizlik yangilanishi — bu uyingiz devorida topilgan yoriqni darhol suvab yo
 :::question
 prompt: Telefon operatsion tizimi va brauzerini o‘z vaqtida yangilab turishning xavfsizlik nuqtai nazaridan eng asosiy foydasi nima?
 options:
-  - Telefon batareyasi hech qachon tugamaydigan bo‘lib qoladi
-  - Hujumchilar foydalanishi mumkin bo‘lgan ma'lum dasturiy zaifliklar yopiladi
-  - Telefon xotirasi ikki barobar fizik jihatdan kengayadi
-  - Barcha pulli o‘yinlar bepul bo‘lib qoladi
-answer: Hujumchilar foydalanishi mumkin bo‘lgan ma'lum dasturiy zaifliklar yopiladi
+  - Ma'lum dasturiy zaifliklar va xavfsizlik teshiklari yopiladi
+  - Telefon batareyasi quvvatlanmasdan haftalab ishlaydigan bo‘ladi
+  - Telefonning ichki fizik xotirasi ikki barobar kengayadi
+  - Rasmiy do‘kondagi barcha pulli o‘yinlar bepul bo‘lib qoladi
+answer: Ma'lum dasturiy zaifliklar va xavfsizlik teshiklari yopiladi
 explanation: Yangilanish batareyani cheksiz qilmaydi, fizik xotirani ko‘paytirmaydi va pulli o‘yinlarni bepul qilmaydi. Uning asosiy xavfsizlik vazifasi — tizim va ilovalardagi aniqlangan zaifliklarni yopib, hujumlarning oldini olishdir.
 :::
 
@@ -136,9 +136,9 @@ explanation: Yangilanish batareyani cheksiz qilmaydi, fizik xotirani ko‘paytir
 
 Agar telefoningizni sinfxonada parta ustida unutib qoldirsangiz yoki transportda tushirib qo‘ysangiz, ma'lumotlaringizni himoya qiladigan birinchi va eng mustahkam devor — bu [[ekran-qulfi]] va [[qurilma-shifrlash|qurilma shifrlashidir]].
 
-Zamonaviy telefonlarda ekran qulfini yoqishingiz bilan butun xotira avtomatik shifrlanadi. Ya'ni begona odam telefoningizni kompyuterga ulasa ham, ekran qulfini ochmasdan turib rasmlaringiz va yozishmalaringizni o‘qiy olmaydi. Lekin qulf kuchli bo‘lishi kerak: `1234`, `0000` yoki tug‘ilgan yilingiz (masalan, `2011`) kabi 4 xonali PIN kodlar va oddiy «L» yoki «Z» shaklidagi chizma qulflar (pattern) bir necha soniyada topiladi — hatto ekran shishasidagi barmoq izidan ham chizmani bilib olish mumkin!
+Zamonaviy telefonlarda ekran qulfini yoqishingiz bilan butun xotira avtomatik shifrlanadi. Ya'ni begona odam telefoningizni kompyuterga ulasa ham, ekran qulfini ochmasdan turib rasmlaringiz va yozishmalaringizni o‘qiy olmaydi. Lekin qulf kuchli bo‘lishi kerak: `1234`, `0000` yoki tug‘ilgan yilingiz (masalan, `2011`) kabi 4 xonali PIN kodlar va oddiy «L» yoki «Z» shaklidagi chizma qulflar (pattern) bir necha soniyada topiladi — hatto ekran shishasidagi barmoq izidan ham chizmani bilib olish mumkin.
 
-Eng yaxshi tanlov — kamida 6 xonali tasodifiy PIN kod yoki harf-raqamli parol hamda qulaylik uchun [[biometriya]] (barmoq izi yoki yuz tanish) kombinatsiyasidir. Bundan tashqari, ekranning avtomatik o‘chish vaqtini 30 soniya yoki 1 daqiqaga qo‘ying va **qulflangan ekranda maxfiy xabarnomalarni yashirish** sozlamasini yoqing. Nima uchun? Aks holda telefon qulflangan bo‘lsa ham, unga kelgan bank yoki Telegram SMS kodi ekranda hammaga ko‘rinib turadi!
+Eng yaxshi tanlov — kamida 6 xonali tasodifiy PIN kod yoki harf-raqamli parol hamda qulaylik uchun [[biometriya]] (barmoq izi yoki yuz tanish) kombinatsiyasidir. Bundan tashqari, ekranning avtomatik o‘chish vaqtini 30 soniya yoki 1 daqiqaga qo‘ying va **qulflangan ekranda maxfiy xabarnomalarni yashirish** sozlamasini yoqing. Nima uchun? Aks holda telefon qulflangan bo‘lsa ham, unga kelgan bank yoki messenjer SMS kodi ekranda hammaga ko‘rinib turadi.
 
 ::compare
 leftTitle: Zaif ekran qulfi
@@ -165,17 +165,17 @@ Qulflangan ekranda SMS kodlarni ko‘rsatib qo‘yish — uy eshigini qulflab, l
 :::question
 prompt: Telefon qulflangan holatda ekrandagi bildirishnomalar (notifications) mazmunini yashirib qo‘yish nima uchun muhim?
 options:
-  - Begona odam telefonni ochmasdan turib ekranda chiqqan 2FA SMS kodlarini o‘qib olmasligi uchun
-  - Ekran yorug‘ligi kamayib, telefon rangi chiroyliroq ko‘rinishi uchun
-  - Wi-Fi signalini ikki barobar kuchaytirish uchun
-  - Telefon qo‘ng‘iroqlarini butunlay o‘chirib qo‘yish uchun
-answer: Begona odam telefonni ochmasdan turib ekranda chiqqan 2FA SMS kodlarini o‘qib olmasligi uchun
+  - Ekran yorug‘ligi kamayib, telefon batareyasi ikki barobar uzoq ishlashi uchun
+  - Begona odam telefonni ochmay 2FA SMS kodlarini o‘qiy olmasligi uchun
+  - Wi-Fi va mobil aloqa signalini qo‘shimcha ravishda kuchaytirish uchun
+  - Telefonga keladigan barcha kiruvchi qo‘ng‘iroqlarni butunlay o‘chirib qo‘yish uchun
+answer: Begona odam telefonni ochmay 2FA SMS kodlarini o‘qiy olmasligi uchun
 explanation: Xabarnoma mazmunini yashirish Wi-Fi ga yoki qo‘ng‘iroq kelishiga ta'sir qilmaydi. Uning asosiy maqsadi — telefoningiz stol ustida turganda yoki yo‘qolganda begona odam qulflangan ekrandan bir martalik tasdiqlash kodlarini va shaxsiy yozishmalarni ko‘rib olmasligidir.
 :::
 
 ## Vazifa 5: Ommaviy Wi-Fi, Bluetooth va begona quvvatlagichlar
 
-Telefon xavfsizligi faqat ichki sozlamalar bilan cheklanmaydi — tashqi ulanishlar ham muhim. Kafe, bekat yoki savdo markazlaridagi parolsiz ochiq [[wi-fi]] tarmoqlariga ulanganda ehtiyot bo‘ling. Firibgarlar ko‘pincha haqiqiy kafe nomiga o‘xshash soxta tarmoq (masalan, `Kafe_Free_WiFi_5G`) ochib qo‘yishadi. Agar shunday tarmoqqa ulansangiz, shifrlanmagan [[trafik|trafikingiz]] kuzatilishi yoki sizni soxta «kirish sahifasi»ga yo‘naltirib Telegram kodingiz so‘ralishi mumkin.
+Telefon xavfsizligi faqat ichki sozlamalar bilan cheklanmaydi — tashqi ulanishlar ham muhim. Kafe, bekat yoki savdo markazlaridagi parolsiz ochiq [[wi-fi]] tarmoqlariga ulanganda ehtiyot bo‘ling. Firibgarlar ko‘pincha haqiqiy kafe nomiga o‘xshash soxta tarmoq (masalan, `Kafe_Free_WiFi_5G`) ochib qo‘yishadi. Agar shunday tarmoqqa ulansangiz, shifrlanmagan [[trafik|trafikingiz]] kuzatilishi yoki sizni soxta «kirish sahifasi»ga yo‘naltirib messenjer kodingiz so‘ralishi mumkin.
 
 Ochiq Wi-Fi da hech qachon bank ilovalari, onlayn to‘lovlar yoki muhim parollarni kiritishni bajarmang — buning uchun mobil internetdan foydalaning. Shuningdek, foydalanmayotganingizda Bluetooth va «Ochiq Wi-Fi ga avtomatik ulanish» tugmalarini o‘chirib qo‘ying. Bu ham xavfsizlikni oshiradi, ham batareyani tejaydi.
 
@@ -204,11 +204,11 @@ Begona ochiq Wi-Fi va USB portga ehtiyotsiz ulanish — ko‘chada kim qo‘ygan
 :::question
 prompt: Kafedagi parolsiz ochiq Wi-Fi tarmog‘iga ulanganda qaysi harakatdan voz kechish eng to‘g‘ri?
 options:
-  - Ob-havo ma'lumotini ko‘rishdan
-  - Bank ilovasiga kirish, to‘lov qilish yoki muhim hisob parollarini kiritishdan
-  - Telefon soatini ko‘rishdan
-  - Oflayn saqlangan darslikni o‘qishdan
-answer: Bank ilovasiga kirish, to‘lov qilish yoki muhim hisob parollarini kiritishdan
+  - Shahardagi bugungi ob-havo ma'lumotini ko‘rishdan
+  - Telefondagi elektron soat va taqvimni ko‘rishdan
+  - Bank ilovasiga kirib, to‘lov yoki muhim parol kiritishdan
+  - Qurilmada oflayn saqlangan darslikni o‘qishdan
+answer: Bank ilovasiga kirib, to‘lov yoki muhim parol kiritishdan
 explanation: Ob-havo, soat yoki oflayn kitob shaxsiy maxfiy ma'lumot uzatmaydi. Parolsiz jamoat tarmog‘ida esa soxta ulanish nuqtasi orqali trafikingiz kuzatilishi yoki soxta sahifaga burilishi mumkin, shuning uchun to‘lov va muhim kirishlarni mobil internetda bajarish kerak.
 :::
 
@@ -219,7 +219,7 @@ Telefon yo‘qolgan paytda odam vahimaga tushib, nimadan boshlashni bilmay qolad
 Avvalo oldindan tayyorlab qo‘yadigan uchta narsa:
 1. **«Qurilmani topish» funksiyasini yoqing** (operatsion tizimning ichki qurilma qidiruv xizmati). Bu funksiya telefon yo‘qolganda uning xaritadagi joyini ko‘rish, baland tovush chalish, ekranni masofadan qulflash va zarur bo‘lsa barcha ma'lumotlarni o‘chirib tashlash imkonini beradi.
 2. **Muntazam [[zaxira-nusxa]] oling**: muhim rasmlar, kontaktlar va dars fayllaringiz bulutda yoki uydagi kompyuterda saqlanib tursin. Shunda telefon yo‘qolsa ham, ma'lumotlaringiz saqlanib qoladi.
-3. **SIM-karta PIN kodini va IMEI raqamini bilib qo‘ying**: telefon qutisida yozilgan 15 xonali IMEI raqamini uydagi daftarga yozib qo‘ying; SIM-kartaga PIN qo‘yish esa begona odam SIM-kartangizni boshqa telefonga solib SMS kodlaringizni olishiga yo‘l qo‘ymaydi!
+3. **SIM-karta PIN kodini va IMEI raqamini bilib qo‘ying**: telefon qutisida yozilgan 15 xonali IMEI raqamini uydagi daftarga yozib qo‘ying; SIM-kartaga PIN qo‘yish esa begona odam SIM-kartangizni boshqa telefonga solib SMS kodlaringizni olishiga yo‘l qo‘ymaydi.
 
 Agar telefon rostdan ham yo‘qolsa, shu tartibda harakat qiling: darhol ota-onangizga ayting, boshqa qurilmadan «Qurilmani topish» orqali telefonni **masofadan qulflang** (ekranga ota-onangizning telefon raqamini chiqarib qo‘yish mumkin), uyali aloqa operatoriga qo‘ng‘iroq qilib **SIM-kartani bloklang**, va muhim pochta hamda messenjer parollarini yangilang.
 
@@ -241,19 +241,19 @@ Yo‘qolgan telefon rejasi — bu uyda zaxira kalit va yong‘in o‘chirgich sa
 :::question
 prompt: Telefon yo‘qolganda SIM-kartaga oldindan PIN kod qo‘yilgani yoki uni operator orqali darhol bloklash nima uchun juda muhim?
 options:
-  - Begona odam SIM-kartani boshqa telefonga solib, sizning hisoblaringizga keladigan SMS tasdiqlash kodlarini ololmasligi uchun
-  - SIM-karta rangini o‘zgartirish uchun
-  - Telefon ekrani yorug‘ligini oshirish uchun
-  - Internetda o‘yinlar tezroq ishlashi uchun
-answer: Begona odam SIM-kartani boshqa telefonga solib, sizning hisoblaringizga keladigan SMS tasdiqlash kodlarini ololmasligi uchun
+  - Begona odam uni boshqa telefonga solib SMS kodlarni ololmasligi uchun
+  - SIM-kartadagi aloqa tarifini avtomatik arzonlashtirish uchun
+  - Yo‘qolgan telefon ekranining yorqinligini masofadan oshirish uchun
+  - Internetda o‘yinlar tezroq yuklanishi va kamroq trafik sarflashi uchun
+answer: Begona odam uni boshqa telefonga solib SMS kodlarni ololmasligi uchun
 explanation: Ekran qulfi telefon xotirasini himoyalaydi, lekin PIN kodsiz SIM-kartani chiqarib boshqa telefonga solish oson. SIM-kartani bloklash va PIN qo‘yish firibgar parol tiklash SMS kodlarini olishining oldini oladi.
 :::
 
-## Vazifa 7: Kichik ish — Yangi telefonni xavfsiz sozlash auditi
+## Vazifa 7: Kichik ish — Yangi telefonni xavfsiz sozlash tekshiruvi
 
 Sinfdoshingiz Murod yangi smartfon oldi va sizdan uning xavfsizligini tekshirib berishni so‘radi. Siz telefonni ko‘zdan kechirib, beshta holatni aniqladingiz:
-1. Ekran qulfi `1234` qilib qo‘yilgan, qulflangan ekranda esa Telegram va SMS kodlar to‘liq ko‘rinib turibdi.
-2. Telegram kanalidan yuklab olingan «Bepul_Ovoz_O‘zgartirgich.apk» ilovasi o‘rnatilgan va unga Kontaktlar, SMS hamda Mikrofon ruxsati berilgan.
+1. Ekran qulfi `1234` qilib qo‘yilgan, qulflangan ekranda esa messenjer va SMS kodlar to‘liq ko‘rinib turibdi.
+2. Messenjer kanalidan yuklab olingan «Bepul_Ovoz_O‘zgartirgich.apk» ilovasi o‘rnatilgan va unga Kontaktlar, SMS hamda Mikrofon ruxsati berilgan.
 3. Tizim oxirgi marta 10 oy oldin yangilangan, «Yangilanish mavjud» bildirishnomasi yopib qo‘yilgan.
 4. «Qurilmani topish» funksiyasi o‘chiq, rasmlarning zaxira nusxasi yo‘q va SIM-kartada PIN kod yo‘q.
 5. Bluetooth va parolsiz Wi-Fi ga avtomatik ulanish doimiy yoqib qo‘yilgan.
@@ -265,7 +265,7 @@ metric: Aniqlangan xavfsizlik kamchiliklari
 from: 1
 to: 5
 alert: "Ogohlantirish: zaif 1234 PIN, noma'lum .apk ilova, eski tizim va o‘chiq qidiruv"
-action: Noma'lum .apk o‘chirildi, 6 xonali PIN + biometriya, yangilanish va Find My yoqildi
+action: Soxta .apk o‘chirildi; 6 xonali PIN, yangilanish va qidiruv yoqildi
 result: Telefon 10 daqiqada xavfsiz holatga keltirildi.
 ::end
 
@@ -278,11 +278,11 @@ Yangi telefonni sozlash — yangi velosiped haydashdan oldin tormozini, qulfini 
 :::question
 prompt: Yuqoridagi kichik ishda Murodning telefonidagi qaysi muammo ma'lumotlar o‘g‘irlanishi uchun hozirning o‘zida eng tezkor xavf tug‘dirmoqda?
 options:
-  - Telefon ekranining orqa fon rasmi chiroyli emasligi
-  - Telegram kanalidan o‘rnatilgan, SMS va kontaktlarga ruxsat olgan noma'lum `.apk` ilova
-  - Telefonda ob-havo vidjeti o‘rnatilgani
-  - Telefon batareyasi 80 foiz quvvatda ekani
-answer: Telegram kanalidan o‘rnatilgan, SMS va kontaktlarga ruxsat olgan noma'lum `.apk` ilova
+  - Telefon ekranining orqa fon rasmi chiroyli va yorqin tanlanmagani
+  - Bosh ekranda mahalliy ob-havo ma'lumoti vidjeti o‘rnatilgani
+  - Telefon batareyasi 100 foiz emas, 80 foiz quvvatda turgani
+  - Messenjer kanalidan olingan, SMS va kontakt ruxsatli `.apk` ilova
+answer: Messenjer kanalidan olingan, SMS va kontakt ruxsatli `.apk` ilova
 explanation: Fon rasmi, ob-havo vidjeti yoki batareya foizi xavf emas. Noma'lum manbadan o‘rnatilgan va SMS hamda kontaktlarga ruxsat olgan `.apk` ilova esa ayni damda yashirincha ma'lumot va 2FA kodlarni o‘g‘irlab turgan bo‘lishi mumkin.
 :::
 
@@ -316,9 +316,9 @@ Smartfoningiz sizning raqamli hamyoningiz va kundaligingizdir. Kuchli qulf, rasm
 prompt: Telefon xavfsizligini ta'minlash bo‘yicha quyidagi kombinatsiyalardan qaysi biri eng to‘g‘ri va to‘liq?
 options:
   - 4 xonali tug‘ilgan yil PIN kodi + chatdan yuklangan mod o‘yinlar + yangilanishlarni o‘chirish
-  - Kamida 6 xonali PIN + rasmiy do‘kondan ilovalar + ortiqcha ruxsatlarni yopish + avtomatik yangilanish + «Qurilmani topish»
+  - 6+ xonali PIN + rasmiy do‘kon + cheklangan ruxsatlar + avtomatik yangilanish + «Qurilmani topish»
   - Ekran qulfini butunlay o‘chirish + barcha ilovalarga SMS ruxsati berish + ochiq Wi-Fi da to‘lov qilish
-  - Telefonni faqat uyda saqlash va hech qanday parol qo‘ymaslik
-answer: Kamida 6 xonali PIN + rasmiy do‘kondan ilovalar + ortiqcha ruxsatlarni yopish + avtomatik yangilanish + «Qurilmani topish»
+  - Telefonni faqat uyda saqlash + ekran qulfi qo‘ymaslik + zaxira nusxa olishni butunlay o‘chirib qo‘yish
+answer: 6+ xonali PIN + rasmiy do‘kon + cheklangan ruxsatlar + avtomatik yangilanish + «Qurilmani topish»
 explanation: Oddiy tug‘ilgan yil PIN kodi, noma'lum mod o‘yinlar, ochiq Wi-Fi da to‘lov qilish va qulfsiz telefon ma'lumotlaringizni xavf ostiga qo‘yadi. Kuchli qulf, rasmiy do‘kon, cheklangan ruxsatlar, yangilanish va qidiruv funksiyasi birgalikda to‘liq himoya beradi.
 :::
