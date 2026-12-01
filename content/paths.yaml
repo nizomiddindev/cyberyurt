@@ -47,31 +47,31 @@ lessons:
       - subdomen-xaritasi
       - aldovchi-havola
   kuchli-parol:
-    summary: "Parol uzunligi, iboralar va parol menejeri hisobni qanday saqlashini bilib oling."
-    minutes: 10
+    summary: "Parol uzunligi, iboralar, ma'lumotlar sizishi, parol menejeri, xavfsiz saqlash va maxfiy savollar himoyasini o‘rganing."
+    minutes: 25
     challenges:
       - parol-qayerda
       - parol-xesh
   fishingni-tanish:
-    summary: "Soxta xat, shoshirish va aldov havolalarining asosiy belgilarini toping."
-    minutes: 10
+    summary: "Soxta xat, pochta sarlavhasi, zararli fayllar, do‘st akkaunti va shoshiltirish tuzoqlarini ajrating."
+    minutes: 25
     challenges:
       - soxta-xat
       - soxta-pochta-sarlavha
       - aldovchi-havola
   ikki-bosqichli-himoya:
-    summary: "Parol sizib chiqqanda ham hisobni saqlab qoladigan 2FA va zaxira kodlar."
-    minutes: 10
+    summary: "Tasdiqlash omillari, oflayn autentifikator, zaxira kodlar va bildirishnoma hujumlaridan himoyalanish."
+    minutes: 25
     challenges: []
   ijtimoiy-tarmoq-maxfiyligi:
-    summary: "Raqamli iz, suratdagi tafsilotlar va ochiq profil sozlamalarini boshqaring."
-    minutes: 10
+    summary: "Raqamli iz, OSINT, yopiq profil sozlamalari, ilova ruxsatlari, taxallus va surat tekshiruvini boshqaring."
+    minutes: 25
     challenges:
       - foto-manzil
       - exif-izquvar
   yangilanish-va-zaxira:
-    summary: "Zaifliklarni yopish va tovlamachi dasturdan keyin fayllarni tiklash usullari."
-    minutes: 10
+    summary: "Rasmiy yangilanishlar, tovlamachi dasturdan himoya, 3-2-1 zaxira qoidasi va tiklash sinovlari."
+    minutes: 25
     challenges:
       - git-izlari
   soc-nima:
