@@ -1,0 +1,7 @@
+Polibiy misoli:
+  s = 4-satr 1-ustun -> 41
+  a = 1-satr 1-ustun -> 11
+  l = 2-satr 6-ustun -> 26
+  o = 3-satr 3-ustun -> 33
+  m = 3-satr 1-ustun -> 31
+  Demak 'salom' -> 41 11 26 33 31

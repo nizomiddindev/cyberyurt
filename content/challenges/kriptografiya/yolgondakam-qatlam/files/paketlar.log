@@ -1,0 +1,9 @@
+# Tarmoq stansiyasi kodlangan paketlar jurnali (2026-10-17)
+# Manba: stansiya-05.sinov.example (203.0.113.19)
+# Har bir haqiqiy paket tartibi: ROT13 -> teskari (rev) -> hex -> Base64
+TAG=test1;QATLAM=QnUgY2hhbGfigJhpdHV2Y2hpIHFhdGxhbToga2FsaXQuYjMyIG5pIHRla3NoaXJpbmch
+TAG=xato2;QATLAM=NTM2Zjc4NzQ2MTIwNzA2MTZiNjU3NDNhMjA2MjZmNzM2ODcxNjEyMDU0NDE0NzIwNmI2NTcyNjE2YjJl
+TAG=sinov;QATLAM=NzQ2MTc2NjU3Njc1NjY3ODcyNjc1Zjc2NjE3NDZlNjc1ZjY2NmU3YTcyNWY2NDYyNjU2YzZlNmY1ZjZjNzY2NDc2NjQ2ZTc1NWY2ODZm
+TAG=yurt7;QATLAM=N2QzNzMwNWY3YTZlNzk2NzZlNjQ1Zjc2NzU3MDY5Njg2Nzc2NzQ3OTZlNzU3MDdiNDU1MjRmNTY1OA==
+TAG=demo4;QATLAM=Tm90b+KAmGfigJhyaSBxYXRsYW06IGJhc2UzMl9qYWR2YWwudHh0IG5pIG/igJhxaW5nLg==
+TAG=zaxir;QATLAM=MzUzMjMwMzI1Zjc2Njk2ODZkNjI2YzVmNjk2MjYxNzY2NjVmNmU2NTc2NmI2ZTZkNWY3Njc4NjY3Mg==

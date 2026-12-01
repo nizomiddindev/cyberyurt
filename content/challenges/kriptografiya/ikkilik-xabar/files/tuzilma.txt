@@ -1,0 +1,4 @@
+Ma'lumot formati haqida eslatma
+Har bir belgi 8 bitlik blok (1 bayt) ko‘rinishida yoziladi.
+Ikkita 4 bitlik qism bitta 16-lik baytga teng bo‘ladi.
+Terminalda sed + xxd -r -p yoki /asboblar sahifasidan foydalanishingiz mumkin.

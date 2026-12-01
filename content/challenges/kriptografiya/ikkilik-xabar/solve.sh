@@ -1,0 +1,2 @@
+# 8 bitli ikkilik bloklarni 4 bitli hex raqamlariga almashtirib ASCII ga o‘girish
+grep '^KOD:' signal.txt | cut -d ' ' -f 2- | tr -d ' ' | sed -E 's/([01]{4})/\1\n/g' | sed -e 's/^0000$/0/' -e 's/^0001$/1/' -e 's/^0010$/2/' -e 's/^0011$/3/' -e 's/^0100$/4/' -e 's/^0101$/5/' -e 's/^0110$/6/' -e 's/^0111$/7/' -e 's/^1000$/8/' -e 's/^1001$/9/' -e 's/^1010$/a/' -e 's/^1011$/b/' -e 's/^1100$/c/' -e 's/^1101$/d/' -e 's/^1110$/e/' -e 's/^1111$/f/' | tr -d '\n' | xxd -r -p

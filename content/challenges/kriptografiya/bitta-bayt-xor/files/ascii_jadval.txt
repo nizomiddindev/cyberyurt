@@ -1,0 +1,6 @@
+Foydali ASCII kodlari (16-lik):
+  K = 0x4b   I = 0x49   B = 0x42   E = 0x45   R = 0x52   { = 0x7b
+
+4-bit XOR (nibble ^ 5) jadvali:
+  0^5=5  1^5=4  2^5=7  3^5=6  4^5=1  5^5=0  6^5=3  7^5=2
+  8^5=d  9^5=c  a^5=f  b^5=e  c^5=9  d^5=8  e^5=b  f^5=a

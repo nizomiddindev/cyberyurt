@@ -1,0 +1,18 @@
+slug: klub-kundaligi
+title: Klub kundaligi
+category: Kriptografiya
+difficulty: easy
+points: 100
+description: "Maktab robototexnika klubi kundaligida mashg‘ulotlar qayd etilgan. Klub sardori bitta muhim eslatmani begona ko‘zdan yashirish uchun teskari yozib, ROT13 bilan siljitgan. kundalik.txt faylidan MAXFIY satrini topib, avval ROT13 ni, keyin teskari tartibni bekor qiling."
+flag_sha256: d2164f05a9739de1c151aa6edec85580ec8295aab0eb361b736c76ae7eca4f75
+hints:
+  - id: h1
+    cost: 15
+    text: "qoida.txt da kodlash tartibi yozilgan; kundalik.txt ichidan MAXFIY satrini grep bilan ajrating."
+  - id: h2
+    cost: 30
+    text: "grep '^MAXFIY:' kundalik.txt | cut -d ' ' -f 2 | tr A-Za-z N-ZA-Mn-za-m | rev"
+takeaway:
+  what: "Kundalikdagi MAXFIY satri avval teskari o‘girilib, keyin ROT13 bilan siljitilgan edi. Siz shu ikki qadamni teskari tartibda (ROT13 va rev) bekor qilib asl matnni oldingiz."
+  life: "Boshlovchi dasturchilar ba'zan oddiy matnni ko‘zdan yashirish uchun ROT13 yoki teskari yozishga tayanadi, ammo bunday usullarni bir necha soniyada ochish mumkin."
+  defend: "Kalitsiz harf siljitish va matnni ag‘darish hech qachon maxfiylik bermaydi. Muhim eslatmalarni himoyalangan parolli omborda saqlang."

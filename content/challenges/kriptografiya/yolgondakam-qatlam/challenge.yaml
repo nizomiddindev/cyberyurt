@@ -1,0 +1,18 @@
+slug: yolgondakam-qatlam
+title: Yolg‘ondakam qatlam
+category: Kriptografiya
+difficulty: hard
+points: 300
+description: "Tarmoq sinov stansiyasidan 6 ta kodlangan paket saqlab olingan, biroq ulardan beshtasi ataylab qo‘yilgan chalg‘ituvchi (decoy) qatlamdir. Haqiqiy paketning 5 harfli yorlig‘i kalit.b32 faylida Base32 shaklida saqlangan. Avval Base32 yorlig‘ini oching, so‘ng paketlar.log dan aynan shu yorliqli paketni Base64, hex, rev va ROT13 qatlamlaridan tozalang."
+flag_sha256: 4fc4f6a42dff1d44c2ca0822936abbc95bd79e5c382f41cd78670345b6b6c7c1
+hints:
+  - id: h1
+    cost: 40
+    text: "base32_jadval.txt yordamida kalit.b32 (PF2XE5BX) ni 5 bitlik bloklarga o‘girib oching: natija 'yurt7' chiqadi. paketlar.log da TAG=yurt7; satrini toping."
+  - id: h2
+    cost: 65
+    text: "grep '^TAG=yurt7;' paketlar.log | cut -d = -f 3 | base64 -d | xxd -r -p | rev | tr A-Za-z N-ZA-Mn-za-m"
+takeaway:
+  what: "Avval Base32 (har belgi 5 bit) yorlig‘ini ochib haqiqiy paket ajratib olindi, so‘ng to‘rt qatlam (Base64 -> hex -> rev -> ROT13) teskari tartibda yechildi."
+  life: "Tahlilchilarni chalg‘itish uchun zararli skriptlarda ko‘pincha soxta kodlangan bloklar va bir nechta kodlash qatlami aralashtiriladi."
+  defend: "Bir nechta kodlash qatlami va chalg‘ituvchi bloklar haqiqiy kriptografiya o‘rnini bosa olmaydi. Tahlilda har doim yorliq va tuzilmani tekshirib, bosqichma-bosqich oching."

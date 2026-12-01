@@ -1,0 +1,18 @@
+slug: kitob-shifri
+title: Kitob shifri
+category: Kriptografiya
+difficulty: hard
+points: 350
+description: "Adabiyot to‘garagi a'zolari eski hikoya matni asosida kitob shifri tuzishgan: xat.txt ichidagi Base64 koordinatalar (qator:soz) hikoya.txt faylidagi 4 ta so‘zni ko‘rsatadi. Avval KOORD satrini ochib koordinatalarni toping, so‘ng hikoya.txt dan mos so‘zlarni olib, boshi.b64 va oxiri.b64 qoliplari bilan birlashtiring."
+flag_sha256: ea5ef571092bac42e2ee2e4b24022f50c5e141d5173f598e92230b83e20066b4
+hints:
+  - id: h1
+    cost: 45
+    text: "xat.txt dagi KOORD= qiymatini base64 -d bilan oching: 4 ta qator:soz juftligi (4:3, 11:5, 17:2, 23:4) chiqadi; har birini sed -n 'Np' hikoya.txt | cut -d ' ' -f M bilan oling va '_' bilan ulang."
+  - id: h2
+    cost: 70
+    text: "grep '^KOORD=' xat.txt | cut -d = -f 2 | base64 -d"
+takeaway:
+  what: "Kitob shifrida maxfiy so‘zlar ochiq matn ichida yashiringan bo‘lib, faqat qator va so‘z raqamlari uzatiladi. Koordinatalarni Base64 dan ochib, hikoya.txt dan 4 ta so‘z yig‘ildi."
+  life: "Kitob shifri ko‘p asrlar davomida diplomatlar va elchilar tomonidan ishlatilgan, chunki begona odam oddiy kitobni ko‘rib shubhalanmaydi."
+  defend: "Agar asosiy kitob (matn) aniqlansa, barcha xabarlar darhol ochiladi. Shuning uchun zamonaviy xavfsizlikda kitob shifri emas, kalitli kriptografiya ishlatiladi."

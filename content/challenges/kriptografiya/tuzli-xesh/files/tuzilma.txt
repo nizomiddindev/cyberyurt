@@ -1,0 +1,6 @@
+Tuzli SHA-256 xesh tekshiruvi
+-----------------------------
+Tizim parolni saqlashdan oldin tuz qo‘shadi: <SALT>:<PAROL>
+Terminalda yangi qator belgisisiz xesh olish uchun -n bayrog‘ini bering:
+  echo -n 'yurt26:darslik01' | sha256sum
+Xuddi shu tekshiruvni /asboblar sahifasidagi SHA-256 bo‘limida ham bajarish mumkin.

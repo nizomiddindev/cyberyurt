@@ -1,0 +1,6 @@
+# Adabiyot to‘garagi maxfiy topshirig‘i (2026-10-18)
+Yuboruvchi: sardor@adabiyot.maktab.example
+Qoida: koordinatalar hikoya.txt dagi (qator:soz) tartibini bildiradi.
+So‘zlarni '_' bilan birlashtiring va boshi.b64 hamda oxiri.b64 qolipiga soling.
+ESKI_KOORD=MjoxIDg6NCAxNDoyIDIwOjU=
+KOORD=NDozIDExOjUgMTc6MiAyMzo0

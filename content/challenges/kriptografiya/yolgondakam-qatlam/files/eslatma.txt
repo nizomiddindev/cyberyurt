@@ -1,0 +1,4 @@
+Stansiya eslatmasi:
+1. kalit.b32 ichidagi Base32 yorlig‘ini ochib haqiqiy TAG nomini aniqlang.
+2. paketlar.log dagi boshqa TAG yozuvlari ataylab chalg‘itish uchun qo‘yilgan.
+3. Haqiqiy QATLAM ni teskari tartibda oching: Base64 -> hex -> rev -> ROT13.
