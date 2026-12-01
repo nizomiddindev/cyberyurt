@@ -1,0 +1,231 @@
+slug: qulflangan-fayllar
+title: "Qulflangan fayllar"
+organisation: "Samarkand Agro-Ombor (agroombor.example)"
+difficulty: hard
+estimatedMinutes: 20
+summary: "Tovlamachi dastur (ransomware) pochta ilovasi orqali kirib, tarmoq papkasidagi hujjatlarni shifrladi. Kirish nuqtasi, tarqalish yo‘li va toza zaxira nusxani aniqlang."
+briefing: "Soat 10:15 da ofisdagi bir necha kompyuterda hujjatlar oxiriga .locked kengaytmasi qo‘shilib ochilmay qoldi. Tarmoq zudlik bilan ajratildi. Sizda pochta shlyuzi logi, xost jarayonlari, SMB tarmoq logi, fayl o‘zgarishlari va zaxira nusxalar jadvali bor. Hujumni boshidan oxirigacha o‘rganing va tiklash uchun xavfsiz zaxirani tanlang."
+skills:
+  - "Tovlamachi dastur (ransomware) zanjirini tahlil qilish"
+  - "SMB orqali tarqalishni kuzatish"
+  - "Zaxira nusxa xeshi va vaqtini tekshirish"
+files:
+  - id: pochta-shlyuz
+    name: "pochta-shlyuz.log"
+    kind: mail
+    summary: "Tashkilotning ertalabki kiruvchi pochta va ilova tekshiruv jurnali."
+    lines:
+      - "09:10:04 mail: from=<info@urug-bozor.example> to=<sotuv@agroombor.example> attach=narxlar.xlsx sha256=1a2b3c4d status=ok"
+      - "09:15:30 mail: from=<hr@agroombor.example> to=<all@agroombor.example> attach=none status=ok"
+      - "09:22:18 mail: from=<bank@kassa-xizmat.example> to=<moliya@agroombor.example> attach=ko‘chirma.pdf sha256=5e6f7a8b status=ok"
+      - "09:31:45 mail: from=<logist@transport-yuk.example> to=<ombor@agroombor.example> attach=jadval.csv sha256=9c0d1e2f status=ok"
+      - "09:42:11 mail: from=<shartnoma@tashqi-tender.example> to=<s.rahimov@agroombor.example> attach=shartnoma_2026.pdf.exe sha256=f7e2a910c4b1 spf=fail status=delivered_warn"
+      - "09:48:02 mail: from=<support@1c-yordam.example> to=<it@agroombor.example> attach=none status=ok"
+      - "09:53:27 mail: from=<admin@agroombor.example> to=<s.rahimov@agroombor.example> attach=none status=ok"
+      - "09:59:14 mail: from=<orders@galla-savdo.example> to=<sotuv@agroombor.example> attach=buyurtma.pdf sha256=334455aa status=ok"
+      - "10:05:40 mail: from=<news@agro-xabar.example> to=<direktor@agroombor.example> attach=none status=ok"
+      - "10:12:09 mail: from=<it@agroombor.example> to=<all@agroombor.example> subj='ZUDLIK: tarmoq kabelini uzing' status=ok"
+
+  - id: xost-jarayonlar
+    name: "xost-jarayonlar.log"
+    kind: process
+    summary: "Ofis kompyuterlaridagi jarayon ishga tushirish (EDR) hodisalari."
+    lines:
+      - "09:20:01 PC-MOLIYA-01 user=n.alimova proc=excel.exe parent=explorer.exe"
+      - "09:24:12 PC-MOLIYA-01 user=n.alimova proc=acrobat.exe parent=outlook.exe file=ko‘chirma.pdf"
+      - "09:35:08 PC-OMBOR-03 user=b.toshov proc=chrome.exe parent=explorer.exe"
+      - "09:46:22 PC-SAVDO-02 user=s.rahimov proc=outlook.exe action=SAVE_ATTACH file=C:\\Users\\s.rahimov\\Downloads\\shartnoma_2026.pdf.exe"
+      - "09:47:05 PC-SAVDO-02 user=s.rahimov proc=shartnoma_2026.pdf.exe parent=explorer.exe sha256=f7e2a910c4b1"
+      - "09:47:11 PC-SAVDO-02 user=s.rahimov proc=vssadmin.exe parent=shartnoma_2026.pdf.exe cmd='vssadmin delete shadows /all /quiet'"
+      - "09:47:19 PC-SAVDO-02 user=s.rahimov proc=shartnoma_2026.pdf.exe net_connect=198.51.100.204:443"
+      - "09:48:00 PC-SAVDO-02 user=s.rahimov proc=shartnoma_2026.pdf.exe action=ENCRYPT_LOCAL count=340 ext=.locked"
+      - "09:50:10 PC-OMBOR-03 user=b.toshov proc=notepad.exe parent=explorer.exe"
+      - "09:52:44 PC-SAVDO-02 user=s.rahimov proc=shartnoma_2026.pdf.exe action=SCAN_SMB target=10.60.1.0/24"
+      - "09:56:15 PC-MOLIYA-01 user=n.alimova proc=word.exe parent=explorer.exe"
+      - "10:03:20 PC-IT-01 user=it_admin proc=powershell.exe cmd='Get-NetTCPConnection'"
+
+  - id: smb-tarmoq
+    name: "smb-tarmoq.log"
+    kind: network
+    summary: "Ichki tarmoq papkalariga (SMB/445) ulanish yozuvlari."
+    lines:
+      - "09:12:00 10.60.1.12 PC-MOLIYA-01 -> FILE-SRV-01 share=\\\\FILE-SRV-01\\Moliya action=READ file=balans.xlsx"
+      - "09:18:45 10.60.1.19 PC-OMBOR-03 -> FILE-SRV-01 share=\\\\FILE-SRV-01\\Ombor action=WRITE file=kirim_30.csv"
+      - "09:30:11 10.60.1.14 PC-SAVDO-02 -> FILE-SRV-01 share=\\\\FILE-SRV-01\\Savdo action=READ file=mijozlar.xlsx"
+      - "09:40:22 10.60.1.12 PC-MOLIYA-01 -> FILE-SRV-01 share=\\\\FILE-SRV-01\\Moliya action=WRITE file=hisob.xlsx"
+      - "09:53:02 10.60.1.14 PC-SAVDO-02 -> FILE-SRV-01 share=\\\\FILE-SRV-01\\Umumiy action=MASS_RENAME files=1280 suffix=.locked"
+      - "09:55:19 10.60.1.14 PC-SAVDO-02 -> FILE-SRV-01 share=\\\\FILE-SRV-01\\Savdo action=MASS_RENAME files=640 suffix=.locked"
+      - "09:58:04 10.60.1.14 PC-SAVDO-02 -> BACKUP-NAS share=\\\\BACKUP-NAS\\OnlineBackup action=MASS_RENAME files=92 suffix=.locked"
+      - "10:00:15 10.60.1.14 PC-SAVDO-02 -> FILE-SRV-01 share=\\\\FILE-SRV-01\\Moliya action=DENIED reason=no_write_permission"
+      - "10:04:01 10.60.1.19 PC-OMBOR-03 -> FILE-SRV-01 share=\\\\FILE-SRV-01\\Ombor action=READ file=kirim_30.csv"
+      - "10:11:30 10.60.1.10 PC-IT-01 -> SWITCH-CORE action=DISABLE_PORT host=PC-SAVDO-02"
+
+  - id: zaxira-nusxalar
+    name: "zaxira-nusxalar.txt"
+    kind: files
+    summary: "Tashkilotdagi mavjud 4 ta zaxira nusxaning vaqti, joyi va holati."
+    lines:
+      - "# Agro-Ombor zaxira nusxalari holati (2026-11-30 10:20 tekshiruvi)"
+      - "id=BKP-01 | vaqt=2026-11-30 10:00 | joy=\\\\BACKUP-NAS\\OnlineBackup | ulanish=SMB_RW | holat=SHIFRLANGAN (.locked topildi) | sha256=mismatch"
+      - "id=BKP-02 | vaqt=2026-11-30 09:50 | joy=PC-SAVDO-02 ShadowCopy | ulanish=LOCAL | holat=O‘CHIRILGAN (vssadmin tozalagan) | sha256=none"
+      - "id=BKP-03 | vaqt=2026-11-30 06:00 | joy=OFFLINE-VAULT-01 (tarmoqdan uzilgan disk) | ulanish=AIRGAPPED_RO | holat=TOZA | sha256=7c91e04b22a1_MATCHED"
+      - "id=BKP-04 | vaqt=2026-11-23 06:00 | joy=OFFLINE-VAULT-02 (tarmoqdan uzilgan disk) | ulanish=AIRGAPPED_RO | holat=TOZA | sha256=4a12b88c01f9_MATCHED"
+      - "# Eslatma: Eng so‘nggi toza zaxira nusxani tanlash ma'lumot yo‘qotilishini eng kam qiladi."
+
+  - id: fayl-ozgarishlar
+    name: "fayl-ozgarishlar.log"
+    kind: files
+    summary: "FILE-SRV-01 serveridagi oxirgi fayl yaratish va o‘zgartirish yozuvlari."
+    lines:
+      - "09:15:10 FILE-SRV-01 ok: /Ombor/kirim_30.csv updated by b.toshov"
+      - "09:41:02 FILE-SRV-01 ok: /Moliya/hisob.xlsx updated by n.alimova"
+      - "09:53:05 FILE-SRV-01 warn: /Umumiy/reja_2026.docx -> /Umumiy/reja_2026.docx.locked"
+      - "09:53:06 FILE-SRV-01 warn: /Umumiy/OXIRGI_XABAR.txt created (ransom note)"
+      - "09:55:21 FILE-SRV-01 warn: /Savdo/mijozlar.xlsx -> /Savdo/mijozlar.xlsx.locked"
+      - "09:58:08 BACKUP-NAS warn: /OnlineBackup/full_1000.tar -> /OnlineBackup/full_1000.tar.locked"
+      - "10:00:16 FILE-SRV-01 info: /Moliya/balans.xlsx untouched (access denied for s.rahimov)"
+      - "10:09:40 FILE-SRV-01 info: smb_service stopped by it_admin for containment"
+
+questions:
+  - id: q1
+    prompt: "Tovlamachi dastur ofisga qaysi pochta ilovasi fayli orqali kirgan?"
+    kind: text
+    placeholder: "Masalan: hujjat.pdf.exe"
+    answers: ["shartnoma_2026.pdf.exe"]
+    evidenceBacked: true
+    sourceFileId: pochta-shlyuz
+    nudge: "pochta-shlyuz.log da 09:42:11 qatoridagi ikki kengaytmali attach= fayl nomiga qarang."
+    hints:
+      - "spf=fail bilan kelgan yagona xatga qarang."
+      - "shartnoma_2026.pdf.exe fayli."
+    explain: "To‘g‘ri! shartnoma_2026.pdf.exe fayli PDF ko‘rinishiga niqoblanib kirib kelgan."
+
+  - id: q2
+    prompt: "Ilovani birinchi bo‘lib qaysi kompyuter (xost nomi) ishga tushirgan?"
+    kind: text
+    placeholder: "Masalan: PC-OMBOR-03"
+    answers: ["PC-SAVDO-02"]
+    evidenceBacked: true
+    sourceFileId: xost-jarayonlar
+    nudge: "xost-jarayonlar.log da 09:47:05 qatoridagi kompyuter nomini toping."
+    hints:
+      - "s.rahimov ishlagan kompyuter nomini yozing."
+      - "PC-SAVDO-02 deb yozing."
+    explain: "To‘g‘ri! Bemor-nol (patient zero) kompyuter — s.rahimov foydalanayotgan PC-SAVDO-02."
+
+  - id: q3
+    prompt: "Zararli dasturning SHA-256 xeshi qaysi (logda ko‘rsatilgan ko‘rinishda)?"
+    kind: text
+    placeholder: "Masalan: 1a2b3c4d"
+    answers: ["f7e2a910c4b1"]
+    evidenceBacked: true
+    sourceFileId: xost-jarayonlar
+    nudge: "pochta-shlyuz.log (09:42:11) va xost-jarayonlar.log (09:47:05) dagi sha256= qiymatini tekshiring."
+    hints:
+      - "Ikkala logda ham bir xil 12 belgili xesh ko‘rsatilgan."
+      - "f7e2a910c4b1 deb yozing."
+    explain: "To‘g‘ri! Pochta ilovasi va ishga tushgan faylning SHA-256 izi (f7e2a910c4b1) bir xil — bu ularning ayni bitta fayl ekanini isbotlaydi."
+
+  - id: q4
+    prompt: "09:47:11 da vssadmin.exe buyrug‘i nima maqsadda ishga tushirilgan?"
+    kind: choice
+    options:
+      - "Mahalliy tizim zaxira nusxalarini (Shadow Copies) o‘chirib, tiklashni qiyinlashtirish uchun"
+      - "Kompyuter antivirusini yangilash uchun"
+      - "Tarmoq tezligini oshirish uchun"
+      - "Pochta xatlarini arxivlash uchun"
+    answers: ["Mahalliy tizim zaxira nusxalarini (Shadow Copies) o‘chirib, tiklashni qiyinlashtirish uchun"]
+    evidenceBacked: false
+    sourceFileId: xost-jarayonlar
+    nudge: "xost-jarayonlar.log (delete shadows) va zaxira-nusxalar.txt (BKP-02) ni birga o‘qing."
+    hints:
+      - "vssadmin delete shadows Windows ichidagi avtomatik nusxalarni o‘chiradi."
+      - "Shuning uchun zaxira-nusxalar.txt da BKP-02 «O‘CHIRILGAN» deb turibdi."
+    explain: "To‘g‘ri! Tovlamachi dasturlar deyarli doimo avval mahalliy Shadow Copy nusxalarini o‘chirib tashlaydi."
+
+  - id: q5
+    prompt: "Tarmoq serveridagi qaysi bo‘lim papkasi ruxsat cheklovi tufayli shifrlanishdan omon qoldi?"
+    kind: text
+    placeholder: "Masalan: Ombor"
+    answers: ["Moliya", "\\\\FILE-SRV-01\\Moliya", "/Moliya"]
+    evidenceBacked: true
+    sourceFileId: smb-tarmoq
+    nudge: "smb-tarmoq.log da 10:00:15 dagi action=DENIED qatoridagi papka nomiga qarang."
+    hints:
+      - "fayl-ozgarishlar.log da 10:00:16 qatorida «untouched» deb yozilgan."
+      - "s.rahimov ning Moliya papkasiga yozish huquqi bo‘lmagan."
+    explain: "To‘g‘ri! Moliya papkasiga s.rahimov ning yozish huquqi yo‘qligi sababli u yerdagi fayllar omon qolgan."
+
+  - id: q6
+    prompt: "Nega 10:00 dagi BKP-01 zaxira nusxasi tiklashga yaramaydi?"
+    kind: choice
+    options:
+      - "U tarmoqda SMB orqali yozishga ochiq bo‘lgani uchun tovlamachi dastur uni ham shifrlab qo‘ygan"
+      - "U 2023-yilda olingan juda eski nusxa"
+      - "Disk quvvati tugab yozish chala qolgan"
+      - "Fayl paroli unutilgan"
+    answers: ["U tarmoqda SMB orqali yozishga ochiq bo‘lgani uchun tovlamachi dastur uni ham shifrlab qo‘ygan"]
+    evidenceBacked: false
+    sourceFileId: zaxira-nusxalar
+    nudge: "smb-tarmoq.log (09:58:04) va zaxira-nusxalar.txt (BKP-01) ga qarang."
+    hints:
+      - "BACKUP-NAS tarmoqda SMB_RW bilan ochiq turgani uchun PC-SAVDO-02 uni ham .locked qilgan."
+      - "Online zaxira tarmoqdan ajratilmasa, ransomware unga ham yetib boradi."
+    explain: "To‘g‘ri! Tarmoqqa yozishga ochiq (online) zaxira nusxa 09:58 da hujumchi dastur tomonidan shifrlangan."
+
+  - id: q7
+    prompt: "Ma'lumotlarni eng kam yo‘qotish bilan xavfsiz tiklash uchun qaysi zaxira ID sini tanlash kerak?"
+    kind: text
+    placeholder: "Masalan: BKP-01"
+    answers: ["BKP-03"]
+    evidenceBacked: true
+    sourceFileId: zaxira-nusxalar
+    nudge: "zaxira-nusxalar.txt da holat=TOZA bo‘lgan ikkita zaxiradan eng yaqin sanadagisini tanlang."
+    hints:
+      - "BKP-03 (30-noyabr 06:00) va BKP-04 (23-noyabr 06:00) ikkalasi ham toza va tarmoqdan uzilgan."
+      - "Eng yangisi — BKP-03."
+    explain: "To‘g‘ri! BKP-03 bugun 06:00 da tarmoqdan uzilgan diskka (airgapped) olingan va SHA-256 tekshiruvidan o‘tgan."
+
+timeline:
+  - id: qf-1
+    order: 1
+    time: "06:00"
+    title: "Tarmoqdan uzilgan toza zaxira olindi"
+    detail: "OFFLINE-VAULT-01 diskiga BKP-03 zaxira nusxasi yozilib SHA-256 bilan tasdiqlandi."
+  - id: qf-2
+    order: 2
+    time: "09:42"
+    title: "Soxta shartnoma ilovali xat keldi"
+    detail: "s.rahimov pochtasiga shartnoma_2026.pdf.exe (f7e2a910c4b1) fayli tushdi."
+  - id: qf-3
+    order: 3
+    time: "09:47"
+    title: "Zararli fayl ishga tushib Shadow Copy ni o‘chirdi"
+    detail: "PC-SAVDO-02 da vssadmin mahalliy nusxalarni o‘chirdi va 340 ta fayl shifrlandi."
+  - id: qf-4
+    order: 4
+    time: "09:53"
+    title: "SMB orqali tarmoq papkalari shifrlandi"
+    detail: "FILE-SRV-01 dagi Umumiy va Savdo papkalari hamda BACKUP-NAS online zaxirasi .locked bo‘ldi."
+  - id: qf-5
+    order: 5
+    time: "10:00"
+    title: "Moliya papkasi ruxsat sababli omon qoldi"
+    detail: "s.rahimov da yozish huquqi bo‘lmagani uchun Moliya papkasiga kirish rad etildi."
+  - id: qf-6
+    order: 6
+    time: "10:11"
+    title: "Zararlangan xost tarmoqdan uzildi"
+    detail: "IT ma'muri PC-SAVDO-02 portini o‘chirdi va BKP-03 dan tiklashga tayyorlandi."
+
+report:
+  summary: "Tovlamachi dastur s.rahimov pochtasiga kelgan shartnoma_2026.pdf.exe (sha256: f7e2a910c4b1) ilovasi orqali PC-SAVDO-02 kompyuteriga kirgan. Dastur avval vssadmin bilan mahalliy Shadow Copy nusxalarini o‘chirib, so‘ng SMB orqali FILE-SRV-01 dagi Umumiy va Savdo papkalarini hamda tarmoqqa ochiq BKP-01 zaxirasini shifrlagan. Moliya papkasi huquqlar cheklangani uchun, BKP-03 esa tarmoqdan uzilgani (offline) uchun butun qolgan."
+  defenses:
+    - "Pochta shlyuzida .exe va ikki kengaytmali (.pdf.exe) ilovalarni butunlay bloklang."
+    - "3-2-1 zaxira qoidasiga amal qiling: kamida bitta nusxa tarmoqdan uzilgan (offline/immutable) bo‘lsin."
+    - "Tarmoq papkalarida faqat kerakli bo‘lim xodimlariga yozish huquqi bering (eng kam huquq)."
+    - "vssadmin delete shadows kabi xavfli buyruqlar uchun EDR da darhol to‘xtatish qoidasini yoqing."
+  lessonIds:
+    - yangilanish-va-zaxira
+    - fayl-turi
+    - xesh-nima

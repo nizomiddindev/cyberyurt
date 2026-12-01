@@ -1,0 +1,227 @@
+slug: tungi-mehmon
+title: "Tungi mehmon"
+organisation: "Ziyo Kutubxona portali (kutubxona.example)"
+difficulty: medium
+estimatedMinutes: 16
+summary: "Tunda portal kirish sahifasiga parol tanlash hujumi uyushtirilgan va hujumchi ichkariga kirib olgan. Qaysi hisob buzilgani va qaysi fayllarga tegilganini toping."
+briefing: "Ertalab monitoring tizimi tungi 01:00–02:00 oralig‘ida veb-serverda g‘ayrioddiy faollik qayd etdi. Sizda veb-server kirish logi, autentifikatsiya xizmati jurnali, fayl yuklab olish audit logi va tizim eslatmasi bor. Hujumchining IP manzili, buzilgan hisob va ko‘chirilgan ma'lumotlarni aniqlang."
+skills:
+  - "HTTP kirish loglaridan brute force izini topish"
+  - "Buzilgan hisob harakatlarini kuzatish"
+  - "Zarar ko‘lamini baholash"
+files:
+  - id: web-access
+    name: "web-access.log"
+    kind: log
+    summary: "Nginx veb-serverining tungi HTTP so‘rovlari."
+    lines:
+      - "01:02:11 192.0.2.12 GET /katalog HTTP/1.1 200 14200"
+      - "01:05:40 192.0.2.12 GET /kitob/104 HTTP/1.1 200 9810"
+      - "01:09:15 203.0.113.21 GET / HTTP/1.1 200 6120"
+      - "01:12:03 203.0.113.21 GET /robots.txt HTTP/1.1 200 240"
+      - "01:14:22 192.0.2.33 GET /yangiliklar HTTP/1.1 200 8420"
+      - "01:18:01 198.51.100.91 GET /kirish HTTP/1.1 200 4120"
+      - "01:18:04 198.51.100.91 POST /api/login HTTP/1.1 401 118"
+      - "01:18:05 198.51.100.91 POST /api/login HTTP/1.1 401 118"
+      - "01:18:06 198.51.100.91 POST /api/login HTTP/1.1 401 118"
+      - "01:19:40 192.0.2.45 GET /katalog?sahifa=2 HTTP/1.1 200 13900"
+      - "01:21:14 198.51.100.91 POST /api/login HTTP/1.1 401 118"
+      - "01:21:15 198.51.100.91 POST /api/login HTTP/1.1 200 540"
+      - "01:22:02 198.51.100.91 GET /boshqaruv/hisobotlar HTTP/1.1 200 11240"
+      - "01:22:48 198.51.100.91 GET /boshqaruv/fayl?nom=azolar_2026.csv HTTP/1.1 200 248320"
+      - "01:23:19 198.51.100.91 GET /boshqaruv/fayl?nom=xodimlar_tel.csv HTTP/1.1 403 184"
+      - "01:23:55 198.51.100.91 POST /boshqaruv/sozlama/webhook HTTP/1.1 200 96"
+      - "01:24:10 198.51.100.91 POST /api/logout HTTP/1.1 200 42"
+      - "01:30:00 10.10.0.2 GET /health HTTP/1.1 200 15"
+      - "01:35:18 192.0.2.58 GET /kitob/209 HTTP/1.1 200 10440"
+      - "01:40:00 10.10.0.2 GET /health HTTP/1.1 200 15"
+      - "01:46:12 203.0.113.44 GET /katalog HTTP/1.1 200 14200"
+      - "01:50:00 10.10.0.2 GET /health HTTP/1.1 200 15"
+
+  - id: auth-service
+    name: "auth-service.log"
+    kind: log
+    summary: "Foydalanuvchi autentifikatsiya xizmati yozuvlari."
+    lines:
+      - "01:01:00 auth: healthcheck ok"
+      - "01:06:12 auth: LOGIN_OK user=kitobxon_88 src=192.0.2.12 role=reader"
+      - "01:15:00 auth: token_cleanup expired=14"
+      - "01:18:04 auth: LOGIN_FAIL user=admin src=198.51.100.91 attempt=1"
+      - "01:18:20 auth: LOGIN_FAIL user=admin src=198.51.100.91 attempt=15"
+      - "01:19:00 auth: LOGIN_FAIL user=admin src=198.51.100.91 attempt=40"
+      - "01:19:12 auth: LOCK_SKIPPED reason=rate_limit_disabled"
+      - "01:19:45 auth: LOGIN_FAIL user=moderator_ali src=198.51.100.91 attempt=1"
+      - "01:20:30 auth: LOGIN_FAIL user=moderator_ali src=198.51.100.91 attempt=35"
+      - "01:21:14 auth: LOGIN_FAIL user=moderator_ali src=198.51.100.91 attempt=82"
+      - "01:21:15 auth: LOGIN_OK user=moderator_ali src=198.51.100.91 role=moderator session=sess_77f02"
+      - "01:24:10 auth: LOGOUT user=moderator_ali session=sess_77f02"
+      - "01:30:00 auth: healthcheck ok"
+      - "01:45:00 auth: token_cleanup expired=3"
+      - "01:58:10 auth: LOGIN_OK user=kitobxon_19 src=203.0.113.44 role=reader"
+
+  - id: fayl-kirish
+    name: "fayl-kirish.log"
+    kind: files
+    summary: "Boshqaruv panelidagi fayl yuklash va sozlama o‘zgarishlari."
+    lines:
+      - "2026-11-29 16:10:02 VIEW user=admin file=statistika_noyabr.csv status=OK"
+      - "2026-11-29 16:45:19 DOWNLOAD user=moderator_ali file=yangi_kitoblar.csv status=OK bytes=18400"
+      - "2026-11-29 17:12:40 VIEW user=admin file=azolar_2026.csv status=OK"
+      - "2026-11-29 17:30:00 BACKUP user=svc_backup target=/zaxira/db.sql.gz status=OK"
+      - "2026-11-30 01:22:02 LIST user=moderator_ali dir=/hisobotlar session=sess_77f02 status=OK"
+      - "2026-11-30 01:22:48 DOWNLOAD user=moderator_ali file=azolar_2026.csv session=sess_77f02 status=OK bytes=248320"
+      - "2026-11-30 01:23:19 DOWNLOAD user=moderator_ali file=xodimlar_tel.csv session=sess_77f02 status=DENIED_ROLE"
+      - "2026-11-30 01:23:55 CONFIG_ADD user=moderator_ali key=webhook_url val=https://hook-collect.example/in session=sess_77f02"
+      - "2026-11-30 08:00:00 BACKUP user=svc_backup target=/zaxira/daily.sql.gz status=OK"
+      - "2026-11-30 08:15:11 VIEW user=admin file=statistika_noyabr.csv status=OK"
+
+  - id: tizim-eslatma
+    name: "tizim-eslatma.txt"
+    kind: config
+    summary: "Kutubxona portali rollari va xavfsizlik sozlamalari."
+    lines:
+      - "# Ziyo Kutubxona rollar matritsasi"
+      - "role=reader     | ruxsat: katalog va kitob o‘qish"
+      - "role=moderator  | ruxsat: hisobotlar, azolar_2026.csv, webhook sozlama"
+      - "role=admin      | ruxsat: xodimlar_tel.csv va barcha tizim sozlamalari"
+      - "# Eslatma: O‘tgan hafta texnik ish paytida /api/login uchun rate_limit vaqtincha o‘chirilgan."
+      - "# Monitoring xosti: 10.10.0.2 (har 10 daqiqada /health tekshiradi)"
+
+questions:
+  - id: q1
+    prompt: "Kirish sahifasiga parol tanlash hujumi qaysi IP manzildan qilingan?"
+    kind: text
+    placeholder: "Masalan: 198.51.100.1"
+    answers: ["198.51.100.91"]
+    evidenceBacked: true
+    sourceFileId: web-access
+    nudge: "web-access.log da ketma-ket POST /api/login 401 yuborgan IP manzilga qarang."
+    hints:
+      - "01:18:04 dan boshlab ko‘plab 401 javob olgan IP ni toping."
+      - "Manzil 198.51.100. bilan boshlanadi."
+    explain: "To‘g‘ri! 198.51.100.91 manzili avval admin, so‘ng moderator_ali hisobiga hujum qilgan."
+
+  - id: q2
+    prompt: "Hujumchi qaysi foydalanuvchi hisobiga muvaffaqiyatli kira olgan?"
+    kind: text
+    placeholder: "Masalan: admin"
+    answers: ["moderator_ali"]
+    evidenceBacked: true
+    sourceFileId: auth-service
+    nudge: "auth-service.log faylida 01:21:15 dagi LOGIN_OK qatorini tekshiring."
+    hints:
+      - "admin hisobiga 40 marta urinib kira olmagan, keyin ikkinchi hisobga o‘tgan."
+      - "01:21:15 da LOGIN_OK bo‘lgan user= qiymatini yozing."
+    explain: "To‘g‘ri! moderator_ali hisobi 82 ta xato urinishdan keyin 83-sida ochilgan."
+
+  - id: q3
+    prompt: "Hujumchi muvaffaqiyatli kirguncha moderator_ali hisobida nechta xato urinish qayd etilgan?"
+    kind: text
+    placeholder: "Raqam kiriting"
+    answers: ["82"]
+    evidenceBacked: true
+    sourceFileId: auth-service
+    nudge: "auth-service.log da 01:21:14 qatoridagi attempt= soniga qarang."
+    hints:
+      - "LOGIN_OK dan bir soniya oldingi LOGIN_FAIL qatorini toping."
+      - "attempt=82 yozilgan."
+    explain: "To‘g‘ri! Rate limit o‘chiq qolgani uchun 82 ta xato urinish ham hisobni bloklamagan."
+
+  - id: q4
+    prompt: "Hujumchi qaysi faylni muvaffaqiyatli yuklab olgan?"
+    kind: text
+    placeholder: "Masalan: hisobot.csv"
+    answers: ["azolar_2026.csv"]
+    evidenceBacked: true
+    sourceFileId: fayl-kirish
+    nudge: "fayl-kirish.log da 01:22:48 dagi status=OK bo‘lgan DOWNLOAD yozuviga qarang."
+    hints:
+      - "Hujumchi ikkita faylga uringan: biri status=OK, ikkinchisi DENIED_ROLE."
+      - "248320 bayt hajmli fayl nomini kengaytmasi bilan yozing."
+    explain: "To‘g‘ri! azolar_2026.csv (248 KB) yuklab olingan."
+
+  - id: q5
+    prompt: "xodimlar_tel.csv fayli nega hujumchiga berilmagan?"
+    kind: choice
+    options:
+      - "moderator rolida bu faylga ruxsat yo‘q (403 / DENIED_ROLE)"
+      - "Fayl serverdan avvalroq o‘chirilgan edi"
+      - "Hujumchi sessiyasi 01:23 da avtomatik tugagan"
+      - "Server qayta yuklanayotgan edi"
+    answers: ["moderator rolida bu faylga ruxsat yo‘q (403 / DENIED_ROLE)"]
+    evidenceBacked: false
+    sourceFileId: fayl-kirish
+    nudge: "web-access.log (403) va fayl-kirish.log (DENIED_ROLE) hamda tizim-eslatma.txt ni solishtiring."
+    hints:
+      - "tizim-eslatma.txt da xodimlar_tel.csv faqat admin rolida ekani yozilgan."
+      - "Eng kam huquq tamoyili (least privilege) bu faylni saqlab qoldi."
+    explain: "To‘g‘ri! moderator_ali da admin huquqi bo‘lmagani uchun 403 / DENIED_ROLE qaytarilgan."
+
+  - id: q6
+    prompt: "Hujumchi chiqib ketishdan oldin qaysi tashqi webhook manzilini tizimga qo‘shib ketgan?"
+    kind: text
+    placeholder: "Masalan: https://manzil.example/..."
+    answers: ["https://hook-collect.example/in", "hook-collect.example/in", "hook-collect.example"]
+    evidenceBacked: true
+    sourceFileId: fayl-kirish
+    nudge: "fayl-kirish.log da 01:23:55 dagi CONFIG_ADD qatoriga qarang."
+    hints:
+      - "key=webhook_url ning val= qiymatini ko‘chiring."
+      - "https://hook-collect.example/in manzili qo‘shilgan."
+    explain: "To‘g‘ri! Hujumchi keyingi hodisalarni ham kuzatib turish uchun yashirin webhook qo‘shib ketgan."
+
+  - id: q7
+    prompt: "Autentifikatsiya tizimida ko‘p xato urinishlarni to‘xtata olmagan asosiy xato nima edi?"
+    kind: choice
+    options:
+      - "Texnik ish paytida o‘chirilgan rate_limit qayta yoqilmagan"
+      - "Nginx serveri HTTPS o‘rniga HTTP ishlatgan"
+      - "Backup skripti loglarni o‘chirib yuborgan"
+      - "Monitoring xosti 10.10.0.2 loginni bloklagan"
+    answers: ["Texnik ish paytida o‘chirilgan rate_limit qayta yoqilmagan"]
+    evidenceBacked: false
+    sourceFileId: auth-service
+    nudge: "auth-service.log dagi 01:19:12 qatori va tizim-eslatma.txt ga qarang."
+    hints:
+      - "auth-service.log da LOCK_SKIPPED reason=rate_limit_disabled deb yozilgan."
+      - "tizim-eslatma.txt da rate_limit vaqtincha o‘chirilgani aytilgan."
+    explain: "To‘g‘ri! Vaqtincha o‘chirilgan cheklov qayta yoqilmagani sababli hujumchi bemalol parol tanlay olgan."
+
+timeline:
+  - id: tm-1
+    order: 1
+    time: "01:18:04"
+    title: "admin hisobiga parol tanlash boshlandi"
+    detail: "198.51.100.91 manzili /api/login orqali admin hisobiga 40 marta xato parol yubordi."
+  - id: tm-2
+    order: 2
+    time: "01:19:45"
+    title: "Hujum moderator_ali hisobiga o‘tdi"
+    detail: "rate_limit o‘chiq bo‘lgani uchun hujumchi 82 ta xato urinishni to‘siqsiz sinadi."
+  - id: tm-3
+    order: 3
+    time: "01:21:15"
+    title: "moderator_ali hisobiga kirildi"
+    detail: "83-urinishda parol topildi va sess_77f02 sessiyasi ochildi."
+  - id: tm-4
+    order: 4
+    time: "01:22:48"
+    title: "A'zolar ro‘yxati yuklab olindi"
+    detail: "azolar_2026.csv ko‘chirildi, xodimlar_tel.csv esa rol yetmagani uchun bloklandi (403)."
+  - id: tm-5
+    order: 5
+    time: "01:23:55"
+    title: "Yashirin webhook qo‘shilib tizimdan chiqildi"
+    detail: "https://hook-collect.example/in manzili qo‘shildi va 01:24:10 da logout qilindi."
+
+report:
+  summary: "Texnik ishdan keyin /api/login uchun urinishlar cheklovi (rate limit) qayta yoqilmagani sababli 198.51.100.91 manzili tungi 01:18 da parol tanlash hujumini boshlagan. admin hisobini ocholmagach, moderator_ali hisobiga 82 ta xato urinishdan keyin kirib, azolar_2026.csv faylini yuklab olgan va kelgusida ma'lumot olish uchun tashqi webhook qo‘shib ketgan."
+  defenses:
+    - "Kirish nuqtalarida har doim tezlik cheklovi (rate limit) va vaqtinchalik bloklashni yoqib qo‘ying."
+    - "Moderator va admin hisoblarida uzun, noyob parol hamda 2FA talab qiling."
+    - "Eng kam huquq tamoyilini saqlang — bu safar aynan shu qoida xodimlar_tel.csv ni asrab qoldi."
+    - "Buzilishdan keyin nafaqat parolni almashtiring, balki webhook kabi o‘zgartirilgan sozlamalarni ham tozalang."
+  lessonIds:
+    - log-oqish
+    - kuchli-parol
+    - ikki-bosqichli-himoya

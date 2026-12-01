@@ -1,0 +1,403 @@
+slug: maktab-tarmogi
+title: "42-maktab tarmog‘ida tonggi navbatchilik"
+organisation: "42-sonli umumiy o‘rta maktab (maktab42.example)"
+roleTitle: "1-darajali SOC tahlilchi"
+difficulty: easy
+estimatedMinutes: 10
+summary: "Maktab portali, pochta serveri va kompyuter sinfidagi 8 ta ogohlantirishni tahlil qilib, haqiqiy hujumlarni yolg‘on signallardan ajrating."
+briefing: "Siz 42-sonli maktabning o‘quv va ma'muriy tarmog‘ini kuzatuvchi 1-darajali tahlilchisiz. Navbatchilik 08:00 da boshlanadi. Har bir signalning loglari va yonma-yon ma'lumotlarini tekshiring: ba'zi vahimali ogohlantirishlar oddiy ish jarayoni, ba'zi sokin yozuvlar esa haqiqiy hujum bo‘lishi mumkin."
+skills:
+  - "Loglarni o‘qish"
+  - "Yolg‘on signalni ajratish"
+  - "Fishing va parol hujumlari"
+  - "Birinchi javob chorasi"
+shiftStart: "08:00"
+network:
+  nodes:
+    - id: fw-edge
+      label: "Tashqi shlyuz"
+      ip: "10.20.0.1"
+      kind: firewall
+      x: 70
+      y: 100
+    - id: portal-srv
+      label: "Maktab-Portal"
+      ip: "10.20.1.10"
+      kind: server
+      x: 210
+      y: 44
+    - id: mail-srv
+      label: "Pochta-SRV"
+      ip: "10.20.1.20"
+      kind: mail
+      x: 210
+      y: 156
+    - id: db-baza
+      label: "Baza-SRV"
+      ip: "10.20.2.15"
+      kind: database
+      x: 365
+      y: 44
+    - id: kotiba-pc
+      label: "Kotiba-PC"
+      ip: "10.20.3.12"
+      kind: workstation
+      x: 365
+      y: 156
+    - id: lab-pc-04
+      label: "Lab-PC-04"
+      ip: "10.20.4.18"
+      kind: terminal
+      x: 430
+      y: 100
+  links:
+    - from: fw-edge
+      to: portal-srv
+    - from: fw-edge
+      to: mail-srv
+    - from: portal-srv
+      to: db-baza
+    - from: mail-srv
+      to: kotiba-pc
+    - from: fw-edge
+      to: lab-pc-04
+    - from: portal-srv
+      to: lab-pc-04
+
+alerts:
+  - id: mkt-01
+    title: "Baza serveridan tungi katta ma'lumot ko‘chirilishi"
+    severity: yuqori
+    time: "08:02"
+    source: "SIEM-DLP"
+    asset: "Baza-SRV (10.20.2.15)"
+    assetNodeId: db-baza
+    description: "Tungi 02:15 da Baza-SRV xostidan 1.8 GB hajmli arxiv boshqa ichki manzilga uzatilgani qayd etildi."
+    logs:
+      - "2026-11-30 02:15:01 Baza-SRV cron[412]: starting /usr/local/sbin/maktab-backup.sh"
+      - "2026-11-30 02:15:04 Baza-SRV pg_dump[418]: user=svc_backup db=jurnal_db status=ok"
+      - "2026-11-30 02:16:40 Baza-SRV rsync[425]: dst=10.20.2.50:/zaxira/2026-11-30.tar.zst bytes=1932735283"
+      - "2026-11-30 02:17:12 Baza-SRV backup-verify[431]: sha256=8f4a21c9... status=matched"
+      - "2026-11-30 02:17:13 Baza-SRV cron[412]: finished exit_code=0"
+    contextTabs:
+      - id: schedule
+        title: "Jadval va ruxsat"
+        items:
+          - label: "Rejali vazifa"
+            value: "Har kuni 02:15 da avtomatik zaxira nusxa"
+            tone: ok
+          - label: "Mas'ul hisob"
+            value: "svc_backup (tizim xizmati)"
+          - label: "Qabul qiluvchi"
+            value: "10.20.2.50 (ichki zaxira xotirasi)"
+            tone: ok
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Xost"
+            value: "Baza-SRV (10.20.2.15)"
+          - label: "Tashqi ulanish"
+            value: "Yo‘q — trafik faqat 10.20.2.0/24 ichida"
+            tone: ok
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [1, 3]
+    explanation: "Ogohlantirish tungi katta hajmli ko‘chirish sababli yuqori xavf bilan tushgan, lekin bu rejalashtirilgan kunlik zaxira nusxa (backup). Skript rasmiy cron vazifasi orqali svc_backup hisobidan ishlagan va ma'lumot tashqariga emas, faqat ichki zaxira serveriga yozilgan."
+    timelineNote: "02:15 dagi 1.8 GB uzatish rejali ichki zaxira nusxa ekani tasdiqlandi."
+    lessonId: yangilanish-va-zaxira
+
+  - id: mkt-02
+    title: "O‘qituvchi hisobiga ketma-ket xato paroldan keyin bitta muvaffaqiyatli kirish"
+    severity: past
+    time: "08:05"
+    source: "Portal-Auth"
+    asset: "Maktab-Portal (10.20.1.10)"
+    assetNodeId: portal-srv
+    description: "n.karimova hisobiga 47 ta muvaffaqiyatsiz urinishdan so‘ng tashqi IP manzildan muvaffaqiyatli kirish bo‘ldi."
+    logs:
+      - "2026-11-30 07:58:11 Maktab-Portal auth: FAIL user=n.karimova src=198.51.100.44 reason=bad_password"
+      - "2026-11-30 07:58:12 Maktab-Portal auth: FAIL user=n.karimova src=198.51.100.44 reason=bad_password"
+      - "2026-11-30 07:58:13 Maktab-Portal auth: FAIL user=n.karimova src=198.51.100.44 reason=bad_password"
+      - "2026-11-30 07:58:59 Maktab-Portal auth: rate_summary user=n.karimova src=198.51.100.44 fails=47 window=48s"
+      - "2026-11-30 07:59:02 Maktab-Portal auth: SUCCESS user=n.karimova src=198.51.100.44 mfa=disabled"
+      - "2026-11-30 07:59:18 Maktab-Portal web: GET /jurnal/eksport?sinf=9B user=n.karimova status=200"
+    contextTabs:
+      - id: user
+        title: "Foydalanuvchi"
+        items:
+          - label: "Hisob"
+            value: "n.karimova (matematika o‘qituvchisi)"
+          - label: "Odatiy kirish joyi"
+            value: "Maktab ichki tarmog‘i (10.20.x.x)"
+          - label: "2FA holati"
+            value: "O‘chirilgan"
+            tone: bad
+      - id: ip
+        title: "IP haqida"
+        items:
+          - label: "Manzil"
+            value: "198.51.100.44"
+          - label: "Obro‘si"
+            value: "Avval ham skanerlashda qayd etilgan"
+            tone: bad
+          - label: "So‘rov tezligi"
+            value: "Soniyasiga 1 ta avtomatik urinish"
+            tone: warn
+    verdict: hujum
+    attackType: brute_force
+    bestAction: reset_password
+    acceptedActions: [reset_password, block_ip, kill_session]
+    clueLines: [4, 5]
+    explanation: "Ogohlantirish darajasi «past» bo‘lib ko‘rinsa ham, 48 soniyada 47 ta xato parol va ortidan tashqi shubhali IP dan kirish — aniq parol tanlash (brute force) hujumi. 2FA yoqilmagani uchun hujumchi hisobga kirib jurnalni yuklab olgan; darhol parolni almashtirib sessiyani yopish va IPni bloklash zarur."
+    timelineNote: "198.51.100.44 manzili n.karimova parolini topib portalga kirdi."
+    lessonId: kuchli-parol
+
+  - id: mkt-03
+    title: "Boshqa shahardan o‘qituvchi hisobiga kirish"
+    severity: orta
+    time: "08:09"
+    source: "Portal-Auth"
+    asset: "Maktab-Portal (10.20.1.10)"
+    assetNodeId: portal-srv
+    description: "a.tursunov hisobi odatdagi shahardan emas, Samarqanddagi tarmoqdan kirgani aniqlandi."
+    logs:
+      - "2026-11-30 08:07:10 Maktab-Portal auth: LOGIN_TRY user=a.tursunov src=203.0.113.19 city=Samarqand"
+      - "2026-11-30 08:07:19 Maktab-Portal auth: MFA_OK user=a.tursunov method=totp_app"
+      - "2026-11-30 08:07:20 Maktab-Portal auth: SUCCESS user=a.tursunov device=a-tursunov-laptop-registered"
+      - "2026-11-30 08:08:04 Maktab-Portal web: GET /dars-jadvali user=a.tursunov status=200"
+    contextTabs:
+      - id: user
+        title: "Foydalanuvchi"
+        items:
+          - label: "Hisob"
+            value: "a.tursunov (informatika o‘qituvchisi)"
+          - label: "Xizmat safari"
+            value: "29–30 noyabr: Samarqandda o‘qituvchilar seminari (tasdiqlangan)"
+            tone: ok
+          - label: "2FA"
+            value: "Ilova orqali tasdiqlangan"
+            tone: ok
+      - id: device
+        title: "Qurilma"
+        items:
+          - label: "Noutbuk"
+            value: "a-tursunov-laptop-registered (ro‘yxatdagi o‘z qurilmasi)"
+            tone: ok
+          - label: "Xato urinishlar"
+            value: "0 ta"
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [2, 3]
+    explanation: "Joylashuv o‘zgarishi doim tekshirilishi kerak, biroq bu yerda hamma belgilar qonuniy kirishni ko‘rsatmoqda: o‘qituvchi rasmiy seminarda, o‘zining ro‘yxatdagi noutbukidan birinchi urinishda kirgan va 2FA kodini tasdiqlagan."
+    timelineNote: "a.tursunovning Samarqanddan kirishi tasdiqlangan xizmat safari ekani aniqlandi."
+    lessonId: ikki-bosqichli-himoya
+
+  - id: mkt-04
+    title: "Kotiba pochta qutisida yangi avtomatik yo‘naltirish qoidasi"
+    severity: past
+    time: "08:14"
+    source: "Mail-Audit"
+    asset: "Pochta-SRV (10.20.1.20)"
+    assetNodeId: mail-srv
+    description: "kotiba@maktab42.example pochta sozlamasida barcha kiruvchi xatlar nusxasini tashqi manzilga yuboruvchi qoida yaratildi."
+    logs:
+      - "2026-11-30 08:12:03 Pochta-SRV imap: LOGIN user=kotiba@maktab42.example src=192.0.2.88"
+      - "2026-11-30 08:12:41 Pochta-SRV sieve: RULE_ADD user=kotiba@maktab42.example name=sync_copy"
+      - "2026-11-30 08:12:41 Pochta-SRV sieve: ACTION=redirect target=arxiv-nusxa@tashqi-pochta.example keep=true"
+      - "2026-11-30 08:13:05 Pochta-SRV smtp: FORWARDED from=direktor@maktab42.example to=arxiv-nusxa@tashqi-pochta.example"
+      - "2026-11-30 08:13:06 Pochta-SRV imap: LOGOUT user=kotiba@maktab42.example"
+    contextTabs:
+      - id: mail
+        title: "Xat va qoida"
+        items:
+          - label: "Qoida nomi"
+            value: "sync_copy (foydalanuvchi buyurtma bermagan)"
+            tone: bad
+          - label: "Tashqi manzil"
+            value: "arxiv-nusxa@tashqi-pochta.example"
+            tone: bad
+          - label: "Maktab siyosati"
+            value: "Tashqi pochtaga avtomatik yo‘naltirish taqiqlangan"
+            tone: warn
+      - id: ip
+        title: "IP haqida"
+        items:
+          - label: "Kirish IP"
+            value: "192.0.2.88 (tashqi noma'lum manzil)"
+            tone: bad
+          - label: "Kotiba kompyuteri"
+            value: "10.20.3.12 (Kotiba-PC)"
+    verdict: hujum
+    attackType: mail_forward
+    bestAction: remove_rule
+    acceptedActions: [remove_rule, reset_password, kill_session]
+    clueLines: [2, 3]
+    explanation: "Bunday jim sozlama o‘zgarishi ko‘pincha past darajali signal bo‘lib keladi, lekin juda xavfli: hujumchi pochta qutisiga kirib, hamma kelgan xatlarning nusxasini yashirincha o‘z manziliga yo‘naltirib qo‘ygan. Qoidani o‘chirish va kotiba parolini almashtirish zarur."
+    timelineNote: "kotiba@maktab42.example qutisiga yashirin pochta yo‘naltirish qoidasi qo‘yilgani fosh etildi."
+    lessonId: fishingni-tanish
+
+  - id: mkt-05
+    title: "Dushanba tongida ketma-ket 3 ta noto‘g‘ri parol"
+    severity: orta
+    time: "08:19"
+    source: "Portal-Auth"
+    asset: "Kotiba-PC (10.20.3.12)"
+    assetNodeId: kotiba-pc
+    description: "d.olimova hisobi dushanba kuni ertalab 3 marta xato parol kiritib, 4-urinishda kirdi."
+    logs:
+      - "2026-11-30 08:17:02 Maktab-Portal auth: FAIL user=d.olimova src=10.20.3.12 reason=bad_password"
+      - "2026-11-30 08:17:19 Maktab-Portal auth: FAIL user=d.olimova src=10.20.3.12 reason=bad_password"
+      - "2026-11-30 08:17:41 Maktab-Portal auth: FAIL user=d.olimova src=10.20.3.12 reason=bad_password"
+      - "2026-11-30 08:18:05 Maktab-Portal auth: SUCCESS user=d.olimova src=10.20.3.12 mfa=ok"
+      - "2026-11-30 08:18:22 Maktab-Portal web: GET /sinf-royxati user=d.olimova status=200"
+    contextTabs:
+      - id: user
+        title: "Foydalanuvchi"
+        items:
+          - label: "Hisob"
+            value: "d.olimova (sinf rahbari)"
+          - label: "Urinishlar oralig‘i"
+            value: "17–24 soniya (odam terish tezligi)"
+            tone: ok
+          - label: "Oxirgi parol almashishi"
+            value: "Juma kuni 16:30 da"
+            tone: ok
+      - id: device
+        title: "Qurilma"
+        items:
+          - label: "IP manzil"
+            value: "10.20.3.12 (maktab ichki tarmog‘i)"
+            tone: ok
+          - label: "2FA"
+            value: "Tasdiqlangan"
+            tone: ok
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [1, 4]
+    explanation: "Juma kuni parolini yangilagan xodim dushanba ertalab eski parolni bir necha marta terishi odatiy holat. Urinishlar orasida 20 soniyacha pauza bor (avtomatik dastur emas), kirish maktab ichki kompyuteridan va 2FA orqali tasdiqlangan."
+    timelineNote: "d.olimova dushanba ertalab parolini adashtirib, o‘z kompyuteridan muvaffaqiyatli kirdi."
+    lessonId: soc-nima
+
+  - id: mkt-06
+    title: "Kompyuter sinfida ikki kengaytmali fayl ishga tushirildi"
+    severity: kritik
+    time: "08:25"
+    source: "EDR-Agent"
+    asset: "Lab-PC-04 (10.20.4.18)"
+    assetNodeId: lab-pc-04
+    description: "Lab-PC-04 kompyuterida olimpiada_savollar.pdf.exe nomli fayl ishga tushib, tashqi serverga ulandi."
+    logs:
+      - "2026-11-30 08:23:14 Lab-PC-04 browser: DOWNLOAD file=olimpiada_savollar.pdf.exe url=http://fayl-yuklash.example/dl/88"
+      - "2026-11-30 08:23:40 Lab-PC-04 edr: PROC_START parent=explorer.exe child=olimpiada_savollar.pdf.exe pid=3812"
+      - "2026-11-30 08:23:42 Lab-PC-04 edr: FILE_HEADER magic=4D5A (PE32 executable) claimed_ext=.pdf"
+      - "2026-11-30 08:23:45 Lab-PC-04 net: OUTBOUND dst=203.0.113.91:4444 proc=olimpiada_savollar.pdf.exe"
+      - "2026-11-30 08:23:49 Lab-PC-04 edr: REG_WRITE key=HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+    contextTabs:
+      - id: proc
+        title: "Jarayonlar"
+        items:
+          - label: "Fayl nomi"
+            value: "olimpiada_savollar.pdf.exe"
+            tone: bad
+          - label: "Haqiqiy fayl turi"
+            value: "MZ / PE32 dastur (.exe), PDF emas"
+            tone: bad
+          - label: "Avto-ishga tushish"
+            value: "Run kalitiga yozuv qo‘shdi"
+            tone: bad
+      - id: ip
+        title: "IP haqida"
+        items:
+          - label: "Tashqi manzil"
+            value: "203.0.113.91:4444"
+            tone: bad
+          - label: "Port 4444"
+            value: "Odatiy maktab xizmatlarida ishlatilmaydi"
+            tone: warn
+    verdict: hujum
+    attackType: malware
+    bestAction: isolate_host
+    acceptedActions: [isolate_host, block_ip, escalate_l2]
+    clueLines: [2, 3, 4]
+    explanation: "PDF hujjat ko‘rinishiga yashiringan .pdf.exe dasturi ishga tushib, tashqi 203.0.113.91:4444 manziliga ulanish ochdi va tizim yuklanganda qayta ishlash uchun o‘zini Run kalitiga yozdi. Kompyuterni tarmoqdan darhol ajratish (isolate) kerak."
+    timelineNote: "Lab-PC-04 da zararli .pdf.exe ishga tushib tashqi boshqaruv serveriga ulandi."
+    lessonId: fayl-turi
+
+  - id: mkt-07
+    title: "Antivirus bazasi uchun tashqi HTTPS yuklanish"
+    severity: past
+    time: "08:31"
+    source: "Firewall-Log"
+    asset: "Maktab-Portal (10.20.1.10)"
+    assetNodeId: portal-srv
+    description: "Maktab-Portal serveri tashqi yangilanish serveridan 42 MB hajmli fayl yuklab oldi."
+    logs:
+      - "2026-11-30 08:29:00 Maktab-Portal clamav-freshclam[901]: checking updates.av-mirror.example"
+      - "2026-11-30 08:29:03 Maktab-Portal fw: ALLOW tcp 10.20.1.10 -> 192.0.2.10:443 sni=updates.av-mirror.example"
+      - "2026-11-30 08:29:18 Maktab-Portal clamav-freshclam[901]: downloaded daily.cvd bytes=44040192 sig_verified=true"
+      - "2026-11-30 08:29:20 Maktab-Portal clamav-freshclam[901]: database updated cleanly"
+    contextTabs:
+      - id: ip
+        title: "IP haqida"
+        items:
+          - label: "Domen"
+            value: "updates.av-mirror.example (rasmiy ruxsat etilgan ro‘yxatda)"
+            tone: ok
+          - label: "Raqamli imzo"
+            value: "Tasdiqlangan (sig_verified=true)"
+            tone: ok
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Jarayon"
+            value: "clamav-freshclam (rasmiy antivirus yangilovchi)"
+            tone: ok
+          - label: "Jadval"
+            value: "Har 6 soatda bir marta"
+    verdict: yolgon
+    acceptedActions: []
+    clueLines: [1, 3]
+    explanation: "Serverdan tashqi manzilga yuklanish doim diqqat talab qiladi, ammo bu yerda rasmiy antivirus yangilash xizmati (freshclam) ruxsat etilgan manzildan imzosi tekshirilgan bazani yuklagan. Bu xavfsiz tizim jarayoni."
+    timelineNote: "Maktab-Portal antivirus bazasini rejali tarzda yangiladi."
+    lessonId: yangilanish-va-zaxira
+
+  - id: mkt-08
+    title: "Kompyuter sinfidan ichki server portlarini tez skanerlash"
+    severity: yuqori
+    time: "08:37"
+    source: "IDS-Sensor"
+    asset: "Lab-PC-04 (10.20.4.18)"
+    assetNodeId: lab-pc-04
+    description: "Lab-PC-04 kompyuteri 15 soniya ichida Baza-SRV va Pochta-SRV dagi 240 ta portga SYN paket yubordi."
+    logs:
+      - "2026-11-30 08:35:10 IDS alert: TCP SYN scan src=10.20.4.18 dst=10.20.2.15 ports=21,22,80,443,445,3306,5432"
+      - "2026-11-30 08:35:14 IDS alert: TCP SYN scan src=10.20.4.18 dst=10.20.1.20 ports=25,110,143,465,587,993"
+      - "2026-11-30 08:35:19 IDS summary: src=10.20.4.18 unique_ports=240 duration=15s"
+      - "2026-11-30 08:35:21 Lab-PC-04 edr: PROC=olimpiada_savollar.pdf.exe net_connect_burst=240"
+      - "2026-11-30 08:35:22 IDS notice: no scheduled IT scan ticket open"
+    contextTabs:
+      - id: prev
+        title: "Oldingi ogohlantirishlar"
+        items:
+          - label: "08:25 signali"
+            value: "Xuddi shu Lab-PC-04 da zararli .pdf.exe aniqlangan edi"
+            tone: bad
+          - label: "IT ruxsati"
+            value: "Rejalashtirilgan tarmoq tekshiruvi yo‘q"
+            tone: bad
+      - id: host
+        title: "Qurilma"
+        items:
+          - label: "Xost"
+            value: "Lab-PC-04 (o‘quvchi kompyuteri)"
+          - label: "Nishonlar"
+            value: "Baza-SRV (5432) va Pochta-SRV (25, 993)"
+            tone: warn
+    verdict: hujum
+    attackType: port_scan
+    bestAction: isolate_host
+    acceptedActions: [isolate_host, block_ip, escalate_l2]
+    clueLines: [1, 3, 4]
+    explanation: "O‘quvchi sinfidagi kompyuter ruxsatsiz ravishda serverlarning ochiq portlarini tekshirmoqda, buning ustiga skanerlashni boya aniqlangan zararli dastur boshqaryapti. Bu hujumchining ichki tarmoqni o‘rganish bosqichi — qurilmani tarmoqdan ajratish shart."
+    timelineNote: "Zararlangan Lab-PC-04 ichki serverlar portlarini skanerlashga urindi."
+    lessonId: log-oqish

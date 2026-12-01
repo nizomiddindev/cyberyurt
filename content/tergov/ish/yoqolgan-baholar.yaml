@@ -1,0 +1,249 @@
+slug: yoqolgan-baholar
+title: "Yo‘qolgan baholar"
+organisation: "19-sonli maktab elektron jurnali (jurnal19.example)"
+difficulty: easy
+estimatedMinutes: 12
+summary: "9-A sinf fizika baholari kechasi o‘zgartirilgan. Jurnal loglari, hisob ma'lumotlari va yozishmalar orqali kim va qanday kirganini aniqlang."
+briefing: "Dushanba kuni ertalab fizika o‘qituvchisi 9-A sinfning chorak baholari o‘zgarib qolganini payqadi. Sizga portalning kirish logi, baholar audit jurnali, foydalanuvchilar ro‘yxati va maktab texnik yordam chatidan nusxa berildi. Hamma dalillarni solishtirib, voqealar zanjirini tiklang."
+skills:
+  - "Kirish va audit loglarini solishtirish"
+  - "Parol takrorlash xavfini aniqlash"
+  - "Vaqt va IP bo‘yicha izlarni bog‘lash"
+files:
+  - id: portal-auth
+    name: "portal-auth.log"
+    kind: log
+    summary: "Maktab elektron jurnaliga kirish va chiqish yozuvlari (yakshanba–dushanba)."
+    lines:
+      - "2026-11-29 18:10:02 AUTH OK user=m.raximova ip=192.168.5.21 role=teacher ua=Chrome/131"
+      - "2026-11-29 18:14:30 AUTH OK user=s.yusupov ip=192.168.5.34 role=student ua=MobileSafari/18"
+      - "2026-11-29 18:22:11 AUTH OK user=d.saidova ip=192.168.5.12 role=teacher ua=Firefox/132"
+      - "2026-11-29 18:45:09 AUTH LOGOUT user=m.raximova ip=192.168.5.21"
+      - "2026-11-29 19:02:18 AUTH OK user=b.karimov ip=192.168.5.41 role=student ua=Chrome/131"
+      - "2026-11-29 19:15:40 AUTH FAIL user=b.karimov ip=192.168.5.41 reason=bad_password"
+      - "2026-11-29 19:15:58 AUTH OK user=b.karimov ip=192.168.5.41 role=student ua=Chrome/131"
+      - "2026-11-29 19:33:12 AUTH LOGOUT user=d.saidova ip=192.168.5.12"
+      - "2026-11-29 20:04:50 AUTH OK user=n.oripov ip=192.168.5.19 role=teacher ua=Chrome/131"
+      - "2026-11-29 20:19:05 AUTH LOGOUT user=n.oripov ip=192.168.5.19"
+      - "2026-11-29 21:08:33 AUTH OK user=l.toshmatova ip=192.168.5.55 role=student ua=Edge/130"
+      - "2026-11-29 21:24:11 AUTH LOGOUT user=l.toshmatova ip=192.168.5.55"
+      - "2026-11-29 22:11:47 AUTH OK user=a.qodirov ip=192.168.5.62 role=student ua=Chrome/131"
+      - "2026-11-29 22:28:04 AUTH LOGOUT user=a.qodirov ip=192.168.5.62"
+      - "2026-11-29 23:41:12 AUTH OK user=o.shamsiyev ip=198.51.100.73 role=teacher ua=Firefox/132 mfa=off"
+      - "2026-11-29 23:44:50 AUTH LOGOUT user=o.shamsiyev ip=198.51.100.73"
+      - "2026-11-30 07:45:10 AUTH OK user=admin_jurnal ip=10.19.0.5 role=admin ua=Chrome/131"
+      - "2026-11-30 07:52:19 AUTH OK user=d.saidova ip=10.19.1.14 role=teacher ua=Firefox/132"
+      - "2026-11-30 08:01:03 AUTH OK user=o.shamsiyev ip=10.19.1.22 role=teacher ua=Chrome/131 mfa=off"
+      - "2026-11-30 08:03:45 AUTH OK user=m.raximova ip=10.19.1.18 role=teacher ua=Chrome/131"
+      - "2026-11-30 08:11:29 AUTH OK user=n.oripov ip=10.19.1.20 role=teacher ua=Chrome/131"
+      - "2026-11-30 08:19:50 AUTH OK user=z.hamidova ip=10.19.1.29 role=teacher ua=Chrome/131"
+      - "2026-11-30 08:25:14 AUTH OK user=admin_jurnal ip=10.19.0.5 role=admin ua=Chrome/131"
+
+  - id: baholar-audit
+    name: "baholar-audit.log"
+    kind: log
+    summary: "Elektron jurnaldagi barcha baho qo‘yish va tahrirlash harakatlari."
+    lines:
+      - "2026-11-29 18:12:10 GRADE_SET actor=m.raximova class=8B subject=Algebra student=s_804 val=5 ip=192.168.5.21"
+      - "2026-11-29 18:13:02 GRADE_SET actor=m.raximova class=8B subject=Algebra student=s_809 val=4 ip=192.168.5.21"
+      - "2026-11-29 18:25:44 GRADE_SET actor=d.saidova class=9B subject=Tarix student=s_918 val=4 ip=192.168.5.12"
+      - "2026-11-29 18:27:19 GRADE_SET actor=d.saidova class=9B subject=Tarix student=s_921 val=5 ip=192.168.5.12"
+      - "2026-11-29 18:31:50 GRADE_SET actor=d.saidova class=9B subject=Tarix student=s_925 val=3 ip=192.168.5.12"
+      - "2026-11-29 20:07:11 GRADE_SET actor=n.oripov class=10A subject=Kimyo student=s_101 val=5 ip=192.168.5.19"
+      - "2026-11-29 20:09:45 GRADE_SET actor=n.oripov class=10A subject=Kimyo student=s_104 val=4 ip=192.168.5.19"
+      - "2026-11-29 20:12:30 GRADE_SET actor=n.oripov class=10A subject=Kimyo student=s_108 val=4 ip=192.168.5.19"
+      - "2026-11-29 23:42:08 GRADE_EDIT actor=o.shamsiyev class=9A subject=Fizika student=s_907 old=3 new=5 ip=198.51.100.73"
+      - "2026-11-29 23:42:35 GRADE_EDIT actor=o.shamsiyev class=9A subject=Fizika student=s_911 old=2 new=5 ip=198.51.100.73"
+      - "2026-11-29 23:43:12 GRADE_EDIT actor=o.shamsiyev class=9A subject=Fizika student=s_914 old=3 new=4 ip=198.51.100.73"
+      - "2026-11-29 23:43:59 EXPORT_CSV actor=o.shamsiyev class=9A subject=Fizika ip=198.51.100.73"
+      - "2026-11-30 07:55:10 GRADE_SET actor=d.saidova class=9A subject=Tarix student=s_901 val=4 ip=10.19.1.14"
+      - "2026-11-30 07:57:01 GRADE_SET actor=d.saidova class=9A subject=Tarix student=s_902 val=5 ip=10.19.1.14"
+      - "2026-11-30 08:06:15 GRADE_VIEW actor=o.shamsiyev class=9A subject=Fizika ip=10.19.1.22"
+      - "2026-11-30 08:14:20 GRADE_SET actor=n.oripov class=10B subject=Kimyo student=s_112 val=5 ip=10.19.1.20"
+      - "2026-11-30 08:16:08 GRADE_SET actor=n.oripov class=10B subject=Kimyo student=s_115 val=3 ip=10.19.1.20"
+      - "2026-11-30 08:21:44 GRADE_SET actor=z.hamidova class=7A subject=Biologiya student=s_701 val=5 ip=10.19.1.29"
+      - "2026-11-30 08:23:19 GRADE_SET actor=z.hamidova class=7A subject=Biologiya student=s_704 val=4 ip=10.19.1.29"
+      - "2026-11-30 08:26:02 GRADE_SET actor=m.raximova class=8A subject=Algebra student=s_801 val=5 ip=10.19.1.18"
+
+  - id: hisob-tekshiruv
+    name: "hisob-tekshiruv.txt"
+    kind: config
+    summary: "O‘qituvchi hisoblari xavfsizlik holati va ochiq sizib chiqish tekshiruvi."
+    lines:
+      - "# 19-maktab portali hisoblar holati (2026-11-30)"
+      - "user=m.raximova | fan=Algebra | mfa=on | last_pw_change=2026-10-12 | breach_match=none"
+      - "user=d.saidova | fan=Tarix | mfa=on | last_pw_change=2026-11-01 | breach_match=none"
+      - "user=n.oripov | fan=Kimyo | mfa=on | last_pw_change=2026-09-20 | breach_match=none"
+      - "user=z.hamidova | fan=Biologiya | mfa=on | last_pw_change=2026-10-05 | breach_match=none"
+      - "user=o.shamsiyev | fan=Fizika | mfa=off | last_pw_change=2023-09-04 | breach_match=forum-kitoblar.example(2026-11-18)"
+      - "user=r.bekmurodov | fan=Geografiya | mfa=on | last_pw_change=2026-10-28 | breach_match=none"
+      - "user=t.alimov | fan=Ingliz_tili | mfa=on | last_pw_change=2026-11-15 | breach_match=none"
+      - "user=admin_jurnal | fan=Tizim | mfa=on | last_pw_change=2026-11-20 | breach_match=none"
+      - "# Eslatma: 2026-11-18 da forum-kitoblar.example saytidan parollar bazasi sizib chiqqan."
+      - "# Odatiy maktab tarmog‘i: 10.19.0.0/16 | Uy tarmog‘i namunasi: 192.168.5.0/24"
+      - "# Tashqi noma'lum IP lar har doim alohida tekshirilishi lozim."
+      - "student=s_901 | sinf=9A | holat=faol"
+      - "student=s_902 | sinf=9A | holat=faol"
+      - "student=s_907 | sinf=9A | holat=faol"
+      - "student=s_911 | sinf=9A | holat=faol"
+      - "student=s_914 | sinf=9A | holat=faol"
+      - "student=s_918 | sinf=9B | holat=faol"
+
+  - id: yordam-chat
+    name: "yordam-chat.txt"
+    kind: chat
+    summary: "Maktab texnik yordam guruhidagi dushanba tonggi yozishmalar."
+    lines:
+      - "[07:50] admin_jurnal: Hammaga xayrli tong! Portal yangilanishi kecha kechqurun muammosiz tugadi."
+      - "[07:53] d.saidova: Rahmat, 9-A tarix baholarini kiritib oldim."
+      - "[07:58] r.bekmurodov: 204-xonadagi proyektor kabeli biroz bo‘shab qolibdi, tanaffusda ko‘rib berasizmi?"
+      - "[08:00] admin_jurnal: Albatta, 1-darsdan keyin kiraman."
+      - "[08:07] o.shamsiyev: Salom, 9-A fizika jurnalida g‘alati holat! Uchta o‘quvchining bahosi kecha tunda o‘zgartirilgan."
+      - "[08:08] admin_jurnal: Siz kecha 23:40 atrofida portalga kirdingizmi?"
+      - "[08:09] o.shamsiyev: Yo‘q! Men kecha 21:00 da uxlab qolganman, kompyuter ham maktabda qolgan edi."
+      - "[08:10] admin_jurnal: Parolingizni boshqa saytlarda ham ishlatganmisiz?"
+      - "[08:11] o.shamsiyev: Ochig‘i, o‘sha eski parolimni kitob forumida ham qo‘ygan edim, eslash oson bo‘lsin deb."
+      - "[08:12] admin_jurnal: Tushunarli. Hozir 2FA yoqib, yangi noyob parol qo‘yamiz va loglarni saqlab qo‘yamiz."
+      - "[08:15] m.raximova: Mening 8-A darsim boshlandi, internet yaxshi ishlayapti."
+      - "[08:18] t.alimov: Ingliz tili xonasida printer qog‘ozi tugabdi, zaxira bormi?"
+      - "[08:20] admin_jurnal: Kutubxona yonidagi shkafda 2 pachka bor."
+      - "[08:24] z.hamidova: 7-A biologiya baholarini kiritdim, rahmat."
+
+questions:
+  - id: q1
+    prompt: "Kechasi 9-A sinf fizika baholarini o‘zgartirishda qaysi o‘qituvchi hisobi ishlatilgan?"
+    kind: text
+    placeholder: "Masalan: a.karimov"
+    answers: ["o.shamsiyev"]
+    evidenceBacked: true
+    sourceFileId: baholar-audit
+    nudge: "baholar-audit.log faylidan 23:42 atrofida Fizika bo‘yicha GRADE_EDIT yozuvidagi actor qiymatini toping."
+    hints:
+      - "baholar-audit.log ichida «Fizika» yoki «GRADE_EDIT» so‘zini qidiring."
+      - "23:42 dagi qatorlarda actor= dan keyingi foydalanuvchi nomini aynan yozing."
+    explain: "To‘g‘ri! Barcha uchta tungi tahrirlash o.shamsiyev hisobi orqali amalga oshirilgan."
+
+  - id: q2
+    prompt: "Tungi ruxsatsiz kirish qaysi IP manzildan amalga oshirilgan?"
+    kind: text
+    placeholder: "Masalan: 192.0.2.1"
+    answers: ["198.51.100.73"]
+    evidenceBacked: true
+    sourceFileId: portal-auth
+    nudge: "portal-auth.log da 2026-11-29 23:41 da o.shamsiyev kirgan ip= manziliga qarang."
+    hints:
+      - "portal-auth.log faylida o.shamsiyev ni qidiring — ikkita kirish chiqadi: tungi va ertalabki."
+      - "23:41:12 qatoridagi tashqi IP manzilni (198.51.100.x) nuqtalari bilan yozing."
+    explain: "To‘g‘ri! O‘qituvchi ertalab 10.19.1.22 dan kirgan, tungi hujumchi esa tashqi 198.51.100.73 manzilidan foydalangan."
+
+  - id: q3
+    prompt: "Hujumchi portalga aniq qaysi vaqtda (soat:daqiqa) kirgan?"
+    kind: text
+    placeholder: "Masalan: 23:10"
+    answers: ["23:41", "23:41:12"]
+    evidenceBacked: true
+    sourceFileId: portal-auth
+    nudge: "portal-auth.log da 198.51.100.73 manzilining AUTH OK qatoridagi vaqtni tekshiring."
+    hints:
+      - "2026-11-29 kechqurun eng oxirgi AUTH OK yozuviga qarang."
+      - "Soat:daqiqa shaklida (23:41) yozing."
+    explain: "To‘g‘ri! 23:41:12 da kirib, 3 daqiqadan so‘ng 23:44:50 da chiqib ketgan."
+
+  - id: q4
+    prompt: "Bahosi 2 dan 5 ga ko‘tarilgan o‘quvchining ID raqami qaysi?"
+    kind: text
+    placeholder: "Masalan: s_901"
+    answers: ["s_911"]
+    evidenceBacked: true
+    sourceFileId: baholar-audit
+    nudge: "baholar-audit.log da old=2 new=5 yozuvi bor qatorni toping."
+    hints:
+      - "GRADE_EDIT qatorlari jami 3 ta. Har birining old= va new= qiymatini solishtiring."
+      - "23:42:35 qatoridagi student= qiymati javob bo‘ladi."
+    explain: "To‘g‘ri! s_911 o‘quvchisining bahosi 2 dan 5 ga, s_907 niki 3 dan 5 ga, s_914 niki 3 dan 4 ga o‘zgartirilgan."
+
+  - id: q5
+    prompt: "Hujumchi o.shamsiyev parolini qaysi saytning sizib chiqishidan olgan?"
+    kind: text
+    placeholder: "Masalan: sayt.example"
+    answers: ["forum-kitoblar.example"]
+    evidenceBacked: true
+    sourceFileId: hisob-tekshiruv
+    nudge: "hisob-tekshiruv.txt faylida o.shamsiyev qatoridagi breach_match ustunini o‘qing."
+    hints:
+      - "hisob-tekshiruv.txt da faqat bitta foydalanuvchida breach_match bor."
+      - "Domen nomini to‘liq yozing (forum-kitoblar.example)."
+    explain: "To‘g‘ri! O‘qituvchi 2023-yildan beri bir xil parolni ham kitob forumida, ham maktab jurnalida ishlatgan."
+
+  - id: q6
+    prompt: "Hujumchi parolni bilgandan keyin hisobga to‘siqsiz kirishiga yana qaysi bo‘shliq yordam bergan?"
+    kind: choice
+    options:
+      - "Ikki bosqichli himoya (2FA) o‘chirilgani"
+      - "Maktab Wi-Fi paroli ochiq qolgani"
+      - "Portal serveri yangilanmagani"
+      - "O‘qituvchi noutbukini yo‘qotgani"
+    answers: ["Ikki bosqichli himoya (2FA) o‘chirilgani"]
+    evidenceBacked: false
+    sourceFileId: hisob-tekshiruv
+    nudge: "hisob-tekshiruv.txt va portal-auth.log dagi mfa= ustuniga qarang."
+    hints:
+      - "Boshqa barcha o‘qituvchilarda mfa=on, faqat bitta hisobda mfa=off."
+      - "Ikki bosqichli himoya yoqilganida, begona parolning o‘zi kirish uchun yetmas edi."
+    explain: "To‘g‘ri! mfa=off bo‘lgani uchun sizib chiqqan parolning o‘zi bilan kirish mumkin bo‘lgan."
+
+  - id: q7
+    prompt: "Baholarni o‘zgartirgandan so‘ng hujumchi 23:43:59 da yana nima qilgan?"
+    kind: choice
+    options:
+      - "9-A fizika jurnalini CSV qilib yuklab olgan"
+      - "Boshqa o‘qituvchilarning parolini o‘chirgan"
+      - "Elektron jurnal bazasini tozalab tashlagan"
+      - "Yangi admin hisobi yaratgan"
+    answers: ["9-A fizika jurnalini CSV qilib yuklab olgan"]
+    evidenceBacked: false
+    sourceFileId: baholar-audit
+    nudge: "baholar-audit.log faylidagi 23:43:59 qatoridagi harakat nomiga (EXPORT_CSV) qarang."
+    hints:
+      - "Uchta GRADE_EDIT qatoridan keyingi qatorni o‘qing."
+      - "EXPORT_CSV — sinf jadvalini yuklab olish demakdir."
+    explain: "To‘g‘ri! Hujumchi baholarni o‘zgartirib, ortidan 9-A fizika jadvalini CSV qilib ko‘chirib olgan."
+
+timeline:
+  - id: yb-1
+    order: 1
+    time: "18-noyabr"
+    title: "Tashqi forumdan parollar sizib chiqdi"
+    detail: "forum-kitoblar.example saytidan foydalanuvchi parollari bazasi ochiqqa chiqdi."
+  - id: yb-2
+    order: 2
+    time: "29-noyabr 23:41"
+    title: "Takrorlangan parol bilan kirish"
+    detail: "198.51.100.73 manzilidan o.shamsiyev hisobiga 2FA yo‘qligi sababli to‘siqsiz kirildi."
+  - id: yb-3
+    order: 3
+    time: "29-noyabr 23:42"
+    title: "Uchta o‘quvchining bahosi o‘zgartirildi"
+    detail: "s_907, s_911 va s_914 o‘quvchilarining 9-A fizika baholari oshirildi."
+  - id: yb-4
+    order: 4
+    time: "29-noyabr 23:43"
+    title: "Jurnal CSV fayli yuklab olindi"
+    detail: "Hujumchi 9-A fizika jurnalini eksport qilib, 23:44 da tizimdan chiqdi."
+  - id: yb-5
+    order: 5
+    time: "30-noyabr 08:07"
+    title: "O‘qituvchi o‘zgarishni payqadi"
+    detail: "o.shamsiyev ertalab maktabdan kirib baholar o‘zgarganini texnik yordamga xabar qildi."
+
+report:
+  summary: "Bu hodisada murakkab dasturiy zaiflik emas, balki eng keng tarqalgan inson xatosi — bitta parolni ikki xil saytda ishlatish sabab bo‘lgan. 18-noyabr kuni forum-kitoblar.example saytidan parollar sizib chiqqan. o.shamsiyev maktab jurnalida ham o‘sha eski parolni ishlatgani va 2FA o‘chiq qolgani uchun 198.51.100.73 manzilidan kirgan shaxs 23:41 da tizimga kirib, uchta bahoni o‘zgartirib chiqib ketgan."
+  defenses:
+    - "Har bir sayt va xizmat uchun alohida, takrorlanmaydigan kuchli parol ishlating."
+    - "Barcha o‘qituvchi va boshqaruvchi hisoblarida ikki bosqichli himoyani (2FA) majburiy qiling."
+    - "Tungi soatlarda yoki yangi tashqi IP manzildan baho tahrirlash bo‘lsa avtomatik ogohlantirish yoqing."
+    - "Baho o‘zgarishlarini zaxira nusxa va audit jurnali orqali darhol asl holiga qaytaring."
+  lessonIds:
+    - kuchli-parol
+    - ikki-bosqichli-himoya
+    - log-oqish
