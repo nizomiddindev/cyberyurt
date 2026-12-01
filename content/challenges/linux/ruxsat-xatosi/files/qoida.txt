@@ -1,0 +1,10 @@
+Maktab serveri ruxsat tekshiruvi eslatmasi
+==========================================
+Unix fayl ruxsatlari 10 ta belgidan iborat:
+  1-belgi   : fayl turi (- oddiy fayl, d papka)
+  2-4-belgi : egasi (owner) huquqlari: r=o‘qish, w=yozish, x=ishga tushirish
+  5-7-belgi : guruh (group) huquqlari
+  8-10-belgi: qolgan barcha foydalanuvchilar (others) huquqlari
+
+Qoida: /usr/local/sbin ichidagi skriptlarda oxirgi uch belgi hech qachon rwx bo‘lmasligi kerak.
+Agar -rwxrwxrwx (777) topilsa, darhol audit_kodlar.txt dan uning NOTE maydonini tekshiring.

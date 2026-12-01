@@ -1,0 +1,18 @@
+slug: yashirin-cron
+title: Yashirin cron
+category: Linux
+difficulty: easy
+points: 150
+description: "Kitob do‘konining serveri tunda sekinlasha boshladi va administrator /etc/crontab nusxasini (crontab.txt) hamda ishga tushirish jurnalini (cron_ijro.log) saqlab oldi. Har daqiqada /tmp/ papkasidan ishga tushayotgan shubhali cron vazifasining ID raqamini toping. Keyin cron_ijro.log ichidan o‘sha vazifaning Base64 kodlangan buyrug‘ini oching."
+flag_sha256: f7267a586f47eb84cf79b3020c80c650420d8cfe812ecadcae41e680ecd0d4af
+hints:
+  - id: h1
+    cost: 20
+    text: "grep '/tmp/' crontab.txt buyrug‘i shubhali cron satrini va uning --job= qiymatini ko‘rsatadi."
+  - id: h2
+    cost: 35
+    text: "grep 'JOB=cron-742 ' cron_ijro.log | head -n 1 | cut -d '=' -f 3- | base64 -d"
+takeaway:
+  what: "Crontab jadvalidagi beshta yulduzcha (* * * * *) vazifa har daqiqada ishlashini bildiradi, /tmp/ esa vaqtinchalik papka bo‘lib, u yerdan tizim skripti ishlamasligi kerak."
+  life: "Hujumchilar serverga kirgach, qayta ulanishni saqlab qolish uchun ko‘pincha yashirin cron vazifalarini qo‘shib qo‘yishadi."
+  defend: "Serverdagi /etc/crontab va barcha foydalanuvchilarning crontab ro‘yxatini muntazam tekshiring, /tmp dan skript ishga tushirishni cheklang."

@@ -1,0 +1,4 @@
+# Kutubxona bo‘lak fayli
+USER=temur
+LAVOZIM=nofaol
+KOD=xvevfu_ehkfngfvm

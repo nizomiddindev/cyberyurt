@@ -1,0 +1,4 @@
+# Kutubxona bo‘lak fayli
+USER=dilshod
+LAVOZIM=bloklangan
+KOD=kngb_sblqnynahipuv

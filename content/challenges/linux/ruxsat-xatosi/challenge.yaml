@@ -1,0 +1,18 @@
+slug: ruxsat-xatosi
+title: Ruxsat xatosi
+category: Linux
+difficulty: easy
+points: 100
+description: "Maktabning ichki serverida tizim administratori barcha skriptlar ro‘yxatini ruxsatlar.txt fayliga saqlab qo‘ygan. Ro‘yxatdagi bitta skript hamma uchun yozishga ochiq (-rwxrwxrwx) qilib qo‘yilgan va uni begonalar o‘zgartirishi mumkin. O‘sha xavfli fayl nomini toping hamda audit_kodlar.txt dan unga tegishli Base64 yozuvini oching."
+flag_sha256: e114f865afd85d1647c606c32dc426c9134803b60e98b361055b0b754eee99aa
+hints:
+  - id: h1
+    cost: 15
+    text: "grep '^-rwxrwxrwx' ruxsatlar.txt buyrug‘i hamma uchun ochiq skript nomini darhol topib beradi."
+  - id: h2
+    cost: 30
+    text: "grep 'FILE=zaxira_yukla.sh ' audit_kodlar.txt | cut -d '=' -f 5- | base64 -d"
+takeaway:
+  what: "Unix ruxsat satrida oxirgi uch belgi (rwx) tizimdagi istalgan foydalanuvchiga yozish huquqini beradi. Siz -rwxrwxrwx belgili xavfli skriptni topib, uning audit yozuvini ochdingiz."
+  life: "Root egasidagi 777 ruxsatli skriptlarni oddiy foydalanuvchi o‘zgartirib, server ustidan to‘liq nazorat olishi mumkin."
+  defend: "Skriptlar uchun 755 (-rwxr-xr-x) yoki maxfiy fayllar uchun 600 (-rw-------) ruxsatini qo‘ying, hech qachon 777 ishlatmang."

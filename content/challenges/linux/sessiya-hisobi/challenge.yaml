@@ -1,0 +1,18 @@
+slug: sessiya-hisobi
+title: Sessiya hisobi
+category: Linux
+difficulty: medium
+points: 250
+description: "Maktab kutubxonasi serveridagi sessiyalar.log faylida foydalanuvchilarning haftalik kirishlari (STATUS=OK va STATUS=FAIL) qayd etilgan. Har bir foydalanuvchiga kod_<ism>.txt faylida bitta ROT13 bo‘lak berilgan, ammo bo‘laklarni faqat muvaffaqiyatli (OK) kirishlar soni eng ko‘pidan eng kamigacha tartibda ulash kerak. Kirishlarni sanab 6 nafar faol foydalanuvchi tartibini toping va kodni oching."
+flag_sha256: 8ba57be84acf5b98e69486de6515b2525031d34fca1217b14c5bff8331f0656b
+hints:
+  - id: h1
+    cost: 30
+    text: "grep 'STATUS=OK' sessiyalar.log | cut -d ' ' -f 3 | sort | uniq -c | sort -nr buyrug‘i faol foydalanuvchilarni kamayish tartibida chiqaradi."
+  - id: h2
+    cost: 55
+    text: "cat kod_kamola.txt kod_zafar.txt kod_anvar.txt kod_gulnora.txt kod_rustam.txt kod_bobur.txt | grep '^KOD=' | cut -d '=' -f 2 | tr -d '\\n' | tr A-Za-z N-ZA-Mn-za-m"
+takeaway:
+  what: "Avval muvaffaqiyatli kirishlar filtrlandi, keyin sort va uniq -c yordamida eng faol foydalanuvchilar tartibi aniqlandi va ROT13 bo‘laklari tiklandi."
+  life: "Tizim ma'murlari xuddi shu grep | cut | sort | uniq -c | sort -nr zanjiri bilan eng ko‘p xato qilgan IP yoki faol akkauntlarni soniyada topadi."
+  defend: "Jurnallarda muvaffaqiyatsiz (FAIL) kirishlar keskin ko‘paysa, parol taxminlash hujumini to‘xtatish uchun urinishlar sonini cheklang."

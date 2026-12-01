@@ -1,0 +1,18 @@
+slug: har-oninchi-qator
+title: Har o‘ninchi qator
+category: Linux
+difficulty: hard
+points: 350
+description: "Maktab ob-havo stansiyasining oqim.txt jurnalida yuzlab datchik o‘lchovlari yangisidan eskisiga qarab teskari tartibda saqlangan. sensor_meta.txt hujjatiga ko‘ra, haqiqiy xizmat ma'lumoti faqat har o‘ninchi qatorda (10, 20, 30, ...) 4-ustun ichida hex shaklida keladi. O‘sha qatorlarni ajratib oling, vaqt tartibini tiklang, hex va Base64 qatlamlarini oching."
+flag_sha256: 9c1bfef6cbd9f81fd417ea6c3897c67fe8802935e6786a18358cb08042d3ffcf
+hints:
+  - id: h1
+    cost: 45
+    text: "cat -n oqim.txt qatorlarni raqamlab tab qo‘yadi; grep '0\\t' faqat 10, 20, 30... qatorlarni oladi, tac esa teskari tartibni to‘g‘rilaydi."
+  - id: h2
+    cost: 70
+    text: "cat -n oqim.txt | grep '0\\t' | tac | cut -d '|' -f 4 | tr -d '\\n' | xxd -r -p | base64 -d"
+takeaway:
+  what: "Katta oqimdan qator raqami bo‘yicha davriy yozuvlar ajratildi, tac bilan xronologiya tiklandi va ikki qatlamli (hex hamda Base64) kodlash ochildi."
+  life: "Telemetriya va tizim jurnallarida foydali yozuv ko‘pincha ko‘p shovqin orasida ma'lum davriylikda keladi; quvurlar (pipes) uni qo‘lda qidirmasdan ajratadi."
+  defend: "Jurnal formatini aniq hujjatlashtiring va maxfiy diagnostika kalitlarini oddiy kodlash bilan telemetriya oqimiga aralashtirmang."

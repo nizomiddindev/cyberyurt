@@ -1,0 +1,4 @@
+# Kutubxona bo‘lak fayli
+USER=gulnora
+LAVOZIM=katalogchi
+KOD=vln_g

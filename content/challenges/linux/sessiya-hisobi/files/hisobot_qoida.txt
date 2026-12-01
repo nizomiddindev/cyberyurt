@@ -1,0 +1,6 @@
+Haftalik sessiya hisoboti qoidasi
+=================================
+1. Faqat STATUS=OK bo‘lgan kirishlar hisobga olinadi (STATUS=FAIL xato urinishdir).
+2. Foydalanuvchilarni muvaffaqiyatli kirishlar soni bo‘yicha eng ko‘pidan eng kamigacha tartiblang.
+3. Kamida 1 ta OK kirishi bor 6 nafar foydalanuvchining kod_<ism>.txt faylidagi KOD bo‘laklarini
+   shu tartibda birlashtiring va ROT13 shifrini oching.
