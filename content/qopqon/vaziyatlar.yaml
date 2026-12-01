@@ -500,3 +500,319 @@
       clue: Tashqi havola berilmagan, xavfsiz tarzda saytga o‘zingiz kirish aytilgan.
     - text: "."
   explain: Kutilgan xabar, rasmiy manzil va hech qanday shubhali havola yoki ilova yo‘q. Bunday xabar xavfsiz.
+
+- id: deepfake-ovoz-aka
+  kind: chat
+  verdict: xavfli
+  context: Noma'lum raqamdan akangizning ovoziga juda o‘xshash 15 soniyalik ovozli xabar keldi.
+  from: "+998 00 000 52 19"
+  fromClue: Akangizning sizda saqlangan raqami emas, begona raqamdan yozilmoqda.
+  body:
+    - text: "Ovozli xabar (fon shovqinli, ohangi bir tekis): «Ukajon, telefonim sinib qoldi. "
+    - text: "Hoziroq mana bu kartaga 500 000 so‘m tashlab yubor"
+      clue: Kutilmagan shoshilinch pul so‘rovi va begona karta — ovoz klonlash firibgarligining asosiy belgisi.
+    - text: ", "
+    - text: "oyimga aytma va qo‘ng‘iroq qilma, aloqa yomon"
+      clue: Qayta aloqa tekshiruvini to‘sish va sir tutish talabi firibgarlarning odatiy hiylasi.
+    - text: ".»"
+  explain: Sun'iy intellekt qisqa audio yozuvdan yaqiningiz ovozini klonlay oladi. Hech qachon pul o‘tkazmang — akangizning haqiqiy raqamiga o‘zingiz qo‘ng‘iroq qilib tekshiring.
+
+- id: posilka-boj-tolovi
+  kind: sms
+  verdict: xavfli
+  context: Oxirgi bir oyda hech qanday xorijiy buyurtma qilmagansiz.
+  from: "+998 00 000 63 40"
+  fromClue: Rasmiy pochta xizmati oddiy shaxsiy telefon raqamidan boj xabari yubormaydi.
+  body:
+    - text: "Xalqaro posilkangiz bojxona omborida to‘xtatildi. "
+    - text: "9 500 so‘m boj to‘lovi 2 soat ichida to‘lanmasa qaytariladi"
+      clue: Kichik summa va qisqa muddat sizni tekshirmasdan karta kiritishga undaydi.
+    - text: ": "
+    - text: "tezpost-bojxona.example/tolov"
+      clue: Rasmiy domen emas, nomga «-bojxona» qo‘shilgan begona sayt.
+  explain: Kutilmagan posilka, shoshirish va kichik to‘lov bahonasida begona havola berish — klassik smishing. Buyurtmalarni faqat rasmiy ilovada tekshiring.
+
+- id: oyin-skin-almashuv
+  kind: chat
+  verdict: xavfli
+  context: Onlayn o‘yinda hozirgina tanishgan begona o‘yinchi shaxsiy chatga yozdi.
+  from: LegendTrade_99
+  fromClue: Yangi tanishgan begona o‘yinchi kutilmaganda juda qimmat buyum taklif qilmoqda.
+  body:
+    - text: "Noyob skinimni sening oddiy skiningga almashtiraman, "
+    - text: "faqat 5 daqiqada hal qil"
+      clue: O‘ylab ko‘rishga vaqt bermaslik uchun sun'iy shoshirish.
+    - text: "! Almashuvni mana bu saytda tasdiqla: "
+    - text: "skin-almash-pro.example/trade"
+      clue: O‘yinning rasmiy ichki savdo tizimi emas, tashqi fishing sayti.
+    - text: " — o‘yin paroling va 2FA kodingni kiritsang bas."
+  explain: O‘yin buyumlarini faqat o‘yinning o‘z rasmiy ichki savdo oynasida almashing. Tashqi saytga parol va 2FA kiritish hisobingizni o‘g‘irlatish demakdir.
+
+- id: xorijiy-stipendiya-granti
+  kind: email
+  verdict: xavfli
+  context: Siz hech qanday xorijiy stipendiya tanloviga hujjat topshirmagansiz.
+  from: Xalqaro Ta'lim Granti
+  address: grant@yutuq-talim-markaz.example
+  addressClue: Notanish domen; rasmiy universitet yoki ta'lim tashkiloti manzili emas.
+  subject: TABRIKLAYMIZ! Siz 10 000 dollarlik grant yutdingiz!!!
+  subjectClue: Siz qatnashmagan tanlovda katta pul yutug‘i va ko‘p undov belgilari.
+  body:
+    - text: "Siz tanlovsiz g‘olib bo‘ldingiz! Grantni rasmiylashtirish uchun bugun "
+    - text: "pasport rasmingizni yuboring va 120 000 so‘m ro‘yxat badalini to‘lang"
+      clue: Haqiqiy stipendiya va grantlar g‘olibdan oldindan pul badali talab qilmaydi.
+    - text: "."
+  explain: Qatnashmagan tanlovda g‘olib bo‘lish va oldindan to‘lov hamda pasport rasmi so‘ralishi — keng tarqalgan skam. Xatni o‘chiring va hech narsa yubormang.
+
+- id: skuter-qr-tolov
+  kind: site
+  verdict: xavfli
+  context: Bog‘dagi e'lon taxtasiga yopishtirilgan «Bepul sovg‘a QR» kodini skanerladingiz.
+  from: Shahar Sovg‘a Markazi
+  address: https://qr-sovga-tolov.example/karta
+  addressClue: Notanish domen; ustiga boshqa birov qalbaki QR qog‘oz yopishtirib ketishi oson.
+  body:
+    - text: "Kuponingizni faollashtirish uchun "
+    - text: "bank kartangiz raqami, muddati va 3 xonali CVV kodini kiriting"
+      clue: Bepul kupon yoki sovg‘a uchun hech qachon CVV kod so‘ralmaydi.
+    - text: ". "
+    - text: "Tasdiqlash uchun SMS kodni ham yozing."
+      clue: CVV va SMS kod birga kiritilsa, kartangizdan pul yechib olinadi.
+  explain: Jamoat joylaridagi notanish QR kodlar sizni fishing sahifasiga olib borishi mumkin. Skanerlaganda manzilni tekshiring va hech qachon karta hamda CVV kiritmang.
+
+- id: soxta-bank-qongiroq
+  kind: chat
+  verdict: xavfli
+  context: "Noma'lum raqamdan qo‘ng‘iroq bo‘ldi — quyida suhbat matni keltirilgan."
+  from: Bank xavfsizlik xizmati (qo‘ng‘iroq)
+  fromClue: Haqiqiy bank xavfsizligi mijozga qo‘ng‘iroq qilib pulni boshqa kartaga o‘tkazishni buyurmaydi.
+  body:
+    - text: "«Assalomu alaykum! Hozir nomingizga kredit olinmoqda. Pulingizni saqlab qolish uchun "
+    - text: "uni darhol Markaziy xavfsiz hisob kartasiga o‘tkazing"
+      clue: Banklarda «xavfsiz hisob» degan tushuncha yo‘q — bu firibgarning o‘z kartasi.
+    - text: ". "
+    - text: "Qo‘ng‘iroqni uzmang va hech kimga aytmang, bu maxfiy tekshiruv!»"
+      clue: Aloqani uzmaslik va sir tutish talabi sizni ota-ona yoki bank bilan tekshirishdan to‘sish uchundir.
+  explain: Bu klassik vishing qo‘ng‘irog‘i. Go‘shakni darhol qo‘ying, ota-onangizga ayting va karta orqasidagi rasmiy raqamga o‘zingiz qo‘ng‘iroq qiling.
+
+- id: video-layk-ish-taklifi
+  kind: chat
+  verdict: xavfli
+  context: Messenjerda notanish odam o‘smirlar uchun «oson masofaviy ish» yozdi.
+  from: Onlayn Ish Menejeri
+  fromClue: Noma'lum profil hech qanday malakasiz katta daromad va'da qilmoqda.
+  body:
+    - text: "Kuniga 20 daqiqa videolarga layk bosing va "
+    - text: "kuniga 400 000 so‘m ishlang"
+      clue: Oddiy layk bosish uchun haqiqatga to‘g‘ri kelmaydigan katta pul va'dasi.
+    - text: "! Yig‘ilgan pulni yechib olish uchun avval "
+    - text: "150 000 so‘m hisobingizni to‘ldirib, VIP bosqichni oching"
+      clue: Daromadni yechish uchun oldindan pul kiritishni talab qilish — «vazifa firibgarligi» (task scam).
+    - text: "."
+  explain: Avval kichik va'da berib, keyin «pulni yechish uchun o‘zingiz pul kiriting» deyish mashhur firibgarlik sxemasi. Haqiqiy ishda xodim oldindan pul to‘lamaydi.
+
+- id: ai-imtihon-boti
+  kind: site
+  verdict: xavfli
+  context: Chatda «Sun'iy intellekt hamma uy vazifani yechib beradi» degan havolaga kirdingiz.
+  from: AI-Yordamchi Pro
+  address: https://ai-vazifa-bepul.example/kirish
+  addressClue: Notanish sayt, maktab portaliga hech qanday aloqasi yo‘q.
+  body:
+    - text: "Barcha nazorat ishlaringizga avtomatik javob olish uchun "
+    - text: "elektron kundalik login va parolingiz bilan tizimga kiring"
+      clue: Begona AI saytiga maktab portali parolini kiritish hisobingizni o‘g‘irlatish demakdir.
+    - text: ". "
+    - text: "Shuningdek, tezkor kirish uchun telefoningizga kelgan kodni yozing."
+      clue: Tasdiqlash kodi begona saytga berilsa, hisob to‘liq firibgar qo‘liga o‘tadi.
+  explain: Hech qanday tashqi sayt yoki botga maktab portali login, paroli va tasdiqlash kodini bermang.
+
+- id: pochta-tolib-qoldi
+  kind: email
+  verdict: xavfli
+  context: Pochtangizda hali ko‘p bo‘sh joy bor, lekin shoshilinch ogohlantirish keldi.
+  from: Pochta IT Ma'muriyati
+  address: admin@pochta-tozalash-24.example
+  addressClue: Rasmiy pochta provayderingiz domeni emas, begona domen.
+  subject: "OXIRGI OGOHLANTIRISH: Pochtangiz 1 soatda o‘chiriladi!"
+  subjectClue: Bosh harflar, qo‘rqitish va 1 soatlik vaqt bosimi.
+  body:
+    - text: "Qutingiz 99% to‘ldi. Barcha xatlaringiz o‘chib ketmasligi uchun "
+    - text: "quyidagi havolada pochta parolingizni qayta tasdiqlang: pochta-tozalash-24.example/tikla"
+      clue: Rasmiy pochta xizmati joyni bo‘shatish uchun tashqi havolada parol so‘ramaydi.
+    - text: "."
+  explain: «Pochtangiz to‘ldi, parol kiriting» — eng ko‘p uchraydigan korporativ va maktab fishing turlaridan biri. Qutingiz hajmini faqat pochta ilovasining o‘zidan tekshiring.
+
+- id: yutuqli-smartfon-sms
+  kind: sms
+  verdict: xavfli
+  context: Hech qanday lotereya yoki o‘yinda qatnashmagansiz.
+  from: "+998 00 000 91 05"
+  fromClue: Katta aksiyalar oddiy noma'lum mobil raqamdan g‘oliblik e'lon qilmaydi.
+  body:
+    - text: "Tabriklaymiz! Raqamingiz tasodifiy tanlovda "
+    - text: "yangi smartfon yutib oldi"
+      clue: Siz qatnashmagan tanlovda qimmat sovg‘a yutish haqiqatga to‘g‘ri kelmaydi.
+    - text: "! Sovg‘ani olish uchun "
+    - text: "yutuq-olish.example saytida 45 000 so‘m yetkazish haqini karta bilan to‘lang"
+      clue: Begona saytda karta ma'lumotlarini kiritish va «yetkazish haqi» to‘lash — to‘g‘ridan-to‘g‘ri skam.
+    - text: "."
+  explain: Qatnashmagan tanlovdan yutuq chiqmaydi. «Yetkazish to‘lovi» bahonasida sizdan ham pul, ham karta ma'lumotingiz olinadi.
+
+- id: ovoz-berish-qr-sessiya
+  kind: chat
+  verdict: xavfli
+  context: Eski tanishingizning profilidan kutilmagan shoshilinch iltimos keldi.
+  from: Aziz (eski tanish)
+  body:
+    - text: "Salom! Robototexnika jamoamizga ovoz yetmayapti. "
+    - text: "Messenjer sozlamalaridagi «Qurilma ulash» bo‘limidan mana bu QR kodni skanerlab ber"
+      clue: «Qurilma ulash» QR kodi ovoz berish uchun emas — u begona kompyuterga akkauntingizni ochib beradi!
+    - text: ", "
+    - text: "atigi 5 soniya ketadi, tezroq!"
+      clue: Shoshirish va arzimas iltimos ko‘rinishida sessiya o‘g‘irlash.
+  explain: «Qurilma ulash» (Link Device) QR kodini begona odam yuborgan rasmga qaratib skanerlasangiz, firibgar parolingizsiz ham butun akkauntingizga kirib oladi.
+
+- id: chegirma-gadjet-dokon
+  kind: site
+  verdict: xavfli
+  context: Ijtimoiy tarmoq reklamasidan juda arzon quloqchin do‘koniga o‘tdingiz.
+  from: Mega-Chegirma 24/7
+  address: https://arzon-gadjet-bugun.example/aksiya
+  addressClue: Yangi, noma'lum domen; do‘kon manzili va qaytarish qoidalari yo‘q.
+  body:
+    - text: "Original simsiz quloqchin 85% chegirmada — atigi 180 000 so‘m! "
+    - text: "Aksiya tugashiga 03:45 qoldi (sahifa yangilansa yana 03:45 ga qaytadi)"
+      clue: Bozor narxidan haddan tashqari arzon narx va qayta boshlanuvchi soxta taymer.
+    - text: ". "
+    - text: "Buyurtma faqat jismoniy shaxs kartasiga oldindan 100% to‘lov bilan qabul qilinadi."
+      clue: Kassa chekisiz shaxsiy kartaga oldindan pul o‘tkazish soxta do‘konning aniq belgisidir.
+  explain: Haddan tashqari arzon narx, soxta taymer va shaxsiy kartaga oldindan to‘lov — bir kunlik firibgar do‘kon. Xaridni faqat ishonchli rasmiy do‘kondan qiling.
+
+- id: bank-shubhali-urinish-toxtatildi
+  kind: sms
+  verdict: xavfsiz
+  context: Bank ilovangizda SMS xabarnoma yoqilgan, hozir esa xavfsizlik ogohlantirishi keldi.
+  from: YulduzBank
+  fromClue: Bankning odatiy rasmiy alfa-nomi (oddiy mobil raqam emas).
+  body:
+    - text: "Xavfsizlik xabari: kartangizdan noma'lum saytda 120 000 so‘mlik urinish avtomatik to‘xtatildi. "
+    - text: "Hech qanday havola bosmang va SMS kod aytmang."
+      clue: Xabarda bosiladigan havola ham, kod yoki karta so‘rash ham yo‘q.
+    - text: " Holatni "
+    - text: "rasmiy ilovani o‘zingiz ochib yoki karta orqasidagi raqamga qo‘ng‘iroq qilib tekshiring."
+      clue: Mijozni rasmiy va xavfsiz kanal orqali o‘zi tekshirishga yo‘naltirmoqda.
+  explain: Xabar xavotirli eshitilsa-da, u xavfsiz rasmiy ogohlantirish: havola yo‘q, ma'lumot so‘ralmagan, aksincha ilovani o‘zingiz ochish tavsiya qilingan. Endi ilovangizga o‘zingiz kirib kartani tekshirishingiz kerak.
+
+- id: parol-tiklash-ozingiz
+  kind: email
+  verdict: xavfsiz
+  context: Bir daqiqa oldin o‘zingiz dars platformasida «Parolni unutdim» tugmasini bosdingiz.
+  from: O‘quv platformasi
+  address: xavfsizlik@oquv.example
+  addressClue: Platformaning o‘zingiz foydalanadigan rasmiy domeni.
+  subject: Parolni tiklash so‘rovi
+  body:
+    - text: "Bugun 16:42 da hisobingiz uchun "
+    - text: "parolni tiklash so‘rovi yuborildi"
+      clue: Harakatni aynan bir daqiqa oldin o‘zingiz boshlagansiz va vaqt to‘liq mos.
+    - text: ". "
+    - text: "Agar bu so‘rovni siz yubormagan bo‘lsangiz, xatni e'tiborsiz qoldiring — parolingiz o‘zgarmaydi."
+      clue: Vahima va shoshirish yo‘q; siz so‘ramagan bo‘lsangiz hech narsa qilmaslik aytilgan.
+  explain: «Parolni tiklash» mavzusi shubhali tuyulishi mumkin, lekin uni hozirgina o‘zingiz so‘ragansiz va manzil rasmiy. Agar siz so‘ramaganingizda kelsa, xatga tegmaslik kerak edi.
+
+- id: maktab-tungi-profilaktika
+  kind: email
+  verdict: xavfsiz
+  context: Elektron kundalik tizimidan tungi texnik ishlar haqida xabar keldi.
+  from: Maktab IT Bo‘limi
+  address: it@maktab-portal.example
+  addressClue: Maktab portalining rasmiy domeni, barcha tizim xabarlari shu yerdan keladi.
+  subject: "Diqqat: bugun tunda texnik profilaktika"
+  body:
+    - text: "Hurmatli foydalanuvchilar, bugun soat 01:00 dan 03:00 gacha server yangilanishi sababli portal vaqtincha ishlamaydi. "
+    - text: "Sizdan hech qanday harakat, parol kiritish yoki fayl yuklash talab qilinmaydi."
+      clue: Ma'lumot, havola yoki ilova so‘ralmayapti — faqat xabardor qilish.
+    - text: " Savollar uchun maktab ma'muriyatiga murojaat qiling."
+      clue: Begona chatga yoki tashqi saytga yo‘naltirmayapti.
+  explain: «Diqqat» so‘zi ko‘zga keskin ko‘rinsa ham, xat faqat rejalashtirilgan tungi ish haqida ma'lumot beradi: na havola, na fayl, na parol talabi bor.
+
+- id: dost-shoshilinch-qongiroq
+  kind: chat
+  verdict: xavfsiz
+  context: Birga loyiha qilayotgan sinfdoshingiz eski umumiy yozishmangizda yozdi.
+  from: Temur (sinfdosh)
+  fromClue: Eski suhbat tarixingiz bor va birga tayyorlayotgan loyihangizni eslatmoqda.
+  body:
+    - text: "Shoshilinch gap bor! "
+    - text: "Ertaga himoya qiladigan taqdimotimizning 3-slaydida raqam xato ketibdi."
+      clue: Faqat ikkingiz biladigan aniq maktab loyihasi tafsiloti yozilgan.
+    - text: " Hozir bo‘sh bo‘lsang, "
+    - text: "menga oddiy telefonimdan qo‘ng‘iroq qil yoki ertaga 1-darsdan oldin kutubxonada ko‘rishaylik."
+      clue: Pul, kod yoki havola so‘ralmagan — aksincha jonli qo‘ng‘iroq yoki uchrashuv taklif qilingan.
+  explain: «Shoshilinch» so‘zi darhol hushyor torttiradi, lekin matn ichida na pul, na havola, na kod bor; do‘stingiz jonli qo‘ng‘iroq va maktabda ko‘rishishni so‘rayapti.
+
+- id: posilka-quti-kodi
+  kind: sms
+  verdict: xavfsiz
+  context: Kecha TezPost rasmiy ilovasidan darslik buyurtma qilib, o‘zingiz yaqin posilka qutisini tanlagansiz.
+  from: TezPost
+  fromClue: Kompaniyaning rasmiy xabarnoma nomi va buyurtmani o‘zingiz rasmiylashtirgansiz.
+  body:
+    - text: "4910-buyurtmangiz 12-sonli posilka qutisiga yetkazildi. "
+    - text: "Qutini ochish kodi: 739104 (kodni faqat quti ekraniga o‘zingiz kiriting)."
+      clue: Kod boshqa odamga aytish uchun emas, o‘zingiz quti oldiga borib kiritishingiz uchun berilgan.
+    - text: " "
+    - text: "Qo‘shimcha to‘lov va havola yo‘q, saqlash muddati 3 kun."
+      clue: Havola yo‘q, karta yoki qo‘shimcha pul talab qilinmayapti.
+  explain: Posilka va kod so‘zlari ko‘pincha smishingda ishlatilsa-da, bu yerda buyurtma o‘zingizniki, havola ham, to‘lov ham yo‘q — kodni faqat qutining o‘z ekranida ishlatasiz.
+
+- id: xavfsizlik-eslatma-2fa
+  kind: email
+  verdict: xavfsiz
+  context: O‘zingiz ro‘yxatdan o‘tgan o‘quv platformasidan oylik xavfsizlik tavsiyasi keldi.
+  from: O‘quv platformasi xavfsizligi
+  address: xavfsizlik@oquv.example
+  addressClue: Platformaning rasmiy domeni (`oquv.example`).
+  subject: "Hisobingiz xavfsizligi: 2FA himoyasini tekshiring"
+  body:
+    - text: "Hisobingizni yanada ishonchli qilish uchun ikki bosqichli himoyani yoqishni tavsiya qilamiz. "
+    - text: "Buning uchun ushbu xatdagi hech narsani bosmang — oquv.example saytini brauzerda o‘zingiz ochib, Sozlamalar bo‘limiga kiring."
+      clue: Xatda bosiladigan tashqi havola yo‘q, aksincha saytni o‘zingiz ochish tavsiya qilingan.
+    - text: " "
+    - text: "Xodimlarimiz hech qachon parolingizni so‘ramaydi."
+      clue: Maxfiy ma'lumot talab qilinmagan, foydali xavfsizlik eslatmasi.
+  explain: Xavfsizlik mavzusidagi xat ko‘pincha shubha uyg‘otadi, ammo rasmiy domen, havolasiz yo‘riqnoma va parol so‘ralmagani bu xatning xavfsiz ekanini ko‘rsatadi.
+
+- id: oyin-mavsumiy-nishon
+  kind: site
+  verdict: xavfsiz
+  context: Rasmiy o‘yin saytini brauzerdagi saqlangan xatcho‘pingizdan o‘zingiz ochdingiz.
+  from: O‘yin Markazi — Yangiliklar
+  address: https://oyin-markaz.example/yangiliklar/qish
+  addressClue: Manzilni o‘zingiz saqlagan rasmiy xatcho‘pdan ochdingiz, domen aniq mos.
+  body:
+    - text: "Qishki yangilanish: "
+    - text: "bepul mavsumiy nishon olish uchun o‘yin ichida 5 ta jamoaviy uchrashuv o‘tkazing"
+      clue: «Bepul» so‘zi bo‘lsa-da, mukofot faqat o‘yin ichida o‘ynash orqali beriladi.
+    - text: ". "
+    - text: "Bu sahifada parol, karta raqami yoki tashqi fayl yuklab olish talab qilinmaydi."
+      clue: Hech qanday login formasi, karta so‘rovi yoki .exe/.apk yuklab olish yo‘q.
+  explain: «Bepul nishon» so‘zi ehtiyotkorlik talab qilsa ham, bu rasmiy saytning oddiy yangilik sahifasi: parol ham, to‘lov ham, begona yuklama ham so‘ralmayapti.
+
+- id: olimpiada-ariza-tasdiq
+  kind: email
+  verdict: xavfsiz
+  context: Besh daqiqa oldin maktabning rasmiy informatika olimpiadasi saytida ariza topshirdingiz.
+  from: Informatika Olimpiadasi
+  address: qabul@olimpiada.example
+  addressClue: Hozirgina ariza topshirgan rasmiy olimpiada domeni.
+  subject: "Arizangiz qabul qilindi (#812)"
+  body:
+    - text: "Assalomu alaykum! "
+    - text: "#812-raqamli ishtirokchi arizangiz tizimda ro‘yxatga olindi."
+      clue: Hozirgina o‘zingiz topshirgan ariza va uning rasmiy tartib raqami.
+    - text: " "
+    - text: "Ishtirok etish bepul; bosqich jadvali maktab e'lonlar taxtasida va olimpiada.example saytida e'lon qilinadi."
+      clue: To‘lov, pasport nusxasi, parol yoki fayl ochish talab qilinmagan.
+  explain: Avtomatik raqamli qisqa xat shubhali ko‘rinishi mumkin, lekin arizani o‘zingiz hozirgina topshirgansiz, manzil rasmiy va sizdan hech qanday maxfiy ma'lumot yoki pul so‘ralmagan.
