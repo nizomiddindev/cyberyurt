@@ -34,6 +34,7 @@ export function SiteFooter() {
           links: [
             { href: "/reyting", label: nav.compete },
             { href: "/maxfiylik", label: footer.privacy },
+            { href: "/en", label: footer.english },
             { href: "/kirish", label: nav.login },
             { href: "/royxat", label: nav.joinFree },
           ],

@@ -144,6 +144,11 @@ function GuestHome() {
             </LinkButton>
           </>
         }
+        secondaryLink={{
+          href: "/en",
+          label: t.heroEnglishOverview,
+          lang: "en",
+        }}
         visual={<LessonScene scene={getDemoScene()} labels={messages.scenes} />}
       />
 

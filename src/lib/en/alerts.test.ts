@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getShiftBySlug } from "@/lib/tergov/loader";
+import { getEnPageMessages } from "@/locales";
 import { getEnSocAlerts, parseEnSocAlerts } from "./alerts";
 import { getPlatformStats } from "./stats";
 
@@ -98,5 +99,44 @@ describe("Platform stats for /en", () => {
     expect(stats.shellCommands).toBeGreaterThan(0);
     expect(stats.browserTools).toBeGreaterThan(0);
     expect(stats.badges).toBeGreaterThan(0);
+  });
+});
+
+describe("English page locale rules", () => {
+  function collectStrings(value: unknown, out: string[] = []): string[] {
+    if (typeof value === "string") {
+      out.push(value);
+    } else if (Array.isArray(value)) {
+      for (const item of value) collectStrings(item, out);
+    } else if (value && typeof value === "object") {
+      for (const item of Object.values(value)) collectStrings(item, out);
+    }
+    return out;
+  }
+
+  it("contains no exclamation marks, em-dashes, or owner personal data", () => {
+    const en = getEnPageMessages();
+    const strings = collectStrings(en);
+    for (const text of strings) {
+      expect(text).not.toContain("!");
+      expect(text).not.toContain("—");
+      if (!text.startsWith("https://github.com/")) {
+        expect(text.toLowerCase()).not.toContain("nizomiddin");
+      }
+      expect(text.toLowerCase()).not.toContain("gulistan");
+    }
+  });
+
+  it("maps every guided-tour labelKey to an English translation", () => {
+    const en = getEnPageMessages();
+    const translations = en.tour.labelTranslations as Record<string, string>;
+    for (const step of en.tour.steps) {
+      for (const key of step.labelKeys) {
+        expect(translations[key], `Missing translation for "${key}"`).toBeTruthy();
+      }
+    }
+    for (const key of en.tour.glossaryOrder) {
+      expect(translations[key], `Missing glossary translation for "${key}"`).toBeTruthy();
+    }
   });
 });
