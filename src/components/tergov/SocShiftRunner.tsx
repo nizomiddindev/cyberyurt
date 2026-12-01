@@ -338,12 +338,12 @@ export function SocShiftRunner({
   const hasNextAvailable =
     openCount > 0 || arrivedCount < shift.alerts.length;
 
-  const handleSelectMobileTab = useCallback((tab: "queue" | "alert" | "decision") => {
+  function handleSelectMobileTab(tab: "queue" | "alert" | "decision") {
     setMobileTab(tab);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0 });
     }
-  }, []);
+  }
 
   const stickyMobileAction = (
     <div className="flex items-center justify-between gap-2">
