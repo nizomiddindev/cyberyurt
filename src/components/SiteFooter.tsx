@@ -23,6 +23,7 @@ export function SiteFooter() {
           title: footer.practise,
           links: [
             { href: "/mashq", label: nav.practice },
+            { href: "/tergov", label: nav.tergov },
             { href: "/terminal", label: nav.terminal },
             { href: "/buyruqlar", label: footer.commands },
             { href: "/asboblar", label: nav.tools },

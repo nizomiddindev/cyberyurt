@@ -1,6 +1,7 @@
 import { getAllServerChallenges } from "@/lib/ctf/loader";
 import { getAllGlossaryEntries, getAllLessons } from "@/lib/lessons/loader";
 import { getLessonMeta } from "@/lib/lessons/paths";
+import { getAllCases, getAllShifts } from "@/lib/tergov/loader";
 
 export type SearchItemKind = "lesson" | "challenge" | "term";
 
@@ -29,6 +30,8 @@ export function buildPublicSearchIndex(): SearchItem[] {
   const lessons = getAllLessons();
   const challenges = getAllServerChallenges();
   const terms = getAllGlossaryEntries();
+  const shifts = getAllShifts();
+  const cases = getAllCases();
 
   const items: SearchItem[] = [];
 
@@ -62,6 +65,29 @@ export function buildPublicSearchIndex(): SearchItem[] {
       title: term.term,
       subtitle: term.definition,
       href: `/lugat#${term.slug}`,
+    });
+  }
+
+  // Tergov SOC shifts & investigation cases: titles and safe category labels only, never answers or explanations.
+  for (const shift of shifts) {
+    items.push({
+      id: `tergov:navbat:${shift.slug}`,
+      kind: "challenge",
+      title: shift.title,
+      subtitle: "Tergov · Navbatchilik",
+      href: `/tergov/navbat/${shift.slug}`,
+      meta: shift.difficulty,
+    });
+  }
+
+  for (const item of cases) {
+    items.push({
+      id: `tergov:ish:${item.slug}`,
+      kind: "challenge",
+      title: item.title,
+      subtitle: "Tergov · Tergov ishi",
+      href: `/tergov/ish/${item.slug}`,
+      meta: item.difficulty,
     });
   }
 

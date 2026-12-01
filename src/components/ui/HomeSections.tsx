@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, BookOpen, Clock, Layers } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, Layers, ShieldAlert } from "lucide-react";
 import { BannerArt, type BannerArtVariant } from "@/components/ui/art";
+import { TergovBannerArt } from "@/components/ui/art/TergovArt";
 import { Badge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
 
@@ -298,4 +299,58 @@ export interface WeekCircleItem {
   done: boolean;
   isToday: boolean;
   statusLabel: string;
+}
+
+/** Wide Tergov SOC simulator spotlight card shown on Guest Home. */
+export function GuestTergovCard({
+  eyebrow,
+  title,
+  text,
+  shiftsLabel,
+  casesLabel,
+  actionLabel,
+  href = "/tergov",
+}: {
+  eyebrow: string;
+  title: string;
+  text: string;
+  shiftsLabel: string;
+  casesLabel: string;
+  actionLabel: string;
+  href?: string;
+}) {
+  return (
+    <article className="animate-rise grid grid-cols-1 overflow-hidden rounded-lg border border-accent/40 bg-card shadow-card transition-colors hover:border-accent md:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="flex flex-col justify-between gap-4 p-5 sm:p-6">
+        <div className="flex flex-col gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="accent">
+              <ShieldAlert size={13} aria-hidden="true" />
+              <span>{eyebrow}</span>
+            </Badge>
+            <span className="font-mono text-xs text-ink-subtle tabular-nums">
+              {shiftsLabel}
+            </span>
+            <span aria-hidden="true" className="text-ink-subtle">·</span>
+            <span className="font-mono text-xs text-ink-subtle tabular-nums">
+              {casesLabel}
+            </span>
+          </div>
+          <h3 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
+            {title}
+          </h3>
+          <p className="max-w-[64ch] text-base leading-6 text-ink-muted">{text}</p>
+        </div>
+        <div className="flex flex-wrap items-center justify-start gap-3 border-t border-line pt-4">
+          <LinkButton href={href} variant="primary">
+            <span>{actionLabel}</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </LinkButton>
+        </div>
+      </div>
+      <div className="relative h-44 w-full overflow-hidden border-t border-line bg-deep md:h-auto md:border-l md:border-t-0">
+        <TergovBannerArt />
+      </div>
+    </article>
+  );
 }

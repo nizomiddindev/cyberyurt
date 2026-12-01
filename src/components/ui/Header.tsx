@@ -358,7 +358,11 @@ function MobileBottomTabsContent({
   pathname: string | null;
 }) {
   return (
-    <div className="mx-auto grid max-w-lg grid-cols-4">
+    <div
+      className={`mx-auto grid max-w-lg ${
+        items.length >= 5 ? "grid-cols-5" : "grid-cols-4"
+      }`}
+    >
       {items.map((item) => {
         const active = isActivePath(pathname, item.href);
         return (
@@ -657,6 +661,24 @@ export function Header({
 
         {menuOpen ? (
           <div className="animate-rise max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-header px-4 pb-24 pt-3 lg:hidden">
+            <nav aria-label="Asosiy menyu" className="mb-3 grid grid-cols-2 gap-1.5 border-b border-line pb-3">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex min-h-11 items-center gap-2.5 rounded-[6px] border border-line bg-deep/60 px-3 py-2 text-sm font-semibold text-ink transition-colors hover:border-line-strong hover:bg-card ${focusRing}`}
+                >
+                  {item.icon ? (
+                    <span aria-hidden="true" className="text-accent">
+                      {item.icon}
+                    </span>
+                  ) : null}
+                  <span className="truncate">{item.label}</span>
+                </Link>
+              ))}
+            </nav>
+
             {helperMenu ? (
               <nav aria-label={helperMenu.label}>
                 <Suspense

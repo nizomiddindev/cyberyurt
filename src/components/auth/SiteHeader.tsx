@@ -4,6 +4,7 @@ import {
   Flag,
   Home,
   LayoutGrid,
+  ShieldAlert,
   Terminal as TerminalIcon,
   TerminalSquare,
   Trophy,
@@ -41,6 +42,11 @@ function getNavItems(isSignedIn: boolean): HeaderNavItem[] {
       href: "/mashq",
       label: messages.nav.practice,
       icon: <Flag size={18} aria-hidden="true" />,
+    },
+    {
+      href: "/tergov",
+      label: messages.nav.tergov,
+      icon: <ShieldAlert size={18} aria-hidden="true" />,
     },
     {
       href: "/reyting",
@@ -112,6 +118,11 @@ function getMobileTabs(): HeaderNavItem[] {
       href: "/mashq",
       label: messages.nav.practice,
       icon: <Flag size={19} aria-hidden="true" />,
+    },
+    {
+      href: "/tergov",
+      label: messages.nav.tergov,
+      icon: <ShieldAlert size={19} aria-hidden="true" />,
     },
     {
       href: "/reyting",
