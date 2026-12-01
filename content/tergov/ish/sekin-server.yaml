@@ -153,9 +153,9 @@ questions:
     prompt: "Admin jarayonni kill -9 bilan o‘chirsa ham, u nega har 5 daqiqada qayta ishga tushib ketgan?"
     kind: choice
     options:
-      - "www-data crontab jadvalida har 5 daqiqada tekshirib qayta yoquvchi vazifa bor"
       - "Nginx har 5 daqiqada barcha /tmp fayllarni ishga tushiradi"
       - "PostgreSQL bazasi jarayonni avtomatik tiklaydi"
+      - "www-data crontab jadvalida har 5 daqiqada tekshirib qayta yoquvchi vazifa bor"
       - "Server har 5 daqiqada o‘zi qayta yuklanmoqda"
     answers: ["www-data crontab jadvalida har 5 daqiqada tekshirib qayta yoquvchi vazifa bor"]
     evidenceBacked: false
@@ -183,8 +183,8 @@ questions:
     prompt: "Maynerni serverdan butunlay tozalash uchun eng to‘g‘ri ketma-ketlik qaysi?"
     kind: choice
     options:
-      - "Avval www-data crontab yozuvini o‘chirish, keyin jarayonni to‘xtatish, /tmp/.cache/kworker-sync faylini o‘chirish va /admin/plugin-upload zaifligini yopish"
       - "Faqat kill -9 4821 buyrug‘ini berish kifoya"
+      - "Avval www-data crontab yozuvini o‘chirish, keyin jarayonni to‘xtatish, /tmp/.cache/kworker-sync faylini o‘chirish va /admin/plugin-upload zaifligini yopish"
       - "Faqat serverni qayta yoqish (reboot)"
       - "Nginx serverini butunlay o‘chirib tashlash"
     answers: ["Avval www-data crontab yozuvini o‘chirish, keyin jarayonni to‘xtatish, /tmp/.cache/kworker-sync faylini o‘chirish va /admin/plugin-upload zaifligini yopish"]

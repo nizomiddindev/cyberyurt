@@ -179,10 +179,10 @@ questions:
     prompt: "Hujumchi parolni bilgandan keyin hisobga to‘siqsiz kirishiga yana qaysi bo‘shliq yordam bergan?"
     kind: choice
     options:
-      - "Ikki bosqichli himoya (2FA) o‘chirilgani"
       - "Maktab Wi-Fi paroli ochiq qolgani"
       - "Portal serveri yangilanmagani"
       - "O‘qituvchi noutbukini yo‘qotgani"
+      - "Ikki bosqichli himoya (2FA) o‘chirilgani"
     answers: ["Ikki bosqichli himoya (2FA) o‘chirilgani"]
     evidenceBacked: false
     sourceFileId: hisob-tekshiruv
@@ -196,8 +196,8 @@ questions:
     prompt: "Baholarni o‘zgartirgandan so‘ng hujumchi 23:43:59 da yana nima qilgan?"
     kind: choice
     options:
-      - "9-A fizika jurnalini CSV qilib yuklab olgan"
       - "Boshqa o‘qituvchilarning parolini o‘chirgan"
+      - "9-A fizika jurnalini CSV qilib yuklab olgan"
       - "Elektron jurnal bazasini tozalab tashlagan"
       - "Yangi admin hisobi yaratgan"
     answers: ["9-A fizika jurnalini CSV qilib yuklab olgan"]

@@ -164,8 +164,8 @@ questions:
     prompt: "Nega firewall tashqi HTTPS yuklashni bloklasa ham, bu ma'lumot tashqariga chiqib keta olgan?"
     kind: choice
     options:
-      - "DNS so‘rovlari odatda ruxsat etilgani uchun ma'lumot subdomen ichiga hex qilib yashirilgan"
       - "Firewall butunlay o‘chirib qo‘yilgan edi"
+      - "DNS so‘rovlari odatda ruxsat etilgani uchun ma'lumot subdomen ichiga hex qilib yashirilgan"
       - "Foydalanuvchi Wi-Fi orqali telefon internetiga ulangan"
       - "Fayl printer orqali qog‘ozga chiqarilgan"
     answers: ["DNS so‘rovlari odatda ruxsat etilgani uchun ma'lumot subdomen ichiga hex qilib yashirilgan"]

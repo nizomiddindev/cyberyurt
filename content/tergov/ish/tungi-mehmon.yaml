@@ -174,9 +174,9 @@ questions:
     prompt: "Autentifikatsiya tizimida ko‘p xato urinishlarni to‘xtata olmagan asosiy xato nima edi?"
     kind: choice
     options:
-      - "Texnik ish paytida o‘chirilgan rate_limit qayta yoqilmagan"
       - "Nginx serveri HTTPS o‘rniga HTTP ishlatgan"
       - "Backup skripti loglarni o‘chirib yuborgan"
+      - "Texnik ish paytida o‘chirilgan rate_limit qayta yoqilmagan"
       - "Monitoring xosti 10.10.0.2 loginni bloklagan"
     answers: ["Texnik ish paytida o‘chirilgan rate_limit qayta yoqilmagan"]
     evidenceBacked: false

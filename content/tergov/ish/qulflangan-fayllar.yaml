@@ -130,10 +130,10 @@ questions:
     prompt: "09:47:11 da vssadmin.exe buyrug‘i nima maqsadda ishga tushirilgan?"
     kind: choice
     options:
-      - "Mahalliy tizim zaxira nusxalarini (Shadow Copies) o‘chirib, tiklashni qiyinlashtirish uchun"
       - "Kompyuter antivirusini yangilash uchun"
       - "Tarmoq tezligini oshirish uchun"
       - "Pochta xatlarini arxivlash uchun"
+      - "Mahalliy tizim zaxira nusxalarini (Shadow Copies) o‘chirib, tiklashni qiyinlashtirish uchun"
     answers: ["Mahalliy tizim zaxira nusxalarini (Shadow Copies) o‘chirib, tiklashni qiyinlashtirish uchun"]
     evidenceBacked: false
     sourceFileId: xost-jarayonlar
@@ -160,9 +160,9 @@ questions:
     prompt: "Nega 10:00 dagi BKP-01 zaxira nusxasi tiklashga yaramaydi?"
     kind: choice
     options:
-      - "U tarmoqda SMB orqali yozishga ochiq bo‘lgani uchun tovlamachi dastur uni ham shifrlab qo‘ygan"
       - "U 2023-yilda olingan juda eski nusxa"
       - "Disk quvvati tugab yozish chala qolgan"
+      - "U tarmoqda SMB orqali yozishga ochiq bo‘lgani uchun tovlamachi dastur uni ham shifrlab qo‘ygan"
       - "Fayl paroli unutilgan"
     answers: ["U tarmoqda SMB orqali yozishga ochiq bo‘lgani uchun tovlamachi dastur uni ham shifrlab qo‘ygan"]
     evidenceBacked: false

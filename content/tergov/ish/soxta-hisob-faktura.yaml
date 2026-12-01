@@ -147,10 +147,10 @@ questions:
     prompt: "Buxgalter soxta havolani ochganda parolini yuborib qo‘yganmi?"
     kind: choice
     options:
-      - "Yo‘q — sahifani ochgan, lekin hech narsa yubormasdan yopgan"
       - "Ha — POST so‘rovi bilan parolini yuborgan"
       - "Yo‘q — havolani umuman bosmagan"
       - "Ha — zararli PDF fayl yuklab olgan"
+      - "Yo‘q — sahifani ochgan, lekin hech narsa yubormasdan yopgan"
     answers: ["Yo‘q — sahifani ochgan, lekin hech narsa yubormasdan yopgan"]
     evidenceBacked: false
     sourceFileId: proxy-trafik
