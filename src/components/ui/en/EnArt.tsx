@@ -360,15 +360,15 @@ export function EnArchitectureDiagram({
     <div className="overflow-hidden rounded-lg border border-line bg-deep p-3 sm:p-4 shadow-card">
       {/* Desktop / tablet diagram */}
       <svg
-        viewBox="0 0 860 276"
+        viewBox="0 0 860 294"
         fill="none"
         role="img"
         aria-label={ariaLabel}
         className="hidden h-auto w-full sm:block"
       >
-        <rect width="860" height="276" rx="6" fill="var(--color-terminal)" />
+        <rect width="860" height="294" rx="6" fill="var(--color-terminal)" />
         <path
-          d="M0 69 H860 M0 138 H860 M0 207 H860 M143 0 V276 M286 0 V276 M430 0 V276 M573 0 V276 M716 0 V276"
+          d="M0 73 H860 M0 147 H860 M0 220 H860 M143 0 V294 M286 0 V294 M430 0 V294 M573 0 V294 M716 0 V294"
           stroke="var(--color-line)"
           strokeOpacity="0.24"
           strokeWidth="1"
@@ -439,7 +439,7 @@ export function EnArchitectureDiagram({
           x={280}
           y={168}
           w={300}
-          h={92}
+          h={108}
           accent="var(--color-warn)"
           title={labels.contentTitle}
           lines={labels.contentLines}
@@ -448,63 +448,63 @@ export function EnArchitectureDiagram({
 
       {/* Mobile vertical diagram (legible at 390px) */}
       <svg
-        viewBox="0 0 340 492"
+        viewBox="0 0 340 520"
         fill="none"
         role="img"
         aria-label={ariaLabel}
         className="block h-auto w-full sm:hidden"
       >
-        <rect width="340" height="492" rx="6" fill="var(--color-terminal)" />
+        <rect width="340" height="520" rx="6" fill="var(--color-terminal)" />
 
-        <line x1="170" y1="114" x2="170" y2="136" stroke="var(--color-accent)" strokeWidth="2" />
-        <polygon points="170,138 164,129 176,129" fill="var(--color-accent)" />
+        <line x1="170" y1="118" x2="170" y2="140" stroke="var(--color-accent)" strokeWidth="2" />
+        <polygon points="170,142 164,133 176,133" fill="var(--color-accent)" />
 
-        <line x1="170" y1="240" x2="170" y2="262" stroke="var(--color-info)" strokeWidth="2" />
-        <polygon points="170,264 164,255 176,255" fill="var(--color-info)" />
+        <line x1="170" y1="248" x2="170" y2="270" stroke="var(--color-info)" strokeWidth="2" />
+        <polygon points="170,272 164,263 176,263" fill="var(--color-info)" />
 
         <line
           x1="170"
-          y1="386"
+          y1="400"
           x2="170"
-          y2="366"
+          y2="380"
           stroke="var(--color-warn)"
           strokeWidth="2"
           strokeDasharray="4 4"
         />
-        <polygon points="170,364 164,373 176,373" fill="var(--color-warn)" />
+        <polygon points="170,378 164,387 176,387" fill="var(--color-warn)" />
 
         <DiagramBox
           x={14}
           y={12}
           w={312}
-          h={102}
+          h={106}
           accent="var(--color-accent)"
           title={labels.browserTitle}
           lines={labels.browserLines}
         />
         <DiagramBox
           x={14}
-          y={138}
+          y={142}
           w={312}
-          h={102}
+          h={106}
           accent="var(--color-info)"
           title={labels.serverTitle}
           lines={labels.serverLines}
         />
         <DiagramBox
           x={14}
-          y={264}
+          y={272}
           w={312}
-          h={102}
+          h={106}
           accent="var(--color-ok)"
           title={labels.dbTitle}
           lines={labels.dbLines}
         />
         <DiagramBox
           x={14}
-          y={386}
+          y={400}
           w={312}
-          h={94}
+          h={106}
           accent="var(--color-warn)"
           title={labels.contentTitle}
           lines={labels.contentLines}
