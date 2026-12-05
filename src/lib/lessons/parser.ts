@@ -227,7 +227,7 @@ export function parseLessonMarkdown(raw: string): Lesson {
       newlineIdx === -1 ? "" : section.slice(newlineIdx + 1)
     ).trim();
 
-    if (heading.toLowerCase() === "senariy") {
+    if (["senariy", "scenario"].includes(heading.toLowerCase())) {
       // The scenario may contain animated scenes between its paragraphs.
       scenarioBlocks = parseContentBlocks(content).blocks;
       scenario = scenarioBlocks

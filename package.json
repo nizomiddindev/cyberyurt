@@ -4,14 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/validate-lessons.mjs && node scripts/validate-challenges.mjs",
+    "prebuild": "node scripts/validate-lessons.mjs && node scripts/validate-challenges.mjs && node scripts/validate-translations.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
     "validate:lessons": "node scripts/validate-lessons.mjs",
     "validate:challenges": "node scripts/validate-challenges.mjs",
-    "validate:drafts": "node scripts/validate-challenges.mjs --dir content/challenges-draft"
+    "validate:drafts": "node scripts/validate-challenges.mjs --dir content/challenges-draft",
+    "validate:translations": "node scripts/validate-translations.mjs --report"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
