@@ -152,6 +152,7 @@ async function PublicProfileView({
 
   const groups: ChallengeMapGroup[] = CTF_CATEGORIES.map((category) => ({
     category,
+    categoryLabel: messages.ctf.categoryNames[category],
     items: challenges
       .filter((c) => c.category === category)
       .map((c) => ({ slug: c.slug, title: c.title, solved: solved.has(c.slug) })),

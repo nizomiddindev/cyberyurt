@@ -105,6 +105,8 @@ export function DifficultyBars({
 
 export interface ChallengeMapGroup {
   category: string;
+  /** Shown text; defaults to category. */
+  categoryLabel?: string;
   items: { slug: string; title: string; solved: boolean }[];
 }
 
@@ -126,7 +128,7 @@ export function ChallengeMap({
           className="flex flex-col gap-2 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:gap-4"
         >
           <span className="flex w-40 shrink-0 items-baseline justify-between gap-2 text-sm font-semibold text-ink-muted sm:block">
-            <span className="block">{group.category}</span>
+            <span className="block">{group.categoryLabel ?? group.category}</span>
             <span className="font-mono text-xs font-normal tabular-nums text-ink-subtle">
               {group.items.filter((item) => item.solved).length}/{group.items.length}
             </span>

@@ -303,6 +303,16 @@
     "statusError": "Xatolik yuz berdi.",
     "guestNotSaved": "Mehmon rejimida ballar saqlanmaydi.",
     "empty": "Bu bo‘limda masalalar yo‘q.",
+    "categoryNames": {
+      "Kriptografiya": "Kriptografiya",
+      "Forensika": "Forensika",
+      "Veb": "Veb",
+      "Linux": "Linux",
+      "OSINT": "OSINT",
+      "Tarmoq": "Tarmoq",
+      "Reverse": "Reverse",
+      "Fishing": "Fishing"
+    },
     "categoryInfo": {
       "Kriptografiya": "Shifrlar va kodlarni ochish",
       "Forensika": "Fayllardan dalil va izlarni topish",
@@ -493,7 +503,11 @@
     }
   },
   "ui": {
-    "close": "Yopish"
+    "close": "Yopish",
+    "breadcrumb": "Yo‘l",
+    "mainNav": "Asosiy",
+    "mainMenu": "Asosiy menyu",
+    "mobileNav": "Mobil navigatsiya"
   },
   "dates": {
     "months": [
@@ -963,8 +977,5 @@
       "stepTimeline": "2. Voqealar zanjiri",
       "stepReport": "3. Hisobot"
     }
-  },
-  "language": {
-    "contentNote": "Darslar, masalalar va boshqa o‘quv materiallari o‘zbek tilida."
   }
 }

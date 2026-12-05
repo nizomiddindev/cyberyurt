@@ -21,7 +21,7 @@ export async function DailyChallenge({
       eyebrow={t.dailyTitle}
       dateLabel={formatDay(today, messages)}
       title={challenge.title}
-      meta={`${challenge.category} · ${messages.ctf.difficulty[challenge.difficulty]} · ${challenge.points} ${messages.ctf.pointsUnit}`}
+      meta={`${messages.ctf.categoryNames[challenge.category]} · ${messages.ctf.difficulty[challenge.difficulty]} · ${challenge.points} ${messages.ctf.pointsUnit}`}
       href={`/mashq/${challenge.slug}`}
       actionLabel={t.dailySolve}
       solvedLabel={t.dailySolved}

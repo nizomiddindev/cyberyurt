@@ -240,6 +240,8 @@ export interface DashboardChallengeCardItem {
   slug: string;
   title: string;
   category: string;
+  /** Shown text; defaults to category. */
+  categoryLabel?: string;
   difficulty: "easy" | "medium" | "hard";
   difficultyLabel: string;
   pointsLabel: string;
@@ -306,7 +308,7 @@ export function DashboardChallengeRow({
                     </h3>
                   </div>
                   <span className="text-xs font-medium text-ink-subtle">
-                    {item.category}
+                    {item.categoryLabel ?? item.category}
                   </span>
                 </div>
               </Link>

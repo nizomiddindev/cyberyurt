@@ -229,6 +229,7 @@ export function ChallengeRunner({
       <ChallengeRoomBanner
         practiceLabel={t.title}
         category={challenge.category}
+        categoryLabel={t.categoryNames[challenge.category]}
         title={challenge.title}
         difficulty={challenge.difficulty}
         difficultyLabel={t.difficulty[challenge.difficulty]}

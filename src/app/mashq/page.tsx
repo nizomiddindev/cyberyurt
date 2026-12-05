@@ -107,6 +107,7 @@ async function PracticeCatalog({
     title: challenge.title,
     summary: t.categoryInfo[challenge.category],
     category: challenge.category,
+    categoryLabel: t.categoryNames[challenge.category],
     difficulty: challenge.difficulty,
     difficultyLabel: t.difficulty[challenge.difficulty],
     pointsLabel: `${challenge.points} ${t.pointsUnit}`,
@@ -128,6 +129,7 @@ async function PracticeCatalog({
     title: challenge.title,
     summary: t.categoryInfo[challenge.category],
     category: challenge.category,
+    categoryLabel: t.categoryNames[challenge.category],
     difficulty: challenge.difficulty,
     difficultyLabel: t.difficulty[challenge.difficulty],
     pointsLabel: `${challenge.points} ${t.pointsUnit}`,
@@ -158,6 +160,7 @@ async function PracticeCatalog({
           title={forYou.challenge.title}
           summary={t.categoryInfo[forYou.challenge.category]}
           category={forYou.challenge.category}
+          categoryLabel={t.categoryNames[forYou.challenge.category]}
           difficulty={forYou.challenge.difficulty}
           difficultyLabel={t.difficulty[forYou.challenge.difficulty]}
           pointsLabel={`${forYou.challenge.points} ${t.pointsUnit}`}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useMessages } from "@/locales/client";
+
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import {
@@ -101,6 +103,7 @@ export function PracticePageBanner({
 export function ChallengeRoomBanner({
   practiceLabel,
   category,
+  categoryLabel,
   title,
   difficulty,
   difficultyLabel,
@@ -115,6 +118,8 @@ export function ChallengeRoomBanner({
 }: {
   practiceLabel: string;
   category: string;
+  /** Shown text; defaults to category. */
+  categoryLabel?: string;
   title: string;
   difficulty: Difficulty;
   difficultyLabel: string;
@@ -127,18 +132,19 @@ export function ChallengeRoomBanner({
   terminalLabel: string;
   onToggleTerminal: () => void;
 }) {
+  const uiText = useMessages().ui;
   return (
     <header className="animate-rise overflow-hidden rounded-lg border border-line-strong bg-card p-5 shadow-card sm:p-6">
       <div className="flex flex-col gap-4">
         <nav
-          aria-label="Yo‘l"
+          aria-label={uiText.breadcrumb}
           className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-ink-subtle"
         >
           <Link href="/mashq" className={`hover:text-accent ${focusRing}`}>
             {practiceLabel}
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-ink-muted">{category}</span>
+          <span className="text-ink-muted">{categoryLabel ?? category}</span>
         </nav>
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -153,7 +159,7 @@ export function ChallengeRoomBanner({
                 {title}
               </h1>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge>{category}</Badge>
+                <Badge>{categoryLabel ?? category}</Badge>
                 <DifficultyMeter difficulty={difficulty} label={difficultyLabel} />
                 <Badge tone="accent">{pointsLabel}</Badge>
                 {solved ? <Badge tone="success">{solvedLabel}</Badge> : null}
@@ -209,6 +215,7 @@ export function ChallengeGridCard({
   href,
   title,
   category,
+  categoryLabel,
   summary,
   difficulty,
   difficultyLabel,
@@ -222,6 +229,8 @@ export function ChallengeGridCard({
   href: string;
   title: string;
   category: string;
+  /** Shown text; defaults to category. */
+  categoryLabel?: string;
   summary: string;
   difficulty: Difficulty;
   difficultyLabel: string;
@@ -255,7 +264,7 @@ export function ChallengeGridCard({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 border-t border-line pt-3">
-          <Badge>{category}</Badge>
+          <Badge>{categoryLabel ?? category}</Badge>
           {daily ? <Badge tone="accent">{dailyLabel}</Badge> : null}
           {solved ? <Badge tone="success">{solvedLabel}</Badge> : null}
           {statsLabel ? (
@@ -411,6 +420,7 @@ export function ForYouCard({
   title,
   summary,
   category,
+  categoryLabel,
   difficulty,
   difficultyLabel,
   pointsLabel,
@@ -426,6 +436,8 @@ export function ForYouCard({
   title: string;
   summary: string;
   category: string;
+  /** Shown text; defaults to category. */
+  categoryLabel?: string;
   difficulty: Difficulty;
   difficultyLabel: string;
   pointsLabel: string;
@@ -468,7 +480,7 @@ export function ForYouCard({
           <p className="max-w-[64ch] text-base leading-6 text-ink-muted">{summary}</p>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-            <Badge>{category}</Badge>
+            <Badge>{categoryLabel ?? category}</Badge>
             <DifficultyMeter difficulty={difficulty} label={difficultyLabel} />
             <Badge tone="accent">{pointsLabel}</Badge>
             {solved ? <Badge tone="success">{solvedLabel}</Badge> : null}
@@ -504,6 +516,8 @@ export interface PracticeShelfItem {
   title: string;
   summary: string;
   category: string;
+  /** Shown text; defaults to category. */
+  categoryLabel?: string;
   difficulty: Difficulty;
   difficultyLabel: string;
   pointsLabel: string;
@@ -597,7 +611,7 @@ export function PracticeShelf({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <Badge>{item.category}</Badge>
+                  <Badge>{item.categoryLabel ?? item.category}</Badge>
                   {item.solved ? <Badge tone="success">{item.solvedLabel}</Badge> : null}
                 </div>
               </div>

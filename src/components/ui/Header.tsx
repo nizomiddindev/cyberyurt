@@ -1,5 +1,7 @@
 "use client";
 
+import { useMessages } from "@/locales/client";
+
 import {
   Suspense,
   useEffect,
@@ -553,6 +555,7 @@ export function Header({
   mobileActions,
   languageSwitch,
 }: HeaderProps) {
+  const uiText = useMessages().ui;
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const hasSearch = Boolean(searchLabels && searchItems.length > 0);
@@ -597,7 +600,7 @@ export function Header({
               <StackedWordmark name={brandName} />
             </Link>
 
-            <nav aria-label="Asosiy" className="hidden items-center gap-0.5 lg:flex">
+            <nav aria-label={uiText.mainNav} className="hidden items-center gap-0.5 lg:flex">
               <Suspense
                 fallback={
                   <DesktopNavContent
@@ -666,7 +669,7 @@ export function Header({
 
         {menuOpen ? (
           <div className="animate-rise max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-header px-4 pb-24 pt-3 lg:hidden">
-            <nav aria-label="Asosiy menyu" className="mb-3 grid grid-cols-2 gap-1.5 border-b border-line pb-3">
+            <nav aria-label={uiText.mainMenu} className="mb-3 grid grid-cols-2 gap-1.5 border-b border-line pb-3">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
@@ -716,7 +719,7 @@ export function Header({
       </header>
 
       <nav
-        aria-label="Mobil navigatsiya"
+        aria-label={uiText.mobileNav}
         className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-header pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <Suspense

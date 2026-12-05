@@ -6,7 +6,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteProfileBanner } from "@/components/SiteProfileBanner";
 import { siteConfig } from "@/config/site";
 import { getMetadataBase } from "@/lib/metadata";
-import { LanguageNoteBar } from "@/components/ui";
 import { getMessages } from "@/locales";
 import { LocaleProvider } from "@/locales/client";
 import { getLocale } from "@/locales/server";
@@ -68,7 +67,6 @@ async function LocaleShell({ children }: { children: React.ReactNode }) {
       <Suspense fallback={<SiteHeaderFallback messages={localeMessages} />}>
         <SiteHeader />
       </Suspense>
-      {locale === "en" ? <LanguageNoteBar text={localeMessages.language.contentNote} /> : null}
       <Suspense fallback={null}>
         <SiteProfileBanner />
       </Suspense>

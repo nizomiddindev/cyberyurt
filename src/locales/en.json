@@ -1,31 +1,31 @@
 {
   "meta": {
-    "description": "A cybersecurity learning platform for young people in Uzbekistan",
+    "description": "Free cybersecurity lessons and CTF challenges for teenagers in Uzbekistan",
     "homeTitle": "Learn cybersecurity from zero",
-    "homeDescription": "Free cybersecurity lessons for ages 13–17, a Linux terminal in the browser and CTF challenges.",
-    "ogAlt": "A cybersecurity learning platform for young people in Uzbekistan",
+    "homeDescription": "Free cybersecurity lessons for ages 13–17, a Linux terminal in your browser and hands-on CTF challenges.",
+    "ogAlt": "CyberYurt: free cybersecurity lessons and CTF challenges for teenagers",
     "pages": {
-      "lessons": "Step-by-step lessons with animated scenes, from level 0 to the basics of cybersecurity.",
-      "lessonDetailSuffix": "lesson and hands-on tasks.",
+      "lessons": "Step-by-step lessons with animated scenes, from the very basics to core cybersecurity skills.",
+      "lessonDetailSuffix": "— a lesson with hands-on tasks.",
       "practice": "Hands-on CTF challenges in cryptography, forensics, Linux, web, networking, OSINT, reverse engineering and phishing.",
       "challengeCategoryUnit": "category,",
       "challengeSummarySuffix": "CTF challenge",
-      "qopqon": "An interactive game for telling dangerous phishing messages apart from safe ones.",
+      "qopqon": "A game where you decide whether a message is a phishing trap or safe.",
       "tools": "Base64, hex, Caesar, Vigenère, XOR, SHA-256 and a password strength check — all in your browser.",
-      "commands": "Every Linux command that works in the browser terminal, with a short purpose and a real example.",
-      "terminal": "A practice Linux terminal that runs right in the browser, with nothing to install.",
-      "glossary": "Plain explanations and analogies for cybersecurity and computer basics terms.",
-      "leaderboard": "Overall, weekly and friends rankings of students.",
+      "commands": "Every Linux command you can use in the browser terminal, with what it does and a real example.",
+      "terminal": "A practice Linux terminal that runs in your browser. Nothing to install.",
+      "glossary": "Cybersecurity and computer terms explained in plain words, with everyday comparisons.",
+      "leaderboard": "Overall, weekly and friends leaderboards.",
       "profileSuffix": "profile",
       "profileDescriptionSuffix": "— level, badges and solved challenges.",
-      "privacy": "A plain explanation of what data is stored and what is never collected.",
+      "privacy": "What we store, what we never collect, in plain words.",
       "login": "Sign in to your account or continue as a guest.",
       "register": "Create a new student account and keep your progress.",
       "setup": "Choose your username and display name.",
-      "start": "Find out which path and lesson to start with in 5 short questions.",
-      "tergov": "A SOC security centre simulator in the browser and 6 realistic cybersecurity investigation cases.",
-      "tergovShiftSuffix": "SOC shift — analyse the alerts and respond.",
-      "tergovCaseSuffix": "a cybersecurity investigation based on evidence and logs."
+      "start": "Answer 5 quick questions and find the right path and first lesson for you.",
+      "tergov": "A security operations centre (SOC) simulator in your browser, plus 6 realistic investigation cases.",
+      "tergovShiftSuffix": "— a SOC shift: review the alerts and respond.",
+      "tergovCaseSuffix": "— an investigation built on evidence and logs."
     }
   },
   "nav": {
@@ -35,7 +35,7 @@
     "practice": "Practice",
     "compete": "Compete",
     "leaderboard": "Leaderboard",
-    "helpers": "Helpers",
+    "helpers": "Resources",
     "commands": "Commands",
     "glossary": "Glossary",
     "terminal": "Terminal",
@@ -46,21 +46,21 @@
     "logout": "Sign out",
     "menu": "Menu",
     "search": "Search",
-    "searchPlaceholder": "Search lessons, challenges or terms...",
-    "searchEmpty": "No matching results.",
+    "searchPlaceholder": "Search lessons, challenges and terms...",
+    "searchEmpty": "Nothing found.",
     "searchKinds": {
       "lesson": "Lesson",
       "challenge": "Challenge",
       "term": "Term"
     },
     "tools": "Tools",
-    "qopqon": "Qopqon",
-    "tergov": "Investigate",
+    "qopqon": "Spot the Trap",
+    "tergov": "Investigations",
     "helperDesc": {
       "terminal": "A Linux terminal in your browser",
-      "commands": "Every command with real examples",
-      "tools": "Encoding, cipher and analysis tools",
-      "glossary": "Plain explanations of terms"
+      "commands": "Every command, with real examples",
+      "tools": "Encoders, ciphers and analysis tools",
+      "glossary": "Terms explained in plain words"
     }
   },
   "roles": {
@@ -71,36 +71,36 @@
   },
   "home": {
     "greeting": "Hello",
-    "completeProfile": "Finish your profile",
+    "completeProfile": "Finish setting up your profile",
     "continueButton": "Continue",
     "commandPlaceholder": "cd linux",
     "commandAriaLabel": "Command line",
     "commandRun": "Go",
-    "commandUnknown": "Not found",
-    "heroTitle": "Cybersecurity, explained simply",
-    "heroText": "Every term is explained in plain words, and the Linux terminal runs in your browser.",
+    "commandUnknown": "No such page",
+    "heroTitle": "Learn cybersecurity",
+    "heroText": "Every term is explained in plain words, and a real Linux terminal runs right in your browser.",
     "heroFirstLesson": "Start the first lesson",
-    "heroUnsure": "Where do I start?",
+    "heroUnsure": "Not sure where to start?",
     "heroEnglishOverview": "Project overview",
     "howYouLearnTitle": "How you learn",
     "finalCtaTitle": "Start with the first lesson",
-    "finalCtaText": "Try it right in your browser — nothing to install.",
+    "finalCtaText": "It all runs in your browser. Nothing to install.",
     "guestSteps": [
       {
         "title": "Learn",
-        "text": "Short lessons from level 0, animated scenes and an explanation for every term.",
+        "text": "Short lessons that start from zero, with animated scenes and a plain explanation for every term.",
         "linkLabel": "Go to lessons",
         "href": "/darslar"
       },
       {
-        "title": "Practise",
-        "text": "CTF challenges with real files and a game for spotting fake messages.",
+        "title": "Practice",
+        "text": "CTF challenges with real files, plus a game for spotting scam messages.",
         "linkLabel": "Go to practice",
         "href": "/mashq"
       },
       {
         "title": "Compete",
-        "text": "Earn XP from challenges and compete with friends on the weekly leaderboard.",
+        "text": "Earn XP from challenges and climb the weekly leaderboard with your friends.",
         "linkLabel": "Go to the leaderboard",
         "href": "/reyting"
       }
@@ -118,17 +118,17 @@
     ],
     "weekDayDone": "Done",
     "weekDayToday": "Today",
-    "weekDayEmpty": "Empty",
+    "weekDayEmpty": "No activity",
     "myLearningTitle": "My learning",
     "tabCurrent": "Current",
     "tabRecent": "Recent",
-    "recentEmpty": "No lesson started yet. Begin with the first one.",
+    "recentEmpty": "You haven't started a lesson yet. Begin with the first one.",
     "forYouChallengesTitle": "Challenges for you",
     "weeklyMissionTitle": "Solve 3 challenges",
     "weeklyMissionDone": "Weekly goal reached",
     "openPath": "View path",
     "lessonsDoneUnit": "lessons",
-    "recommendedEmpty": "Every challenge is solved.",
+    "recommendedEmpty": "You've solved every challenge.",
     "recommendedEmptyAction": "View the leaderboard",
     "statChallenges": "challenges",
     "statCategories": "categories",
@@ -138,7 +138,7 @@
     "dailySolve": "Solve",
     "dailySolved": "Today's challenge is solved",
     "topAll": "Full leaderboard",
-    "topEmpty": "The leaderboard is empty. The first person to find a flag takes first place.",
+    "topEmpty": "The leaderboard is empty. Be the first to find a flag and take the top spot.",
     "pathsTitle": "Learning paths",
     "pathsAll": "All lessons",
     "whyTitle": "Why CyberYurt?",
@@ -148,60 +148,60 @@
         "a": "No. The terminal, lessons and challenges run in the browser, even on a phone."
       },
       {
-        "q": "I know nothing yet. Can I start?",
-        "a": "Yes. Level 0 starts with the question \"what is a file?\". Wherever something is unclear, the \"I don't get it\" button gives a simpler explanation."
+        "q": "I'm a complete beginner. Can I start?",
+        "a": "Yes. Level 0 starts with \"What is a file?\". Whenever something is unclear, the \"I don't get it\" button gives you a simpler explanation."
       },
       {
         "q": "Is my data safe?",
-        "a": "Only your username appears on the leaderboard and profile. Your name, e-mail and school are never shown to anyone."
+        "a": "Only your username appears on the leaderboard and your profile. Your name, e-mail and school are never shown to anyone."
       },
       {
-        "q": "Does this teach hacking?",
-        "a": "You cannot defend against an attack without knowing how it works. Every challenge uses practice files and never touches real systems."
+        "q": "Is this teaching hacking?",
+        "a": "You can't defend against an attack you don't understand. Every challenge uses practice files and never touches real systems."
       }
     ],
     "streakLabel": "day streak",
     "dailyNext": "Next:",
     "heroTitleAccent": "from zero",
     "tergovCardEyebrow": "SOC simulator and investigations",
-    "tergovCardTitle": "Investigate — a shift in the security centre",
-    "tergovCardText": "Triage live alerts coming into an organisation's network, mark evidence in the logs and investigate realistic cybersecurity incidents.",
-    "tergovCardAction": "Go to the investigation centre",
+    "tergovCardTitle": "Investigations: a shift in the security operations centre",
+    "tergovCardText": "Sort through alerts hitting a company's network, pin the evidence in the logs and solve realistic cyber incidents.",
+    "tergovCardAction": "Open Investigations",
     "tergovCardShiftsUnit": "shifts",
     "tergovCardCasesUnit": "cases",
     "demo": {
-      "ls": "There is one mysterious file in the folder",
-      "cat": "Strange text inside: the = at the end means it is Base64",
-      "decode": "One command opened the message"
+      "ls": "There's one mysterious file in the folder",
+      "cat": "Odd text inside: the = at the end is a sign of Base64",
+      "decode": "One command reveals the message"
     }
   },
   "lessons": {
     "title": "Learn",
-    "intro": "Step-by-step paths from level 0 to the basics of cybersecurity.",
+    "intro": "Step-by-step paths, from the very basics to core cybersecurity skills.",
     "scenarioTitle": "Scenario",
     "resultTitle": "Result",
-    "prereqQuietPrefix": "Recommended to read first:",
+    "prereqQuietPrefix": "Good to read first:",
     "done": "Done",
     "simplerButton": "I don't get it",
-    "normalButton": "Main text",
+    "normalButton": "Back to the full text",
     "checkAnswer": "Check",
     "answerSectionTitle": "Answer the questions",
-    "correctButton": "Correct answer",
+    "correctButton": "Show the answer",
     "taskNumber": "Task {n}",
-    "scenarioContinue": "Got it, go to the tasks",
+    "scenarioContinue": "Got it, on to the tasks",
     "resizeTerminal": "Resize the terminal",
     "lessonCompleteTitle": "Lesson complete",
     "continueStep": "Continue",
     "learnedTitle": "What you learned",
-    "practiceNowTitle": "Now practise",
+    "practiceNowTitle": "Now try it yourself",
     "nextLessonPrefix": "Next lesson",
     "answerPlaceholder": "Your answer",
     "correctFeedback": "Correct!",
-    "wrongTitle": "Why is it wrong?",
+    "wrongTitle": "Why not?",
     "showTerminal": "Show terminal",
     "hideTerminal": "Hide terminal",
     "terminalTaskLabel": "Terminal task",
-    "terminalAutoDone": "Task complete!",
+    "terminalAutoDone": "Task done!",
     "nextStep": "Next",
     "prevStep": "Back",
     "backToLessons": "All paths",
@@ -221,23 +221,23 @@
     "whatYouLearn": "What you will learn",
     "pathLevels": {
       "0-daraja": "Beginner",
-      "kiberxavfsizlik-asoslari": "Core"
+      "kiberxavfsizlik-asoslari": "Foundations"
     },
     "startLesson": "Start",
     "continueLesson": "Continue",
     "viewPath": "View",
     "recapTitle": "Review",
-    "recapRowSummary": "question quick check",
-    "recapIntro": "Short questions from this module's lessons. The result is not saved.",
+    "recapRowSummary": "quick questions",
+    "recapIntro": "Short questions from the lessons in this module. Your score is not saved.",
     "recapNext": "Next question",
     "recapFinish": "See the result",
     "recapScoreLabel": "Result",
-    "recapAllRight": "You answered every question correctly.",
-    "recapReviewTitle": "Read again",
+    "recapAllRight": "You got every question right.",
+    "recapReviewTitle": "Worth another read",
     "recapReviewHint": "The questions you missed come from these lessons:",
     "recapRetry": "Try again",
-    "recapEmpty": "This module has no review questions yet.",
-    "guestNotSaved": "Results are not saved in guest mode.",
+    "recapEmpty": "This module doesn't have review questions yet.",
+    "guestNotSaved": "As a guest, your progress isn't saved.",
     "notFound": "Lesson not found."
   },
   "scenes": {
@@ -247,8 +247,8 @@
     "typing": "typing",
     "you": "You",
     "looks": "Looks like",
-    "really": "Really is",
-    "fakePart": "decoy",
+    "really": "Actually is",
+    "fakePart": "fake part",
     "realExt": "real extension",
     "statusCalm": "Calm",
     "statusAttack": "Attack",
@@ -257,22 +257,22 @@
   },
   "ctf": {
     "title": "Practice",
-    "intro": "Hands-on CTF challenges with real files and a game for spotting fake messages.",
+    "intro": "Hands-on CTF challenges with real files, plus a game for spotting scam messages.",
     "forYouTitle": "For you",
-    "forYouFromLessons": "A challenge that matches lessons you finished",
+    "forYouFromLessons": "Matches the lessons you've finished",
     "forYouDaily": "Today's challenge",
     "forYouAction": "Solve the challenge",
-    "forYouSolvedAction": "View the challenge",
+    "forYouSolvedAction": "Open the challenge",
     "shelfGuidedTitle": "Guided",
-    "shelfGuidedIntro": "Easy challenges — each one shows which lesson helps.",
+    "shelfGuidedIntro": "Easy challenges. Each one tells you which lesson helps.",
     "shelfTestTitle": "Test yourself",
     "shelfTestIntro": "Medium and hard challenges.",
-    "shelfQopqonTitle": "Qopqon",
-    "shelfQopqonText": "Practise spotting fake messages, e-mails and deceptive links.",
+    "shelfQopqonTitle": "Spot the Trap",
+    "shelfQopqonText": "Practice spotting scam texts, fake e-mails and misleading links.",
     "shelfQopqonAction": "Play",
     "allChallengesTitle": "All challenges",
     "helpingLessonLabel": "A lesson that helps with this challenge",
-    "helpingLessonShort": "Helper lesson",
+    "helpingLessonShort": "Helpful lesson",
     "resetFilters": "Clear filters",
     "allCategories": "All",
     "difficulty": {
@@ -297,36 +297,46 @@
     "submitFlag": "Check",
     "statusCorrect": "Correct! Flag accepted.",
     "statusCorrectPoints": "points added.",
-    "statusAlreadySolved": "This challenge is already solved.",
-    "statusWrong": "Wrong flag. Try again.",
-    "statusRateLimited": "Too many attempts (5 per minute). Please wait a little.",
+    "statusAlreadySolved": "You've already solved this challenge.",
+    "statusWrong": "That's not the flag. Try again.",
+    "statusRateLimited": "Too many tries (5 per minute). Wait a moment.",
     "statusError": "Something went wrong.",
-    "guestNotSaved": "Points are not saved in guest mode.",
-    "empty": "There are no challenges in this section.",
+    "guestNotSaved": "As a guest, your points aren't saved.",
+    "empty": "No challenges here yet.",
+    "categoryNames": {
+      "Kriptografiya": "Cryptography",
+      "Forensika": "Forensics",
+      "Veb": "Web",
+      "Linux": "Linux",
+      "OSINT": "OSINT",
+      "Tarmoq": "Networking",
+      "Reverse": "Reverse engineering",
+      "Fishing": "Phishing"
+    },
     "categoryInfo": {
-      "Kriptografiya": "Cracking ciphers and codes",
-      "Forensika": "Finding evidence and traces in files",
-      "Veb": "Secrets and mistakes inside websites",
-      "Linux": "Mastering the terminal and commands",
-      "OSINT": "Searching open sources for information",
-      "Tarmoq": "Reading traffic and logs",
-      "Reverse": "Understanding what is inside a program",
-      "Fishing": "Exposing fake e-mails and pages"
+      "Kriptografiya": "Breaking codes and ciphers",
+      "Forensika": "Finding clues hidden in files",
+      "Veb": "Secrets and mistakes hidden in websites",
+      "Linux": "Getting good at the terminal",
+      "OSINT": "Finding information in public sources",
+      "Tarmoq": "Reading network traffic and logs",
+      "Reverse": "Figuring out what a program really does",
+      "Fishing": "Unmasking fake e-mails and pages"
     },
     "searchLabel": "Search challenges",
-    "searchPlaceholder": "Type a name...",
+    "searchPlaceholder": "Search by name...",
     "hideSolved": "Hide solved",
     "hintError": "Could not unlock the hint. Try again.",
-    "statusCorrectGuest": "Correct! Points are not recorded in guest mode; create an account to keep them.",
-    "solvedBy": "solvers",
+    "statusCorrectGuest": "Correct! Guests don't keep points, so create an account to save them.",
+    "solvedBy": "solves",
     "solvedByNobody": "Nobody has solved it yet",
-    "firstSolver": "First",
-    "takeawayTitle": "What did we learn?",
-    "takeawayWhat": "What happened",
-    "takeawayLife": "Where you meet it in real life",
-    "takeawayDefend": "How to defend",
+    "firstSolver": "First solve",
+    "takeawayTitle": "What you learned",
+    "takeawayWhat": "What happened here",
+    "takeawayLife": "Where this happens in real life",
+    "takeawayDefend": "How to protect yourself",
     "nextChallenge": "Next",
-    "statusNoProfile": "First choose a username with \"Finish your profile\" on the home page. Then your points will be saved."
+    "statusNoProfile": "First pick a username (\"Finish setting up your profile\" on the home page). After that, your points are saved."
   },
   "glossary": {
     "title": "Glossary",
@@ -338,7 +348,7 @@
   },
   "leaderboard": {
     "title": "Compete",
-    "intro": "Earn XP from challenges and compete on the weekly, overall and friends leaderboards.",
+    "intro": "Earn XP from challenges and climb the weekly, overall and friends leaderboards.",
     "tabOverall": "Overall",
     "tabWeekly": "Weekly",
     "colRank": "#",
@@ -346,21 +356,21 @@
     "colLevel": "Level",
     "colXp": "XP",
     "colSolves": "Solves",
-    "empty": "Nobody is on the leaderboard yet. Solve the first challenge and take the lead.",
+    "empty": "No one is on the leaderboard yet. Solve the first challenge and take the lead.",
     "emptyAction": "Go to challenges",
     "clearSearch": "Clear search",
-    "selfRankPrefix": "You are #",
-    "selfRankNextPrefix": ", next place in ",
-    "selfRankFirst": "You are #1",
-    "guestBannerText": "Create an account and take your place in the weekly competition.",
+    "selfRankPrefix": "You're #",
+    "selfRankNextPrefix": ". Next place: ",
+    "selfRankFirst": "You're #1",
+    "guestBannerText": "Create an account to join the weekly competition.",
     "tabFriends": "Friends",
     "searchLabel": "Search users",
     "searchPlaceholder": "Username...",
-    "searchEmpty": "No such user found.",
+    "searchEmpty": "No user with that name.",
     "you": "You",
     "friendsLogin": "Sign in to see the friends leaderboard.",
-    "friendsUnavailable": "The friends leaderboard could not be loaded right now.",
-    "friendsEmpty": "You are not following anyone yet. Find your friend on the leaderboard and press \"Follow\" on their profile."
+    "friendsUnavailable": "The friends leaderboard isn't available right now.",
+    "friendsEmpty": "You're not following anyone yet. Find a friend on the leaderboard and tap \"Follow\" on their profile."
   },
   "profile": {
     "levelLabel": "Level",
@@ -371,23 +381,23 @@
     "badgesTitle": "Badges",
     "badges": {
       "first-flag": "First flag",
-      "five-solves": "Five",
-      "ten-solves": "Ten",
+      "five-solves": "High five",
+      "ten-solves": "Perfect ten",
       "crypto-starter": "Cryptographer",
       "forensics-starter": "Detective",
       "web-starter": "Web watcher",
-      "linux-starter": "Linux master",
+      "linux-starter": "Terminal pro",
       "osint-starter": "Tracker",
-      "network-starter": "Networker",
+      "network-starter": "Packet reader",
       "reverse-starter": "Reverse engineer",
-      "phishing-starter": "Hook breaker",
-      "hard-solver": "Rock breaker",
+      "phishing-starter": "Phish spotter",
+      "hard-solver": "Tough nut",
       "all-rounder": "All-rounder"
     },
     "follow": "Follow",
     "following": "Following",
-    "followError": "Could not save. Try again.",
-    "followLimit": "You cannot follow more than 100 users.",
+    "followError": "Couldn't save. Try again.",
+    "followLimit": "You can follow up to 100 users.",
     "difficultyTitle": "By difficulty",
     "mapTitle": "Challenge map",
     "mapSolved": "Solved",
@@ -412,16 +422,16 @@
       "first-flag": "Solve your first challenge",
       "five-solves": "Solve 5 challenges",
       "ten-solves": "Solve 10 challenges",
-      "crypto-starter": "1 cryptography challenge",
-      "forensics-starter": "1 forensics challenge",
-      "web-starter": "1 web challenge",
-      "linux-starter": "1 Linux challenge",
-      "osint-starter": "1 OSINT challenge",
-      "network-starter": "1 networking challenge",
-      "reverse-starter": "1 reverse engineering challenge",
-      "phishing-starter": "1 phishing challenge",
+      "crypto-starter": "Solve 1 cryptography challenge",
+      "forensics-starter": "Solve 1 forensics challenge",
+      "web-starter": "Solve 1 web challenge",
+      "linux-starter": "Solve 1 Linux challenge",
+      "osint-starter": "Solve 1 OSINT challenge",
+      "network-starter": "Solve 1 networking challenge",
+      "reverse-starter": "Solve 1 reverse engineering challenge",
+      "phishing-starter": "Solve 1 phishing challenge",
       "hard-solver": "Solve one hard challenge",
-      "all-rounder": "1 challenge from every category"
+      "all-rounder": "Solve 1 challenge in every category"
     },
     "activitySummary": "Active days in the last 18 weeks",
     "activityDay": "actions"
@@ -438,8 +448,8 @@
     "noFiles": "No files",
     "loading": "Loading...",
     "uploaded": "Uploaded",
-    "uploadTooLarge": "A file must not be larger than 5 MB.",
-    "uploadQuotaExceeded": "The total size is over 50 MB.",
+    "uploadTooLarge": "Each file can be at most 5 MB.",
+    "uploadQuotaExceeded": "Your files would take up more than 50 MB in total.",
     "uploadFailed": "Upload failed",
     "resetDone": "Files cleared",
     "helpTitle": "Available commands:",
@@ -464,19 +474,19 @@
     "orDivider": "or",
     "sideTitle": "What does an account give you?",
     "sidePoints": [
-      "A Linux terminal that runs in the browser — nothing to install.",
-      "Lesson steps, solved CTF challenges and XP are saved automatically.",
-      "Only your username appears on the leaderboard — your e-mail and personal data stay private."
+      "A Linux terminal in your browser, with nothing to install.",
+      "Your lesson progress, solved challenges and XP are saved automatically.",
+      "Only your username is shown on the leaderboard. Your e-mail and personal details stay private."
     ],
     "continueAsGuest": "Continue as a guest",
     "noAccountLink": "Sign up",
     "haveAccountLink": "Sign in",
     "loading": "Loading...",
-    "checkEmail": "A confirmation e-mail has been sent to your inbox.",
-    "supabaseNotConfigured": "Sign-in is not available right now",
+    "checkEmail": "We've sent you a confirmation e-mail. Check your inbox.",
+    "supabaseNotConfigured": "Sign-in isn't available right now",
     "loginIntro": "Sign in to your account or continue as a guest.",
-    "registerIntro": "Create a student account so your results and XP are saved.",
-    "profileBannerText": "Choose a username so your points and lesson results are saved.",
+    "registerIntro": "Create a student account to save your progress and XP.",
+    "profileBannerText": "Pick a username so your points and lesson progress are saved.",
     "errors": {
       "generic": "Something went wrong. Try again.",
       "invalidCredentials": "Wrong e-mail or password.",
@@ -487,13 +497,17 @@
       "usernameTaken": "This username is taken.",
       "usernameRequired": "Enter a username.",
       "usernameLength": "Use 3 to 20 characters.",
-      "usernameStartLetter": "Start with a lowercase Latin letter.",
+      "usernameStartLetter": "Start with a lowercase letter (a–z).",
       "usernameCharacters": "Only a-z, 0-9, _ and - are allowed.",
       "usernameReserved": "This name is reserved."
     }
   },
   "ui": {
-    "close": "Close"
+    "close": "Close",
+    "breadcrumb": "Breadcrumb",
+    "mainNav": "Main",
+    "mainMenu": "Main menu",
+    "mobileNav": "Mobile navigation"
   },
   "dates": {
     "months": [
@@ -515,7 +529,7 @@
   },
   "tools": {
     "title": "Tools",
-    "localOnly": "Everything runs in your browser; nothing is sent",
+    "localOnly": "Everything runs in your browser. Nothing is sent anywhere.",
     "input": "Input",
     "inputPlaceholder": "Type or paste text here",
     "output": "Output",
@@ -527,8 +541,8 @@
     "copy": "Copy",
     "copied": "Copied",
     "reuse": "Use as input",
-    "passwordLabel": "Sample password",
-    "passwordWarning": "Do not type your real password. Try a similar sample instead.",
+    "passwordLabel": "Example password",
+    "passwordWarning": "Don't type your real password. Try a similar example instead.",
     "chars": "characters",
     "bits": "bits",
     "strength": [
@@ -539,23 +553,23 @@
       "Very strong"
     ],
     "passwordIssues": {
-      "short": "Short: use at least 12 characters. 3–4 random words also work well.",
-      "common": "This password is on the list of the most common passwords.",
-      "oneKind": "Only one kind of character is used.",
-      "repeat": "One character is repeated in a row.",
-      "sequence": "It has an easy-to-guess sequence (abcd, 1234, qwer).",
+      "short": "Too short: use at least 12 characters. Three or four random words work well.",
+      "common": "This is one of the most common passwords.",
+      "oneKind": "It uses only one kind of character.",
+      "repeat": "The same character repeats several times in a row.",
+      "sequence": "It contains an easy sequence (abcd, 1234, qwer).",
       "year": "It contains a year. Attackers try birth years first."
     },
     "errors": {
-      "base64": "This is not Base64: it only uses A–Z, a–z, 0–9, + and /.",
-      "hex": "This is not hex: it needs an even number of 0–9 and a–f characters.",
-      "binary": "Binary is only 0 and 1, with 8 digits per character.",
-      "url": "Bad URL encoding: a % must be followed by two hex characters.",
-      "utf8": "Decoded, but the result is not plain text (it may be an image or encrypted data).",
-      "morse": "A character that is not in the Morse table was found.",
+      "base64": "That's not Base64. Base64 uses only A–Z, a–z, 0–9, + and /.",
+      "hex": "That's not hex. Hex needs an even number of characters from 0–9 and a–f.",
+      "binary": "Binary uses only 0 and 1, with 8 digits per character.",
+      "url": "Broken URL encoding: every % must be followed by two hex characters.",
+      "utf8": "Decoded, but the result isn't readable text (it might be an image or encrypted data).",
+      "morse": "Found a character that isn't in the Morse table.",
       "key": "Enter a key.",
-      "keyLetters": "In this cipher the key may only contain Latin letters.",
-      "generic": "No result. Check the input."
+      "keyLetters": "For this cipher, the key can only contain the letters A–Z.",
+      "generic": "No result. Check what you typed."
     },
     "groups": {
       "encodings": "Encodings",
@@ -565,19 +579,19 @@
     "items": {
       "base64": {
         "name": "Base64",
-        "info": "A way to write any data with 64 plain characters. It is not a cipher: there is no key and anyone can decode it. The = at the end gives it away."
+        "info": "A way to write any data using 64 ordinary characters. It's not encryption: there's no key, and anyone can decode it. An = at the end is a giveaway."
       },
       "hex": {
         "name": "Hex (base 16)",
-        "info": "Writes each byte as two characters: 0–9 and a–f. You see it all the time when looking inside files."
+        "info": "Writes every byte as two characters from 0–9 and a–f. You'll see it all the time when you look inside files."
       },
       "binary": {
         "name": "Binary (0 and 1)",
-        "info": "This is how a computer really stores text: every byte is eight 0s or 1s."
+        "info": "How a computer actually stores text: every byte is eight 0s and 1s."
       },
       "url": {
         "name": "URL encoding",
-        "info": "Characters that cannot be written in a link become codes like %20. Fake links can hide the real address behind this encoding."
+        "info": "Characters that aren't allowed in a link turn into codes like %20. Scam links sometimes hide the real address this way."
       },
       "morse": {
         "name": "Morse",
@@ -585,41 +599,41 @@
       },
       "caesar": {
         "name": "Caesar",
-        "info": "Every letter is shifted by the same number in the alphabet. There are only 25 variants, so you can try them all."
+        "info": "Every letter moves the same number of places in the alphabet. There are only 25 options, so you can simply try them all."
       },
       "atbash": {
         "name": "Atbash",
-        "info": "The alphabet is reversed: Z instead of A, Y instead of B. Apply it twice and the original text comes back."
+        "info": "The alphabet is flipped: A becomes Z, B becomes Y. Apply it twice and you get the original text back."
       },
       "vigenere": {
         "name": "Vigenère",
-        "info": "A stronger Caesar: each letter is shifted by a different amount depending on the letter in the key word."
+        "info": "A tougher Caesar: each letter shifts by a different amount, set by the letters of a key word."
       },
       "xor": {
         "name": "XOR",
-        "info": "Each byte is compared with a key byte: 1 where they differ, 0 where they match. XOR again with the same key and the original text returns. The encrypted result is shown in hex."
+        "info": "Compares every byte with a key byte: 1 where the bits differ, 0 where they match. XOR again with the same key and the original comes back. The result is shown in hex."
       },
       "reverse": {
         "name": "Reversed text",
-        "info": "Reads the text from the end to the start. Simple, but it often appears in challenges."
+        "info": "Reads the text backwards. Simple, but it shows up in challenges a lot."
       },
       "sha256": {
         "name": "SHA-256",
-        "info": "A \"fingerprint\" of the text. Change one letter and the fingerprint is completely different, and the text cannot be recovered from it. CyberYurt stores flags this way too."
+        "info": "A fingerprint of the text. Change one letter and the fingerprint changes completely, and you can't get the text back from it. CyberYurt stores flags this way."
       },
       "frequency": {
         "name": "Letter frequency",
-        "info": "Counts how often each letter appears. In Uzbek, a and i are the most common: the most frequent letter in a cipher is often one of them."
+        "info": "Counts how often each letter appears. In Uzbek, a and i are the most common, so the most frequent letter in a cipher is often one of them."
       },
       "password": {
         "name": "Password strength",
-        "info": "Estimates how hard a password is to guess. Length helps more than odd symbols."
+        "info": "Estimates how hard a password is to guess. Length matters more than strange symbols."
       }
     }
   },
   "qopqon": {
-    "title": "Qopqon",
-    "intro": "You will see messages, e-mails and websites as if they came to your phone. Read each one and say whether it is dangerous or safe. After you answer, you will see which signs to look for.",
+    "title": "Spot the Trap",
+    "intro": "You'll see texts, e-mails and websites as if they had just arrived on your phone. Decide whether each one is dangerous or safe. After each answer, you'll see the signs that give it away.",
     "start": "Start",
     "messagesUnit": "messages",
     "safe": "Safe",
@@ -630,30 +644,30 @@
     "chat": "Messenger",
     "correct": "Correct!",
     "wrong": "Wrong.",
-    "wasDanger": "This was a trap.",
-    "wasSafe": "This was a normal, safe message.",
+    "wasDanger": "This one was a trap.",
+    "wasSafe": "This one was a normal, safe message.",
     "next": "Next",
-    "finish": "Result",
+    "finish": "See results",
     "again": "Play again",
-    "resultAll": "You found them all. Now teach your parents and friends too.",
-    "resultGood": "Good result. Look again at the signs in the messages you got wrong.",
-    "resultLow": "These messages were written to be convincing on purpose. Play again: look at the sender, the pressure to hurry and the information being asked for."
+    "resultAll": "You caught every one. Now show your family and friends how to spot them too.",
+    "resultGood": "Nice work. Take another look at the signs in the ones you missed.",
+    "resultLow": "These messages are designed to fool people. Play again and check three things: who sent it, whether it rushes you, and what it asks for."
   },
   "footer": {
     "learn": "Learn",
-    "practise": "Practise",
+    "practise": "Practice",
     "platform": "Platform",
     "privacy": "Privacy",
     "commands": "Commands",
     "english": "Project overview",
-    "rule": "Use what you learn here only on your own systems or systems you have permission to test. Accessing someone else's account or website without permission is against the law."
+    "rule": "Only use what you learn here on your own devices or on systems you have permission to test. Breaking into someone else's account or website is against the law."
   },
   "commands": {
     "title": "Command guide",
-    "intro": "Every Linux command that works in the browser terminal, with its short purpose and a real example with output.",
+    "intro": "Every Linux command that works in the browser terminal, with what it does and a real example with its output.",
     "searchLabel": "Search commands",
     "searchPlaceholder": "For example: grep, base64...",
-    "empty": "No such command found.",
+    "empty": "No command with that name.",
     "clearSearch": "Clear search",
     "emptyOutput": "The screen is cleared",
     "groups": {
@@ -667,12 +681,12 @@
   },
   "privacy": {
     "title": "Privacy",
-    "intro": "Most people using this platform are 13–17 years old, so we collect as little data as possible. Everything is explained in plain words below.",
+    "intro": "Most people here are 13–17 years old, so we collect as little as possible. Here's everything, in plain words.",
     "publicTitle": "Visible to everyone",
     "public": [
       {
         "label": "Username",
-        "text": "Shown on the leaderboard and your profile. We advise you not to use your real name."
+        "text": "Shown on the leaderboard and on your profile. We suggest you don't use your real name."
       },
       {
         "label": "Results",
@@ -680,18 +694,18 @@
       },
       {
         "label": "Avatar",
-        "text": "A pattern drawn automatically from your username. Pictures cannot be uploaded."
+        "text": "A pattern generated from your username. You can't upload pictures."
       }
     ],
     "privateTitle": "Visible only to you",
     "private": [
       {
         "label": "E-mail",
-        "text": "Only for signing in and resetting your password. Never shown to other users."
+        "text": "Used only to sign in and reset your password. Never shown to other users."
       },
       {
         "label": "Password",
-        "text": "Never stored in plain text. The database keeps its hash, which cannot be turned back into the password."
+        "text": "Never stored as plain text. We keep only a hash, which can't be turned back into your password."
       },
       {
         "label": "Display name",
@@ -699,15 +713,15 @@
       },
       {
         "label": "Activity and streak",
-        "text": "Only you can see which days you practised."
+        "text": "Only you can see which days you practiced."
       },
       {
         "label": "Friends list",
-        "text": "Nobody, not even that person, can see who you follow. There is no way to send messages."
+        "text": "No one can see who you follow, not even the person you follow. There's no way to send messages."
       },
       {
         "label": "Flag attempts",
-        "text": "The time is stored. This is needed to stop people guessing flags."
+        "text": "We store the time of each attempt. This stops people from guessing flags."
       }
     ],
     "neverTitle": "Never stored",
@@ -718,106 +732,106 @@
       },
       {
         "label": "Terminal files",
-        "text": "They stay only in your own browser and are never sent to the server."
+        "text": "They stay in your browser and are never sent to our server."
       },
       {
         "label": "What you type into the tools",
-        "text": "The work happens in your browser and is sent nowhere."
+        "text": "It's processed in your browser and sent nowhere."
       },
       {
         "label": "Ads and tracking",
-        "text": "No ads and no analytics code. The only cookies remember that you are signed in and which language you chose."
+        "text": "No ads and no analytics. The only cookies remember that you're signed in and which language you picked."
       }
     ]
   },
   "notFound": {
     "code": "404",
     "title": "Page not found",
-    "description": "There is no page at this address, or it has moved.",
+    "description": "There's no page at this address, or it has moved.",
     "home": "Home",
     "practice": "Go to practice"
   },
   "start": {
     "title": "Where should I start?",
-    "intro": "Answer 5 short questions and we will pick the right path and first lesson for you.",
+    "intro": "Answer 5 quick questions and we'll suggest the right path and first lesson for you.",
     "backButton": "Back",
     "resultEyebrow": "Your starting lesson",
     "pathLabel": "Path",
     "startButton": "Start the lesson",
-    "restartButton": "Answer again",
+    "restartButton": "Start over",
     "questions": {
       "files": {
         "prompt": "Do you know what a file extension (for example .pdf or .exe) is?",
         "options": {
-          "none": "No, I have not seen one yet",
-          "some": "I have heard of it, but I am not sure of the difference",
+          "none": "No, I haven't come across it",
+          "some": "I've heard of it, but I'm not sure what it means",
           "yes": "Yes, I know it well"
         }
       },
       "terminal": {
         "prompt": "Have you used commands like ls, cd and cat in a Linux terminal?",
         "options": {
-          "none": "No, this is my first time",
-          "some": "I have tried a little",
-          "yes": "Yes, I use it comfortably"
+          "none": "No, never",
+          "some": "I've tried it a little",
+          "yes": "Yes, I'm comfortable with it"
         }
       },
       "internet": {
-        "prompt": "Can you tell the domain from a subdomain in a link?",
+        "prompt": "In a web link, can you tell the domain from a subdomain?",
         "options": {
-          "none": "No, I do not know the difference",
-          "some": "I roughly understand",
+          "none": "No, I don't know the difference",
+          "some": "Roughly",
           "yes": "Yes, easily"
         }
       },
       "safety": {
-        "prompt": "How well do you know phishing messages and strong password rules?",
+        "prompt": "How much do you know about phishing and strong passwords?",
         "options": {
-          "none": "I want to start learning now",
+          "none": "Nothing yet. I want to learn",
           "some": "I know the basic rules",
-          "yes": "I know two-factor authentication and phishing well"
+          "yes": "I know phishing and two-factor authentication well"
         }
       },
       "goal": {
-        "prompt": "What would you like to start with now?",
+        "prompt": "What would you like to start with?",
         "options": {
-          "basics": "Learn everything in order from the very beginning",
-          "safety": "Protect my own accounts and messages",
+          "basics": "Everything in order, from the very beginning",
+          "safety": "Protecting my own accounts and messages",
           "crypto": "Encoding, ciphers and cryptography",
-          "defense": "System defence, logs and Linux",
-          "forensics": "Finding hidden evidence inside files"
+          "defense": "Defending systems: logs and Linux",
+          "forensics": "Finding hidden evidence in files"
         }
       }
     },
     "reasons": {
-      "startZero": "Starting from the very beginning is the right way: once you understand how files work, every later topic gets easier.",
-      "personalSafety": "Protecting your accounts starts with a strong password — then you move on to phishing and two-factor authentication.",
+      "startZero": "Starting from the very beginning is a great choice: once you understand files, everything after that gets easier.",
+      "personalSafety": "Protecting your accounts starts with a strong password. Then you'll move on to phishing and two-factor authentication.",
       "internetBasics": "To understand links and network security, it helps to first see how the internet works.",
-      "terminalFirst": "You know files; now master the Linux terminal in your browser — every hands-on exercise relies on it.",
-      "phishingSafety": "You know the basics; now practise telling fake messages and deceptive links apart.",
-      "cryptoStart": "Since you can use the terminal, you can start straight away with the difference between encoding and encryption.",
-      "forensicsStart": "You have terminal skills — start by finding a file's real type through its magic bytes.",
-      "defenseStart": "Your basic skills are enough — start with how a security operations centre (SOC) works and how to read logs.",
-      "readyForSecurity": "You already have the level 0 skills, so you can start the Cybersecurity basics path."
+      "terminalFirst": "You know files. Next, get comfortable with the Linux terminal in your browser: every hands-on exercise uses it.",
+      "phishingSafety": "You know the basics. Now practice telling scam messages and misleading links apart.",
+      "cryptoStart": "You can use the terminal, so you can jump straight into the difference between encoding and encryption.",
+      "forensicsStart": "You have terminal skills. Start by finding a file's real type from its magic bytes.",
+      "defenseStart": "You have the basics, so start with how a security operations centre (SOC) works and how to read logs.",
+      "readyForSecurity": "You already have the Level 0 skills, so you're ready for the Cybersecurity basics path."
     }
   },
   "tergov": {
-    "title": "Investigate",
-    "eyebrow": "SOC operations centre",
-    "intro": "Work a shift as a real tier-1 security analyst: triage live alerts, mark evidence and investigate 6 incidents.",
+    "title": "Investigations",
+    "eyebrow": "Security operations centre",
+    "intro": "Work a shift as a tier-1 security analyst: sort incoming alerts, pin the evidence and solve 6 incidents.",
     "statShifts": "shifts",
     "statAlerts": "alerts",
     "statCases": "cases",
     "statQuestions": "case questions",
     "featuredBadge": "Recommended shift",
     "featuredAction": "Start the shift",
-    "shiftsHeading": "Shifts (SOC rotations)",
-    "shiftsIntro": "Alerts arrive in the queue one after another. Check the logs and context to tell a real attack from a false alarm.",
-    "casesHeading": "Investigations",
-    "casesIntro": "Study several linked evidence files, answer the questions and rebuild the chain of events in the right order.",
+    "shiftsHeading": "SOC shifts",
+    "shiftsIntro": "Alerts arrive in a queue, one after another. Check the logs and context to tell a real attack from a false alarm.",
+    "casesHeading": "Cases",
+    "casesIntro": "Go through several linked evidence files, answer the questions and put the events back in the right order.",
     "openShift": "Join the shift",
     "openCase": "Open the case",
-    "backToHub": "Investigation centre",
+    "backToHub": "All investigations",
     "alertsUnit": "alerts",
     "questionsUnit": "questions",
     "filesUnit": "evidence files",
@@ -864,7 +878,7 @@
     "shift": {
       "openingBadge": "Shift started",
       "openingStart": "Start the shift",
-      "openingHint": "The first 3 alerts arrive at once; the rest come every 12 seconds or when the queue is empty.",
+      "openingHint": "The first 3 alerts arrive together. After that, a new one comes every 12 seconds, or as soon as the queue is empty.",
       "clockLabel": "Shift time",
       "openLabel": "Open",
       "handledLabel": "Closed",
@@ -873,23 +887,23 @@
       "resume": "Resume",
       "queueTitle": "Alert queue",
       "queueKeyboard": "↑/↓ or J/K — select, Enter — open",
-      "queueEmptyOpen": "Every open alert has been checked.",
-      "incomingNotice": "A new alert entered the queue.",
+      "queueEmptyOpen": "You've checked every open alert.",
+      "incomingNotice": "A new alert just arrived.",
       "incomingRemaining": "Alerts still waiting",
       "tabQueue": "Queue",
       "tabAlert": "Analysis",
       "tabDecision": "Decision",
       "logsTitle": "Raw log lines",
       "logsSearchPlaceholder": "Search the logs (IP, user, error)...",
-      "logsPinHint": "Click any line to pin it as evidence",
+      "logsPinHint": "Click a line to pin it as evidence",
       "matchesCount": "matches",
       "pinnedCount": "evidence pinned",
       "pinnedLabel": "Pinned evidence",
-      "pinnedEmpty": "No evidence pinned yet. Click suspicious log lines to mark them.",
+      "pinnedEmpty": "No evidence pinned yet. Click suspicious log lines to pin them.",
       "contextTitle": "Context",
-      "networkMapTitle": "Organisation network map",
+      "networkMapTitle": "Company network map",
       "networkAffected": "Host with an active alert",
-      "decisionTitle": "Analyst decision",
+      "decisionTitle": "Your decision",
       "verdictPrompt": "1. Choose a verdict",
       "attackTypePrompt": "2. Attack type",
       "actionPrompt": "3. Response",
@@ -898,30 +912,30 @@
       "alreadyHandled": "This alert is closed",
       "nextAlert": "Next alert",
       "finishShift": "See the shift report",
-      "feedbackRight": "Right decision!",
-      "feedbackWrong": "Wrong decision",
+      "feedbackRight": "Good call!",
+      "feedbackWrong": "Not quite",
       "feedbackExpected": "Correct verdict",
       "feedbackExpectedAction": "Best response",
-      "feedbackCluesTitle": "Key log lines that prove it",
+      "feedbackCluesTitle": "The log lines that prove it",
       "feedbackClueFound": "Evidence found",
-      "noAlertSelected": "Choose an alert from the queue on the left to analyse it.",
+      "noAlertSelected": "Pick an alert from the queue to start analysing it.",
       "reportTitle": "Shift report",
       "reportAccuracy": "Overall accuracy",
       "reportMissed": "Missed attacks",
-      "reportFalseAlarms": "False alarms raised",
+      "reportFalseAlarms": "Safe alerts marked as attacks",
       "reportEvidence": "Evidence found",
       "reportAvgTime": "Average decision time",
       "secondsUnit": "seconds",
       "reportTimelineTitle": "What really happened (timeline)",
       "reportLessonsTitle": "Lessons to review",
       "reportLessonsHint": "CyberYurt lessons that match the alerts you got wrong:",
-      "reportNoWrongLessons": "You handled every alert without a mistake — no extra lessons needed.",
+      "reportNoWrongLessons": "You handled every alert correctly. No extra lessons needed.",
       "retryShift": "Try again",
       "grades": {
-        "excellent": "Excellent — a ready tier-1 analyst",
-        "solid": "Good — a reliable shift",
-        "developing": "Fair — practise once more",
-        "retry": "Beginner — look more closely at the logs and context"
+        "excellent": "Excellent: ready for a real tier-1 shift",
+        "solid": "Good: a reliable shift",
+        "developing": "Getting there: try one more shift",
+        "retry": "Keep practicing: look more closely at the logs and context"
       }
     },
     "case": {
@@ -931,7 +945,7 @@
       "searchPlaceholder": "Search inside the file...",
       "pinHint": "Click a line to pin it as evidence",
       "pinnedTitle": "Pinned evidence",
-      "pinnedEmpty": "Click a line and it will be kept here.",
+      "pinnedEmpty": "Click a line to keep it here.",
       "unpin": "Remove",
       "questionsTitle": "Case questions",
       "questionProgress": "Question",
@@ -941,21 +955,21 @@
       "hintStep1": "Hint 1",
       "hintStep2": "Hint 2",
       "correctTag": "Found",
-      "lockedTag": "Unlocks after the previous question",
+      "lockedTag": "Answer the previous question first",
       "goToTimeline": "Go to the chain of events",
       "timelineTitle": "Chain of events",
-      "timelineIntro": "Using what you found, put the event cards below in the right time order (from 1 to the last).",
+      "timelineIntro": "Using what you found, put the event cards in the order they happened (first to last).",
       "moveUp": "Move up",
       "moveDown": "Move down",
       "checkTimeline": "Check the chain",
-      "timelineWrong": "Not every card is in place yet. Compare the timestamps and evidence again.",
+      "timelineWrong": "Some cards are still out of place. Compare the timestamps and evidence again.",
       "timelineScore": "Cards in the right place",
-      "timelineSuccess": "The chain of events is fully rebuilt!",
-      "reportTitle": "Final investigation report",
+      "timelineSuccess": "You rebuilt the whole chain of events!",
+      "reportTitle": "Final report",
       "reportAttackTitle": "How the attack happened",
       "reportDefenseTitle": "How to defend",
       "reportLessonsTitle": "Related lessons",
-      "retryCase": "Start the case again",
+      "retryCase": "Restart the case",
       "tabFiles": "Evidence",
       "tabViewer": "File",
       "tabQuestions": "Questions",
@@ -963,8 +977,5 @@
       "stepTimeline": "2. Chain of events",
       "stepReport": "3. Report"
     }
-  },
-  "language": {
-    "contentNote": "Lessons, challenges and other learning content are in Uzbek; the interface is in English."
   }
 }

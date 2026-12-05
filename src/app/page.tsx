@@ -305,6 +305,7 @@ async function HomeContent() {
     slug: c.slug,
     title: c.title,
     category: c.category,
+    categoryLabel: messages.ctf.categoryNames[c.category],
     difficulty: c.difficulty,
     difficultyLabel: messages.ctf.difficulty[c.difficulty],
     pointsLabel: `${c.points} ${messages.ctf.pointsUnit}`,

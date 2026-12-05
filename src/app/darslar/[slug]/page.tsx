@@ -69,7 +69,7 @@ async function LessonView({
     .map((ch) => ({
       slug: ch.slug,
       title: ch.title,
-      meta: `${ch.category} · ${messages.ctf.difficulty[ch.difficulty]} · ${ch.points} ${messages.ctf.pointsUnit}`,
+      meta: `${messages.ctf.categoryNames[ch.category]} · ${messages.ctf.difficulty[ch.difficulty]} · ${ch.points} ${messages.ctf.pointsUnit}`,
       solved: ch.solved,
       href: `/mashq/${ch.slug}`,
     }));

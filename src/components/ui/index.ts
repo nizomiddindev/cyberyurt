@@ -59,7 +59,7 @@ export type { FaqItem } from "./FaqAccordion";
 export { FactList, Footer } from "./Footer";
 export type { FooterGroup } from "./Footer";
 export { Header, HeaderStreakXp, HeaderUserMenu } from "./Header";
-export { LanguageNoteBar, LanguageSwitch, type LanguageSwitchOption } from "./LanguageSwitch";
+export { LanguageSwitch, type LanguageSwitchOption } from "./LanguageSwitch";
 export type {
   HeaderDropdown,
   HeaderDropdownItem,

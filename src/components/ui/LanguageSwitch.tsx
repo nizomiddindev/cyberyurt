@@ -1,4 +1,3 @@
-import { Languages } from "lucide-react";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -51,18 +50,6 @@ export function LanguageSwitch({
           </span>
         );
       })}
-    </div>
-  );
-}
-
-/** Thin line under the header while the interface is in English. */
-export function LanguageNoteBar({ text }: { text: string }) {
-  return (
-    <div className="border-b border-line bg-deep">
-      <p className="mx-auto flex max-w-[1280px] items-center gap-2 px-4 py-2 text-sm text-ink-muted sm:px-6">
-        <Languages size={15} aria-hidden="true" className="shrink-0 text-info" />
-        <span>{text}</span>
-      </p>
     </div>
   );
 }

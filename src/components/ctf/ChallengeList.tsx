@@ -50,7 +50,8 @@ export function ChallengeList({
       (!hideSolved || !c.solved) &&
       (!needle ||
         normalize(c.title).includes(needle) ||
-        normalize(c.category).includes(needle)),
+        normalize(c.category).includes(needle) ||
+        normalize(t.categoryNames[c.category]).includes(needle)),
   );
 
   function statsLabel(challenge: PublicChallengeSummary): string | undefined {
@@ -69,7 +70,7 @@ export function ChallengeList({
         {CTF_CATEGORIES.map((name) => (
           <FilterButton
             key={name}
-            label={name}
+            label={t.categoryNames[name]}
             active={category === name}
             onClick={() => setCategory(name)}
           />
@@ -126,6 +127,7 @@ export function ChallengeList({
               href={`/mashq/${challenge.slug}`}
               title={challenge.title}
               category={challenge.category}
+              categoryLabel={t.categoryNames[challenge.category]}
               summary={t.categoryInfo[challenge.category]}
               difficulty={challenge.difficulty}
               difficultyLabel={t.difficulty[challenge.difficulty]}

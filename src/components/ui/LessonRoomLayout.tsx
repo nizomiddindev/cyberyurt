@@ -1,5 +1,7 @@
 "use client";
 
+import { useMessages } from "@/locales/client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
@@ -71,6 +73,7 @@ export function LessonRoomBanner({
   onToggleTerminal: () => void;
   guestNotice?: string | null;
 }) {
+  const uiText = useMessages().ui;
   const percent =
     totalTasks > 0 ? Math.min(100, Math.round((completedTasks / totalTasks) * 100)) : 0;
 
@@ -79,7 +82,7 @@ export function LessonRoomBanner({
       <div className="flex flex-col gap-5 p-5 sm:p-6">
         {/* Breadcrumb */}
         <nav
-          aria-label="Yo‘l"
+          aria-label={uiText.breadcrumb}
           className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-ink-subtle"
         >
           <Link href="/darslar" className={`hover:text-accent ${focusRing}`}>
