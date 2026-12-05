@@ -34,7 +34,7 @@ import { createPageMetadata } from "@/lib/metadata";
 import { getQopqonCases } from "@/lib/qopqon/loader";
 import { formatDay, getToday } from "@/lib/time/today";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -57,6 +57,7 @@ async function PracticeCatalog({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const locale = await getLocale();
   const messages = await getRequestMessages();
   const t = messages.ctf;
 
@@ -71,13 +72,13 @@ async function PracticeCatalog({
     getUserLessonProgress(viewer.userId),
   ]);
 
-  const challenges = getChallengeSummaries(ctfState.solves, stats);
+  const challenges = getChallengeSummaries(ctfState.solves, stats, locale);
   const dailySlug = getDailySlug(
     challenges.map((c) => c.slug),
     today,
   );
 
-  const lessons = getAllLessons();
+  const lessons = getAllLessons(locale);
   const finishedLessonIds = lessons
     .filter(
       (lesson) =>
@@ -91,7 +92,7 @@ async function PracticeCatalog({
 
   const helpingLessonBySlug = new Map<string, { id: string; title: string }>();
   for (const ch of challenges) {
-    const lesson = getHelpingLessonForChallenge(ch.slug);
+    const lesson = getHelpingLessonForChallenge(ch.slug, locale);
     if (lesson) {
       helpingLessonBySlug.set(ch.slug, { id: lesson.id, title: lesson.title });
     }
@@ -142,7 +143,7 @@ async function PracticeCatalog({
     forYou && forYou.challenge.solvesCount !== null && forYou.challenge.solvesCount > 0
       ? `${forYou.challenge.solvesCount} ${t.solvedBy}`
       : null;
-  const qopqonCount = getQopqonCases().length;
+  const qopqonCount = getQopqonCases(locale).length;
 
   return (
     <Stack gap="lg">
@@ -210,8 +211,9 @@ async function PracticeCatalog({
 }
 
 export default async function PracticePage(props: PageProps<"/mashq">) {
+  const locale = await getLocale();
   const messages = await getRequestMessages();
-  const totalChallenges = getAllServerChallenges().length;
+  const totalChallenges = getAllServerChallenges(locale).length;
 
   return (
     <PageContainer>

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
-import { cachedList } from "@/lib/content-cache";
+import { cachedListByLocale, withEnglish } from "@/lib/content-cache";
 import {
   COMMAND_GROUPS,
   type CommandCheatsheetItem,
@@ -50,6 +50,11 @@ export function parseBuyruqlar(yamlText: string): CommandCheatsheetItem[] {
   });
 }
 
-export const getBuyruqlar = cachedList((): CommandCheatsheetItem[] => {
-  return parseBuyruqlar(fs.readFileSync(FILE, "utf-8"));
+export const getBuyruqlar = cachedListByLocale((locale): CommandCheatsheetItem[] => {
+  const uzbek = parseBuyruqlar(fs.readFileSync(FILE, "utf-8"));
+  return withEnglish(locale, ["buyruqlar", "buyruqlar.yaml"], uzbek, (text) => {
+    const english = parseBuyruqlar(text);
+    const key = (list: CommandCheatsheetItem[]) => list.map((c) => c.name + c.example).join();
+    return key(english) === key(uzbek) ? english : uzbek;
+  });
 });

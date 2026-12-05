@@ -2,7 +2,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
-import { cachedList } from "@/lib/content-cache";
+import { cachedListByLocale, withEnglish } from "@/lib/content-cache";
+import { DEFAULT_LOCALE, type Locale } from "@/locales";
 import type { ChallengeStats } from "@/lib/ctf/stats";
 import type {
   ChallengeHint,
@@ -43,7 +44,29 @@ function parseTakeaway(raw: unknown): ChallengeTakeaway | null {
   return takeaway.what && takeaway.life && takeaway.defend ? takeaway : null;
 }
 
-export const getAllServerChallenges = cachedList((): ServerChallenge[] => {
+/**
+ * English copy of a challenge: only the text a person reads. Points, costs, the flag hash and
+ * files always come from the Uzbek file; a missing English piece keeps the Uzbek one.
+ */
+function withEnglishText(uzbek: ServerChallenge, data: Record<string, unknown> | null): ServerChallenge {
+  if (!data || String(data.slug ?? "") !== uzbek.slug) return uzbek;
+  const englishHints = new Map(
+    (Array.isArray(data.hints) ? data.hints : []).map((h) => {
+      const obj = (h ?? {}) as Record<string, unknown>;
+      return [String(obj.id ?? ""), String(obj.text ?? "").trim()] as const;
+    }),
+  );
+  const text = (value: unknown, fallback: string) => String(value ?? "").trim() || fallback;
+  return {
+    ...uzbek,
+    title: text(data.title, uzbek.title),
+    description: text(data.description, uzbek.description),
+    hints: uzbek.hints.map((hint) => ({ ...hint, text: englishHints.get(hint.id) || hint.text })),
+    takeaway: parseTakeaway(data.takeaway) ?? uzbek.takeaway,
+  };
+}
+
+export const getAllServerChallenges = cachedListByLocale((locale): ServerChallenge[] => {
   if (!fs.existsSync(CHALLENGES_ROOT)) return [];
 
   const challenges: ServerChallenge[] = [];
@@ -82,7 +105,7 @@ export const getAllServerChallenges = cachedList((): ServerChallenge[] => {
         };
       });
 
-      challenges.push({
+      const uzbek: ServerChallenge = {
         slug: String(data.slug ?? slugEntry.name),
         categoryFolder: catEntry.name,
         title: String(data.title ?? slugEntry.name),
@@ -94,7 +117,12 @@ export const getAllServerChallenges = cachedList((): ServerChallenge[] => {
         hints,
         files,
         takeaway: parseTakeaway(data.takeaway),
-      });
+      };
+      challenges.push(
+        withEnglish(locale, ["challenges", catEntry.name, slugEntry.name, "challenge.yaml"], uzbek, (text) =>
+          withEnglishText(uzbek, YAML.parse(text) as Record<string, unknown>),
+        ),
+      );
     }
   }
 
@@ -102,14 +130,17 @@ export const getAllServerChallenges = cachedList((): ServerChallenge[] => {
     (a, b) =>
       a.category.localeCompare(b.category, "uz") ||
       a.points - b.points ||
-      a.title.localeCompare(b.title, "uz"),
+      a.title.localeCompare(b.title, locale),
   );
 
   return challenges;
 });
 
-export function getServerChallengeBySlug(slug: string): ServerChallenge | null {
-  return getAllServerChallenges().find((c) => c.slug === slug) ?? null;
+export function getServerChallengeBySlug(
+  slug: string,
+  locale: Locale = DEFAULT_LOCALE,
+): ServerChallenge | null {
+  return getAllServerChallenges(locale).find((c) => c.slug === slug) ?? null;
 }
 
 export function readChallengeFileBytes(

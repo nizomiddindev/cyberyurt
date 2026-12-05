@@ -4,7 +4,7 @@ import { CommandExplorer } from "@/components/buyruqlar/CommandExplorer";
 import { getBuyruqlar } from "@/lib/buyruqlar/loader";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 const metaMessages = getMessages();
 
@@ -14,8 +14,9 @@ export const metadata: Metadata = createPageMetadata(
 );
 
 export default async function CommandsPage() {
+  const locale = await getLocale();
   const t = (await getRequestMessages()).commands;
-  const items = getBuyruqlar();
+  const items = getBuyruqlar(locale);
 
   return (
     <PageContainer>

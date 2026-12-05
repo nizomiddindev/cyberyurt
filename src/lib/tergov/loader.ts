@@ -520,11 +520,26 @@ function listYamlSlugs(dir: string): string[] {
     .sort();
 }
 
-export const getAllShifts = cachedList((): NavbatShift[] => {
-  const shifts = listYamlSlugs(SHIFTS_DIR).map((slug) => {
-    const fullPath = path.join(SHIFTS_DIR, `${slug}.yaml`);
-    return parseNavbatShift(fs.readFileSync(fullPath, "utf-8"), slug);
+function readShift(slug: string, locale: Locale): NavbatShift {
+  const uzbek = parseNavbatShift(fs.readFileSync(path.join(SHIFTS_DIR, `${slug}.yaml`), "utf-8"), slug);
+  return withEnglish(locale, ["tergov", "navbat", `${slug}.yaml`], uzbek, (text) => {
+    const english = parseNavbatShift(text, slug);
+    const key = (s: NavbatShift) => s.alerts.map((a) => `${a.id}:${a.verdict}`).join();
+    return key(english) === key(uzbek) ? english : uzbek;
   });
+}
+
+function readCase(slug: string, locale: Locale): TergovCase {
+  const uzbek = parseTergovCase(fs.readFileSync(path.join(CASES_DIR, `${slug}.yaml`), "utf-8"), slug);
+  return withEnglish(locale, ["tergov", "ish", `${slug}.yaml`], uzbek, (text) => {
+    const english = parseTergovCase(text, slug);
+    const key = (c: TergovCase) => c.questions.map((q) => q.id).join();
+    return key(english) === key(uzbek) ? english : uzbek;
+  });
+}
+
+export const getAllShifts = cachedListByLocale((locale): NavbatShift[] => {
+  const shifts = listYamlSlugs(SHIFTS_DIR).map((slug) => readShift(slug, locale));
   return shifts.sort(
     (a, b) =>
       DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty] ||
@@ -532,14 +547,13 @@ export const getAllShifts = cachedList((): NavbatShift[] => {
   );
 });
 
-export function getShiftBySlug(slug: string): NavbatShift | null {
+export function getShiftBySlug(slug: string, locale: Locale = DEFAULT_LOCALE): NavbatShift | null {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
-  const fullPath = path.join(SHIFTS_DIR, `${slug}.yaml`);
-  if (!fs.existsSync(fullPath)) return null;
-  return parseNavbatShift(fs.readFileSync(fullPath, "utf-8"), slug);
+  if (!fs.existsSync(path.join(SHIFTS_DIR, `${slug}.yaml`))) return null;
+  return readShift(slug, locale);
 }
 
-export const getAllCases = cachedList((): TergovCase[] => {
+export const getAllCases = cachedListByLocale((locale): TergovCase[] => {
   const CASE_ORDER = [
     "yoqolgan-baholar",
     "soxta-hisob-faktura",
@@ -548,10 +562,7 @@ export const getAllCases = cachedList((): TergovCase[] => {
     "qulflangan-fayllar",
     "jim-oqim",
   ];
-  const cases = listYamlSlugs(CASES_DIR).map((slug) => {
-    const fullPath = path.join(CASES_DIR, `${slug}.yaml`);
-    return parseTergovCase(fs.readFileSync(fullPath, "utf-8"), slug);
-  });
+  const cases = listYamlSlugs(CASES_DIR).map((slug) => readCase(slug, locale));
   return cases.sort((a, b) => {
     const ai = CASE_ORDER.indexOf(a.slug);
     const bi = CASE_ORDER.indexOf(b.slug);
@@ -562,11 +573,10 @@ export const getAllCases = cachedList((): TergovCase[] => {
   });
 });
 
-export function getCaseBySlug(slug: string): TergovCase | null {
+export function getCaseBySlug(slug: string, locale: Locale = DEFAULT_LOCALE): TergovCase | null {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
-  const fullPath = path.join(CASES_DIR, `${slug}.yaml`);
-  if (!fs.existsSync(fullPath)) return null;
-  return parseTergovCase(fs.readFileSync(fullPath, "utf-8"), slug);
+  if (!fs.existsSync(path.join(CASES_DIR, `${slug}.yaml`))) return null;
+  return readCase(slug, locale);
 }
 
 export function getTergovCounts(): {
@@ -583,5 +593,7 @@ export function getTergovCounts(): {
     cases: cases.length,
     questions: cases.reduce((sum, c) => sum + c.questions.length, 0),
   };
-}import { cachedList } from "@/lib/content-cache";
+}
+import { cachedListByLocale, withEnglish } from "@/lib/content-cache";
+import { DEFAULT_LOCALE, type Locale } from "@/locales";
 

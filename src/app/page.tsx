@@ -63,7 +63,7 @@ import { getTergovCounts } from "@/lib/tergov/loader";
 import { getToday } from "@/lib/time/today";
 import { siteConfig } from "@/config/site";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 const homeMeta = getMessages().meta;
 const homeTitle = `${siteConfig.siteName} — ${homeMeta.homeTitle}`;
@@ -86,13 +86,14 @@ export const metadata: Metadata = {
 };
 
 async function GuestHome() {
+  const locale = await getLocale();
   const messages = await getRequestMessages();
   const t = messages.home;
-  const lessons = getAllLessons();
-  const challenges = getAllServerChallenges();
-  const glossary = getAllGlossaryEntries();
-  const hierarchy = getLessonHierarchy();
-  const pathsConfig = loadPathsConfig();
+  const lessons = getAllLessons(locale);
+  const challenges = getAllServerChallenges(locale);
+  const glossary = getAllGlossaryEntries(locale);
+  const hierarchy = getLessonHierarchy(locale);
+  const pathsConfig = loadPathsConfig(locale);
   const tergovCounts = getTergovCounts();
 
   const stats = [
@@ -194,6 +195,7 @@ async function GuestHome() {
 }
 
 async function HomeContent() {
+  const locale = await getLocale();
   const viewer = await getCurrentViewer();
   if (viewer.isGuest) {
     return <GuestHome />;
@@ -213,11 +215,11 @@ async function HomeContent() {
       getLeaderboardOverall(5),
     ]);
 
-  const lessons = getAllLessons();
-  const paths = getLessonHierarchy();
-  const pathsConfig = loadPathsConfig();
+  const lessons = getAllLessons(locale);
+  const paths = getLessonHierarchy(locale);
+  const pathsConfig = loadPathsConfig(locale);
   const tergovCounts = getTergovCounts();
-  const challenges = getChallengeSummaries(ctfState.solves, null);
+  const challenges = getChallengeSummaries(ctfState.solves, null, locale);
   const dailySlug = getDailySlug(
     challenges.map((item) => item.slug),
     today,

@@ -15,7 +15,7 @@ import { getChallengeStats } from "@/lib/ctf/stats";
 import { getHelpingLessonForChallenge } from "@/lib/lessons/paths";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 export function generateStaticParams() {
   return getAllServerChallenges().map((c) => ({ slug: c.slug }));
@@ -40,8 +40,9 @@ async function ChallengeView({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const locale = await getLocale();
   const { slug } = await params;
-  const challenge = getServerChallengeBySlug(slug);
+  const challenge = getServerChallengeBySlug(slug, locale);
   if (!challenge) {
     notFound();
   }
@@ -65,11 +66,11 @@ async function ChallengeView({
     stats,
   );
   const next = getNextChallenge(
-    getAllServerChallenges(),
+    getAllServerChallenges(locale),
     challenge.slug,
     new Set(Object.keys(ctfState.solves)),
   );
-  const helping = getHelpingLessonForChallenge(challenge.slug);
+  const helping = getHelpingLessonForChallenge(challenge.slug, locale);
   const helpingLesson = helping
     ? { id: helping.id, title: helping.title }
     : null;

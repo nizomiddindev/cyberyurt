@@ -10,7 +10,7 @@ import { StartQuiz, type StartCatalogEntry } from "@/components/start/StartQuiz"
 import { getAllLessons } from "@/lib/lessons/loader";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -19,10 +19,11 @@ export const metadata: Metadata = createPageMetadata(
 );
 
 export default async function StartPage() {
+  const locale = await getLocale();
   const messages = await getRequestMessages();
   const catalog: Record<string, StartCatalogEntry> = {};
 
-  for (const lesson of getAllLessons()) {
+  for (const lesson of getAllLessons(locale)) {
     catalog[lesson.id] = {
       lessonId: lesson.id,
       lessonTitle: lesson.title,

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getLocale } from "@/locales/server";
 import { hasProfile } from "@/lib/auth/has-profile";
 import {
   getServerChallengeBySlug,
@@ -22,7 +23,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ status: "wrong" }, { status: 400 });
   }
 
-  const challenge = getServerChallengeBySlug(slug);
+  const challenge = getServerChallengeBySlug(slug, await getLocale());
   if (!challenge) {
     return NextResponse.json({ error: "Challenge not found" }, { status: 404 });
   }

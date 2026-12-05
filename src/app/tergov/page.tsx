@@ -9,7 +9,7 @@ import {
 import { createPageMetadata } from "@/lib/metadata";
 import { getAllCases, getAllShifts, getTergovCounts } from "@/lib/tergov/loader";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 const metaMessages = getMessages();
 
@@ -19,9 +19,10 @@ export const metadata: Metadata = createPageMetadata(
 );
 
 export default async function TergovHubPage() {
+  const locale = await getLocale();
   const t = (await getRequestMessages()).tergov;
-  const shifts = getAllShifts();
-  const cases = getAllCases();
+  const shifts = getAllShifts(locale);
+  const cases = getAllCases(locale);
   const counts = getTergovCounts();
   const featuredShift = shifts[0];
 

@@ -15,7 +15,7 @@ import { estimateLessonMinutes, loadPathsConfig } from "@/lib/lessons/paths";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -24,12 +24,13 @@ export const metadata: Metadata = createPageMetadata(
 );
 
 async function LessonsCatalog() {
+  const locale = await getLocale();
   const messages = await getRequestMessages();
   const t = messages.lessons;
   const levelMap = t.pathLevels as Record<string, string>;
   const viewer = await getCurrentViewer();
-  const hierarchy = getLessonHierarchy();
-  const pathsConfig = loadPathsConfig();
+  const hierarchy = getLessonHierarchy(locale);
+  const pathsConfig = loadPathsConfig(locale);
   const progressMap = await getUserLessonProgress(viewer.userId);
 
   const isLessonDone = (lessonId: string, totalTasks: number) =>
@@ -98,10 +99,11 @@ async function LessonsCatalog() {
 }
 
 export default async function LessonsPage() {
+  const locale = await getLocale();
   const messages = await getRequestMessages();
   const t = messages.lessons;
-  const hierarchy = getLessonHierarchy();
-  const pathsConfig = loadPathsConfig();
+  const hierarchy = getLessonHierarchy(locale);
+  const pathsConfig = loadPathsConfig(locale);
   const totalModules = hierarchy.reduce((sum, p) => sum + p.modules.length, 0);
   const allLessons = hierarchy.flatMap((p) => p.modules.flatMap((m) => m.lessons));
   const totalMinutes = allLessons.reduce(

@@ -14,7 +14,8 @@ import { getLessonHierarchy } from "@/lib/lessons/loader";
 import { buildModuleRecapQuestions } from "@/lib/lessons/recap";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { DEFAULT_LOCALE, type Locale } from "@/locales";
+import { getLocale, getRequestMessages } from "@/locales/server";
 
 export function generateStaticParams() {
   return getLessonHierarchy().flatMap((pathGroup) =>
@@ -25,8 +26,8 @@ export function generateStaticParams() {
   );
 }
 
-function findModule(pathId: string, moduleId: string) {
-  const pathGroup = getLessonHierarchy().find((p) => p.id === pathId);
+function findModule(pathId: string, moduleId: string, locale: Locale = DEFAULT_LOCALE) {
+  const pathGroup = getLessonHierarchy(locale).find((p) => p.id === pathId);
   if (!pathGroup) return null;
   const mod = pathGroup.modules.find((m) => m.id === moduleId);
   if (!mod) return null;
@@ -56,7 +57,7 @@ export default async function ModuleRecapPage({
   params: Promise<{ pathId: string; moduleId: string }>;
 }) {
   const { pathId, moduleId } = await params;
-  const found = findModule(pathId, moduleId);
+  const found = findModule(pathId, moduleId, await getLocale());
   if (!found) notFound();
 
   const t = (await getRequestMessages()).lessons;

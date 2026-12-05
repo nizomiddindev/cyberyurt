@@ -15,7 +15,7 @@ import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { buildModuleRecapQuestions } from "@/lib/lessons/recap";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 export function generateStaticParams() {
   return getLessonHierarchy().map((p) => ({ pathId: p.id }));
@@ -40,15 +40,16 @@ export async function generateMetadata({
 }
 
 async function PathDetailContent({ pathId }: { pathId: string }) {
+  const locale = await getLocale();
   const messages = await getRequestMessages();
   const t = messages.lessons;
   const levelMap = t.pathLevels as Record<string, string>;
-  const pathGroup = getLessonHierarchy().find((p) => p.id === pathId);
+  const pathGroup = getLessonHierarchy(locale).find((p) => p.id === pathId);
   if (!pathGroup) notFound();
 
   const viewer = await getCurrentViewer();
   const progressMap = await getUserLessonProgress(viewer.userId);
-  const pathsConfig = loadPathsConfig();
+  const pathsConfig = loadPathsConfig(locale);
   const pathMeta = pathsConfig.paths.find((p) => p.id === pathId);
 
   const isLessonDone = (lessonId: string, totalTasks: number) =>
@@ -145,8 +146,9 @@ export default async function PathDetailPage({
 }: {
   params: Promise<{ pathId: string }>;
 }) {
+  const locale = await getLocale();
   const { pathId } = await params;
-  const pathGroup = getLessonHierarchy().find((p) => p.id === pathId);
+  const pathGroup = getLessonHierarchy(locale).find((p) => p.id === pathId);
   if (!pathGroup) notFound();
 
   const messages = await getRequestMessages();

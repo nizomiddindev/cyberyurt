@@ -2,6 +2,7 @@ import { getAllServerChallenges } from "@/lib/ctf/loader";
 import { getAllGlossaryEntries, getAllLessons } from "@/lib/lessons/loader";
 import { getLessonMeta } from "@/lib/lessons/paths";
 import { getAllCases, getAllShifts } from "@/lib/tergov/loader";
+import { DEFAULT_LOCALE, type Locale } from "@/locales";
 
 export type SearchItemKind = "lesson" | "challenge" | "term";
 
@@ -26,17 +27,22 @@ function normalizeQuery(value: string): string {
  * Security invariant: NEVER includes flags, flag hashes, challenge hints, takeaways,
  * or lesson question answers/explanations.
  */
-export function buildPublicSearchIndex(): SearchItem[] {
-  const lessons = getAllLessons();
-  const challenges = getAllServerChallenges();
-  const terms = getAllGlossaryEntries();
-  const shifts = getAllShifts();
-  const cases = getAllCases();
+const TERGOV_LABELS: Record<Locale, { shift: string; case: string }> = {
+  uz: { shift: "Tergov · Navbatchilik", case: "Tergov · Tergov ishi" },
+  en: { shift: "Investigate · SOC shift", case: "Investigate · Case" },
+};
+
+export function buildPublicSearchIndex(locale: Locale = DEFAULT_LOCALE): SearchItem[] {
+  const lessons = getAllLessons(locale);
+  const challenges = getAllServerChallenges(locale);
+  const terms = getAllGlossaryEntries(locale);
+  const shifts = getAllShifts(locale);
+  const cases = getAllCases(locale);
 
   const items: SearchItem[] = [];
 
   for (const lesson of lessons) {
-    const meta = getLessonMeta(lesson.id);
+    const meta = getLessonMeta(lesson.id, locale);
     items.push({
       id: `lesson:${lesson.id}`,
       kind: "lesson",
@@ -74,7 +80,7 @@ export function buildPublicSearchIndex(): SearchItem[] {
       id: `tergov:navbat:${shift.slug}`,
       kind: "challenge",
       title: shift.title,
-      subtitle: "Tergov · Navbatchilik",
+      subtitle: TERGOV_LABELS[locale].shift,
       href: `/tergov/navbat/${shift.slug}`,
       meta: shift.difficulty,
     });
@@ -85,7 +91,7 @@ export function buildPublicSearchIndex(): SearchItem[] {
       id: `tergov:ish:${item.slug}`,
       kind: "challenge",
       title: item.title,
-      subtitle: "Tergov · Tergov ishi",
+      subtitle: TERGOV_LABELS[locale].case,
       href: `/tergov/ish/${item.slug}`,
       meta: item.difficulty,
     });

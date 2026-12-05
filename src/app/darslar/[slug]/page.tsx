@@ -16,7 +16,7 @@ import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { getNextLesson } from "@/lib/lessons/steps";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 export function generateStaticParams() {
   return getAllLessons().map((lesson) => ({ slug: lesson.id }));
@@ -43,8 +43,9 @@ async function LessonView({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const locale = await getLocale();
   const { slug } = await params;
-  const lesson = getLessonById(slug);
+  const lesson = getLessonById(slug, locale);
   if (!lesson) {
     notFound();
   }
@@ -56,10 +57,10 @@ async function LessonView({
     getUserCtfState(viewer.userId),
   ]);
 
-  const glossary = getGlossaryMap();
-  const allLessons = getAllLessons();
-  const lessonMeta = getLessonMeta(lesson.id);
-  const allChallenges = getChallengeSummaries(ctfState.solves, null);
+  const glossary = getGlossaryMap(locale);
+  const allLessons = getAllLessons(locale);
+  const lessonMeta = getLessonMeta(lesson.id, locale);
+  const allChallenges = getChallengeSummaries(ctfState.solves, null, locale);
   const challengeBySlug = new Map(allChallenges.map((c) => [c.slug, c]));
 
   const relatedChallenges = (lessonMeta?.challenges ?? [])

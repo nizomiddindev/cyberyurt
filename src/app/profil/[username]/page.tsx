@@ -49,7 +49,7 @@ import { createPageMetadata } from "@/lib/metadata";
 import { formatDay, formatDayWithYear, getToday } from "@/lib/time/today";
 import { validateUsername } from "@/lib/validation/username";
 import { getMessages, type Messages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 export async function generateMetadata({
   params,
@@ -129,6 +129,7 @@ async function PublicProfileView({
 }: {
   params: Promise<{ username: string }>;
 }) {
+  const locale = await getLocale();
   const { username } = await params;
   const [profile, viewer] = await Promise.all([
     getPublicProfileData(username),
@@ -140,7 +141,7 @@ async function PublicProfileView({
 
   const messages = await getRequestMessages();
   const t = messages.profile;
-  const challenges = getAllServerChallenges();
+  const challenges = getAllServerChallenges(locale);
   const solved = new Set(profile.solvedSlugs);
   const levelProgress = getLevelProgress(profile.xp);
   const earned = new Set<BadgeId>(profile.badges);

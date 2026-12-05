@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
-import { cachedContent } from "@/lib/content-cache";
+import { cachedByLocale, withEnglish } from "@/lib/content-cache";
+import { DEFAULT_LOCALE, type Locale } from "@/locales";
 import { getAllServerChallenges } from "@/lib/ctf/loader";
 import { getAllLessons, getLessonHierarchy } from "@/lib/lessons/loader";
 import type { Lesson } from "@/lib/lessons/types";
@@ -36,8 +37,34 @@ export function estimateLessonMinutes(taskCount: number): number {
   return Math.max(5, Math.round(raw / 5) * 5);
 }
 
-export const loadPathsConfig = cachedContent((): PathsConfig => {
-  const raw = fs.readFileSync(PATHS_YAML_FILE, "utf-8");
+export const loadPathsConfig = cachedByLocale((locale): PathsConfig => {
+  const uzbek = parsePathsConfig(fs.readFileSync(PATHS_YAML_FILE, "utf-8"));
+  return withEnglish(locale, ["paths.yaml"], uzbek, (text) => {
+    const english = parsePathsConfig(text);
+    // Only the texts may come from English; ids, minutes and challenges stay Uzbek.
+    return {
+      paths: uzbek.paths.map((p) => {
+        const en = english.paths.find((x) => x.id === p.id);
+        return {
+          ...p,
+          outcome: en?.outcome || p.outcome,
+          modules: p.modules.map((m) => ({
+            ...m,
+            summary: en?.modules.find((x) => x.id === m.id)?.summary || m.summary,
+          })),
+        };
+      }),
+      lessons: Object.fromEntries(
+        Object.entries(uzbek.lessons).map(([id, meta]) => [
+          id,
+          { ...meta, summary: english.lessons[id]?.summary || meta.summary },
+        ]),
+      ),
+    };
+  });
+});
+
+function parsePathsConfig(raw: string): PathsConfig {
   const parsed = YAML.parse(raw) as Partial<PathsConfig> | null;
   if (!parsed || !Array.isArray(parsed.paths) || !parsed.lessons) {
     throw new Error("content/paths.yaml is missing top-level paths or lessons");
@@ -66,30 +93,32 @@ export const loadPathsConfig = cachedContent((): PathsConfig => {
       ]),
     ),
   };
-});
+}
 
-export function getPathMeta(pathId: string): PathMeta | null {
-  return loadPathsConfig().paths.find((p) => p.id === pathId) ?? null;
+export function getPathMeta(pathId: string, locale: Locale = DEFAULT_LOCALE): PathMeta | null {
+  return loadPathsConfig(locale).paths.find((p) => p.id === pathId) ?? null;
 }
 
 export function getModuleMeta(
   pathId: string,
   moduleId: string,
+  locale: Locale = DEFAULT_LOCALE,
 ): PathModuleMeta | null {
-  const pathMeta = getPathMeta(pathId);
+  const pathMeta = getPathMeta(pathId, locale);
   return pathMeta?.modules.find((m) => m.id === moduleId) ?? null;
 }
 
-export function getLessonMeta(lessonId: string): LessonMeta | null {
-  return loadPathsConfig().lessons[lessonId] ?? null;
+export function getLessonMeta(lessonId: string, locale: Locale = DEFAULT_LOCALE): LessonMeta | null {
+  return loadPathsConfig(locale).lessons[lessonId] ?? null;
 }
 
 /** First lesson in curriculum order that lists `challengeSlug` in paths.yaml. */
 export function getHelpingLessonForChallenge(
   challengeSlug: string,
+  locale: Locale = DEFAULT_LOCALE,
 ): Lesson | null {
   const config = loadPathsConfig();
-  for (const lesson of getAllLessons()) {
+  for (const lesson of getAllLessons(locale)) {
     const meta = config.lessons[lesson.id];
     if (meta?.challenges.includes(challengeSlug)) {
       return lesson;

@@ -7,7 +7,7 @@ import { getAllLessons } from "@/lib/lessons/loader";
 import { createPageMetadata } from "@/lib/metadata";
 import { getAllCases, getCaseBySlug } from "@/lib/tergov/loader";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 export function generateStaticParams() {
   return getAllCases().map((c) => ({ slug: c.slug }));
@@ -35,11 +35,12 @@ async function TergovCaseView({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const locale = await getLocale();
   const { slug } = await params;
-  const item = getCaseBySlug(slug);
+  const item = getCaseBySlug(slug, locale);
   if (!item) notFound();
 
-  const allCases = getAllCases();
+  const allCases = getAllCases(locale);
   const currentIdx = allCases.findIndex((c) => c.slug === item.slug);
   const nextRaw =
     currentIdx >= 0 && currentIdx < allCases.length - 1
@@ -49,7 +50,7 @@ async function TergovCaseView({
 
   const messages = await getRequestMessages();
   const lessonTitles = Object.fromEntries(
-    getAllLessons().map((lesson) => [lesson.id, lesson.title]),
+    getAllLessons(locale).map((lesson) => [lesson.id, lesson.title]),
   );
 
   return (

@@ -7,7 +7,7 @@ import { getAllLessons } from "@/lib/lessons/loader";
 import { createPageMetadata } from "@/lib/metadata";
 import { getAllShifts, getShiftBySlug } from "@/lib/tergov/loader";
 import { getMessages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getRequestMessages, getLocale } from "@/locales/server";
 
 export function generateStaticParams() {
   return getAllShifts().map((s) => ({ slug: s.slug }));
@@ -35,13 +35,14 @@ async function TergovShiftView({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const locale = await getLocale();
   const { slug } = await params;
-  const shift = getShiftBySlug(slug);
+  const shift = getShiftBySlug(slug, locale);
   if (!shift) notFound();
 
   const messages = await getRequestMessages();
   const lessonTitles = Object.fromEntries(
-    getAllLessons().map((lesson) => [lesson.id, lesson.title]),
+    getAllLessons(locale).map((lesson) => [lesson.id, lesson.title]),
   );
 
   return (

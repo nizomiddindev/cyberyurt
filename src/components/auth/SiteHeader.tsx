@@ -30,7 +30,7 @@ import { getOwnActivityDays } from "@/lib/gamification/queries";
 import { buildPublicSearchIndex } from "@/lib/search";
 import { getToday } from "@/lib/time/today";
 import type { Messages } from "@/locales";
-import { getRequestMessages } from "@/locales/server";
+import { getLocale, getRequestMessages } from "@/locales/server";
 
 function getNavItems(messages: Messages, isSignedIn: boolean): HeaderNavItem[] {
   const core: HeaderNavItem[] = [
@@ -160,7 +160,7 @@ export async function SiteHeader() {
   const messages = await getRequestMessages();
   const viewer = await getCurrentViewer();
   const signedIn = !viewer.isGuest;
-  const searchItems = buildPublicSearchIndex();
+  const searchItems = buildPublicSearchIndex(await getLocale());
 
   let streak = 0;
   if (signedIn && viewer.userId) {

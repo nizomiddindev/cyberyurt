@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getLocale } from "@/locales/server";
 import { getServerChallengeBySlug } from "@/lib/ctf/loader";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -13,7 +14,7 @@ export async function POST(request: Request) {
   const slug = typeof body.slug === "string" ? body.slug.trim() : "";
   const hintId = typeof body.hintId === "string" ? body.hintId.trim() : "";
 
-  const challenge = getServerChallengeBySlug(slug);
+  const challenge = getServerChallengeBySlug(slug, await getLocale());
   if (!challenge) {
     return NextResponse.json({ error: "Challenge not found" }, { status: 404 });
   }
