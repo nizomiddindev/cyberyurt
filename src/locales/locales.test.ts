@@ -20,10 +20,7 @@ describe("interface languages", () => {
   it("has no empty English strings and no leftover Uzbek o‘/g‘", () => {
     const walk = (v: unknown): string[] =>
       typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(walk) : [];
-    // language.switchLabel is Uzbek on purpose (it tells you how to go back).
-    const { language, ...rest } = getMessages("en");
-    void language;
-    for (const text of walk(rest)) {
+    for (const text of walk(getMessages("en"))) {
       expect(text.trim().length).toBeGreaterThan(0);
       expect(text, text).not.toMatch(/[oOgG]‘/);
     }

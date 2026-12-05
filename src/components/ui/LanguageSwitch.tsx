@@ -3,35 +3,55 @@ import { Languages } from "lucide-react";
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/**
- * EN / UZ button in the header. Shows the language it switches TO.
- * `lang` is that language, so screen readers pronounce the label correctly.
- */
-export function LanguageSwitchButton({
-  label,
-  ariaLabel,
-  lang,
-  pending = false,
-  onClick,
-}: {
+export interface LanguageSwitchOption {
+  code: string;
   label: string;
+  /** Read by screen readers, in that language ("Switch to English"). */
   ariaLabel: string;
-  lang: string;
+}
+
+/** "EN | UZ" in the header: both always visible, the current one is green. */
+export function LanguageSwitch({
+  options,
+  current,
+  pending = false,
+  onSelect,
+}: {
+  options: LanguageSwitchOption[];
+  current: string;
   pending?: boolean;
-  onClick: () => void;
+  onSelect: (code: string) => void;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={pending}
-      aria-label={ariaLabel}
-      title={ariaLabel}
-      className={`inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-[5px] border border-line-strong bg-deep/60 px-2.5 font-mono text-xs font-bold tracking-[0.06em] text-ink transition-colors hover:border-ink-subtle hover:bg-card disabled:cursor-wait disabled:opacity-60 lg:h-9 ${focusRing}`}
-    >
-      <Languages size={15} aria-hidden="true" className="text-accent" />
-      <span lang={lang}>{label}</span>
-    </button>
+    <div className="flex h-11 items-center font-mono text-sm font-bold tracking-[0.06em] lg:h-9">
+      {options.map((option, index) => {
+        const active = option.code === current;
+        return (
+          <span key={option.code} className="flex items-center">
+            {index > 0 ? (
+              <span aria-hidden="true" className="px-0.5 text-ink-subtle">
+                |
+              </span>
+            ) : null}
+            <button
+              type="button"
+              lang={option.code}
+              aria-label={option.ariaLabel}
+              aria-pressed={active}
+              disabled={pending}
+              onClick={() => {
+                if (!active) onSelect(option.code);
+              }}
+              className={`flex h-11 min-w-9 cursor-pointer items-center justify-center rounded-[4px] px-1.5 transition-colors disabled:cursor-wait lg:h-9 ${
+                active ? "text-accent" : "text-ink-subtle hover:text-ink"
+              } ${focusRing}`}
+            >
+              {option.label}
+            </button>
+          </span>
+        );
+      })}
+    </div>
   );
 }
 

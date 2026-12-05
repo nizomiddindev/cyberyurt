@@ -2,31 +2,29 @@
 
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { LanguageSwitchButton } from "@/components/ui";
-import { LOCALE_COOKIE } from "@/locales";
-import { useLocale, useMessages } from "@/locales/client";
+import { LanguageSwitch } from "@/components/ui";
+import { isLocale, LOCALE_COOKIE } from "@/locales";
+import { useLocale } from "@/locales/client";
 
-/** Saves the other language in a cookie for a year and re-renders the page with it. */
+const OPTIONS = [
+  { code: "en", label: "EN", ariaLabel: "Switch to English" },
+  { code: "uz", label: "UZ", ariaLabel: "O‘zbek tiliga o‘tish" },
+];
+
+/** Saves the chosen language in a cookie for a year and re-renders the page with it. */
 export function LanguageToggle() {
   const locale = useLocale();
-  const messages = useMessages();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const next = locale === "en" ? "uz" : "en";
 
-  function handleClick() {
+  function handleSelect(code: string) {
+    if (!isLocale(code)) return;
     const secure = window.location.protocol === "https:" ? "; secure" : "";
-    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax${secure}`;
+    document.cookie = `${LOCALE_COOKIE}=${code}; path=/; max-age=31536000; samesite=lax${secure}`;
     startTransition(() => router.refresh());
   }
 
   return (
-    <LanguageSwitchButton
-      label={messages.language.switchTo}
-      ariaLabel={messages.language.switchLabel}
-      lang={next}
-      pending={pending}
-      onClick={handleClick}
-    />
+    <LanguageSwitch options={OPTIONS} current={locale} pending={pending} onSelect={handleSelect} />
   );
 }

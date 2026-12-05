@@ -5,7 +5,7 @@ Owner asked for a quick EN button with an English translation of the site.
 
 **Done:** every interface string has an English version (`src/locales/en.json`, same keys as `uz.json`,
 checked by `src/locales/locales.test.ts`). The EN/UZ button sits in the header on desktop and phone
-(`src/components/i18n/LanguageToggle.tsx`, look in `ui/LanguageSwitch.tsx`). The choice is a cookie
+as plain "EN | UZ" text, the current one green (`src/components/i18n/LanguageToggle.tsx`, look in `ui/LanguageSwitch.tsx`). The choice is a cookie
 `cy-lang` (a year, no personal data); the privacy page now mentions it. Server components read it with
 `getRequestMessages()` (`src/locales/server.ts`), client components with `useMessages()`
 (`src/locales/client.tsx`). The root layout renders everything inside one `<Suspense>` because the
