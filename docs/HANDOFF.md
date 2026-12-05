@@ -9,15 +9,26 @@ as plain "EN | UZ" text, the current one green (`src/components/i18n/LanguageTog
 `cy-lang` (a year, no personal data); the privacy page now mentions it. Server components read it with
 `getRequestMessages()` (`src/locales/server.ts`), client components with `useMessages()`
 (`src/locales/client.tsx`). The root layout renders everything inside one `<Suspense>` because the
-cookie is a request value (cacheComponents rule). While English is on, a thin line says that lessons,
-challenges and other content are still in Uzbek.
+cookie is a request value (cacheComponents rule).
 
-**Not translated:** lesson, challenge, glossary, Qopqon and Tergov texts (content files), category names
-(Veb, Kriptografiya...), and page titles/metadata (stay Uzbek). `/en` overview page unchanged.
-**Verified:** types, lint, 304 tests, production build; in the browser: switch to EN and back on desktop
-and 375 px, home/lesson/practice pages, `<html lang>` follows, no console errors, no sideways scroll.
-**Next:** translate content if the owner wants it (big: 38 lessons, 80 challenges).
+**Update (same day, owner feedback "the translation is not good"):** the grey note line is gone; the
+English wording was rewritten to sound natural (nav: Learn, Practice, Investigations, Compete, Resources;
+Qopqon is "Spot the Trap"); challenge categories show English names (`ctf.categoryNames`); aria labels
+in the header and banners follow the language.
 
+**Content translation (in progress):** English copies of content files go in `content/en/` with the same
+file names (rules: `docs/TRANSLATION.md`). Every loader takes a `locale` argument and uses the English file
+when it exists and has the same shape, otherwise the Uzbek one (`withEnglish` in `src/lib/content-cache.ts`).
+Points, hint costs, flag hashes, ids and challenge files always come from the Uzbek file.
+`scripts/validate-translations.mjs` checks structure (runs in prebuild, in a test, and as
+`npm run validate:translations` with a progress report). Six Antigravity worktrees are translating:
+`D:/AGY workspace/cyberyurt-tarjima-1..3` (lessons in three parts), `-4` (challenges + command list),
+`-5` (glossary + paths.yaml), `-6` (Tergov + Qopqon); branches `drafts/tarjima-N` from df327d9.
+Review each REPORT.md, run the validator, then merge.
+
+**Still Uzbek:** page titles/metadata (`generateMetadata` uses Uzbek), challenge files themselves, `/en` page.
+**Verified:** types, lint, 309 tests, production build; browser: EN and UZ on home, practice, a challenge
+page and the glossary with sample English files (removed afterwards).
 
 ## Latest session (2026-12-01, Claude Code; six Antigravity chats in parallel worktrees)
 Owner asked for much more content and a SOC simulator before a university interview (2026-12-02, 06:30).
