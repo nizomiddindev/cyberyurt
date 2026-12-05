@@ -6,7 +6,10 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteProfileBanner } from "@/components/SiteProfileBanner";
 import { siteConfig } from "@/config/site";
 import { getMetadataBase } from "@/lib/metadata";
+import { LanguageNoteBar } from "@/components/ui";
 import { getMessages } from "@/locales";
+import { LocaleProvider } from "@/locales/client";
+import { getLocale } from "@/locales/server";
 import "./globals.css";
 
 // Fonts (design v3): Ubuntu for headings, Source Sans 3 for body text,
@@ -53,6 +56,28 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Everything that depends on the EN/UZ choice. It reads a cookie, so it streams inside
+ * <Suspense>; while it waits, only the Uzbek header skeleton is shown.
+ */
+async function LocaleShell({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
+  const localeMessages = getMessages(locale);
+  return (
+    <LocaleProvider locale={locale}>
+      <Suspense fallback={<SiteHeaderFallback messages={localeMessages} />}>
+        <SiteHeader />
+      </Suspense>
+      {locale === "en" ? <LanguageNoteBar text={localeMessages.language.contentNote} /> : null}
+      <Suspense fallback={null}>
+        <SiteProfileBanner />
+      </Suspense>
+      {children}
+      <SiteFooter />
+    </LocaleProvider>
+  );
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -60,14 +85,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sourceSans3.variable} ${ubuntu.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans flex flex-col">
-        <Suspense fallback={<SiteHeaderFallback />}>
-          <SiteHeader />
+        <Suspense fallback={<SiteHeaderFallback messages={messages} />}>
+          <LocaleShell>{children}</LocaleShell>
         </Suspense>
-        <Suspense fallback={null}>
-          <SiteProfileBanner />
-        </Suspense>
-        {children}
-        <SiteFooter />
       </body>
     </html>
   );

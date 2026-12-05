@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { HeaderUserMenu } from "@/components/ui";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export function UserMenu({
   username,
@@ -14,7 +14,7 @@ export function UserMenu({
   profileHref: string;
 }) {
   const router = useRouter();
-  const messages = getMessages();
+  const messages = useMessages();
   const [loggingOut, setLoggingOut] = useState(false);
 
   async function handleLogout() {

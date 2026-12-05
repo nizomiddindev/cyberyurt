@@ -187,7 +187,7 @@
     "checkAnswer": "Tekshirish",
     "answerSectionTitle": "Savollarga javob bering",
     "correctButton": "To‘g‘ri javob",
-    "taskNumberSuffix": "-vazifa",
+    "taskNumber": "{n}-vazifa",
     "scenarioContinue": "Tushundim, vazifalarga o‘tish",
     "resizeTerminal": "Terminal kengligini sozlash",
     "lessonCompleteTitle": "Dars yakunlandi",
@@ -509,7 +509,9 @@
       "oktabr",
       "noyabr",
       "dekabr"
-    ]
+    ],
+    "dayFormat": "{d}-{m}",
+    "dayYearFormat": "{y}-yil {d}-{m}"
   },
   "tools": {
     "title": "Asboblar",
@@ -724,7 +726,7 @@
       },
       {
         "label": "Reklama va kuzatuv",
-        "text": "Reklama ham, statistika yig‘uvchi kod ham yo‘q. Yagona cookie hisobga kirganingizni eslab turadi."
+        "text": "Reklama ham, statistika yig‘uvchi kod ham yo‘q. Cookie faqat hisobga kirganingizni va tanlagan tilingizni eslab turadi."
       }
     ]
   },
@@ -961,5 +963,10 @@
       "stepTimeline": "2. Voqealar zanjiri",
       "stepReport": "3. Hisobot"
     }
+  },
+  "language": {
+    "switchTo": "EN",
+    "switchLabel": "Switch to English",
+    "contentNote": "Darslar, masalalar va boshqa o‘quv materiallari o‘zbek tilida."
   }
 }

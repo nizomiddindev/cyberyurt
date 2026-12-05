@@ -60,6 +60,8 @@ export interface HeaderProps {
   searchLabels?: SearchDialogLabels;
   actions?: ReactNode;
   mobileActions?: ReactNode;
+  /** EN / UZ switch, shown on desktop and phone. */
+  languageSwitch?: ReactNode;
 }
 
 const focusRing =
@@ -549,6 +551,7 @@ export function Header({
   searchLabels,
   actions,
   mobileActions,
+  languageSwitch,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -624,11 +627,13 @@ export function Header({
                 </kbd>
               </button>
             ) : null}
+            {languageSwitch}
             {actions}
           </div>
 
           {/* Phone right controls: search + menu */}
           <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+            {languageSwitch}
             {hasSearch && searchLabels ? (
               <button
                 type="button"

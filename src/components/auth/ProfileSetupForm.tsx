@@ -8,11 +8,11 @@ import {
   validateDisplayName,
   validateUsername,
 } from "@/lib/validation/username";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export function ProfileSetupForm({ userId }: { userId: string }) {
   const router = useRouter();
-  const messages = getMessages();
+  const messages = useMessages();
 
   const [username, setUsername] = useState("");
   const [displayName, setDisplayName] = useState("");

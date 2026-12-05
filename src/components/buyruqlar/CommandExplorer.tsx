@@ -14,14 +14,14 @@ import {
   type CommandCheatsheetItem,
   type CommandGroup,
 } from "@/lib/buyruqlar/types";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export interface CommandExplorerProps {
   items: CommandCheatsheetItem[];
 }
 
 export function CommandExplorer({ items }: CommandExplorerProps) {
-  const messages = getMessages();
+  const messages = useMessages();
   const t = messages.commands;
   const [query, setQuery] = useState("");
 

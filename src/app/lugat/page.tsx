@@ -4,6 +4,7 @@ import { GlossaryBrowser } from "@/components/lessons/GlossaryBrowser";
 import { getAllGlossaryEntries } from "@/lib/lessons/loader";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -11,8 +12,8 @@ export const metadata: Metadata = createPageMetadata(
   pageMessages.meta.pages.glossary,
 );
 
-export default function GlossaryPage() {
-  const messages = getMessages();
+export default async function GlossaryPage() {
+  const messages = await getRequestMessages();
   const entries = getAllGlossaryEntries();
 
   return (

@@ -1,6 +1,6 @@
 import { ProfileSetupBanner } from "@/components/ui";
 import { getCurrentViewer } from "@/lib/auth/viewer";
-import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 export async function SiteProfileBanner() {
   const viewer = await getCurrentViewer();
@@ -8,7 +8,7 @@ export async function SiteProfileBanner() {
     return null;
   }
 
-  const messages = getMessages();
+  const messages = await getRequestMessages();
   return (
     <ProfileSetupBanner
       text={messages.auth.profileBannerText}

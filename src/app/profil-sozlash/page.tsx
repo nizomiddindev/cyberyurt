@@ -6,6 +6,7 @@ import { ProfileSetupForm } from "@/components/auth/ProfileSetupForm";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -27,8 +28,8 @@ async function ProfileSetupGate() {
   return <ProfileSetupForm userId={viewer.userId} />;
 }
 
-export default function ProfileSetupPage() {
-  const messages = getMessages();
+export default async function ProfileSetupPage() {
+  const messages = await getRequestMessages();
 
   return (
     <PageContainer narrow>

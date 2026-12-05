@@ -11,15 +11,17 @@ import {
 } from "@/components/ui";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
-const t = getMessages().notFound;
+const metaT = getMessages().notFound;
 
 export const metadata: Metadata = createPageMetadata(
-  `${t.code} — ${t.title}`,
-  t.description,
+  `${metaT.code} — ${metaT.title}`,
+  metaT.description,
 );
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = (await getRequestMessages()).notFound;
   return (
     <PageContainer>
       <ReadingColumn>

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { InlineCode, Popover } from "@/components/ui";
 import { termLabel } from "@/lib/lessons/term-label";
 import type { GlossaryEntry } from "@/lib/lessons/types";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export interface RichTextProps {
   text: string;
@@ -79,7 +79,7 @@ export function renderRichTextTokens(
 }
 
 export function RichText({ text, glossary, firstUseSlugs }: RichTextProps) {
-  const messages = getMessages();
+  const messages = useMessages();
   return (
     <>
       {renderRichTextTokens(

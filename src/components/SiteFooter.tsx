@@ -1,9 +1,9 @@
 import { Footer } from "@/components/ui";
 import { siteConfig } from "@/config/site";
-import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
-export function SiteFooter() {
-  const { nav, footer, home } = getMessages();
+export async function SiteFooter() {
+  const { nav, footer, home } = await getRequestMessages();
 
   return (
     <Footer

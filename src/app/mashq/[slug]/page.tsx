@@ -15,6 +15,7 @@ import { getChallengeStats } from "@/lib/ctf/stats";
 import { getHelpingLessonForChallenge } from "@/lib/lessons/paths";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 export function generateStaticParams() {
   return getAllServerChallenges().map((c) => ({ slug: c.slug }));
@@ -85,10 +86,10 @@ async function ChallengeView({
   );
 }
 
-export default function ChallengeDetailPage(
+export default async function ChallengeDetailPage(
   props: PageProps<"/mashq/[slug]">,
 ) {
-  const messages = getMessages();
+  const messages = await getRequestMessages();
 
   return (
     <PageContainer>

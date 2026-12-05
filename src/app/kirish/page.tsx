@@ -3,6 +3,7 @@ import { AuthSplitCard, PageContainer } from "@/components/ui";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -10,8 +11,8 @@ export const metadata: Metadata = createPageMetadata(
   pageMessages.meta.pages.login,
 );
 
-export default function LoginPage() {
-  const messages = getMessages();
+export default async function LoginPage() {
+  const messages = await getRequestMessages();
 
   return (
     <PageContainer>

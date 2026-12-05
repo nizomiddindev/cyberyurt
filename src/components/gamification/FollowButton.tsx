@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { UserCheck, UserPlus } from "lucide-react";
 import { Button, Notice, Stack } from "@/components/ui";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 /** Follow / unfollow a student. Followed students appear in the friends ranking. */
 export function FollowButton({
@@ -13,7 +13,7 @@ export function FollowButton({
   username: string;
   initialFollowing: boolean;
 }) {
-  const t = getMessages().profile;
+  const t = useMessages().profile;
   const [following, setFollowing] = useState(initialFollowing);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -4,16 +4,17 @@ import { QopqonGame } from "@/components/qopqon/QopqonGame";
 import { createPageMetadata } from "@/lib/metadata";
 import { getQopqonCases } from "@/lib/qopqon/loader";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
-const messages = getMessages();
-const t = messages.qopqon;
+const metaMessages = getMessages();
 
 export const metadata: Metadata = createPageMetadata(
-  t.title,
-  messages.meta.pages.qopqon,
+  metaMessages.qopqon.title,
+  metaMessages.meta.pages.qopqon,
 );
 
-export default function QopqonPage() {
+export default async function QopqonPage() {
+  const t = (await getRequestMessages()).qopqon;
   return (
     <PageContainer>
       <ReadingColumn>

@@ -40,7 +40,8 @@ import type {
   LessonContentBlock,
   LessonTask,
 } from "@/lib/lessons/types";
-import { getMessages } from "@/locales";
+import { formatMessage } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export interface PrerequisiteInfo {
   id: string;
@@ -70,7 +71,6 @@ export interface LessonRunnerProps {
   isGuest: boolean;
 }
 
-const MESSAGES = getMessages();
 
 export function LessonRunner({
   lesson,
@@ -87,7 +87,7 @@ export function LessonRunner({
   userId,
   isGuest,
 }: LessonRunnerProps) {
-  const messages = MESSAGES;
+  const messages = useMessages();
   const t = messages.lessons;
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -391,7 +391,7 @@ export function LessonRunner({
 
       {/* 1-vazifa: Senariy */}
       <LessonTaskAccordion
-        numberLabel={`1${t.taskNumberSuffix}`}
+        numberLabel={formatMessage(t.taskNumber, { n: 1 })}
         title={t.scenarioTitle}
         done={scenarioDone}
         open={openIndex === 0}
@@ -440,7 +440,7 @@ export function LessonRunner({
         return (
           <LessonTaskAccordion
             key={task.id}
-            numberLabel={`${accordionIdx + 1}${t.taskNumberSuffix}`}
+            numberLabel={formatMessage(t.taskNumber, { n: accordionIdx + 1 })}
             title={cleanTitle}
             done={taskDone}
             open={openIndex === accordionIdx}

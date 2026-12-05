@@ -14,7 +14,7 @@ import {
   type LeaderboardRowView,
 } from "@/components/ui";
 import { getSelfRankSummary } from "@/lib/gamification/view";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 /** Podium + list, with self rank summary and username search. Rows come ready from the server. */
 export function LeaderboardBoard({
@@ -24,7 +24,7 @@ export function LeaderboardBoard({
   rows: LeaderboardRowView[];
   selfUsername?: string;
 }) {
-  const messages = getMessages();
+  const messages = useMessages();
   const t = messages.leaderboard;
   const [query, setQuery] = useState("");
 

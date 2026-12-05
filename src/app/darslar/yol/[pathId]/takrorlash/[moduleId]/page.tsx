@@ -14,6 +14,7 @@ import { getLessonHierarchy } from "@/lib/lessons/loader";
 import { buildModuleRecapQuestions } from "@/lib/lessons/recap";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 export function generateStaticParams() {
   return getLessonHierarchy().flatMap((pathGroup) =>
@@ -58,7 +59,7 @@ export default async function ModuleRecapPage({
   const found = findModule(pathId, moduleId);
   if (!found) notFound();
 
-  const t = getMessages().lessons;
+  const t = (await getRequestMessages()).lessons;
   const questions = buildModuleRecapQuestions(found.mod.lessons, 6, 1);
   const pathHref = `/darslar/yol/${found.pathGroup.id}`;
 

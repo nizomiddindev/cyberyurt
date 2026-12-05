@@ -12,7 +12,7 @@ import {
   type StartGoal,
   type StartQuestionId,
 } from "@/lib/start/recommend";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export interface StartCatalogEntry {
   lessonId: string;
@@ -26,7 +26,7 @@ export function StartQuiz({
 }: {
   catalog: Record<string, StartCatalogEntry>;
 }) {
-  const messages = getMessages();
+  const messages = useMessages();
   const t = messages.start;
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<StartAnswers>>({});

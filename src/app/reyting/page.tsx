@@ -21,6 +21,7 @@ import {
 import { toLeaderboardRows } from "@/lib/gamification/view";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -32,7 +33,7 @@ const LIMIT = 100;
 
 /** Students I follow. Needs an account; polite message until 009_friends.sql is run. */
 async function FriendsTab({ selfUsername }: { selfUsername?: string }) {
-  const messages = getMessages();
+  const messages = await getRequestMessages();
   const t = messages.leaderboard;
 
   if (!selfUsername) {
@@ -66,7 +67,7 @@ async function FriendsTab({ selfUsername }: { selfUsername?: string }) {
     <Stack gap="md">
       {friends.entries.length <= 1 ? <Notice>{t.friendsEmpty}</Notice> : null}
       <LeaderboardBoard
-        rows={toLeaderboardRows(friends.entries)}
+        rows={toLeaderboardRows(friends.entries, messages)}
         selfUsername={selfUsername}
       />
     </Stack>
@@ -74,7 +75,7 @@ async function FriendsTab({ selfUsername }: { selfUsername?: string }) {
 }
 
 async function LeaderboardContent() {
-  const messages = getMessages();
+  const messages = await getRequestMessages();
   const t = messages.leaderboard;
   const viewer = await getCurrentViewer();
   const selfUsername =
@@ -106,7 +107,7 @@ async function LeaderboardContent() {
             label: t.tabWeekly,
             content: (
               <LeaderboardBoard
-                rows={toLeaderboardRows(weekly)}
+                rows={toLeaderboardRows(weekly, messages)}
                 selfUsername={selfUsername}
               />
             ),
@@ -116,7 +117,7 @@ async function LeaderboardContent() {
             label: t.tabOverall,
             content: (
               <LeaderboardBoard
-                rows={toLeaderboardRows(overall)}
+                rows={toLeaderboardRows(overall, messages)}
                 selfUsername={selfUsername}
               />
             ),
@@ -132,8 +133,8 @@ async function LeaderboardContent() {
   );
 }
 
-export default function LeaderboardPage() {
-  const messages = getMessages();
+export default async function LeaderboardPage() {
+  const messages = await getRequestMessages();
 
   return (
     <PageContainer>

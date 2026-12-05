@@ -18,7 +18,7 @@ import {
   type QopqonStageView,
 } from "@/components/ui";
 import { caseClues, pickRound, type QopqonCase, type QopqonVerdict } from "@/lib/qopqon/types";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 const ROUND_SIZE = 8;
 const MIN_SAFE = 3;
@@ -38,7 +38,7 @@ function toStage(item: QopqonCase): QopqonStageView {
 }
 
 export function QopqonGame({ cases }: { cases: QopqonCase[] }) {
-  const t = getMessages().qopqon;
+  const t = useMessages().qopqon;
   const [round, setRound] = useState<QopqonCase[] | null>(null);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<QopqonVerdict | null>(null);

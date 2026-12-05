@@ -21,6 +21,7 @@ import {
   type SearchDialogLabels,
 } from "@/components/ui";
 import { LogoutButton } from "@/components/auth/LogoutButton";
+import { LanguageToggle } from "@/components/i18n/LanguageToggle";
 import { UserMenu } from "@/components/auth/UserMenu";
 import { siteConfig } from "@/config/site";
 import { getCurrentViewer } from "@/lib/auth/viewer";
@@ -28,10 +29,10 @@ import { computeStreak } from "@/lib/gamification/activity";
 import { getOwnActivityDays } from "@/lib/gamification/queries";
 import { buildPublicSearchIndex } from "@/lib/search";
 import { getToday } from "@/lib/time/today";
-import { getMessages } from "@/locales";
+import type { Messages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
-function getNavItems(isSignedIn: boolean): HeaderNavItem[] {
-  const messages = getMessages();
+function getNavItems(messages: Messages, isSignedIn: boolean): HeaderNavItem[] {
   const core: HeaderNavItem[] = [
     {
       href: "/darslar",
@@ -67,8 +68,7 @@ function getNavItems(isSignedIn: boolean): HeaderNavItem[] {
   return core;
 }
 
-function getHelperMenu(): HeaderDropdown {
-  const messages = getMessages();
+function getHelperMenu(messages: Messages): HeaderDropdown {
   return {
     label: messages.nav.helpers,
     icon: <LayoutGrid size={18} aria-hidden="true" />,
@@ -101,8 +101,7 @@ function getHelperMenu(): HeaderDropdown {
   };
 }
 
-function getMobileTabs(): HeaderNavItem[] {
-  const messages = getMessages();
+function getMobileTabs(messages: Messages): HeaderNavItem[] {
   return [
     {
       href: "/",
@@ -132,8 +131,7 @@ function getMobileTabs(): HeaderNavItem[] {
   ];
 }
 
-function getSearchLabels(): SearchDialogLabels {
-  const messages = getMessages();
+function getSearchLabels(messages: Messages): SearchDialogLabels {
   return {
     buttonLabel: messages.nav.search,
     title: messages.nav.search,
@@ -144,22 +142,22 @@ function getSearchLabels(): SearchDialogLabels {
   };
 }
 
-export function SiteHeaderFallback() {
-  const messages = getMessages();
+export function SiteHeaderFallback({ messages }: { messages: Messages }) {
   return (
     <Header
       brandName={siteConfig.siteName}
-      navItems={getNavItems(false)}
-      helperMenu={getHelperMenu()}
-      mobileTabs={getMobileTabs()}
+      navItems={getNavItems(messages, false)}
+      helperMenu={getHelperMenu(messages)}
+      mobileTabs={getMobileTabs(messages)}
       menuLabel={messages.nav.menu}
       closeLabel={messages.ui.close}
+      languageSwitch={<LanguageToggle />}
     />
   );
 }
 
 export async function SiteHeader() {
-  const messages = getMessages();
+  const messages = await getRequestMessages();
   const viewer = await getCurrentViewer();
   const signedIn = !viewer.isGuest;
   const searchItems = buildPublicSearchIndex();
@@ -226,13 +224,14 @@ export async function SiteHeader() {
   return (
     <Header
       brandName={siteConfig.siteName}
-      navItems={getNavItems(signedIn)}
-      helperMenu={getHelperMenu()}
-      mobileTabs={getMobileTabs()}
+      navItems={getNavItems(messages, signedIn)}
+      helperMenu={getHelperMenu(messages)}
+      mobileTabs={getMobileTabs(messages)}
       menuLabel={messages.nav.menu}
       closeLabel={messages.ui.close}
+      languageSwitch={<LanguageToggle />}
       searchItems={searchItems}
-      searchLabels={getSearchLabels()}
+      searchLabels={getSearchLabels(messages)}
       actions={desktopActions}
       mobileActions={mobileActions}
     />

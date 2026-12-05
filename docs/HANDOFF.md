@@ -1,5 +1,24 @@
 # Handoff
 
+## Latest session (2026-12-05, Claude Code): EN / UZ button
+Owner asked for a quick EN button with an English translation of the site.
+
+**Done:** every interface string has an English version (`src/locales/en.json`, same keys as `uz.json`,
+checked by `src/locales/locales.test.ts`). The EN/UZ button sits in the header on desktop and phone
+(`src/components/i18n/LanguageToggle.tsx`, look in `ui/LanguageSwitch.tsx`). The choice is a cookie
+`cy-lang` (a year, no personal data); the privacy page now mentions it. Server components read it with
+`getRequestMessages()` (`src/locales/server.ts`), client components with `useMessages()`
+(`src/locales/client.tsx`). The root layout renders everything inside one `<Suspense>` because the
+cookie is a request value (cacheComponents rule). While English is on, a thin line says that lessons,
+challenges and other content are still in Uzbek.
+
+**Not translated:** lesson, challenge, glossary, Qopqon and Tergov texts (content files), category names
+(Veb, Kriptografiya...), and page titles/metadata (stay Uzbek). `/en` overview page unchanged.
+**Verified:** types, lint, 304 tests, production build; in the browser: switch to EN and back on desktop
+and 375 px, home/lesson/practice pages, `<html lang>` follows, no console errors, no sideways scroll.
+**Next:** translate content if the owner wants it (big: 38 lessons, 80 challenges).
+
+
 ## Latest session (2026-12-01, Claude Code; six Antigravity chats in parallel worktrees)
 Owner asked for much more content and a SOC simulator before a university interview (2026-12-02, 06:30).
 

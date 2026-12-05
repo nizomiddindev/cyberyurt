@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export function LogoutButton() {
   const router = useRouter();
-  const messages = getMessages();
+  const messages = useMessages();
   const [loading, setLoading] = useState(false);
 
   async function handleLogout() {

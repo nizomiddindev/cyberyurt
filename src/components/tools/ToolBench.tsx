@@ -39,7 +39,7 @@ import {
   xorDecode,
   xorEncode,
 } from "@/lib/tools/codecs";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 const GROUPS = [
   { id: "encodings", tools: ["base64", "hex", "binary", "url", "morse"] },
@@ -72,7 +72,7 @@ const ONE_WAY: Partial<Record<ToolId, (text: string) => string>> = {
 const NEEDS_KEY: readonly ToolId[] = ["vigenere", "xor"];
 
 export function ToolBench() {
-  const t = getMessages().tools;
+  const t = useMessages().tools;
   const [tool, setTool] = useState<ToolId>("base64");
   const [mode, setMode] = useState<Mode>("decode");
   const [input, setInput] = useState("");

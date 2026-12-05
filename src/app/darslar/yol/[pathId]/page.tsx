@@ -15,6 +15,7 @@ import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { buildModuleRecapQuestions } from "@/lib/lessons/recap";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 export function generateStaticParams() {
   return getLessonHierarchy().map((p) => ({ pathId: p.id }));
@@ -39,7 +40,7 @@ export async function generateMetadata({
 }
 
 async function PathDetailContent({ pathId }: { pathId: string }) {
-  const messages = getMessages();
+  const messages = await getRequestMessages();
   const t = messages.lessons;
   const levelMap = t.pathLevels as Record<string, string>;
   const pathGroup = getLessonHierarchy().find((p) => p.id === pathId);
@@ -148,7 +149,7 @@ export default async function PathDetailPage({
   const pathGroup = getLessonHierarchy().find((p) => p.id === pathId);
   if (!pathGroup) notFound();
 
-  const messages = getMessages();
+  const messages = await getRequestMessages();
 
   return (
     <PageContainer>

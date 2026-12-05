@@ -34,6 +34,7 @@ import { createPageMetadata } from "@/lib/metadata";
 import { getQopqonCases } from "@/lib/qopqon/loader";
 import { formatDay, getToday } from "@/lib/time/today";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -56,7 +57,7 @@ async function PracticeCatalog({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const messages = getMessages();
+  const messages = await getRequestMessages();
   const t = messages.ctf;
 
   const [viewer, resolvedParams, today, stats] = await Promise.all([
@@ -151,7 +152,7 @@ async function PracticeCatalog({
           reasonLabel={
             forYou.reason === "lesson"
               ? t.forYouFromLessons
-              : `${t.forYouDaily} · ${formatDay(today)}`
+              : `${t.forYouDaily} · ${formatDay(today, messages)}`
           }
           title={forYou.challenge.title}
           summary={t.categoryInfo[forYou.challenge.category]}
@@ -208,8 +209,8 @@ async function PracticeCatalog({
   );
 }
 
-export default function PracticePage(props: PageProps<"/mashq">) {
-  const messages = getMessages();
+export default async function PracticePage(props: PageProps<"/mashq">) {
+  const messages = await getRequestMessages();
   const totalChallenges = getAllServerChallenges().length;
 
   return (

@@ -48,7 +48,8 @@ import { BADGE_IDS, getLevelProgress, type BadgeId } from "@/lib/gamification/xp
 import { createPageMetadata } from "@/lib/metadata";
 import { formatDay, formatDayWithYear, getToday } from "@/lib/time/today";
 import { validateUsername } from "@/lib/validation/username";
-import { getMessages } from "@/locales";
+import { getMessages, type Messages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 export async function generateMetadata({
   params,
@@ -86,7 +87,8 @@ const DIFFICULTIES: DifficultyTone[] = ["easy", "medium", "hard"];
 
 /** Streak and heatmap: only for the owner of the profile. */
 async function OwnActivity({ userId }: { userId: string }) {
-  const t = getMessages().profile;
+  const messages = await getRequestMessages();
+  const t = messages.profile;
   const [today, days] = await Promise.all([getToday(), getOwnActivityDays(userId)]);
   const streak = computeStreak(days, today);
   const weeks = buildHeatmap(days, today).map((week) =>
@@ -94,7 +96,7 @@ async function OwnActivity({ userId }: { userId: string }) {
       day: cell.day,
       level: cell.level,
       future: cell.future,
-      label: `${formatDay(cell.day)}: ${cell.count} ${t.activityDay}`,
+      label: `${formatDay(cell.day, messages)}: ${cell.count} ${t.activityDay}`,
     })),
   );
   const activeDays = weeks.flat().filter((cell) => cell.level > 0).length;
@@ -136,7 +138,7 @@ async function PublicProfileView({
     notFound();
   }
 
-  const messages = getMessages();
+  const messages = await getRequestMessages();
   const t = messages.profile;
   const challenges = getAllServerChallenges();
   const solved = new Set(profile.solvedSlugs);
@@ -156,7 +158,7 @@ async function PublicProfileView({
 
   const joined = Number.isNaN(Date.parse(profile.createdAt))
     ? undefined
-    : `${t.memberSince}: ${formatDayWithYear(tashkentDay(profile.createdAt))}`;
+    : `${t.memberSince}: ${formatDayWithYear(tashkentDay(profile.createdAt), messages)}`;
 
   return (
     <Stack gap="lg">
@@ -190,14 +192,14 @@ async function PublicProfileView({
         <TwoColumns
           left={
             <Card title={t.difficultyTitle} raised>
-              <DifficultyBars items={difficultyItems(challenges, solved)} />
+              <DifficultyBars items={difficultyItems(challenges, solved, messages.ctf.difficulty)} />
             </Card>
           }
           right={<OwnActivity userId={viewer.userId} />}
         />
       ) : (
         <Card title={t.difficultyTitle} raised>
-          <DifficultyBars items={difficultyItems(challenges, solved)} />
+          <DifficultyBars items={difficultyItems(challenges, solved, messages.ctf.difficulty)} />
         </Card>
       )}
 
@@ -223,8 +225,8 @@ async function PublicProfileView({
 function difficultyItems(
   challenges: { slug: string; difficulty: DifficultyTone }[],
   solved: Set<string>,
+  labels: Messages["ctf"]["difficulty"],
 ) {
-  const labels = getMessages().ctf.difficulty;
   return DIFFICULTIES.map((tone) => {
     const all = challenges.filter((c) => c.difficulty === tone);
     return {
@@ -236,10 +238,10 @@ function difficultyItems(
   });
 }
 
-export default function PublicProfilePage(
+export default async function PublicProfilePage(
   props: PageProps<"/profil/[username]">,
 ) {
-  const messages = getMessages();
+  const messages = await getRequestMessages();
 
   return (
     <PageContainer>

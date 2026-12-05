@@ -9,16 +9,17 @@ import {
 } from "@/components/ui";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
-const messages = getMessages();
-const t = messages.privacy;
+const metaMessages = getMessages();
 
 export const metadata: Metadata = createPageMetadata(
-  t.title,
-  messages.meta.pages.privacy,
+  metaMessages.privacy.title,
+  metaMessages.meta.pages.privacy,
 );
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const t = (await getRequestMessages()).privacy;
   return (
     <PageContainer>
       <Stack gap="lg">

@@ -8,7 +8,7 @@ import {
   type RecapReviewLesson,
 } from "@/components/ui";
 import { shuffleList, type RecapQuestionItem } from "@/lib/lessons/recap";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export function RecapQuiz({
   questions,
@@ -17,7 +17,7 @@ export function RecapQuiz({
   questions: RecapQuestionItem[];
   pathHref: string;
 }) {
-  const messages = getMessages();
+  const messages = useMessages();
   const t = messages.lessons;
   const [attempt, setAttempt] = useState(0);
   const [index, setIndex] = useState(0);

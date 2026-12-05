@@ -43,7 +43,7 @@ import {
   teeCommand,
 } from "@/lib/terminal/commands/extra";
 import { revCommand, trCommand } from "@/lib/terminal/commands/transform";
-import { getMessages } from "@/locales";
+import { getDocumentLocale, getMessages } from "@/locales";
 import { okText, type CommandHandler } from "@/lib/terminal/types";
 
 export const COMMAND_NAMES = [
@@ -87,7 +87,7 @@ export const COMMAND_NAMES = [
 ] as const;
 
 const helpCommand: CommandHandler = async () => {
-  const t = getMessages().terminal;
+  const t = getMessages(getDocumentLocale()).terminal;
   const lines = [
     t.helpTitle,
     `  ${t.helpFiles}`,

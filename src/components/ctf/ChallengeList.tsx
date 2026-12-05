@@ -16,7 +16,7 @@ import {
   type CtfDifficulty,
   type PublicChallengeSummary,
 } from "@/lib/ctf/types";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 const DIFFICULTIES: (CtfDifficulty | "all")[] = ["all", "easy", "medium", "hard"];
 
@@ -34,7 +34,7 @@ export function ChallengeList({
   initialCategory?: CtfCategory | "all";
   dailySlug: string | null;
 }) {
-  const messages = getMessages();
+  const messages = useMessages();
   const t = messages.ctf;
 
   const [category, setCategory] = useState<CtfCategory | "all">(initialCategory);

@@ -25,7 +25,7 @@ import type {
   PublicChallengeDetail,
   PublicChallengeHint,
 } from "@/lib/ctf/types";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 async function fetchChallengeFiles(
   slug: string,
@@ -62,7 +62,7 @@ export function ChallengeRunner({
   next,
   helpingLesson,
 }: ChallengeRunnerProps) {
-  const messages = getMessages();
+  const messages = useMessages();
   const t = messages.ctf;
   const lt = messages.lessons;
 

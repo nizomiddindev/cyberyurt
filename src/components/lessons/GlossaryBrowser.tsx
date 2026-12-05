@@ -9,10 +9,10 @@ import {
   Stack,
 } from "@/components/ui";
 import type { GlossaryEntry } from "@/lib/lessons/types";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export function GlossaryBrowser({ entries }: { entries: GlossaryEntry[] }) {
-  const messages = getMessages();
+  const messages = useMessages();
   const t = messages.glossary;
   const [query, setQuery] = useState("");
 

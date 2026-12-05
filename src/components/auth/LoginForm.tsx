@@ -12,11 +12,11 @@ import {
 } from "@/components/ui";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export function LoginForm() {
   const router = useRouter();
-  const messages = getMessages();
+  const messages = useMessages();
   const configured = isSupabaseConfigured();
 
   const [email, setEmail] = useState("");

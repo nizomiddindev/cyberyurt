@@ -10,6 +10,7 @@ import { StartQuiz, type StartCatalogEntry } from "@/components/start/StartQuiz"
 import { getAllLessons } from "@/lib/lessons/loader";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -17,8 +18,8 @@ export const metadata: Metadata = createPageMetadata(
   pageMessages.meta.pages.start,
 );
 
-export default function StartPage() {
-  const messages = getMessages();
+export default async function StartPage() {
+  const messages = await getRequestMessages();
   const catalog: Record<string, StartCatalogEntry> = {};
 
   for (const lesson of getAllLessons()) {

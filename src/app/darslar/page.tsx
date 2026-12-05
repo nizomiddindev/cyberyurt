@@ -15,6 +15,7 @@ import { estimateLessonMinutes, loadPathsConfig } from "@/lib/lessons/paths";
 import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -23,7 +24,7 @@ export const metadata: Metadata = createPageMetadata(
 );
 
 async function LessonsCatalog() {
-  const messages = getMessages();
+  const messages = await getRequestMessages();
   const t = messages.lessons;
   const levelMap = t.pathLevels as Record<string, string>;
   const viewer = await getCurrentViewer();
@@ -96,8 +97,8 @@ async function LessonsCatalog() {
   );
 }
 
-export default function LessonsPage() {
-  const messages = getMessages();
+export default async function LessonsPage() {
+  const messages = await getRequestMessages();
   const t = messages.lessons;
   const hierarchy = getLessonHierarchy();
   const pathsConfig = loadPathsConfig();

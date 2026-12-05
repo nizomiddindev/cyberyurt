@@ -16,11 +16,11 @@ import {
   validateDisplayName,
   validateUsername,
 } from "@/lib/validation/username";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export function RegisterForm() {
   const router = useRouter();
-  const messages = getMessages();
+  const messages = useMessages();
   const configured = isSupabaseConfigured();
 
   const [username, setUsername] = useState("");

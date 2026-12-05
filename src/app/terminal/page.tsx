@@ -6,6 +6,7 @@ import { TerminalLoader } from "@/components/terminal/TerminalLoader";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 const pageMessages = getMessages();
 export const metadata: Metadata = createPageMetadata(
@@ -27,8 +28,8 @@ async function TerminalWorkspace() {
   );
 }
 
-export default function TerminalPage() {
-  const messages = getMessages();
+export default async function TerminalPage() {
+  const messages = await getRequestMessages();
 
   return (
     <PageContainer>

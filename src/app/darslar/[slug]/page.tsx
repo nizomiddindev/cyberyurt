@@ -16,6 +16,7 @@ import { getUserLessonProgress } from "@/lib/lessons/progress";
 import { getNextLesson } from "@/lib/lessons/steps";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 export function generateStaticParams() {
   return getAllLessons().map((lesson) => ({ slug: lesson.id }));
@@ -48,7 +49,7 @@ async function LessonView({
     notFound();
   }
 
-  const messages = getMessages();
+  const messages = await getRequestMessages();
   const viewer = await getCurrentViewer();
   const [progressMap, ctfState] = await Promise.all([
     getUserLessonProgress(viewer.userId),
@@ -112,8 +113,8 @@ async function LessonView({
   );
 }
 
-export default function LessonDetailPage(props: PageProps<"/darslar/[slug]">) {
-  const messages = getMessages();
+export default async function LessonDetailPage(props: PageProps<"/darslar/[slug]">) {
+  const messages = await getRequestMessages();
 
   return (
     <PageContainer>

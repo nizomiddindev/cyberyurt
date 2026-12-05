@@ -63,6 +63,7 @@ import { getTergovCounts } from "@/lib/tergov/loader";
 import { getToday } from "@/lib/time/today";
 import { siteConfig } from "@/config/site";
 import { getMessages } from "@/locales";
+import { getRequestMessages } from "@/locales/server";
 
 const homeMeta = getMessages().meta;
 const homeTitle = `${siteConfig.siteName} — ${homeMeta.homeTitle}`;
@@ -84,8 +85,8 @@ export const metadata: Metadata = {
   },
 };
 
-function GuestHome() {
-  const messages = getMessages();
+async function GuestHome() {
+  const messages = await getRequestMessages();
   const t = messages.home;
   const lessons = getAllLessons();
   const challenges = getAllServerChallenges();
@@ -149,7 +150,7 @@ function GuestHome() {
           label: t.heroEnglishOverview,
           lang: "en",
         }}
-        visual={<LessonScene scene={getDemoScene()} labels={messages.scenes} />}
+        visual={<LessonScene scene={getDemoScene(messages)} labels={messages.scenes} />}
       />
 
       <GuestStatsStrip items={stats} />
@@ -198,7 +199,7 @@ async function HomeContent() {
     return <GuestHome />;
   }
 
-  const messages = getMessages();
+  const messages = await getRequestMessages();
   const t = messages.home;
   const lt = messages.lessons;
   const today = await getToday();
@@ -310,6 +311,7 @@ async function HomeContent() {
 
   const miniLeaderboardRows = toLeaderboardRows(
     weeklyTop.length > 0 ? weeklyTop : overallTop,
+    messages,
   );
   const selfUsername = viewer.needsProfileSetup ? undefined : viewer.username;
   const greetingName = viewer.needsProfileSetup ? "" : `, ${viewer.username}`;
@@ -397,8 +399,8 @@ async function HomeContent() {
   );
 }
 
-export default function HomePage() {
-  const messages = getMessages();
+export default async function HomePage() {
+  const messages = await getRequestMessages();
 
   return (
     <PageContainer>

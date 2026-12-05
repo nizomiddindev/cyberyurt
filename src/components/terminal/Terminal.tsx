@@ -34,7 +34,7 @@ import {
   type CommandResult,
   type VirtualFileSystem,
 } from "@/lib/terminal/types";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 
 export interface TerminalCommandEvent {
   command: string;
@@ -93,7 +93,7 @@ export function Terminal({
   seedRequest,
   onSeedComplete,
 }: TerminalProps) {
-  const messages = getMessages();
+  const messages = useMessages();
   const t = messages.terminal;
 
   const containerRef = useRef<HTMLDivElement | null>(null);

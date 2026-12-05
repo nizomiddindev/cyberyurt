@@ -2,11 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { TerminalSkeleton } from "@/components/ui";
-import { getMessages } from "@/locales";
+import { useMessages } from "@/locales/client";
 import type { TerminalProps } from "@/components/terminal/Terminal";
 
 function TerminalLoadingFallback() {
-  const messages = getMessages();
+  const messages = useMessages();
   return <TerminalSkeleton label={messages.terminal.loading} />;
 }
 
